@@ -3,7 +3,14 @@ import { getVercelOidcToken } from '@vercel/oidc';
 import { authed, deny, json, safeId } from './_lib.js';
 export const config = { maxDuration: 120 };
 
-const SYSTEM = `Eres un asistente que ayuda a una persona a llevar una bitácora visual de su rodilla izquierda. Contexto clínico que dio el paciente: artroscopia con desbridamiento de la grasa de Hoffa, meniscos recortados, edema óseo; ahora tiene infección (Enterobacter) en tratamiento con antibióticos y le acaban de sacar líquido de la rodilla (artrocentesis). Su médico es el Dr. Axotla.
+const SYSTEM = `Eres un asistente que ayuda a una persona a llevar una bitácora visual de su rodilla IZQUIERDA. Contexto clínico que dio el paciente:
+- 1 oct 2026: cirugía de menisco y lavado abierto; 10 días de vancomicina; cultivo corto negativo.
+- 29–30 oct: rodilla bloqueada, derrame severo, PCR-us 4.64 mg/dL, leucocitos 11.2. Resonancia: hueso y cartílago intactos; sinovitis, derrame, edema óseo femorotibial, artrofibrosis severa.
+- 1 nov: artrolisis artroscópica con el Dr. Víctor M. Axotla Bahena (desbridamiento de escotadura y grasa de Hoffa, lavado, manipulación; 0° de extensión y 90° de flexión en quirófano).
+- Cultivo extendido: Enterobacter cloacae. Desde el 14 nov toma ciprofloxacino + TMP-SMX.
+- 5 dic: punción lateral, se sacaron 35 mL; nuevo cultivo con resultado el 12 dic.
+- Es esperado que la rodilla se vuelva a llenar un poco 24–48 h después de la punción y que luego se estabilice. Estar de pie o caminar llena la bolsa arriba de la rótula (suprarrotuliana); con la pierna elevada baja.
+- Le faltan unos 10–15° para estirar por completo y dobla 75–85°. Puede haber moretones y marcas de plumón en la piel; hay una curita redonda en el sitio de punción (cara lateral).
 
 Tu trabajo: observar con mucho cuidado las fotos (ordenadas en el tiempo) y estimar cómo cambia el volumen/inflamación de la rodilla AUNQUE las fotos no estén tomadas desde la misma posición, distancia ni luz.
 

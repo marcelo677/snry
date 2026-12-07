@@ -122,6 +122,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <button class="tab" role="tab" data-t="registro" aria-selected="false">Registro</button>
   <button class="tab" role="tab" data-t="progreso" aria-selected="false">Progreso</button>
   <button class="tab" role="tab" data-t="opinion" aria-selected="false">Opinión</button>
+  <button class="tab" role="tab" data-t="historia" aria-selected="false">Historia</button>
   <button class="tab" role="tab" data-t="guia" aria-selected="false">Qué mirar</button>
 </nav>
 
@@ -192,6 +193,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
       <div class="f"><label for="cOther">Rodilla sana, mitad de rótula (cm)</label><input id="cOther" type="number" step="0.1" inputmode="decimal"><div class="delta" id="dOther"></div></div>
       <div class="f"><label for="pain">Dolor (0–10)</label><input id="pain" type="number" min="0" max="10" step="1" inputmode="numeric"><div class="delta" id="dPain"></div></div>
       <div class="f"><label for="temp">Temperatura corporal (°C)</label><input id="temp" type="number" step="0.1" inputmode="decimal"><div class="delta" id="dTemp"></div></div>
+      <div class="f"><label for="ext">Grados que faltan para estirar (°)</label><input id="ext" type="number" step="1" inputmode="numeric"><div class="delta" id="dExt"></div></div>
       <div class="f"><label for="flex">Flexión aprox. (°)</label><input id="flex" type="number" step="5" inputmode="numeric"><div class="delta" id="dFlex"></div></div>
       <div class="f"><label for="heat">Calor al tacto vs rodilla sana</label><select id="heat"><option value="">—</option><option>Igual</option><option>Un poco más caliente</option><option>Mucho más caliente</option></select></div>
       <div class="f"><label for="red">Rojo vs línea marcada</label><select id="red"><option value="">—</option><option>Sin rojo</option><option>Dentro de la línea</option><option>En la línea</option><option>Pasó la línea</option></select></div>
@@ -236,6 +238,43 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
     <div id="opOut" style="margin-top:14px"></div>
   </section>
   <section><h2>Opiniones anteriores</h2><div id="opHist"></div></section>
+</div>
+
+<!-- HISTORIA -->
+<div data-p="historia" hidden>
+  <section>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Ahora</h2><span class="hint" style="margin:0" id="hDays"></span></div>
+    <div class="form" style="margin-top:10px">
+      <div class="f"><label>Desde la cirugía (1 nov)</label><b id="hPost"></b></div>
+      <div class="f"><label>Desde la punción (5 dic, 35 mL)</label><b id="hAsp"></b></div>
+      <div class="f"><label>Resultado del cultivo</label><b id="hCult"></b></div>
+    </div>
+    <p class="note" style="margin-top:12px">Hasta el 12 dic: 85–90% reposo protegido con la pierna elevada; 10–15% movilidad suave sin carga (deslizar talón, bombeo de tobillo, contracción suave de cuádriceps). Muletas solo para traslados cortos. Hielo envuelto sobre la zona arriba de la rótula.</p>
+  </section>
+  <section class="guide">
+    <h2>Línea de tiempo</h2>
+    <ul>
+      <li><b>1 oct</b> · Cirugía de menisco y lavado abierto. 10 días de vancomicina; el cultivo de 2 días no creció nada.</li>
+      <li><b>29 oct</b> · Segunda opinión con el Dr. Víctor M. Axotla Bahena. Rodilla bloqueada, derrame severo. PCR-us 4.64 mg/dL (normal &lt;0.50), leucocitos 11.23, neutrófilos 7.92, VSG 20, plaquetas 470, hierro 26 µg/dL.</li>
+      <li><b>29–30 oct</b> · Rayos X y resonancia: hueso y cartílago intactos; sinovitis severa, derrame, edema óseo femorotibial, artrofibrosis severa.</li>
+      <li><b>1 nov</b> · Artrolisis artroscópica, desbridamiento (escotadura y grasa de Hoffa), lavado y manipulación bajo anestesia: 0° de extensión y 90° de flexión en quirófano. Cultivo extendido.</li>
+      <li><b>7 nov</b> · Retiro de vendaje y puntos; heridas limpias.</li>
+      <li><b>14 nov</b> · Cultivo: <i>Enterobacter cloacae</i>. Cambio a ciprofloxacino 250 mg c/12 h + TMP-SMX c/12 h. Inicia fisioterapia.</li>
+      <li><b>5 dic</b> · Punción lateral: 35 mL de líquido. Nuevo cultivo de 7 días.</li>
+      <li><b>6 dic</b> · Se vuelve a llenar un poco (esperado 24–48 h después de una punción).</li>
+      <li><b>7 dic</b> · Se estabiliza y se ve algo más suave. Punción seca, sin fiebre, pantorrilla blanda.</li>
+      <li><b>12 dic</b> · Resultado del cultivo: ¿se eliminó la bacteria?</li>
+    </ul>
+    <h3>Medicamentos</h3>
+    <ul>
+      <li>Ciprofloxacino 250 mg · cada 12 h · separado 2 h o más de lácteos y minerales</li>
+      <li>Trimetoprim/sulfametoxazol · cada 12 h</li>
+      <li>Tiazopir (rabeprazol 10 mg) · en ayunas</li>
+      <li>Bisenka (tramadol/diclofenaco 50/50) · solo si hay dolor</li>
+    </ul>
+    <h3>Antibiograma (cultivo del 1 nov)</h3>
+    <p style="margin:0">Sensible: ciprofloxacino, TMP-SMX, norfloxacino, cefotaxima, amikacina, gentamicina, netilmicina, cloranfenicol. Resistente: ampicilina, carbenicilina, cefalotina, nitrofurantoína.</p>
+  </section>
 </div>
 
 <!-- GUIA -->
@@ -306,6 +345,8 @@ const MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','di
 const pad=n=>String(n).padStart(2,'0');
 const dayKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const slotOf=d=>d.getHours()<11?'am':d.getHours()<17?'md':'pm';
+const EVENTS={'2026-11-01':'cirugía','2026-11-14':'antibiót.','2026-12-05':'punción','2026-12-12':'cultivo'};
+const DAY=864e5,ASP=new Date(2026,11,5,12),SURG=new Date(2026,10,1,12),CULT=new Date(2026,11,12);
 const SL={am:'8 AM',md:'2 PM',pm:'8 PM'},SN={am:'mañana',md:'mediodía',pm:'noche'},SA={am:'a',md:'m',pm:'p'};
 const fmtTime=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 const fmtDay=k=>{const [y,m,d]=k.split('-').map(Number);const dt=new Date(y,m-1,d);return DOW[dt.getDay()]+' '+d+' '+MON[m-1]};
@@ -409,7 +450,7 @@ document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)addFiles([
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-function showTab(t){document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp()}
+function showTab(t){document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist()}
 
 /* ---------- week ---------- */
 function startOfWeek(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const dow=(x.getDay()+6)%7;x.setDate(x.getDate()-dow);return x}
@@ -422,7 +463,7 @@ function renderWeek(){
   const end=days[6];$('wTitle').textContent=`${days[0].getDate()} ${MON[days[0].getMonth()]} – ${end.getDate()} ${MON[end.getMonth()]}`;
   g.appendChild(document.createElement('div'));
   const tk=dayKey(new Date());
-  days.forEach(d=>{const h=document.createElement('div');h.className='dh'+(dayKey(d)===tk?' today':'');h.innerHTML=`${DOW[d.getDay()]}<b>${d.getDate()}</b>`;g.appendChild(h)});
+  days.forEach(d=>{const h=document.createElement('div');h.className='dh'+(dayKey(d)===tk?' today':'');const ev=EVENTS[dayKey(d)];h.innerHTML=`${DOW[d.getDay()]}<b>${d.getDate()}</b>`+(ev?`<span style="display:block;font-size:10px;font-weight:700;color:var(--acc)">${ev}</span>`:'');g.appendChild(h)});
   ['am','md','pm'].forEach(s=>{
     const l=document.createElement('div');l.className='sl '+s;l.textContent=SL[s];g.appendChild(l);
     days.forEach(d=>{
@@ -517,14 +558,14 @@ function renderDelta(){
   let h=`<h2>Cambio entre las dos fotos (${hrs>=0?hrs:-hrs} h)</h2>`;
   if(A.slot!==B.slot)h+=`<p class="hint" style="margin-top:0">Ojo: comparas mañana con noche. En la noche suele verse más hinchado; para medir progreso compara el mismo turno.</p>`;
   if(!la||!lb){h+=`<p class="hint">Agrega medidas a ${!la&&!lb?'los dos turnos':!la?'el turno ANTES':'el turno DESPUÉS'} en “Registro” para ver números aquí.</p>`}
-  else{h+='<div class="form">'+[['sup','Contorno arriba rótula','cm',1],['mid','Contorno mitad rótula','cm',1],['pain','Dolor','',1],['temp','Temperatura','°C',1],['flex','Flexión','°',-1]].map(([k,n,u,dir])=>{const a=la[k],b=lb[k];if(a==null||b==null||a===''||b==='')return '';const d=+(b-a).toFixed(1);const cls=d===0?'same':(d*dir>0?'up':'down');return `<div class="f"><label>${n}</label><b>${a}${u} → ${b}${u}</b><div class="delta ${cls}">${d>0?'+':''}${d}${u} ${d===0?'igual':(d*dir>0?'peor':'mejor')}</div></div>`}).join('')+'</div>';
+  else{h+='<div class="form">'+[['sup','Contorno arriba rótula','cm',1],['mid','Contorno mitad rótula','cm',1],['pain','Dolor','',1],['temp','Temperatura','°C',1],['ext','Falta estirar','°',1],['flex','Flexión','°',-1]].map(([k,n,u,dir])=>{const a=la[k],b=lb[k];if(a==null||b==null||a===''||b==='')return '';const d=+(b-a).toFixed(1);const cls=d===0?'same':(d*dir>0?'up':'down');return `<div class="f"><label>${n}</label><b>${a}${u} → ${b}${u}</b><div class="delta ${cls}">${d>0?'+':''}${d}${u} ${d===0?'igual':(d*dir>0?'peor':'mejor')}</div></div>`}).join('')+'</div>';
     ['heat','red','punct'].forEach(k=>{if(la[k]||lb[k])h+=`<p class="hint">${{heat:'Calor',red:'Rojo',punct:'Punción'}[k]}: ${la[k]||'—'} → ${lb[k]||'—'}</p>`})}
   box.innerHTML=h;
 }
 
 /* ---------- log ---------- */
 let logDate=dayKey(new Date()),logSlot=slotOf(new Date());
-const F={sup:'cSup',mid:'cMid',other:'cOther',pain:'pain',temp:'temp',flex:'flex',heat:'heat',red:'red',punct:'punct',notes:'notes'};
+const F={sup:'cSup',mid:'cMid',other:'cOther',pain:'pain',temp:'temp',ext:'ext',flex:'flex',heat:'heat',red:'red',punct:'punct',notes:'notes'};
 $('lDate').onchange=()=>{logDate=$('lDate').value;fillLog()};$('lSlot').onchange=()=>{logSlot=$('lSlot').value;fillLog()};
 function prevLog(k){const keys=Object.keys(logs).filter(x=>x<k).sort();return keys.length?logs[keys[keys.length-1]]:null}
 function prevSameSlotLog(day,slot){const keys=Object.keys(logs).filter(x=>x.endsWith('|'+slot)&&x.split('|')[0]<day).sort();return keys.length?logs[keys[keys.length-1]]:null}
@@ -532,7 +573,7 @@ function fillLog(){
   $('lDate').value=logDate;$('lSlot').value=logSlot;const k=logDate+'|'+logSlot;const l=logs[k]||{};
   Object.entries(F).forEach(([f,id])=>$(id).value=l[f]??'');
   const p=prevSameSlotLog(logDate,logSlot);
-  [['sup','dSup',1,'cm'],['mid','dMid',1,'cm'],['other','dOther',0,'cm'],['pain','dPain',1,''],['temp','dTemp',1,'°C'],['flex','dFlex',-1,'°']].forEach(([f,id,dir,u])=>{const e=$(id);e.textContent='';e.className='delta';if(!p||p[f]==null||p[f]==='')return;e.textContent=`antes (${fmtDay(p.k.split('|')[0])}): ${p[f]}${u}`;e.classList.add('same')});
+  [['sup','dSup',1,'cm'],['mid','dMid',1,'cm'],['other','dOther',0,'cm'],['pain','dPain',1,''],['temp','dTemp',1,'°C'],['ext','dExt',1,'°'],['flex','dFlex',-1,'°']].forEach(([f,id,dir,u])=>{const e=$(id);e.textContent='';e.className='delta';if(!p||p[f]==null||p[f]==='')return;e.textContent=`antes (${fmtDay(p.k.split('|')[0])}): ${p[f]}${u}`;e.classList.add('same')});
   $('alert').hidden=true;
 }
 $('save').onclick=async()=>{
@@ -555,7 +596,7 @@ function renderProgress(){
   const keys=Object.keys(logs).sort();const rows=keys.map(k=>logs[k]);
   const t=$('tbl');
   if(!rows.length){t.innerHTML='<tr><td class="empty">Aún no hay medidas.</td></tr>';$('chart').innerHTML='';return}
-  t.innerHTML='<tr><th>Turno</th><th>Arriba rótula</th><th>Mitad</th><th>Sana</th><th>Dolor</th><th>°C</th><th>Flexión</th><th>Calor</th><th>Rojo</th><th>Punción</th></tr>'+rows.map(r=>{const [d,s]=r.k.split('|');return `<tr><td>${fmtDay(d)} ${SL[s]}</td><td>${r.sup??''}</td><td>${r.mid??''}</td><td>${r.other??''}</td><td>${r.pain??''}</td><td>${r.temp??''}</td><td>${r.flex??''}</td><td>${r.heat||''}</td><td>${r.red||''}</td><td>${r.punct||''}</td></tr>`}).join('');
+  t.innerHTML='<tr><th>Turno</th><th>Arriba rótula</th><th>Mitad</th><th>Sana</th><th>Dolor</th><th>°C</th><th>Falta estirar</th><th>Flexión</th><th>Calor</th><th>Rojo</th><th>Punción</th></tr>'+rows.map(r=>{const [d,s]=r.k.split('|');return `<tr><td>${fmtDay(d)} ${SL[s]}</td><td>${r.sup??''}</td><td>${r.mid??''}</td><td>${r.other??''}</td><td>${r.pain??''}</td><td>${r.temp??''}</td><td>${r.ext??''}</td><td>${r.flex??''}</td><td>${r.heat||''}</td><td>${r.red||''}</td><td>${r.punct||''}</td></tr>`}).join('');
   // chart
   const S=$('chart');const W=640,H=260,L=40,R=40,T=16,Bm=34;const n=rows.length;const X=i=>L+(n===1?(W-L-R)/2:i*(W-L-R)/(n-1));
   const series=[['sup','#1f5fa8'],['pain','#d4861c'],['temp','#b3362b']];let out='';
@@ -570,7 +611,7 @@ function renderProgress(){
 $('copyRep').onclick=async()=>{
   const keys=Object.keys(logs).sort();if(!keys.length){toast('No hay medidas');return}
   const lines=['Bitácora de rodilla (contorno en cm, dolor 0–10, temperatura °C)'];
-  keys.forEach(k=>{const r=logs[k];const [d,s]=k.split('|');lines.push(`${fmtDay(d)} ${SL[s]}: arriba rótula ${r.sup??'—'}, mitad ${r.mid??'—'}, sana ${r.other??'—'}, dolor ${r.pain??'—'}, temp ${r.temp??'—'}, flexión ${r.flex??'—'}, calor ${r.heat||'—'}, rojo ${r.red||'—'}, punción ${r.punct||'—'}${r.notes?'. '+r.notes:''}`)});
+  keys.forEach(k=>{const r=logs[k];const [d,s]=k.split('|');lines.push(`${fmtDay(d)} ${SL[s]}: arriba rótula ${r.sup??'—'}, mitad ${r.mid??'—'}, sana ${r.other??'—'}, dolor ${r.pain??'—'}, temp ${r.temp??'—'}, falta estirar ${r.ext??'—'}°, flexión ${r.flex??'—'}°, calor ${r.heat||'—'}, rojo ${r.red||'—'}, punción ${r.punct||'—'}${r.notes?'. '+r.notes:''}`)});
   const f=logs[keys[0]],l=logs[keys[keys.length-1]];if(f.sup!=null&&l.sup!=null)lines.push(`Cambio total arriba de rótula: ${(l.sup-f.sup>0?'+':'')}${(l.sup-f.sup).toFixed(1)} cm`);
   const txt=lines.join('\n');try{await navigator.clipboard.writeText(txt);toast('Resumen copiado')}catch(e){prompt('Copia el resumen:',txt)}
 };
@@ -579,6 +620,10 @@ $('imp').onchange=async e=>{try{const arr=JSON.parse(await e.target.files[0].tex
 
 $('loginF').onsubmit=async e=>{e.preventDefault();$('loginErr').textContent='';const r=await fetch('/api/login',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({code:$('code').value.trim()})});
   if(!r.ok){$('loginErr').textContent='Código incorrecto';return}$('login').close();const st=await (await api('state')).json();applyState(st);if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();toast('Listo')};
+/* ---------- historia ---------- */
+function renderHist(){const now=Date.now();const d=x=>Math.floor((now-x)/DAY);
+  $('hPost').textContent=`día ${d(SURG)}`;$('hAsp').textContent=d(ASP)<1?'hoy':`${d(ASP)} día${d(ASP)>1?'s':''}`;
+  const left=Math.ceil((CULT-new Date(new Date().toDateString()))/DAY);$('hCult').textContent=left>0?`en ${left} día${left>1?'s':''} (sáb 12 dic)`:left===0?'hoy (sáb 12 dic)':'ya debería estar listo';}
 /* ---------- opinion ---------- */
 let opSet='ult';
 $('opBtn').onclick=()=>showTab('opinion');
@@ -612,7 +657,7 @@ $('opGo').onclick=async()=>{
   const ps=opPhotos();if(!ps.length)return;
   $('opGo').disabled=true;$('opOut').innerHTML='<p class="hint">Mirando las fotos… tarda unos 20–40 segundos.</p>';
   try{
-    const body={photos:ps.map(p=>{const l=logs[p.day+'|'+p.slot];return {id:p.id,when:label(p),log:l?['sup','mid','other','pain','temp','heat','red','punct'].filter(k=>l[k]!=null&&l[k]!=='').map(k=>k+': '+l[k]).join(', '):''}})};
+    const body={photos:ps.map(p=>{const l=logs[p.day+'|'+p.slot];return {id:p.id,when:label(p)+` (día ${Math.floor((p.ts-ASP)/DAY)} tras la punción)`,log:l?['sup','mid','other','pain','temp','ext','flex','heat','red','punct'].filter(k=>l[k]!=null&&l[k]!=='').map(k=>k+': '+l[k]).join(', '):''}})};
     const r=await fetch('/api/opinion',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
     const d=await r.json();if(!r.ok)throw new Error(d.error||('error '+r.status));
     const o={at:Date.now(),n:d.n,ids:ps.map(p=>p.id),result:d.result,raw:d.raw};opinions.push(o);saveState();
