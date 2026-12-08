@@ -150,6 +150,28 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 }
 .vh{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 .sheet{display:grid;gap:8px}.sheet .btn{padding:14px;font-size:16px;text-align:center}
+
+#gcam{position:fixed;inset:0;z-index:30;background:#000;display:none;color:#fff;user-select:none;-webkit-user-select:none}
+#gcam.on{display:block}
+#gcam video,#gcam .gh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gcam .gh{pointer-events:none;opacity:.4}
+#gcam .grid3{position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(to right,transparent calc(50% - .5px),rgba(255,255,255,.55) calc(50% - .5px),rgba(255,255,255,.55) calc(50% + .5px),transparent calc(50% + .5px)),
+ linear-gradient(to bottom,transparent calc(50% - .5px),rgba(255,255,255,.35) calc(50% - .5px),rgba(255,255,255,.35) calc(50% + .5px),transparent calc(50% + .5px))}
+#gcam .gtop{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+#gcam .pill{background:rgba(0,0,0,.5);border-radius:12px;padding:7px 10px;font-size:12.5px;line-height:1.35;max-width:75%}
+#gcam .gx{background:rgba(0,0,0,.5);border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:22px}
+#gcam .gbot{position:absolute;left:0;right:0;bottom:0;padding:12px 14px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.7))}
+#gcam .grow{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px}
+#gcam .grow input{flex:1}
+#gcam .refs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+#gcam .refs button{flex:none;border:0;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.18);color:#fff}
+#gcam .refs button[aria-pressed=true]{background:#fff;color:#111}
+#gcam .shut{display:flex;justify-content:center;align-items:center;gap:30px}
+#gcam .shut .sh{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.25)}
+#gcam .shut .sh:active{transform:scale(.94)}
+#gcam .shut .sm2{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;padding:9px 13px;font-weight:700;font-size:13px}
+#gcam .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
 </style>
 </head>
 <body>
@@ -371,7 +393,8 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 </nav>
 <dialog id="addSheet"><div class="vb sheet">
   <b style="font-size:17px">Agregar fotos</b>
-  <button class="btn pri" id="asCam">Tomar foto ahora</button>
+  <button class="btn pri" id="asGuide">Cámara con guía (recomendada)</button>
+  <button class="btn" id="asCam">Cámara normal</button>
   <button class="btn" id="asLib">Elegir de la galería (varias)</button>
   <button class="btn" id="asX">Cancelar</button>
 </div></dialog>
@@ -384,6 +407,18 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
     <button class="btn" id="moreUp">Subir fotos de la galería</button>
   </div>
 </div></dialog>
+<div id="gcam" role="dialog" aria-label="Cámara con guía">
+  <video id="gV" playsinline muted autoplay></video>
+  <img class="gh" id="gGh" alt="">
+  <div class="grid3"></div>
+  <div class="flash" id="gFl"></div>
+  <div class="gtop"><div class="pill" id="gTip">Acostado boca arriba · piernas estiradas · teléfono paralelo a la cama con el brazo estirado · cinta entre las rodillas · antes del hielo</div><button class="gx" id="gX" aria-label="Cerrar">×</button></div>
+  <div class="gbot">
+    <div class="refs" id="gRefs"></div>
+    <div class="grow"><span>Guía</span><input type="range" id="gOp" min="0" max="80" value="40"><span id="gOpO">40%</span></div>
+    <div class="shut"><button class="sm2" id="gFlip">Girar cámara</button><button class="sh" id="gShot" aria-label="Tomar foto"></button><button class="sm2" id="gGhT">Ocultar guía</button></div>
+  </div>
+</div>
 <div id="story" role="dialog" aria-label="Historias">
   <img class="img" id="sImg" alt="">
   <img class="img ghost" id="sGhost" alt="">
@@ -513,7 +548,7 @@ async function addFiles(files){
     if(!f.type.startsWith('image/')&&!/\.(heic|heif|jpe?g|png)$/i.test(f.name))continue;
     const buf=await f.arrayBuffer();
     let d=exifDate(buf),src='foto';
-    if(!d){d=new Date(f.lastModified||Date.now());src='archivo';noMeta++}
+    if(!d){d=new Date(f.lastModified||Date.now());if(/^guia-/.test(f.name))src='foto';else{src='archivo';noMeta++}}
     const dup=photos.find(p=>p.name===f.name&&Math.abs(p.ts-d.getTime())<1000);if(dup)continue;
     const blob=new Blob([buf],{type:f.type||'image/jpeg'});
     const id='p'+d.getTime()+'-'+Math.random().toString(36).slice(2,7);
@@ -809,6 +844,41 @@ $('sLog').onclick=e=>{e.stopPropagation();const p=sList[si];logDate=p.day;logSlo
   st.addEventListener('pointercancel',()=>{clearTimeout(holdT);st.classList.remove('hold')});
   document.addEventListener('keydown',e=>{if(!st.classList.contains('on'))return;if(e.key==='Escape')closeStory();if(e.key==='ArrowRight'&&si<sList.length-1){si++;showStory()}if(e.key==='ArrowLeft'&&si>0){si--;showStory()}});
 })();
+
+/* ---------- guided camera ---------- */
+let gStream=null,gFacing='environment',gRef=null;
+function gRefOptions(){
+  const now=new Date(),slot=slotOf(now),today=dayKey(now);
+  const o=[];const same=photos.filter(p=>p.slot===slot&&p.day<today);if(same.length)o.push(['Mismo turno, día anterior',same[same.length-1]]);
+  if(photos.length&&!o.some(x=>x[1]===photos[photos.length-1]))o.push(['Última foto',photos[photos.length-1]]);
+  const first=photos[0];if(first&&!o.some(x=>x[1]===first))o.push(['Primera foto',first]);
+  return o;
+}
+function gRenderRefs(){const o=gRefOptions();const R2=$('gRefs');R2.innerHTML='';
+  if(!o.length){R2.innerHTML='<span style="font-size:12.5px;opacity:.8">Esta será tu primera foto de referencia.</span>';$('gGh').src='';return}
+  if(!gRef)gRef=o[0][1];
+  o.forEach(([lbl,p])=>{const b=document.createElement('button');b.textContent=lbl+' · '+fmtDay(p.day).slice(4)+' '+SL[p.slot];b.setAttribute('aria-pressed',p===gRef);b.onclick=()=>{gRef=p;gRenderRefs()};R2.appendChild(b)});
+  $('gGh').src=gRef.url;}
+async function gStart(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Esta pantalla no permite la cámara con guía; uso la cámara normal');$('cam').click();return}
+  try{gStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:gFacing,width:{ideal:1920},height:{ideal:1440}},audio:false})}
+  catch(e){toast('No pude abrir la cámara: revisa el permiso. Uso la cámara normal');$('cam').click();return}
+  $('gV').srcObject=gStream;$('gcam').classList.add('on');document.body.style.overflow='hidden';gRef=null;gRenderRefs();
+}
+function gStop(){if(gStream){gStream.getTracks().forEach(t=>t.stop());gStream=null}$('gcam').classList.remove('on');document.body.style.overflow=''}
+$('asGuide').onclick=()=>{$('addSheet').close();gStart()};
+$('gX').onclick=gStop;
+$('gOp').oninput=()=>{$('gGh').style.opacity=$('gOp').value/100;$('gOpO').textContent=$('gOp').value+'%'};
+$('gGhT').onclick=()=>{const h=$('gGh').style.display==='none';$('gGh').style.display=h?'':'none';$('gGhT').textContent=h?'Ocultar guía':'Mostrar guía'};
+$('gFlip').onclick=async()=>{gFacing=gFacing==='environment'?'user':'environment';if(gStream)gStream.getTracks().forEach(t=>t.stop());try{gStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:gFacing,width:{ideal:1920},height:{ideal:1440}}});$('gV').srcObject=gStream}catch(e){toast('No pude cambiar de cámara')}};
+$('gShot').onclick=async()=>{
+  const v=$('gV');if(!v.videoWidth){toast('La cámara aún no está lista');return}
+  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+  $('gFl').style.opacity=.8;setTimeout(()=>$('gFl').style.opacity=0,120);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));const now=Date.now();
+  const f=new File([blob],'guia-'+now+'.jpg',{type:'image/jpeg',lastModified:now});
+  gStop();await addFiles([f]);
+};
 /* ---------- boot ---------- */
 (async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs()})();
 })();
