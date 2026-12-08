@@ -1,5 +1,6 @@
 import { put, get, del } from '@vercel/blob';
 import { authed, deny, json, safeId } from './_lib.js';
+import { readState, writeState } from './state.js';
 const path = (id, k) => `photos/${id}-${k === 'thumb' ? 'thumb' : 'full'}.jpg`;
 export async function GET(req) {
   if (!authed(req)) return deny();
@@ -21,5 +22,6 @@ export async function DELETE(req) {
   if (!authed(req)) return deny();
   const u = new URL(req.url); const id = safeId(u.searchParams.get('id')); if (!id) return json({ error: 'id' }, 400);
   await del([path(id, 'full'), path(id, 'thumb')]).catch(() => {});
+  const st = await readState(); st.photos = st.photos.filter(p => p.id !== id); st.deleted = [...new Set([...(st.deleted || []), id])].slice(-500); await writeState(st);
   return json({ ok: true });
 }

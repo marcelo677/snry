@@ -1,18 +1,60 @@
-import { put, get } from '@vercel/blob';
+import { put, get, list } from '@vercel/blob';
 import { authed, deny, json } from './_lib.js';
 const PATH = 'data/state.json';
+const EMPTY = () => ({ photos: [], logs: {}, opinions: [] });
+export async function readState() {
+  const r = await get(PATH, { access: 'private', useCache: false }).catch(() => null);
+  if (!r || !r.stream) return EMPTY();
+  try { const o = JSON.parse(await new Response(r.stream).text()); return { ...EMPTY(), ...o }; } catch { return EMPTY(); }
+}
+export async function writeState(o) {
+  await put(PATH, JSON.stringify(o), { access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true });
+}
+async function recoverOrphans(st) {
+  // photos whose image exists in storage but whose entry got lost (e.g. two phones saving at once)
+  const have = new Set(st.photos.map(p => p.id)); const gone = new Set(st.deleted || []);
+  let cursor, added = 0;
+  do {
+    const r = await list({ prefix: 'photos/', cursor, limit: 1000 }).catch(() => null);
+    if (!r) break;
+    for (const b of r.blobs) {
+      const m = b.pathname.match(/^photos\/(p(\d{13})-[a-z0-9]+)-full\.jpg$/i);
+      if (m && !have.has(m[1]) && !gone.has(m[1])) {
+        const ts = +m[2]; const d = new Date(ts - 6 * 3600e3);
+        st.photos.push({ id: m[1], name: 'recuperada', ts, src: 'foto', day: d.toISOString().slice(0, 10), slot: 'am', al: { x: 0, y: 0, s: 100, r: 0 } });
+        have.add(m[1]); added++;
+      }
+    }
+    cursor = r.hasMore ? r.cursor : null;
+  } while (cursor);
+  return added;
+}
 export async function GET(req) {
   if (!authed(req)) return deny();
-  const r = await get(PATH, { access: 'private', useCache: false }).catch(() => null);
-  if (!r || !r.stream) return json({ photos: [], logs: {} });
-  const txt = await new Response(r.stream).text();
-  try { return json(JSON.parse(txt)); } catch { return json({ photos: [], logs: {} }); }
+  const st = await readState();
+  const added = await recoverOrphans(st);
+  if (added) { st.photos.sort((a, b) => a.ts - b.ts); await writeState(st); }
+  return json(st);
 }
 export async function PUT(req) {
   if (!authed(req)) return deny();
   const body = await req.text();
   if (body.length > 2_000_000) return json({ error: 'too big' }, 413);
-  try { const o = JSON.parse(body); if (!Array.isArray(o.photos) || typeof o.logs !== 'object') throw 0; } catch { return json({ error: 'bad state' }, 400); }
-  await put(PATH, body, { access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true });
-  return json({ ok: true });
+  let inc; try { inc = JSON.parse(body); if (!Array.isArray(inc.photos) || typeof inc.logs !== 'object') throw 0; } catch { return json({ error: 'bad state' }, 400); }
+  // merge instead of overwrite, so two phones never erase each other's photos
+  const cur = await readState();
+  const gone = new Set([...(cur.deleted || []), ...(inc.deleted || [])]);
+  const map = new Map(cur.photos.map(p => [p.id, p]));
+  for (const p of inc.photos) if (p && p.id) map.set(p.id, { ...map.get(p.id), ...p });
+  for (const id of gone) map.delete(id);
+  const ops = new Map((cur.opinions || []).map(o => [o.at, o]));
+  for (const o of inc.opinions || []) if (o && o.at) ops.set(o.at, o);
+  const out = {
+    photos: [...map.values()].sort((a, b) => a.ts - b.ts),
+    logs: { ...(cur.logs || {}), ...(inc.logs || {}) },
+    opinions: [...ops.values()].sort((a, b) => a.at - b.at),
+    deleted: [...gone].slice(-500)
+  };
+  await writeState(out);
+  return json({ ok: true, photos: out.photos.length });
 }

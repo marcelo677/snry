@@ -501,7 +501,7 @@ async function detectCloud(){
     if(r.status===401){CLOUD=true;showLogin();return true}
     if(!r.ok||!(r.headers.get('content-type')||'').includes('json'))return false;
     const st=await r.json();CLOUD=true;applyState(st);return true}catch(e){return false}}
-function applyState(st){photos=(st.photos||[]).map(p=>({...p,al:p.al||{x:0,y:0,s:100,r:0},url:'/api/img?k=full&id='+encodeURIComponent(p.id),thumbUrl:'/api/img?k=thumb&id='+encodeURIComponent(p.id)}));photos.sort((a,b)=>a.ts-b.ts);let fixed=false;photos.forEach(p=>{if(!p.slotManual){const s2=slotOf(new Date(p.ts));if(p.slot!==s2){p.slot=s2;fixed=true}}});logs=st.logs||{};opinions=st.opinions||[];if(fixed)saveState()}
+function applyState(st){photos=(st.photos||[]).map(p=>({...p,al:p.al||{x:0,y:0,s:100,r:0},url:'/api/img?k=full&id='+encodeURIComponent(p.id),thumbUrl:'/api/img?k=thumb&id='+encodeURIComponent(p.id)}));photos.sort((a,b)=>a.ts-b.ts);let fixed=false;photos.forEach(p=>{const dk=dayKey(new Date(p.ts));if(p.day!==dk){p.day=dk;fixed=true}if(!p.slotManual){const s2=slotOf(new Date(p.ts));if(p.slot!==s2){p.slot=s2;fixed=true}}});logs=st.logs||{};opinions=st.opinions||[];if(fixed)saveState()}
 async function toJpeg(blob,max,q){const bmp=await createImageBitmap(blob,{imageOrientation:'from-image'});const sc=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',q))}
 async function load(){photos=(await all('photos'))||[];photos.sort((a,b)=>a.ts-b.ts);(await all('logs')||[]).forEach(l=>logs[l.k]=l);photos.forEach(p=>{if(!p.slotManual)p.slot=slotOf(new Date(p.ts));p.url=URL.createObjectURL(p.blob);p.thumbUrl=URL.createObjectURL(p.thumb||p.blob)})}
 
@@ -880,6 +880,8 @@ $('gShot').onclick=async()=>{
   const f=new File([blob],'guia-'+now+'.jpg',{type:'image/jpeg',lastModified:now});
   gStop();await addFiles([f]);
 };
+/* refresh from the cloud when coming back to the app (other phone may have added photos) */
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||!CLOUD)return;try{const r=await fetch('/api/state',{credentials:'same-origin'});if(!r.ok)return;applyState(await r.json());imgCache.clear();renderWeek()}catch(e){}});
 /* ---------- boot ---------- */
 (async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs()})();
 })();
