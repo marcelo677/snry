@@ -200,9 +200,33 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 .trend .big{font-size:34px;font-weight:800;line-height:1}
 .trend .arrow{font-size:24px}
 @media (max-width:700px){.hero{min-height:420px;border-radius:18px}.hero h1{font-size:36px}}
+
+/* mobile-first polish */
+.st.add .ring{background:conic-gradient(var(--line) 0 360deg)!important;display:flex;align-items:center;justify-content:center}
+.st.add .ring i{width:100%;height:100%;border-radius:50%;background:#fff;border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:28px;color:var(--acc);font-weight:300}
+.slotc{cursor:pointer;min-height:64px}
+@media (max-width:700px){
+  main{padding:0 12px calc(110px + env(safe-area-inset-bottom))}
+  .stories{position:sticky;top:0;z-index:4;margin:0 -12px 10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:rgba(238,242,244,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);gap:14px}
+  .st{width:72px}
+  .st .ring{width:70px;height:70px}
+  .st b{font-size:12.5px}
+  .hero{min-height:300px;border-radius:18px;margin-top:2px}
+  .hero h1{font-size:34px;margin-bottom:12px}
+  .hero .hin{padding:18px 16px 16px}
+  .stat{padding:9px 10px;border-radius:12px}
+  .stat b{font-size:24px}
+  .stat span{font-size:11px;line-height:1.25;display:block}
+  .qa{gap:10px}
+  .qa button{min-height:72px;padding:14px;font-size:15.5px;border-radius:16px}
+  .slotc b{font-size:16px}
+  section h2{font-size:17px}
+  .trend .big{font-size:40px}
+  body.on-inicio .fab{display:none}
+}
 </style>
 </head>
-<body>
+<body class="on-inicio">
 <main>
 <header hidden>
   <div>
@@ -225,6 +249,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <button class="tab" role="tab" data-t="historia" aria-selected="false">Historia</button>
   <button class="tab" role="tab" data-t="guia" aria-selected="false">Qué mirar</button>
 </nav>
+<div class="stories" id="stories" aria-label="Historias por día"></div>
 
 <!-- INICIO -->
 <div data-p="inicio">
@@ -261,7 +286,6 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 
 <!-- SEMANA -->
 <div data-p="semana" hidden>
-  <div class="stories" id="stories" aria-label="Historias por día"></div>
   <section>
     <div class="weekhead">
       <button class="btn sm" id="wPrev" aria-label="Semana anterior">‹</button>
@@ -650,7 +674,7 @@ document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)addFiles([
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-function showTab(t){document.querySelector('header').hidden=t==='inicio';document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='inicio')renderHome()}
+function showTab(t){const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio';document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='inicio')renderHome()}
 
 /* ---------- week ---------- */
 function startOfWeek(d){const t=new Date();const ref=d>t?d:t;const x=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate());x.setDate(x.getDate()-6);return x}
@@ -904,11 +928,11 @@ const ORD={am:0,md:1,pm:2};
 function renderStories(){
   const S=$('stories');if(!S)return;
   const days=[...new Set(photos.map(p=>p.day))].sort().reverse();
-  S.innerHTML=days.map(d=>{const ps=photos.filter(p=>p.day===d);const cover=ps.find(x=>x.cover)||ps[ps.length-1];const done=['am','md','pm'].map(s=>ps.some(p=>p.slot===s));
+  S.innerHTML=`<button class="st add" id="stAdd"><span class="ring"><i>+</i></span><b>Hoy</b>foto</button>`+days.map(d=>{const ps=photos.filter(p=>p.day===d);const cover=ps.find(x=>x.cover)||ps[ps.length-1];const done=['am','md','pm'].map(s=>ps.some(p=>p.slot===s));
     const seg=done.map((ok,i)=>`${ok?'var(--acc)':'#c9d3d8'} ${i*120+4}deg ${i*120+116}deg, transparent ${i*120+116}deg ${i*120+124}deg`).join(',');
     const [y,m,dd]=d.split('-').map(Number);const ev=EVENTS[d];
     return `<button class="st" data-d="${d}"><span class="ring" style="background:conic-gradient(${seg})"><img src="${cover.thumbUrl}" alt=""></span><b>${DOW[new Date(y,m-1,dd).getDay()]} ${dd}</b>${ev?`<span class="ev">${ev}</span>`:`${done.filter(Boolean).length}/3`}</button>`}).join('');
-  S.querySelectorAll('.st').forEach(b=>b.onclick=()=>openStory(b.dataset.d));
+  S.querySelectorAll('.st[data-d]').forEach(b=>b.onclick=()=>openStory(b.dataset.d));const ad=$('stAdd');if(ad)ad.onclick=()=>$('addSheet').showModal();
 }
 let sList=[],si=0;
 function storyOrder(){return [...photos].sort((a,b)=>a.ts-b.ts)}
@@ -989,6 +1013,7 @@ function renderHome(){
   const last=photos[photos.length-1];if(last){$('hImg').src=last.url;$('hImg').style.display=''}else $('hImg').style.display='none';
   const cur=slotOf(now);
   $('hSlots').innerHTML=['am','md','pm'].map(s=>{const n=photos.filter(p=>p.day===tk&&p.slot===s).length;return `<div class="slotc${n?' done':''}${s===cur&&!n?' now':''}"><b>${SL[s]}</b><span>${n?'✓ '+n+' foto'+(n>1?'s':''):(s===cur?'ahora':'pendiente')}</span></div>`}).join('');
+  $('hSlots').querySelectorAll('.slotc').forEach((el,i)=>{const s=['am','md','pm'][i];el.onclick=()=>{const l=photos.filter(p=>p.day===tk&&p.slot===s);if(l.length)openViewer(l);else gStart()}});
   $('hToday').textContent=logs[tk+'|'+cur]?'medidas registradas':'sin medidas en este turno';
   // morning trend from opinions
   const by={};volPoints().filter(p=>p.p.slot==='am').forEach(p=>{(by[p.p.day]=by[p.p.day]||[]).push(p.v)});
