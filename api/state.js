@@ -1,7 +1,7 @@
 import { put, get, list } from '@vercel/blob';
 import { authed, deny, json } from './_lib.js';
 const PATH = 'data/state.json';
-const EMPTY = () => ({ photos: [], logs: {}, opinions: [] });
+const EMPTY = () => ({ photos: [], logs: {}, opinions: [], meds: {} });
 export async function readState() {
   const r = await get(PATH, { access: 'private', useCache: false }).catch(() => null);
   if (!r || !r.stream) return EMPTY();
@@ -36,6 +36,20 @@ export async function GET(req) {
   if (added) { st.photos.sort((a, b) => a.ts - b.ts); await writeState(st); }
   return json(st);
 }
+function mergeMeds(a, b) {
+  const o = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      const m = { ...(o[k] || {}) };
+      for (const [kk, vv] of Object.entries(v)) {
+        if (Array.isArray(vv)) m[kk] = [...new Set([...(Array.isArray(m[kk]) ? m[kk] : []), ...vv])].sort();
+        else m[kk] = vv;
+      }
+      o[k] = m;
+    } else o[k] = v;
+  }
+  return o;
+}
 export async function PUT(req) {
   if (!authed(req)) return deny();
   const body = await req.text();
@@ -53,6 +67,7 @@ export async function PUT(req) {
     photos: [...map.values()].sort((a, b) => a.ts - b.ts),
     logs: { ...(cur.logs || {}), ...(inc.logs || {}) },
     opinions: [...ops.values()].sort((a, b) => a.at - b.at),
+    meds: mergeMeds(cur.meds || {}, inc.meds || {}),
     deleted: [...gone].slice(-500)
   };
   await writeState(out);
