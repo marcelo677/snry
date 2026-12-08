@@ -43,6 +43,33 @@ h1 span{display:block}
 .ex .cap small{font:400 12.5px/1.2 var(--d);color:var(--mute)}
 .kglow{animation:kg 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes kg{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:.85;transform:scale(1.15)}}
+.flink{display:inline-flex;margin-top:12px;min-height:44px;align-items:center;font:500 15px/1.2 var(--d);color:var(--acc-t);text-decoration:underline;text-underline-offset:4px}
+.forum{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:8px 24px calc(env(safe-area-inset-bottom) + 48px)}
+.forum h2{margin:0;font:300 34px/1.05 var(--d);letter-spacing:-.02em}
+.forum .fsub{margin:8px 0 18px;color:var(--mute);font-size:15px}
+.fform{display:grid;gap:10px;padding:16px;border-radius:24px;background:#fff;border:1px solid var(--line)}
+.fform input,.fform textarea{width:100%;font:400 16px/1.4 var(--d);color:var(--ink);background:var(--paper);border:1px solid transparent;border-radius:14px;padding:12px 14px;outline:none;transition:border-color 160ms ease}
+.fform input:focus,.fform textarea:focus{border-color:var(--ink)}
+.fform textarea{min-height:96px;resize:vertical}
+.fform .frow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fform small{color:var(--mute);font-size:12.5px}
+.fbtn{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:500 15px/1 var(--d);cursor:pointer;transition:transform 160ms var(--ease),opacity 200ms ease}
+.fbtn:active{transform:scale(.97)}.fbtn:disabled{opacity:.5}
+.fbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.flist{display:grid;gap:12px;margin-top:20px}
+.fc{padding:16px 16px 10px;border-radius:22px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.fc header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fc b{font:500 15.5px/1.2 var(--d)}.fc time{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.fc p{margin:6px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 15.5px/1.5 var(--d)}
+.fc .fact{display:flex;gap:4px;margin-left:-8px}
+.fc .fact button{min-height:40px;padding:0 8px;border:0;background:none;font:500 13.5px/1 var(--d);color:var(--mute);cursor:pointer;border-radius:10px}
+.fc .fact button:active{transform:scale(.97)}
+.fc .reps{display:grid;gap:8px;margin:6px 0 4px 14px;padding-left:12px;border-left:2px solid var(--line)}
+.fc .reps .fc{padding:10px 12px 4px;background:var(--paper);border:0}
+.fc .fform{margin:6px 0 8px;padding:10px;border-radius:18px}
+.fempty{color:var(--mute);font-size:15px;padding:12px 2px}
+@media(min-width:900px){.forum{max-width:720px;padding-top:40px}.forum h2{font-size:44px}}
 .in{opacity:0;transform:translateY(10px);animation:in 700ms var(--ease) forwards}
 .in:nth-child(2){animation-delay:80ms}.in:nth-child(3){animation-delay:160ms}.in:nth-child(4){animation-delay:240ms}
 @keyframes in{to{opacity:1;transform:none}}
@@ -97,9 +124,22 @@ h1 span{display:block}
       <a class="door in" href="bitacora.html#meds"><span><b>Medicamentos y documentos</b><small id="dMed"><span class="dose" id="dDose">Tomas de hoy y papeles para el infectólogo</span></small></span><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="7" rx="3.5"/><path d="M12 9v7"/></svg></a>
       <a class="door in" href="rcvry/"><span><b>Práctica RCVRY</b><small>Yoga y fisioterapia suave para tu rodilla</small></span><svg viewBox="0 0 24 24"><path d="M12 20c-4-2-7-5-7-9 2 0 4 1 7 4 3-3 5-4 7-4 0 4-3 7-7 9z"/></svg></a>
     </nav>
+    <a class="flink" href="#forum" id="fJump">Mensajes de ánimo</a>
     <p class="warn">Mientras haya infección activa, solo los movimientos que tu médico autorizó: movilidad suave, sin apoyar peso. Fiebre de 38 °C o más, rojo que crece o pus: llama al doctor hoy.</p>
   </div>
 </main>
+<section class="forum" id="forum" aria-labelledby="fT">
+  <h2 id="fT">Mensajes para Marcelo</h2>
+  <p class="fsub">Deja unas palabras de ánimo. Las puede leer cualquiera que tenga el link.</p>
+  <form class="fform" id="fForm" autocomplete="off">
+    <input id="fName" maxlength="40" placeholder="Tu nombre" aria-label="Tu nombre">
+    <textarea id="fText" maxlength="1000" placeholder="Escribe tu mensaje" aria-label="Mensaje" required></textarea>
+    <input class="hp" id="fHp" tabindex="-1" aria-hidden="true" placeholder="website">
+    <div class="frow"><small id="fNote">Puedes borrar tus mensajes desde este teléfono.</small><button class="fbtn" id="fSend">Publicar</button></div>
+  </form>
+  <div class="flist" id="fList" aria-live="polite"></div>
+</section>
+
 <script>
 const D=s=>new Date(s+'T00:00:00');
 const SURG=D('2026-11-01'),ASP=D('2026-12-05'),CULT=D('2026-12-12');
@@ -137,6 +177,25 @@ function frame(now){const s=((now-t0)/1000);const n=Math.floor(s/T)%10+1;let t=s
   if(t<C[0][0]){f=ease(t/C[0][0]);label=C[0][1]}else if((t-=C[0][0])<C[1][0]){f=1;label=C[1][1]}else if((t-=C[1][0])<C[2][0]){f=1-ease(t/C[2][0]);label=C[2][1]}else{f=0;label=C[3][1]}
   pose(f*.62);requestAnimationFrame(frame)}
 requestAnimationFrame(frame)})();
+
+// ---------- mensajes (foro) ----------
+(()=>{const $=id=>document.getElementById(id);const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tok='',mine=[];try{tok=localStorage.getItem('rod-tok')||'';if(!tok){tok=crypto.getRandomValues(new Uint32Array(6)).join('-');localStorage.setItem('rod-tok',tok)}mine=JSON.parse(localStorage.getItem('rod-mine')||'[]');$('fName').value=localStorage.getItem('rod-name')||''}catch(e){tok=tok||String(Math.random()).slice(2)+String(Date.now())}
+const keep=()=>{try{localStorage.setItem('rod-mine',JSON.stringify(mine.slice(-200)))}catch(e){}};
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return'ahora';if(m<60)return`hace ${m} min`;const h=Math.round(m/60);if(h<24)return`hace ${h} h`;return new Date(t).toLocaleDateString('es-MX',{day:'numeric',month:'short'})};
+let all=[],online=false;
+function card(c,reps){return `<article class="fc" data-id="${c.id}"><header><b>${esc(c.name)}</b><time datetime="${new Date(c.at).toISOString()}">${ago(c.at)}</time></header><p>${esc(c.text)}</p><div class="fact">${reps?`<button data-r="${c.id}">Responder</button>`:''}${mine.includes(c.id)?`<button data-d="${c.id}">Borrar</button>`:''}</div>${reps?`<div class="reps"${reps.length?'':' hidden'}>${reps.map(r=>card(r,null)).join('')}</div>`:''}</article>`}
+function render(){const tops=all.filter(c=>!c.parent).sort((a,b)=>b.at-a.at);
+  $('fList').innerHTML=tops.length?tops.map(c=>card(c,all.filter(r=>r.parent===c.id).sort((a,b)=>a.at-b.at))).join(''):'<p class="fempty">Todavía no hay mensajes. Escribe el primero.</p>';
+  $('fJump').textContent=all.length?`Mensajes de ánimo (${all.length})`:'Deja un mensaje de ánimo';
+  $('fList').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>del(b.dataset.d));
+  $('fList').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>replyBox(b.closest('.fc')))}
+async function load(){try{const r=await fetch('api/comments',{cache:'no-store'});if(!r.ok)throw 0;all=(await r.json()).comments||[];online=true;render()}catch(e){if(!online){$('fForm').hidden=true;$('fList').innerHTML='<p class="fempty">Los mensajes funcionan en <a href="https://rodilla-bitacora.vercel.app/#forum" style="text-decoration:underline">rodilla-bitacora.vercel.app</a>.</p>';$('fJump').textContent='Mensajes de ánimo'}}}
+async function send(text,name,parent,btn){btn.disabled=true;try{const r=await fetch('api/comments',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,name,parent,token:tok,website:$('fHp').value})});const o=await r.json().catch(()=>({}));if(!r.ok){alert(o.error||'No se pudo publicar. Intenta otra vez.');return false}if(o.comment){mine.push(o.comment.id);keep();all.push(o.comment);render()}try{localStorage.setItem('rod-name',name)}catch(e){}return true}catch(e){alert('Sin conexión. Intenta otra vez.');return false}finally{btn.disabled=false}}
+$('fForm').onsubmit=async e=>{e.preventDefault();const t=$('fText').value.trim();if(!t){$('fText').focus();return}if(await send(t,$('fName').value.trim(),null,$('fSend')))$('fText').value=''};
+function replyBox(art){if(art.querySelector(':scope > .fform'))return;const f=document.createElement('form');f.className='fform';f.innerHTML='<textarea maxlength="1000" placeholder="Tu respuesta" aria-label="Respuesta" style="min-height:70px"></textarea><div class="frow"><button type="button" class="fbtn ghost">Cancelar</button><button class="fbtn">Responder</button></div>';art.querySelector('.fact').after(f);const ta=f.querySelector('textarea');ta.focus();f.querySelector('.ghost').onclick=()=>f.remove();f.onsubmit=async e=>{e.preventDefault();const t=ta.value.trim();if(!t)return;await send(t,$('fName').value.trim(),art.dataset.id,f.querySelector('.fbtn:not(.ghost)'))}}
+async function del(id){if(!confirm('¿Borrar este mensaje?'))return;try{const r=await fetch('api/comments?id='+encodeURIComponent(id),{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({token:tok})});const o=await r.json().catch(()=>({}));if(!r.ok){alert(o.error||'No se pudo borrar');return}all=all.filter(c=>c.id!==id&&c.parent!==id);render()}catch(e){alert('Sin conexión')}}
+load();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});})();
 </script>
 </body>
 </html>
