@@ -148,6 +148,8 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   section{padding:12px;border-radius:12px}
   .drop{display:none}
 }
+.vh{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0}
+.sheet{display:grid;gap:8px}.sheet .btn{padding:14px;font-size:16px;text-align:center}
 </style>
 </head>
 <body>
@@ -160,7 +162,6 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <div class="row">
     <button class="btn" id="opBtn">Opinión</button>
     <label class="btn pri" for="file">Subir fotos</label>
-    <input id="file" type="file" accept="image/*" multiple hidden>
   </div>
 </header>
 
@@ -356,7 +357,8 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   </section>
 </div>
 </main>
-<input id="cam" type="file" accept="image/*" capture="environment" hidden>
+<input id="file" class="vh" type="file" accept="image/*" multiple>
+<input id="cam" class="vh" type="file" accept="image/*" capture="environment">
 <button class="fab" id="fab" aria-label="Tomar foto">
   <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
 </button>
@@ -367,13 +369,19 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <button data-g="progreso"><svg viewBox="0 0 24 24"><path d="M3 19l6-7 4 4 8-9"/></svg>Progreso</button>
   <button data-g="mas"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Más</button>
 </nav>
+<dialog id="addSheet"><div class="vb sheet">
+  <b style="font-size:17px">Agregar fotos</b>
+  <button class="btn pri" id="asCam">Tomar foto ahora</button>
+  <button class="btn" id="asLib">Elegir de la galería (varias)</button>
+  <button class="btn" id="asX">Cancelar</button>
+</div></dialog>
 <dialog id="more"><div class="vb">
   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Más</b><button class="btn sm" id="moreX">Cerrar</button></div>
   <div style="display:grid;gap:8px">
     <button class="btn" data-g2="opinion">Opinión sobre las fotos</button>
     <button class="btn" data-g2="historia">Historia clínica</button>
     <button class="btn" data-g2="guia">Qué mirar y cuándo llamar al doctor</button>
-    <label class="btn" for="file" style="text-align:center">Subir fotos de la galería</label>
+    <button class="btn" id="moreUp">Subir fotos de la galería</button>
   </div>
 </div></dialog>
 <div id="story" role="dialog" aria-label="Historias">
@@ -754,7 +762,11 @@ $('opGo').onclick=async()=>{
 document.querySelectorAll('.bnav button').forEach(b=>b.onclick=()=>{if(b.dataset.g==='mas'){$('more').showModal();return}showTab(b.dataset.g)});
 document.querySelectorAll('[data-g2]').forEach(b=>b.onclick=()=>{$('more').close();showTab(b.dataset.g2)});
 $('moreX').onclick=()=>$('more').close();
-$('fab').onclick=()=>$('cam').click();
+$('fab').onclick=()=>$('addSheet').showModal();
+$('asCam').onclick=()=>{$('addSheet').close();$('cam').click()};
+$('asLib').onclick=()=>{$('addSheet').close();$('file').click()};
+$('asX').onclick=()=>$('addSheet').close();
+$('moreUp').onclick=()=>{$('more').close();$('file').click()};
 $('cam').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 const ORD={am:0,md:1,pm:2};
 function renderStories(){
