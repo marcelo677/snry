@@ -280,6 +280,15 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 <!-- PROGRESO -->
 <div data-p="progreso" hidden>
   <section>
+    <h2>Volumen estimado en las fotos</h2>
+    <svg class="chart" id="vchart" viewBox="0 0 640 220" role="img" aria-label="Volumen estimado por foto"></svg>
+    <p class="hint" id="vhint">Índice 0–10 de las opiniones (10 = lo más inflamado de la serie). Es una estimación visual, no una medida.</p>
+  </section>
+  <section>
+    <h2>Fotos por turno</h2>
+    <div id="pstrip" style="display:grid;gap:10px"></div>
+  </section>
+  <section>
     <h2>Tendencia</h2>
     <svg class="chart" id="chart" viewBox="0 0 640 260" role="img" aria-label="Gráfica de contorno, dolor y temperatura"></svg>
     <p class="hint">Línea azul: contorno arriba de la rótula (cm). Línea naranja: dolor 0–10. Línea roja: temperatura (°C). Lo que importa es la tendencia de varios días, no un solo punto.</p>
@@ -723,7 +732,8 @@ $('save').onclick=async()=>{
 function renderProgress(){
   const keys=Object.keys(logs).sort();const rows=keys.map(k=>logs[k]);
   const t=$('tbl');
-  if(!rows.length){t.innerHTML='<tr><td class="empty">Aún no hay medidas.</td></tr>';$('chart').innerHTML='';return}
+  renderVolChart();renderStrip();
+  if(!rows.length){t.innerHTML='<tr><td class="empty" style="white-space:normal">Aún no hay medidas. Toca <b>Registro</b> después de cada foto y anota la cinta (5 cm arriba de la rótula), el dolor y la temperatura: aquí aparecerá la gráfica.</td></tr>';$('chart').innerHTML='';return}
   t.innerHTML='<tr><th>Turno</th><th>Arriba rótula</th><th>Mitad</th><th>Sana</th><th>Dolor</th><th>°C</th><th>Falta estirar</th><th>Flexión</th><th>Calor</th><th>Rojo</th><th>Punción</th></tr>'+rows.map(r=>{const [d,s]=r.k.split('|');return `<tr><td>${fmtDay(d)} ${SL[s]}</td><td>${r.sup??''}</td><td>${r.mid??''}</td><td>${r.other??''}</td><td>${r.pain??''}</td><td>${r.temp??''}</td><td>${r.ext??''}</td><td>${r.flex??''}</td><td>${r.heat||''}</td><td>${r.red||''}</td><td>${r.punct||''}</td></tr>`}).join('');
   // chart
   const S=$('chart');const W=640,H=260,L=40,R=40,T=16,Bm=34;const n=rows.length;const X=i=>L+(n===1?(W-L-R)/2:i*(W-L-R)/(n-1));
@@ -748,6 +758,22 @@ $('imp').onchange=async e=>{try{const arr=JSON.parse(await e.target.files[0].tex
 
 $('loginF').onsubmit=async e=>{e.preventDefault();$('loginErr').textContent='';const r=await fetch('/api/login',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({code:$('code').value.trim()})});
   if(!r.ok){$('loginErr').textContent='Código incorrecto';return}$('login').close();const st=await (await api('state')).json();applyState(st);if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();toast('Listo')};
+
+function volPoints(){const pts=[];const seen=new Set();
+  [...opinions].sort((a,b)=>a.at-b.at).forEach(o=>{const r=o.result;if(!r||!r.fotos)return;r.fotos.forEach(f=>{const v=parseFloat(f.volumen_relativo);if(isNaN(v))return;const id=(o.ids||[])[(+f.n||0)-1];const p=photos.find(x=>x.id===id);if(!p)return;const k=p.id;if(seen.has(k)){const q=pts.find(z=>z.id===k);q.v=v;return}seen.add(k);pts.push({id:k,ts:p.ts,v,p})})});
+  return pts.sort((a,b)=>a.ts-b.ts)}
+function renderVolChart(){const S=$('vchart');const pts=volPoints();
+  if(!pts.length){S.innerHTML='<text x="320" y="110" text-anchor="middle" font-size="14" fill="#5b6b76">Pide una opinión para ver la curva</text>';return}
+  const W=640,H=220,L=34,R=20,T=14,B=40;const t0=pts[0].ts,t1=pts[pts.length-1].ts||t0+1;const X=t=>L+(t1===t0?(W-L-R)/2:(t-t0)/(t1-t0)*(W-L-R));const Y=v=>T+(H-T-B)*(1-v/10);
+  let o='';[0,5,10].forEach(v=>o+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e1e7ea"/><text x="${L-8}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#5b6b76">${v}</text>`);
+  const days=[...new Set(pts.map(p=>p.p.day))];days.forEach(d=>{const [y,m,dd]=d.split('-').map(Number);const tt=new Date(y,m-1,dd,12).getTime();if(tt>=t0-6e7&&tt<=t1+6e7)o+=`<text x="${Math.max(L,Math.min(W-R,X(tt)))}" y="${H-12}" font-size="11" text-anchor="middle" fill="#5b6b76">${fmtDay(d)}</text>`});
+  o+=`<polyline fill="none" stroke="#0f6b78" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p=>X(p.ts).toFixed(1)+','+Y(p.v).toFixed(1)).join(' ')}"/>`;
+  pts.forEach(p=>o+=`<circle cx="${X(p.ts).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4.5" fill="${p.p.slot==='am'?'#c98a1a':p.p.slot==='md'?'#2f7a4a':'#3d5a9e'}"><title>${label(p.p)} · ${p.v}</title></circle>`);
+  S.innerHTML=o;}
+function renderStrip(){const el=$('pstrip');const days=[...new Set(photos.map(p=>p.day))].sort();
+  if(!days.length){el.innerHTML='<p class="hint">Aún no hay fotos.</p>';return}
+  el.innerHTML=days.map(d=>`<div><b style="font-size:13px">${fmtDay(d)}${EVENTS[d]?` · <span style="color:var(--acc)">${EVENTS[d]}</span>`:''}</b><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px">${['am','md','pm'].map(s=>{const l=photos.filter(p=>p.day===d&&p.slot===s);const p=l.find(x=>x.cover)||l[l.length-1];return p?`<button class="cell has" data-id="${p.id}" style="aspect-ratio:3/4"><img src="${p.thumbUrl}" alt=""><span class="t" style="display:block">${SL[s]}</span></button>`:`<div class="cell" style="aspect-ratio:3/4;font-size:11px">${SL[s]}</div>`}).join('')}</div></div>`).join('');
+  el.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const p=photos.find(x=>x.id===b.dataset.id);openViewer(photos.filter(x=>x.day===p.day&&x.slot===p.slot))});}
 /* ---------- historia ---------- */
 function renderHist(){const now=Date.now();const d=x=>dd(now,x);
   $('hPost').textContent=`día ${d(SURG)}`;$('hAsp').textContent=d(ASP)<1?'hoy':`${d(ASP)} día${d(ASP)>1?'s':''}`;
