@@ -110,7 +110,7 @@ document.getElementById('kick').textContent=`Día ${days(SURG,today)} desde la c
 const AG=[['2026-12-10','Infectólogo'],['2026-12-12','Resultado del cultivo']];
 const up=AG.filter(([d])=>D(d)>=today).slice(0,2);
 const fmt=d=>D(d).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'});
-document.getElementById('next').innerHTML=up.length?'Próximo: '+up.map(([d,t])=>`<b>${t}</b> ${fmt(d)}`).join(' · '):'';
+document.getElementById('next').innerHTML=up.length?'<a href="bitacora.html#cal" style="text-decoration:underline;text-underline-offset:3px">Próximo</a>: '+up.map(([d,t])=>`<b>${t}</b> ${fmt(d)}`).join(' · '):'';
 // tomas de hoy (si la bitácora está en la nube)
 const dk=d=>{const z=new Date(d);return z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,'0')+'-'+String(z.getDate()).padStart(2,'0')};
 (async()=>{try{

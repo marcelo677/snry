@@ -248,6 +248,28 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 .doc .row{padding:0 14px 14px}
 #printDoc{display:none}
 @media print{body>*:not(#printDoc){display:none!important}#printDoc{display:block!important;white-space:pre-wrap;font:12pt/1.5 Georgia,serif;color:#000;padding:0}#printDoc h1{font:bold 16pt Georgia,serif;margin:0 0 12pt}#printDoc .pg{break-after:page}}
+/* calendario */
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cgrid .dw{font-size:11.5px;color:var(--mute);text-align:center;padding-bottom:2px}
+.cday{position:relative;aspect-ratio:1/1.05;border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px 0 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600;font-size:13.5px;font-variant-numeric:tabular-nums;transition:transform .12s}
+.cday:active{transform:scale(.95)}
+.cday.out{opacity:.35}
+.cday.today{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
+.cday.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+.cday .dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;max-width:90%}
+.cday .dots i{width:6px;height:6px;border-radius:50%}
+.cday .ph{position:absolute;bottom:3px;font-size:9.5px;font-weight:600;color:var(--mute)}
+.cday.sel .ph{color:rgba(255,255,255,.75)}
+.clegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12px;color:var(--mute)}
+.clegend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.cev{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.cev:first-child{border-top:0}
+.cev>i{width:10px;height:10px;border-radius:50%;margin-top:5px}
+.cev b{display:block;font-size:14.5px}.cev small{color:var(--mute);font-size:12.5px}
+.cev .x{border:0;background:none;color:var(--mute);font-size:13px;min-height:36px;padding:0 6px}
+.cform{display:grid;gap:8px}
+.cform input,.cform select{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;min-height:44px;flex:1}
+@media (max-width:700px){.cday{font-size:13px}}
 </style>
 </head>
 <body class="on-inicio">
@@ -270,6 +292,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <button class="tab" role="tab" data-t="registro" aria-selected="false">Registro</button>
   <button class="tab" role="tab" data-t="progreso" aria-selected="false">Progreso</button>
   <button class="tab" role="tab" data-t="opinion" aria-selected="false">Opinión</button>
+  <button class="tab" role="tab" data-t="cal" aria-selected="false">Calendario</button>
   <button class="tab" role="tab" data-t="meds" aria-selected="false">Medicinas</button>
   <button class="tab" role="tab" data-t="historia" aria-selected="false">Historia</button>
   <button class="tab" role="tab" data-t="guia" aria-selected="false">Qué mirar</button>
@@ -306,6 +329,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
       <button id="qaOp">Opinión<small>Última evaluación</small></button>
       <button id="qaMed">Medicinas<small id="qaMedS">Tomas y documentos</small></button>
       <button id="qaRc">RCVRY<small>Práctica suave</small></button>
+      <button id="qaCal">Calendario<small id="qaCalS">Citas y estudios</small></button>
     </div>
   </section>
   <p class="hint" style="text-align:center">Ve a urgencias si hay fiebre ≥ 38 °C, el rojo se extiende, sale pus o el dolor sube.</p>
@@ -472,6 +496,37 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   </section>
 </div>
 
+<!-- CALENDARIO -->
+<div data-p="cal" hidden>
+  <section>
+    <div class="weekhead">
+      <button class="btn sm" id="cPrev" aria-label="Mes anterior">‹</button>
+      <h2 id="cTitle" style="margin:0"></h2>
+      <button class="btn sm" id="cNext" aria-label="Mes siguiente">›</button>
+    </div>
+    <div class="cgrid" id="cGrid"></div>
+    <div class="clegend"><span><i style="background:var(--bad)"></i>Procedimiento</span><span><i style="background:var(--pm)"></i>Cita</span><span><i style="background:var(--am)"></i>Estudio</span><span><i style="background:var(--good)"></i>Medicamento</span><span><i style="background:#8a6bb8"></i>Mío</span></div>
+  </section>
+  <section>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="cDayT"></h2><button class="btn sm" id="cToday">Hoy</button></div>
+    <div id="cDay" style="margin-top:10px"></div>
+  </section>
+  <section>
+    <h2>Próximos</h2>
+    <div id="cNextL"></div>
+  </section>
+  <section>
+    <h2>Agregar evento</h2>
+    <form class="cform" id="cForm">
+      <div class="row"><input type="date" id="cfD" required aria-label="Fecha"><input type="time" id="cfH" aria-label="Hora (opcional)"></div>
+      <input id="cfT" maxlength="80" placeholder="Qué es (ej. Fisioterapia, laboratorio)" required aria-label="Título">
+      <div class="row"><select id="cfK" aria-label="Tipo"><option value="cita">Cita</option><option value="estudio">Estudio o laboratorio</option><option value="proc">Procedimiento</option><option value="med">Medicamento</option><option value="mio" selected>Otro</option></select><button class="btn pri">Agregar</button></div>
+    </form>
+    <div class="row" style="margin-top:12px"><button class="btn" id="cIcs">Mandar a mi calendario (.ics)</button></div>
+    <p class="hint">El archivo .ics se abre en Google Calendar o en Calendario de Apple y agrega los eventos de hoy en adelante.</p>
+  </section>
+</div>
+
 <!-- MEDICAMENTOS Y DOCUMENTOS -->
 <div data-p="meds" hidden>
   <section>
@@ -561,6 +616,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 <dialog id="more"><div class="vb">
   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Más</b><button class="btn sm" id="moreX">Cerrar</button></div>
   <div style="display:grid;gap:8px">
+    <button class="btn pri" data-g2="cal">Calendario</button>
     <button class="btn pri" data-g2="meds">Medicamentos y documentos</button>
     <a class="btn" href="rcvry/" style="text-align:center;text-decoration:none">Práctica RCVRY (yoga y fisio)</a>
     <button class="btn" data-g2="progreso">Progreso y curva</button>
@@ -741,7 +797,7 @@ document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)addFiles([
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-function showTab(t){const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio';document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='meds')renderMeds();if(t==='inicio')renderHome()}
+function showTab(t){const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio';document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='meds')renderMeds();if(t==='cal')renderCal();if(t==='inicio')renderHome()}
 
 /* ---------- week ---------- */
 function startOfWeek(d){const t=new Date();const ref=d>t?d:t;const x=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate());x.setDate(x.getDate()-6);return x}
@@ -1126,7 +1182,7 @@ function renderMeds(){
   $('mWeek').innerHTML=w+'</div><p class="hint" style="margin-top:8px">Verde: todas las tomas del día · mitad: una de dos · gris: sin registro.</p>';
   // agenda
   const AG=[['2026-12-05','Punción lateral (35 mL) y nuevo cultivo'],['2026-12-08','Segunda opinión de infectología (mañana)'],['2026-12-10','Consulta con infectólogo'],['2026-12-11','Laboratorio: PCR, VSG y biometría hemática (esta semana)'],['2026-12-12','Resultado del cultivo']];
-  $('mAgenda').innerHTML=AG.map(([d,t])=>`<li class="${d<tk?'past':''}"><b>${fmtDay(d)}</b><span>${t}</span></li>`).join('');
+  $('mAgenda').innerHTML=allEvents().filter(x=>x.d>='2026-12-05').map(x=>[x.d,x.t]).map(([d,t])=>`<li class="${d<tk?'past':''}"><b>${fmtDay(d)}</b><span>${t}</span></li>`).join('');
   renderDocs();
 }
 $('mTAm').onchange=$('mTPm').onchange=()=>{meds.cfg={am:$('mTAm').value||'08:00',pm:$('mTPm').value||'20:00'};saveMeds();renderMeds()};
@@ -1232,8 +1288,66 @@ function renderDocs(){const D=buildDocs();
 $('qaMed').onclick=()=>showTab('meds');$('qaRc').onclick=()=>{location.href='rcvry/'};
 function medHint(){try{loadMedsLocal();const m=meds[dayKey(new Date())]||{};const n=new Date().getHours();const need=['cipro_am','tmp_am'].concat(n>=18?['cipro_pm','tmp_pm']:[]);const f=need.filter(k=>!m[k]).length;$('qaMedS').textContent=f?`Faltan ${f} ${f===1?'toma':'tomas'} hoy`:'Tomas al día'}catch(e){}}
 window.addEventListener('hashchange',()=>{if(location.hash==='#meds')showTab('meds')});
+// ---------- calendario ----------
+const CK={proc:['var(--bad)','Procedimiento'],cita:['var(--pm)','Cita'],estudio:['var(--am)','Estudio'],med:['var(--good)','Medicamento'],mio:['#8a6bb8','Mío']};
+const FIXED=[
+  ['2026-10-01','','proc','Cirugía de menisco y lavado abierto','10 días de vancomicina; cultivo de 2 días sin crecimiento'],
+  ['2026-10-29','','cita','Segunda opinión · Dr. Axotla','Rodilla bloqueada, derrame severo. PCR-us 4.64'],
+  ['2026-10-30','','estudio','Rayos X y resonancia','Hueso y cartílago intactos; sinovitis, artrofibrosis'],
+  ['2026-11-01','','proc','Artrolisis artroscópica y lavado','Manipulación bajo anestesia: 0° a 90°'],
+  ['2026-11-07','','cita','Retiro de vendaje y puntos','Heridas limpias'],
+  ['2026-11-14','','med','Inicia ciprofloxacino + TMP-SMX','Cultivo: Enterobacter cloacae. Inicia fisioterapia'],
+  ['2026-12-03','','estudio','Laboratorio','Último control de sangre'],
+  ['2026-12-05','','proc','Punción lateral (35 mL)','Sobre todo pus. Nuevo cultivo de 7 días'],
+  ['2026-12-07','','cita','Indicaciones del Dr. Axotla','Labs esta semana, sin apoyo, movilidad suave, infectología'],
+  ['2026-12-08','','cita','Infectología · segunda opinión','En la mañana'],
+  ['2026-12-10','','cita','Consulta con infectólogo','Lleva los documentos de la sección Medicinas'],
+  ['2026-12-11','','estudio','Laboratorio: PCR, VSG y biometría','Pedido para esta semana'],
+  ['2026-12-12','','estudio','Resultado del cultivo','¿Se eliminó la bacteria?']
+].map(([d,h,k,t,n],i)=>({id:'f'+i,d,h,k,t,n,fixed:true}));
+function allEvents(){const ev=Object.entries((meds.ev)||{}).filter(([,v])=>v&&v.d).map(([id,v])=>({id,...v,k:v.k||'mio'}));return FIXED.concat(ev).sort((a,b)=>(a.d+(a.h||'')).localeCompare(b.d+(b.h||'')))}
+let calM=new Date();calM.setDate(1);let calSel=dayKey(new Date());
+function renderCal(){loadMedsLocal();const evs=allEvents();const by={};evs.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
+  const ph={};photos.forEach(p=>ph[p.day]=(ph[p.day]||0)+1);
+  {const t=calM.toLocaleDateString('es-MX',{month:'long'})+' '+calM.getFullYear();$('cTitle').textContent=t[0].toUpperCase()+t.slice(1)}
+  const first=new Date(calM);const off=(first.getDay()+6)%7;const start=new Date(first);start.setDate(1-off);const tk=dayKey(new Date());
+  let h=['L','M','M','J','V','S','D'].map(d=>`<span class="dw">${d}</span>`).join('');
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==calM.getMonth())break;const k=dayKey(d);const e=by[k]||[];const m=meds[k]||{};const took=['cipro_am','tmp_am','cipro_pm','tmp_pm'].some(x=>m[x]);
+    h+=`<button class="cday${d.getMonth()!==calM.getMonth()?' out':''}${k===tk?' today':''}${k===calSel?' sel':''}" data-d="${k}" aria-label="${fmtDay(k)}${e.length?', '+e.length+' eventos':''}">${d.getDate()}<span class="dots">${e.slice(0,4).map(x=>`<i style="background:${CK[x.k][0]}"></i>`).join('')}${took&&!e.some(x=>x.k==='med')?`<i style="background:var(--good);opacity:.45"></i>`:''}</span>${ph[k]?`<span class="ph">${ph[k]}📷</span>`:''}</button>`}
+  $('cGrid').innerHTML=h;$('cGrid').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{calSel=b.dataset.d;renderCal()});
+  // detalle del día
+  $('cDayT').textContent=fmtDay(calSel);const e=by[calSel]||[];const m=meds[calSel]||{};
+  const tomas=['cipro_am','tmp_am','cipro_pm','tmp_pm'].filter(x=>m[x]).length;
+  let dh=e.map(x=>`<div class="cev"><i style="background:${CK[x.k][0]}"></i><div><b>${x.h?x.h+' · ':''}${esc(x.t)}</b>${x.n?`<small>${esc(x.n)}</small>`:''}</div>${x.fixed?'':`<button class="x" data-del="${x.id}">Borrar</button>`}</div>`).join('');
+  if(ph[calSel])dh+=`<div class="cev"><i style="background:var(--ink)"></i><div><b>${ph[calSel]} ${ph[calSel]===1?'foto':'fotos'}</b><small>Toca para verlas como historia</small></div><button class="x" data-story="1">Ver</button></div>`;
+  if(tomas)dh+=`<div class="cev"><i style="background:var(--good);opacity:.6"></i><div><b>${tomas} de 4 tomas de antibiótico</b><small>Registradas en Medicinas</small></div></div>`;
+  $('cDay').innerHTML=dh||'<p class="hint" style="margin:0">Nada registrado este día.</p>';
+  $('cDay').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('¿Borrar este evento?'))return;meds.ev=meds.ev||{};meds.ev[b.dataset.del]=null;saveMeds();renderCal();toast('Evento borrado')});
+  const sb=$('cDay').querySelector('[data-story]');if(sb)sb.onclick=()=>openStory(calSel);
+  // próximos
+  const up=evs.filter(x=>x.d>=tk).slice(0,6);
+  $('cNextL').innerHTML=up.length?up.map(x=>{const n=dd(new Date(x.d+'T12:00'),new Date());return `<div class="cev"><i style="background:${CK[x.k][0]}"></i><div><b>${esc(x.t)}</b><small>${fmtDay(x.d)}${x.h?' · '+x.h:''}</small></div><small>${n===0?'hoy':n===1?'mañana':'en '+n+' días'}</small></div>`}).join(''):'<p class="hint" style="margin:0">Sin eventos próximos.</p>';
+  if(!$('cfD').value)$('cfD').value=calSel;
+}
+$('cPrev').onclick=()=>{calM.setMonth(calM.getMonth()-1);renderCal()};$('cNext').onclick=()=>{calM.setMonth(calM.getMonth()+1);renderCal()};
+$('cToday').onclick=()=>{calM=new Date();calM.setDate(1);calSel=dayKey(new Date());renderCal()};
+$('cForm').onsubmit=e=>{e.preventDefault();const d=$('cfD').value,t=$('cfT').value.trim();if(!d||!t)return;meds.ev=meds.ev||{};meds.ev['e'+Date.now().toString(36)]={d,h:$('cfH').value||'',t,k:$('cfK').value};saveMeds();calSel=d;const z=new Date(d+'T12:00');calM=new Date(z.getFullYear(),z.getMonth(),1);$('cfT').value='';$('cfH').value='';renderCal();toast('Evento agregado')};
+$('cIcs').onclick=()=>{const tk=dayKey(new Date());const evs=allEvents().filter(x=>x.d>=tk);if(!evs.length){toast('No hay eventos próximos');return}
+  const f=s=>String(s).replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');const st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//La Rodilla de Marcelo//ES','CALSCALE:GREGORIAN'];
+  evs.forEach(x=>{const d=x.d.replace(/-/g,'');L.push('BEGIN:VEVENT','UID:'+x.id+'-'+d+'@rodilla-bitacora','DTSTAMP:'+st);
+    if(x.h){const [hh,mm]=x.h.split(':');const e=new Date(x.d+'T'+x.h);e.setHours(e.getHours()+1);L.push('DTSTART;TZID=America/Mexico_City:'+d+'T'+hh+mm+'00','DTEND;TZID=America/Mexico_City:'+dayKey(e).replace(/-/g,'')+'T'+pad(e.getHours())+pad(e.getMinutes())+'00')}
+    else{const n=new Date(x.d+'T12:00');n.setDate(n.getDate()+1);L.push('DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+dayKey(n).replace(/-/g,''))}
+    L.push('SUMMARY:'+f('Rodilla · '+x.t));if(x.n)L.push('DESCRIPTION:'+f(x.n));L.push('END:VEVENT')});
+  L.push('END:VCALENDAR');const blob=new Blob([L.join('\r\n')],{type:'text/calendar'});
+  const name='rodilla-eventos.ics';
+  if(window.claude&&claude.use){try{claude.use('downloads').save({filename:name,data:blob}).then(()=>toast('Archivo listo'),()=>toast('No se pudo descargar'));return}catch(e){}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+window.addEventListener('hashchange',()=>{if(location.hash==='#cal')showTab('cal')});
+$('qaCal').onclick=()=>showTab('cal');
+function calHint(){try{const tk=dayKey(new Date());const n=allEvents().find(x=>x.d>=tk);if(n){const k=dd(new Date(n.d+'T12:00'),new Date());$('qaCalS').textContent=(k===0?'Hoy':k===1?'Mañana':'En '+k+' días')+': '+n.t.split(' ·')[0]}}catch(e){}}
 /* ---------- boot ---------- */
-(async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();if(location.hash==='#meds')showTab('meds')})();
+(async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();if(location.hash==='#meds')showTab('meds');if(location.hash==='#cal')showTab('cal')})();
 })();
 </script>
 </body>
