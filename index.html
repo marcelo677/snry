@@ -280,7 +280,8 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 <!-- PROGRESO -->
 <div data-p="progreso" hidden>
   <section>
-    <h2>Volumen estimado en las fotos</h2>
+    <div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Volumen estimado en las fotos</h2>
+      <div class="row" role="group" aria-label="Qué fotos" id="vMode"><button class="tab" data-v="am" aria-selected="true">Solo mañanas</button><button class="tab" data-v="all" aria-selected="false">Todas</button></div></div>
     <svg class="chart" id="vchart" viewBox="0 0 640 220" role="img" aria-label="Volumen estimado por foto"></svg>
     <p class="hint" id="vhint">Índice 0–10 de las opiniones (10 = lo más inflamado de la serie). Es una estimación visual, no una medida.</p>
   </section>
@@ -762,13 +763,19 @@ $('loginF').onsubmit=async e=>{e.preventDefault();$('loginErr').textContent='';c
 function volPoints(){const pts=[];const seen=new Set();
   [...opinions].sort((a,b)=>a.at-b.at).forEach(o=>{const r=o.result;if(!r||!r.fotos)return;r.fotos.forEach(f=>{const v=parseFloat(f.volumen_relativo);if(isNaN(v))return;const id=(o.ids||[])[(+f.n||0)-1];const p=photos.find(x=>x.id===id);if(!p)return;const k=p.id;if(seen.has(k)){const q=pts.find(z=>z.id===k);q.v=v;return}seen.add(k);pts.push({id:k,ts:p.ts,v,p})})});
   return pts.sort((a,b)=>a.ts-b.ts)}
-function renderVolChart(){const S=$('vchart');const pts=volPoints();
+let volMode='am';
+document.querySelectorAll('#vMode .tab').forEach(b=>b.onclick=()=>{volMode=b.dataset.v;document.querySelectorAll('#vMode .tab').forEach(x=>x.setAttribute('aria-selected',x===b));renderVolChart()});
+function renderVolChart(){const S=$('vchart');let pts=volPoints();
+  if(volMode==='am'){const by={};pts.filter(p=>p.p.slot==='am').forEach(p=>{(by[p.p.day]=by[p.p.day]||[]).push(p.v)});
+    pts=Object.keys(by).sort().map(d=>{const [y,m,dd]=d.split('-').map(Number);const v=+(by[d].reduce((a,b)=>a+b,0)/by[d].length).toFixed(1);return {id:d,ts:new Date(y,m-1,dd,8).getTime(),v,p:{day:d,slot:'am',dayLbl:d},avg:by[d].length}});
+    $('vhint').textContent='Promedio de las fotos de cada mañana (0–10; 10 = lo más inflamado de la serie). Comparar mañana con mañana es lo más justo. Es una estimación visual, no una medida.'}
+  else $('vhint').textContent='Cada punto es una foto (amarillo mañana, verde mediodía, azul noche). Índice 0–10 de las opiniones. Estimación visual, no medida.';
   if(!pts.length){S.innerHTML='<text x="320" y="110" text-anchor="middle" font-size="14" fill="#5b6b76">Pide una opinión para ver la curva</text>';return}
   const W=640,H=220,L=34,R=20,T=14,B=40;const t0=pts[0].ts,t1=pts[pts.length-1].ts||t0+1;const X=t=>L+(t1===t0?(W-L-R)/2:(t-t0)/(t1-t0)*(W-L-R));const Y=v=>T+(H-T-B)*(1-v/10);
   let o='';[0,5,10].forEach(v=>o+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e1e7ea"/><text x="${L-8}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#5b6b76">${v}</text>`);
   const days=[...new Set(pts.map(p=>p.p.day))];days.forEach(d=>{const [y,m,dd]=d.split('-').map(Number);const tt=new Date(y,m-1,dd,12).getTime();if(tt>=t0-6e7&&tt<=t1+6e7)o+=`<text x="${Math.max(L,Math.min(W-R,X(tt)))}" y="${H-12}" font-size="11" text-anchor="middle" fill="#5b6b76">${fmtDay(d)}</text>`});
   o+=`<polyline fill="none" stroke="#0f6b78" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p=>X(p.ts).toFixed(1)+','+Y(p.v).toFixed(1)).join(' ')}"/>`;
-  pts.forEach(p=>o+=`<circle cx="${X(p.ts).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4.5" fill="${p.p.slot==='am'?'#c98a1a':p.p.slot==='md'?'#2f7a4a':'#3d5a9e'}"><title>${label(p.p)} · ${p.v}</title></circle>`);
+  pts.forEach(p=>o+=`<text x="${X(p.ts).toFixed(1)}" y="${(Y(p.v)-9).toFixed(1)}" font-size="11" font-weight="700" text-anchor="middle" fill="#14212b">${p.v}</text><circle cx="${X(p.ts).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4.5" fill="${p.p.slot==='am'?'#c98a1a':p.p.slot==='md'?'#2f7a4a':'#3d5a9e'}"><title>${p.avg?fmtDay(p.p.day)+' · promedio de '+p.avg+' fotos':label(p.p)} · ${p.v}</title></circle>`);
   S.innerHTML=o;}
 function renderStrip(){const el=$('pstrip');const days=[...new Set(photos.map(p=>p.day))].sort();
   if(!days.length){el.innerHTML='<p class="hint">Aún no hay fotos.</p>';return}
