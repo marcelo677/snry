@@ -268,6 +268,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 .cev b{display:block;font-size:14.5px}.cev small{color:var(--mute);font-size:12.5px}
 .cev .x{border:0;background:none;color:var(--mute);font-size:13px;min-height:36px;padding:0 6px}
 .cform{display:grid;gap:8px}
+.cimgs{display:flex;gap:6px;margin-top:6px}.cimgs img{width:64px;height:86px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .cform input,.cform select{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;min-height:44px;flex:1}
 @media (max-width:700px){.cday{font-size:13px}}
 </style>
@@ -505,7 +506,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
       <button class="btn sm" id="cNext" aria-label="Mes siguiente">›</button>
     </div>
     <div class="cgrid" id="cGrid"></div>
-    <div class="clegend"><span><i style="background:var(--bad)"></i>Procedimiento</span><span><i style="background:var(--pm)"></i>Cita</span><span><i style="background:var(--am)"></i>Estudio</span><span><i style="background:var(--good)"></i>Medicamento</span><span><i style="background:#8a6bb8"></i>Mío</span></div>
+    <div class="clegend"><span><i style="background:var(--bad)"></i>Procedimiento</span><span><i style="background:var(--pm)"></i>Cita</span><span><i style="background:var(--am)"></i>Estudio</span><span><i style="background:var(--good)"></i>Medicamento</span><span><i style="background:#2a9d8f"></i>Terapia</span><span><i style="background:#8a6bb8"></i>Mío</span></div>
   </section>
   <section>
     <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="cDayT"></h2><button class="btn sm" id="cToday">Hoy</button></div>
@@ -520,7 +521,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
     <form class="cform" id="cForm">
       <div class="row"><input type="date" id="cfD" required aria-label="Fecha"><input type="time" id="cfH" aria-label="Hora (opcional)"></div>
       <input id="cfT" maxlength="80" placeholder="Qué es (ej. Fisioterapia, laboratorio)" required aria-label="Título">
-      <div class="row"><select id="cfK" aria-label="Tipo"><option value="cita">Cita</option><option value="estudio">Estudio o laboratorio</option><option value="proc">Procedimiento</option><option value="med">Medicamento</option><option value="mio" selected>Otro</option></select><button class="btn pri">Agregar</button></div>
+      <div class="row"><select id="cfK" aria-label="Tipo"><option value="cita">Cita</option><option value="estudio">Estudio o laboratorio</option><option value="proc">Procedimiento</option><option value="med">Medicamento</option><option value="terapia">Terapia (Jenny)</option><option value="mio" selected>Otro</option></select><button class="btn pri">Agregar</button></div>
     </form>
     <div class="row" style="margin-top:12px"><button class="btn" id="cIcs">Mandar a mi calendario (.ics)</button></div>
     <p class="hint">El archivo .ics se abre en Google Calendar o en Calendario de Apple y agrega los eventos de hoy en adelante.</p>
@@ -1230,6 +1231,9 @@ MEDICAMENTOS ACTUALES
 - Bisenka (tramadol/diclofenaco 50/50) solo si hay dolor
 ${adherence(7)}.
 
+TERAPIAS COMPLEMENTARIAS
+- Fisioterapia con Jenny, que también le hace terapia bioenergética/biomagnetismo (imanes externos), sesiones el 6 y 7 dic. No sustituye el tratamiento antibiótico.
+
 ESTADO ACTUAL
 - Sin fiebre. Hinchazón con mejoría lenta desde la punción.
 - Dolor constante leve (3–4/10) en la parte alta de la tibia; punzadas ocasionales debajo de la rótula y en la cara interna de la rodilla.
@@ -1289,7 +1293,7 @@ $('qaMed').onclick=()=>showTab('meds');$('qaRc').onclick=()=>{location.href='rcv
 function medHint(){try{loadMedsLocal();const m=meds[dayKey(new Date())]||{};const n=new Date().getHours();const need=['cipro_am','tmp_am'].concat(n>=18?['cipro_pm','tmp_pm']:[]);const f=need.filter(k=>!m[k]).length;$('qaMedS').textContent=f?`Faltan ${f} ${f===1?'toma':'tomas'} hoy`:'Tomas al día'}catch(e){}}
 window.addEventListener('hashchange',()=>{if(location.hash==='#meds')showTab('meds')});
 // ---------- calendario ----------
-const CK={proc:['var(--bad)','Procedimiento'],cita:['var(--pm)','Cita'],estudio:['var(--am)','Estudio'],med:['var(--good)','Medicamento'],mio:['#8a6bb8','Mío']};
+const CK={proc:['var(--bad)','Procedimiento'],cita:['var(--pm)','Cita'],estudio:['var(--am)','Estudio'],med:['var(--good)','Medicamento'],mio:['#8a6bb8','Mío'],terapia:['#2a9d8f','Terapia']};
 const FIXED=[
   ['2026-10-01','','proc','Cirugía de menisco y lavado abierto','10 días de vancomicina; cultivo de 2 días sin crecimiento'],
   ['2026-10-29','','cita','Segunda opinión · Dr. Axotla','Rodilla bloqueada, derrame severo. PCR-us 4.64'],
@@ -1299,12 +1303,14 @@ const FIXED=[
   ['2026-11-14','','med','Inicia ciprofloxacino + TMP-SMX','Cultivo: Enterobacter cloacae. Inicia fisioterapia'],
   ['2026-12-03','','estudio','Laboratorio','Último control de sangre'],
   ['2026-12-05','','proc','Punción lateral (35 mL)','Sobre todo pus. Nuevo cultivo de 7 días'],
+  ['2026-12-06','','terapia','Bioenergética con Jenny','Biomagnetismo (pares de imanes) y emociones. Rodilla, meniscos, sistema circulatorio, endocrino. Fecha según la foto de las notas','jenny/2026-12-06-a.jpg|jenny/2026-12-06-b.jpg'],
+  ['2026-12-07','','terapia','Bioenergética con Jenny','Integrar ADN y ARN, liberar sistema linfático; chakras 3 y 7','jenny/2026-12-07.jpg'],
   ['2026-12-07','','cita','Indicaciones del Dr. Axotla','Labs esta semana, sin apoyo, movilidad suave, infectología'],
   ['2026-12-08','','cita','Infectología · segunda opinión','En la mañana'],
   ['2026-12-10','','cita','Consulta con infectólogo','Lleva los documentos de la sección Medicinas'],
   ['2026-12-11','','estudio','Laboratorio: PCR, VSG y biometría','Pedido para esta semana'],
   ['2026-12-12','','estudio','Resultado del cultivo','¿Se eliminó la bacteria?']
-].map(([d,h,k,t,n],i)=>({id:'f'+i,d,h,k,t,n,fixed:true}));
+].map(([d,h,k,t,n,img],i)=>({id:'f'+i,d,h,k,t,n,img,fixed:true}));
 function allEvents(){const ev=Object.entries((meds.ev)||{}).filter(([,v])=>v&&v.d).map(([id,v])=>({id,...v,k:v.k||'mio'}));return FIXED.concat(ev).sort((a,b)=>(a.d+(a.h||'')).localeCompare(b.d+(b.h||'')))}
 let calM=new Date();calM.setDate(1);let calSel=dayKey(new Date());
 function renderCal(){loadMedsLocal();const evs=allEvents();const by={};evs.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
@@ -1318,7 +1324,7 @@ function renderCal(){loadMedsLocal();const evs=allEvents();const by={};evs.forEa
   // detalle del día
   $('cDayT').textContent=fmtDay(calSel);const e=by[calSel]||[];const m=meds[calSel]||{};
   const tomas=['cipro_am','tmp_am','cipro_pm','tmp_pm'].filter(x=>m[x]).length;
-  let dh=e.map(x=>`<div class="cev"><i style="background:${CK[x.k][0]}"></i><div><b>${x.h?x.h+' · ':''}${esc(x.t)}</b>${x.n?`<small>${esc(x.n)}</small>`:''}</div>${x.fixed?'':`<button class="x" data-del="${x.id}">Borrar</button>`}</div>`).join('');
+  let dh=e.map(x=>`<div class="cev"><i style="background:${CK[x.k][0]}"></i><div><b>${x.h?x.h+' · ':''}${esc(x.t)}</b>${x.n?`<small>${esc(x.n)}</small>`:''}${x.img?`<span class="cimgs">${x.img.split('|').map(u=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Notas de la sesión" loading="lazy"></a>`).join('')}</span>`:''}</div>${x.fixed?'':`<button class="x" data-del="${x.id}">Borrar</button>`}</div>`).join('');
   if(ph[calSel])dh+=`<div class="cev"><i style="background:var(--ink)"></i><div><b>${ph[calSel]} ${ph[calSel]===1?'foto':'fotos'}</b><small>Toca para verlas como historia</small></div><button class="x" data-story="1">Ver</button></div>`;
   if(tomas)dh+=`<div class="cev"><i style="background:var(--good);opacity:.6"></i><div><b>${tomas} de 4 tomas de antibiótico</b><small>Registradas en Medicinas</small></div></div>`;
   $('cDay').innerHTML=dh||'<p class="hint" style="margin:0">Nada registrado este día.</p>';
