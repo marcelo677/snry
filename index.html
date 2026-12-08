@@ -566,6 +566,7 @@ async function addFiles(files){
   photos.sort((a,b)=>a.ts-b.ts);if(n)saveState();
   if(n){const last=new Date(photos[photos.length-1].ts);weekStart=startOfWeek(last)}
   renderWeek();autoPick();
+  if(n===1){const np=photos.reduce((m,p)=>p.ts>m.ts?p:m,photos[0]);if(Date.now()-np.ts<36e5)openViewer([np])}
   toast(n?`${n} foto${n>1?'s':''} agregada${n>1?'s':''}`+(noMeta?` · ${noMeta} sin hora en la foto (usé la del archivo)`:''):'Ninguna foto nueva');
 }
 $('file').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
@@ -595,7 +596,7 @@ function renderWeek(){renderStories();
     days.forEach(d=>{
       const k=dayKey(d);const list=photos.filter(p=>p.day===k&&p.slot===s);
       const c=document.createElement('button');c.className='cell'+(list.length?' has':'');c.setAttribute('aria-label',`${fmtDay(k)} ${SN[s]}`);
-      if(list.length){const p=list.find(x=>x.cover)||list[0];c.innerHTML=`<img src="${p.thumbUrl}" alt=""><span class="t">${fmtTime(new Date(p.ts))}</span>`+(list.length>1?`<span class="n">${list.length}</span>`:'');c.onclick=()=>openViewer(list.length>1?list:[p])}
+      if(list.length){const p=list.find(x=>x.cover)||list[list.length-1];c.innerHTML=`<img src="${p.thumbUrl}" alt=""><span class="t">${fmtTime(new Date(p.ts))}</span>`+(list.length>1?`<span class="n">${list.length}</span>`:'');c.onclick=()=>openViewer(list.length>1?list:[p])}
       else{c.textContent='+';c.onclick=()=>{logDate=k;logSlot=s;showTab('registro')}}
       if(logs[k+'|'+s]){const dt=document.createElement('span');dt.className='dot';c.appendChild(dt)}
       g.appendChild(c);
@@ -605,7 +606,7 @@ function renderWeek(){renderStories();
 
 /* ---------- viewer ---------- */
 let vList=[],vi=0;
-function openViewer(list){vList=list;vi=0;showV();$('viewer').showModal()}
+function openViewer(list){vList=list;vi=list.length-1;showV();$('viewer').showModal()}
 function showV(){const p=vList[vi];$('vImg').src=p.url;const d=new Date(p.ts);$('vWhen').textContent=`${fmtDay(p.day)} · ${fmtTime(d)} · ${SN[p.slot]}`+(vList.length>1?`  (${vi+1}/${vList.length})`:'');$('vSrc').textContent=p.src==='foto'?'hora de la foto':'hora del archivo'}
 $('vImg').onclick=()=>{if(vList.length>1){vi=(vi+1)%vList.length;showV()}};
 $('vClose').onclick=()=>$('viewer').close();
@@ -807,7 +808,7 @@ const ORD={am:0,md:1,pm:2};
 function renderStories(){
   const S=$('stories');if(!S)return;
   const days=[...new Set(photos.map(p=>p.day))].sort().reverse();
-  S.innerHTML=days.map(d=>{const ps=photos.filter(p=>p.day===d);const cover=ps.find(x=>x.cover)||ps[0];const done=['am','md','pm'].map(s=>ps.some(p=>p.slot===s));
+  S.innerHTML=days.map(d=>{const ps=photos.filter(p=>p.day===d);const cover=ps.find(x=>x.cover)||ps[ps.length-1];const done=['am','md','pm'].map(s=>ps.some(p=>p.slot===s));
     const seg=done.map((ok,i)=>`${ok?'var(--acc)':'#c9d3d8'} ${i*120+4}deg ${i*120+116}deg, transparent ${i*120+116}deg ${i*120+124}deg`).join(',');
     const [y,m,dd]=d.split('-').map(Number);const ev=EVENTS[d];
     return `<button class="st" data-d="${d}"><span class="ring" style="background:conic-gradient(${seg})"><img src="${cover.thumbUrl}" alt=""></span><b>${DOW[new Date(y,m-1,dd).getDay()]} ${dd}</b>${ev?`<span class="ev">${ev}</span>`:`${done.filter(Boolean).length}/3`}</button>`}).join('');
