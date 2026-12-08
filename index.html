@@ -107,7 +107,7 @@ const today=new Date();today.setHours(0,0,0,0);
 const days=(a,b)=>Math.round((b-a)/864e5);
 const dc=days(today,CULT);
 document.getElementById('kick').textContent=`Día ${days(SURG,today)} desde la cirugía · ${dc>0?`cultivo en ${dc} ${dc===1?'día':'días'}`:dc===0?'cultivo hoy':'cultivo listo'}`;
-const AG=[['2026-12-10','Infectólogo'],['2026-12-12','Resultado del cultivo']];
+const AG=[['2026-12-10','Infectólogo'],['2026-12-12','Resultado del cultivo <span style="font-weight:400;color:var(--mute)">· Powered by Ester Marant</span>']];
 const up=AG.filter(([d])=>D(d)>=today).slice(0,2);
 const fmt=d=>D(d).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'});
 document.getElementById('next').innerHTML=up.length?'<a href="bitacora.html#cal" style="text-decoration:underline;text-underline-offset:3px">Próximo</a>: '+up.map(([d,t])=>`<b>${t}</b> ${fmt(d)}`).join(' · '):'';

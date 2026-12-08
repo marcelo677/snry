@@ -1309,7 +1309,7 @@ const FIXED=[
   ['2026-12-08','','cita','Infectología · segunda opinión','En la mañana'],
   ['2026-12-10','','cita','Consulta con infectólogo','Lleva los documentos de la sección Medicinas'],
   ['2026-12-11','','estudio','Laboratorio: PCR, VSG y biometría','Pedido para esta semana'],
-  ['2026-12-12','','estudio','Resultado del cultivo','¿Se eliminó la bacteria?']
+  ['2026-12-12','','estudio','Resultado del cultivo','Powered by Ester Marant · ¿Se eliminó la bacteria?']
 ].map(([d,h,k,t,n,img],i)=>({id:'f'+i,d,h,k,t,n,img,fixed:true}));
 function allEvents(){const ev=Object.entries((meds.ev)||{}).filter(([,v])=>v&&v.d).map(([id,v])=>({id,...v,k:v.k||'mio'}));return FIXED.concat(ev).sort((a,b)=>(a.d+(a.h||'')).localeCompare(b.d+(b.h||'')))}
 let calM=new Date();calM.setDate(1);let calSel=dayKey(new Date());
