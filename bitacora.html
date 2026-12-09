@@ -877,7 +877,9 @@ document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)addFiles([
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-function showTab(t){const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio';document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='meds')renderMeds();if(t==='opinion'&&CLOUD)fetch('/api/state',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(st=>{if(st){applyState(st);renderOp()}}).catch(()=>{});if(t==='cal')renderCal();if(t==='res')renderRes();if(t==='inicio')renderHome()}
+const TAB2H={meds:'medicinas',cal:'calendario',res:'resultados',opinion:'opinion',inicio:'inicio'},H2TAB={medicinas:'meds',calendario:'cal',resultados:'res',meds:'meds',cal:'cal',res:'res',opiniones:'opinion',fotos:'semana',comparacion:'comparar'};
+const tabFromHash=()=>{const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const t=H2TAB[h]||h;return t&&document.querySelector(`[data-p="${t}"]`)?t:null};
+function showTab(t){try{const h=t==='inicio'?location.pathname+location.search:'#'+(TAB2H[t]||t);if((t==='inicio'&&location.hash)||(t!=='inicio'&&location.hash!==h))history.replaceState(null,'',h)}catch(e){}const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio';document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='meds')renderMeds();if(t==='opinion'&&CLOUD)fetch('/api/state',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(st=>{if(st){applyState(st);renderOp()}}).catch(()=>{});if(t==='cal')renderCal();if(t==='res')renderRes();if(t==='inicio')renderHome()}
 
 /* ---------- week ---------- */
 function startOfWeek(d){const t=new Date();const ref=d>t?d:t;const x=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate());x.setDate(x.getDate()-6);return x}
@@ -1537,8 +1539,9 @@ function renderRes(){
 }
 $('qaRes')&&($('qaRes').onclick=()=>showTab('res'));
 window.addEventListener('hashchange',()=>{if(location.hash==='#res')showTab('res')});
+window.addEventListener('hashchange',()=>{const t=tabFromHash();if(t)showTab(t)});
 /* ---------- boot ---------- */
-(async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();if(location.hash==='#meds')showTab('meds');if(location.hash==='#cal')showTab('cal');if(location.hash==='#res')showTab('res')})();
+(async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();{const t0=tabFromHash();if(t0)showTab(t0)}})();
 })();
 </script>
 </body>
