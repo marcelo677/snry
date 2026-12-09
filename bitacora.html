@@ -272,6 +272,12 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 .cform input,.cform select{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;min-height:44px;flex:1}
 @media (max-width:700px){.cday{font-size:13px}}
 /* resultados */
+.rch{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:700px){.rch{grid-template-columns:1fr 1fr}}
+.rcb{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px 6px}
+.rcb .rct{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.rcb .rct b{font-size:14.5px}.rcb .rct small{color:var(--mute);font-size:12px}
+.rcb svg{width:100%;height:auto;display:block;font-family:inherit}
+
 .rks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
 .rk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .rk span{display:block;font-size:12px;color:var(--mute)}.rk>b{font-size:22px;font-variant-numeric:tabular-nums}.rk small{display:block;font-size:12px;color:var(--mute)}
@@ -536,6 +542,11 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
     <h2>Resultados y estudios</h2>
     <p class="hint">Todos los laboratorios, cultivos e imágenes de la rodilla izquierda en un solo lugar, cada uno con su fuente. Lo que está fuera de rango va en color.</p>
     <div class="rks" id="rSum"></div>
+  </section>
+  <section>
+    <h2>Gráficas</h2>
+    <p class="hint">Cada punto es un estudio. La franja verde es el rango normal.</p>
+    <div class="rch" id="rCharts"></div>
   </section>
   <section>
     <h2>Laboratorios</h2>
@@ -1492,7 +1503,24 @@ const RMISS=[
   ['Receta firmada con el ajuste de ciprofloxacino a 500 mg','Para tenerla en el expediente.','baja']
 ];
 function rFlag(v,lo,hi){if(v==null)return '';return v>hi?'hi':v<lo?'lo':'ok'}
+
+const RCH=[['PCR','Inflamación; lo más importante para la infección'],['VSG','Inflamación; baja más lento que la PCR'],['Leucocitos','Glóbulos blancos'],['Neutrófilos','Defensa contra bacterias'],['Plaquetas','Suben con la inflamación'],['Hemoglobina','Anemia si baja'],['Hierro','Baja con inflamación prolongada']];
+const RDATES=[['1 sep',new Date(2026,8,1)],['29 oct',new Date(2026,9,29)],['4 dic',new Date(2026,11,4)],['9 dic',new Date(2026,11,9)]];
+function rChart(name){const r=RLAB.find(x=>x[0]===name);const [n,u,rg,lo,hi,...v]=r;const pts=v.map((y,i)=>y==null?null:{x:i,y,l:RDATES[i][0]}).filter(Boolean);
+  const W=320,H=130,L=34,R=12,T=12,B=24;const x0=RDATES[0][1].getTime(),x1=RDATES[3][1].getTime();
+  const ys=pts.map(p=>p.y).concat([lo,hi]);let mn=Math.min(...ys),mx=Math.max(...ys);const pd=(mx-mn)*.15||1;mn=Math.max(0,mn-pd);mx=mx+pd;
+  const X=i=>L+14+i/3*(W-L-R-28),Y=y=>T+(1-(y-mn)/(mx-mn))*(H-T-B);
+  const f=y=>y>hi?'var(--bad)':y<lo?'#b5651d':'var(--good)';
+  let g=`<rect x="${L}" y="${Y(hi)}" width="${W-L-R}" height="${Math.max(1,Y(lo)-Y(hi))}" fill="#e8f3ec"/>`;
+  [mn,(mn+mx)/2,mx].forEach(t=>{g+=`<text x="${L-6}" y="${Y(t)+4}" text-anchor="end" font-size="10" fill="#7a8590">${+t.toFixed(t<10?1:0)}</text>`});
+  RDATES.forEach(([l,d],i)=>{g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="10" fill="#7a8590">${l}</text>`});
+  if(pts.length>1)g+=`<polyline points="${pts.map(p=>X(p.x)+','+Y(p.y)).join(' ')}" fill="none" stroke="#9aa6b0" stroke-width="1.5"/>`;
+  pts.forEach(p=>{const cx=X(p.x),cy=Y(p.y);g+=`<circle cx="${cx}" cy="${cy}" r="4.5" fill="${f(p.y)}"/><text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="11" font-weight="700" fill="${f(p.y)}">${p.y}</text>`});
+  if(v[3]==null){const cx=X(3);g+=`<circle cx="${cx}" cy="${Y((mn+mx)/2)}" r="4.5" fill="none" stroke="#9aa6b0" stroke-dasharray="2 2"/>`}
+  return `<div class="rcb"><div class="rct"><b>${n} <small>${u}</small></b><small>Normal ${rg}</small></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${n}: ${pts.map(p=>p.l+' '+p.y).join(', ')}">${g}</svg><small style="color:var(--mute);font-size:12px">${RCH.find(c=>c[0]===n)[1]}</small></div>`}
+
 function renderRes(){
+  $('rCharts').innerHTML=RCH.map(c=>rChart(c[0])).join('');
   const cols=['d3','d2','d1','g'],ix={g:0,d1:1,d2:2,d3:3};
   let h='<div class="rtw"><table class="rt"><thead><tr><th>Estudio</th>'+cols.map(c=>`<th>${RSRC[c].d.replace(' 2026','')}<small>${RSRC[c].n.split(' (')[0]}</small></th>`).join('')+'<th>Normal</th></tr></thead><tbody>';
   RLAB.forEach(r=>{if(r[0]==='__'){h+=`<tr class="sec"><td colspan="6">${r[1]}</td></tr>`;return}
