@@ -44,6 +44,17 @@ td.last{background:#fbf7e9}
 .tl div{font-size:12.5px;text-align:center}.tl div small{display:block;font-size:10.5px;color:var(--mut)}.tl div.cur{font-weight:700}
 .tl .hi{color:var(--hi)}.tl .lo{color:var(--lo)}
 .card .rg{font-size:11px;color:var(--mut)}
+.wkh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.wkh button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer}
+.wkg{display:grid;grid-template-columns:44px repeat(7,minmax(64px,1fr));gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+.wkg .dh{text-align:center;font-size:11px;color:var(--mut)}.wkg .dh b{display:block;font-size:16px;color:var(--ink)}.wkg .dh.today b{color:var(--hi)}
+.wkg .sl{font-size:11px;color:var(--mut);display:flex;align-items:center}
+.wkg .cell{position:relative;aspect-ratio:3/4;border-radius:6px;background:#f0f2f4;border:0;padding:0;overflow:hidden;cursor:default}
+.wkg .cell.has{cursor:pointer}.wkg .cell img{width:100%;height:100%;object-fit:cover;display:block}
+.wkg .cell .t{position:absolute;left:3px;bottom:3px;font-size:10px;background:rgba(0,0,0,.55);color:#fff;padding:1px 4px;border-radius:4px}
+.wkg .cell .n{position:absolute;right:3px;top:3px;font-size:10px;background:#fff;color:var(--ink);padding:0 5px;border-radius:999px;font-weight:600}
+.lb{position:fixed;inset:0;background:rgba(10,14,18,.94);z-index:50;display:none;flex-direction:column}.lb.on{display:flex}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 14px;font-size:14px}.lb .bar button{font:inherit;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:4px 12px;cursor:pointer}
+.lb .st{flex:1;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px 14px}.lb .st img{height:100%;max-width:92vw;object-fit:contain;scroll-snap-align:center;flex:none}
 footer{margin-top:40px;font-size:12px;color:var(--mut)}
 @media print{body{background:#fff}main{padding:0}.docs a,.ch,.tw,.pt,.chip{break-inside:avoid}h2{break-after:avoid}a{color:inherit}}
 </style>
@@ -101,6 +112,12 @@ footer{margin-top:40px;font-size:12px;color:var(--mut)}
 </div>
 
 <p class="note">29 oct, 4 dic y 9 dic: Dimogen (Centro de Diagnóstico Molecular y Genética), mismo laboratorio. La PCR del 9 dic se midió también como cuantitativa en la misma muestra (2.08 mg/dL); en la tabla va la ultrasensible, igual que la de octubre. La del 4 dic fue cuantitativa (1.85). El 4 dic fue un día antes de la punción.</p>
+
+<h2>Fotos de la semana</h2>
+<div class="wkh"><p class="sub" id="wkT" style="margin:0 0 8px"></p><span><button id="wkP" aria-label="Semana anterior">‹</button> <button id="wkN" aria-label="Semana siguiente">›</button></span></div>
+<div class="wkg" id="wkG"><p class="sub" style="grid-column:1/-1">Cargando fotos…</p></div>
+<p class="leg">Tres fotos al día: 8 AM, 2 PM y 8 PM. Toca una celda para ver todas las fotos de ese turno.</p>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><div class="bar"><span id="lbT"></span><button id="lbX">Cerrar</button></div><div class="st" id="lbS"></div></div>
 
 <footer>Datos transcritos de los reportes originales enlazados arriba. Ante cualquier diferencia, vale el reporte del laboratorio.</footer>
 </main>
@@ -172,5 +189,26 @@ function chart(name,note){const r=RLAB.find(x=>x[0]===name);const [n,u,rg,lo,hi,
   D.forEach((d,i)=>s+=`<text x="${X(i)}" y="${H-5}" text-anchor="middle" font-size="10" fill="#5d6873">${d}</text>`);
   return `<div class="ch"><h3>${n} <span style="font-weight:400;color:var(--mut);font-size:12px">${u} · normal ${rg}</span></h3><p>${note}</p>${s}</svg></div>`}
 document.getElementById('charts').innerHTML=[['PCR','Inflamación aguda'],['VSG','Inflamación; cambia más lento'],['Leucocitos','Glóbulos blancos'],['Neutrófilos','Respuesta a bacterias'],['Hemoglobina','Descenso progresivo desde sep'],['Plaquetas','Reactivas a inflamación / ferropenia']].map(([n,t])=>chart(n,t)).join('');
+(async()=>{const MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],DOW=['dom','lun','mar','mié','jue','vie','sáb'],SL={am:'8 AM',md:'2 PM',pm:'8 PM'};
+  const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const hm=t=>new Date(t).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
+  let ph=[];try{const st=await fetch('api/state',{cache:'no-store'}).then(r=>r.json());ph=(st.photos||[]).filter(p=>!(st.deleted||[]).includes(p.id));}catch(e){}
+  ph.forEach(p=>{p.k=p.day||dk(new Date(p.ts))});ph.sort((a,b)=>a.ts-b.ts);
+  const today=new Date();today.setHours(0,0,0,0);let end=new Date(today);
+  const g=document.getElementById('wkG'),lb=document.getElementById('lb');
+  function open(list){document.getElementById('lbT').textContent=new Date(list[0].ts).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'short'})+' · '+SL[list[0].slot]+' · '+list.length+' foto'+(list.length>1?'s':'');
+    document.getElementById('lbS').innerHTML=list.map(p=>`<img src="api/img?k=full&id=${encodeURIComponent(p.id)}" alt="Foto de la rodilla ${hm(p.ts)}">`).join('');lb.classList.add('on')}
+  document.getElementById('lbX').onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+  function draw(){const days=[];for(let i=6;i>=0;i--){const d=new Date(end);d.setDate(d.getDate()-i);days.push(d)}
+    document.getElementById('wkT').textContent=`${days[0].getDate()} ${MON[days[0].getMonth()]} – ${days[6].getDate()} ${MON[days[6].getMonth()]} ${days[6].getFullYear()}`;
+    let h='<div></div>'+days.map(d=>`<div class="dh${dk(d)===dk(today)?' today':''}">${DOW[d.getDay()]}<b>${d.getDate()}</b></div>`).join('');
+    ['am','md','pm'].forEach(s=>{h+=`<div class="sl">${SL[s]}</div>`;days.forEach(d=>{const L=ph.filter(p=>p.k===dk(d)&&p.slot===s);
+      if(!L.length){h+='<div class="cell"></div>';return}const c=L.find(x=>x.cover)||L[L.length-1];
+      h+=`<button class="cell has" data-k="${dk(d)}" data-s="${s}" aria-label="${d.getDate()} ${MON[d.getMonth()]} ${SL[s]}"><img src="api/img?k=thumb&id=${encodeURIComponent(c.id)}" alt="" loading="lazy"><span class="t">${hm(c.ts)}</span>${L.length>1?`<span class="n">${L.length}</span>`:''}</button>`})});
+    g.innerHTML=h;document.getElementById('wkN').disabled=dk(end)===dk(today)}
+  g.addEventListener('click',e=>{const b=e.target.closest('button.cell');if(b)open(ph.filter(p=>p.k===b.dataset.k&&p.slot===b.dataset.s))});
+  document.getElementById('wkP').onclick=()=>{end.setDate(end.getDate()-7);draw()};document.getElementById('wkN').onclick=()=>{end.setDate(end.getDate()+7);if(end>today)end=new Date(today);draw()};
+  draw()})();
+
 </script>
 </body></html>
