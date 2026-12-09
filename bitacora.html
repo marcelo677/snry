@@ -331,6 +331,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
       <button id="qaMed">Medicinas<small id="qaMedS">Tomas y documentos</small></button>
       <button id="qaRc">RCVRY<small>Práctica suave</small></button>
       <button id="qaCal">Calendario<small id="qaCalS">Citas y estudios</small></button>
+      <button id="qaZip">Descargar fotos<small>Todas, en un .zip</small></button>
     </div>
   </section>
   <p class="hint" style="text-align:center">Ve a urgencias si hay fiebre ≥ 38 °C, el rojo se extiende, sale pus o el dolor sube.</p>
@@ -1352,7 +1353,7 @@ $('cIcs').onclick=()=>{const tk=dayKey(new Date());const evs=allEvents().filter(
   if(window.claude&&claude.use){try{claude.use('downloads').save({filename:name,data:blob}).then(()=>toast('Archivo listo'),()=>toast('No se pudo descargar'));return}catch(e){}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 window.addEventListener('hashchange',()=>{if(location.hash==='#cal')showTab('cal')});
-$('qaCal').onclick=()=>showTab('cal');
+$('qaCal').onclick=()=>showTab('cal');$('qaZip').onclick=()=>$('moreZip').click();
 function calHint(){try{const tk=dayKey(new Date());const n=allEvents().find(x=>x.d>=tk);if(n){const k=dd(new Date(n.d+'T12:00'),new Date());$('qaCalS').textContent=(k===0?'Hoy':k===1?'Mañana':'En '+k+' días')+': '+n.t.split(' ·')[0]}}catch(e){}}
 
 // ---------- descargar todas las fotos ----------
