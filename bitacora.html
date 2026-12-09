@@ -626,6 +626,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
     <button class="btn" data-g2="historia">Historia clínica</button>
     <button class="btn" data-g2="guia">Qué mirar y cuándo llamar al doctor</button>
     <button class="btn" id="moreUp">Subir fotos de la galería</button>
+    <button class="btn" id="moreZip">Descargar todas las fotos (.zip)</button>
     <a class="btn" href="index.html" style="text-align:center;text-decoration:none">Portada</a>
   </div>
 </div></dialog>
@@ -1353,6 +1354,16 @@ $('cIcs').onclick=()=>{const tk=dayKey(new Date());const evs=allEvents().filter(
 window.addEventListener('hashchange',()=>{if(location.hash==='#cal')showTab('cal')});
 $('qaCal').onclick=()=>showTab('cal');
 function calHint(){try{const tk=dayKey(new Date());const n=allEvents().find(x=>x.d>=tk);if(n){const k=dd(new Date(n.d+'T12:00'),new Date());$('qaCalS').textContent=(k===0?'Hoy':k===1?'Mañana':'En '+k+' días')+': '+n.t.split(' ·')[0]}}catch(e){}}
+
+// ---------- descargar todas las fotos ----------
+$('moreZip').onclick=async()=>{const b=$('moreZip');if(!photos.length){toast('No hay fotos');return}b.disabled=true;
+  try{if(!window.JSZip)await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});
+    const z=new JSZip();const ps=[...photos].sort((a,b)=>a.ts-b.ts);const cnt={};let i=0;
+    for(const p of ps){i++;b.textContent=`Preparando ${i} de ${ps.length}…`;try{const r=await fetch(p.url,{credentials:'same-origin'});if(!r.ok)continue;const d=new Date(p.ts);const hm=pad(d.getHours())+pad(d.getMinutes());const base=`${p.day}_${hm}_${SL[p.slot]||p.slot}`.replace(/\s+/g,'-');cnt[base]=(cnt[base]||0)+1;z.file(`${p.day}/${base}${cnt[base]>1?'_'+cnt[base]:''}.jpg`,await r.blob(),{date:d})}catch(e){}}
+    b.textContent='Comprimiendo…';const blob=await z.generateAsync({type:'blob'});const name=`rodilla-marcelo-fotos-${dayKey(new Date())}.zip`;
+    if(window.claude&&claude.use){try{await claude.use('downloads').save({filename:name,data:blob});toast('Listo');return}catch(e){}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);toast(`${ps.length} fotos descargadas`)}
+  catch(e){toast('No se pudo preparar el archivo')}finally{b.disabled=false;b.textContent='Descargar todas las fotos (.zip)'}};
 /* ---------- boot ---------- */
 (async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();if(location.hash==='#meds')showTab('meds');if(location.hash==='#cal')showTab('cal')})();
 })();
