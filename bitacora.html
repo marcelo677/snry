@@ -272,6 +272,9 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 .cform input,.cform select{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;min-height:44px;flex:1}
 @media (max-width:700px){.cday{font-size:13px}}
 /* resultados */
+.rdocs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}@media(min-width:700px){.rdocs{grid-template-columns:repeat(4,1fr)}}
+.rdoc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.rdoc img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#eee}.rdoc span{padding:8px 10px}.rdoc b{display:block;font-size:13.5px}.rdoc small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
 .rch{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
 @media(min-width:700px){.rch{grid-template-columns:1fr 1fr}}
 .rcb{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px 6px}
@@ -560,6 +563,11 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <section>
     <h2>Imagen</h2>
     <div id="rImg"></div>
+  </section>
+  <section>
+    <h2>Documentos originales</h2>
+    <p class="hint">Fotos de los reportes y recetas. Toca para verlos en grande.</p>
+    <div class="rdocs" id="rDocs"></div>
   </section>
   <section>
     <h2>Documentos que faltan</h2>
@@ -1376,6 +1384,8 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#meds')showTab('me
 // ---------- calendario ----------
 const CK={proc:['var(--bad)','Procedimiento'],cita:['var(--pm)','Cita'],estudio:['var(--am)','Estudio'],med:['var(--good)','Medicamento'],mio:['#8a6bb8','Mío'],terapia:['#2a9d8f','Terapia']};
 const FIXED=[
+  ['2026-09-01','','estudio','Resonancia y laboratorio basal','Hospital Escandón (RM) · Gartner (biometría y química)'],
+  ['2026-09-11','','estudio','Electrocardiograma prequirúrgico','Olab'],
   ['2026-10-01','','proc','Cirugía de menisco y lavado abierto','10 días de vancomicina; cultivo de 2 días sin crecimiento'],
   ['2026-10-29','','cita','Segunda opinión · Dr. Axotla','Rodilla bloqueada, derrame severo. PCR-us 4.64'],
   ['2026-10-30','','estudio','Rayos X y resonancia','Hueso y cartílago intactos; sinovitis, artrofibrosis'],
@@ -1446,7 +1456,7 @@ $('moreZip').onclick=async()=>{const b=$('moreZip');if(!photos.length){toast('No
   catch(e){toast('No se pudo preparar el archivo')}finally{b.disabled=false;b.textContent='Descargar todas las fotos (.zip)'}};
 // ---------- resultados (todos los estudios, con su fuente) ----------
 const RSRC={
-  g:{n:'Laboratorio Clínico Gartner',d:'1 sep 2026',ref:'Folio 0126244004',where:'Fotos del reporte (WhatsApp) y Expediente Clínico Consolidado',ok:false},
+  g:{n:'Laboratorio Clínico Gartner',d:'1 sep 2026',ref:'Folio 0126244004',where:'Reporte original (fotos): biometría y química, página 2. Falta la página 1 de la química',ok:true},
   d1:{n:'Dimogen (Centro de Diagnóstico Molecular y Genética)',d:'29 oct 2026',ref:'Orden 261029000013',where:'PDF en el correo de Marcelo (labdimogen@dimogen.com.mx, 29 oct)',ok:true},
   d2:{n:'Dimogen',d:'4 dic 2026',ref:'Orden 261204000012',where:'PDF en el correo de Marcelo (4 y 5 dic)',ok:true},
   d3:{n:'Control',d:'9 dic 2026',ref:'Pendiente',where:'Se tomó hoy; falta el resultado',ok:false}
@@ -1459,12 +1469,16 @@ const RLAB=[
   ['Leucocitos','×10³/µL','3.84 – 9.79',3.84,9.79,8.40,11.23,7.88,null],
   ['Neutrófilos','×10³/µL','1.71 – 6.48',1.71,6.48,null,7.92,4.40,null],
   ['Neutrófilos %','%','39.6 – 76.1',39.6,76.1,72.2,70.4,55.8,null],
+  ['Linfocitos %','%','15.5 – 48.6',15.5,48.6,24.1,21.4,34.9,null],
   ['Linfocitos','×10³/µL','0.99 – 3.24',0.99,3.24,null,2.40,2.74,null],
   ['Plaquetas','×10³/µL','147 – 384',147,384,322,470,346,null],
   ['__','Sangre roja y hierro'],
+  ['Eritrocitos','×10⁶/µL','4.4 – 6.1',4.4,6.1,5.40,5.0,4.8,null],
   ['Hemoglobina','g/dL','13.8 – 18.5',13.8,18.5,16.4,13.8,12.8,null],
   ['Hematocrito','%','35.4 – 49.4',35.4,49.4,50.2,42.4,39.8,null],
-  ['VGM (tamaño)','fL','84.4 – 100',84.4,100,null,84.6,83.2,null],
+  ['VGM (tamaño)','fL','84.4 – 100',84.4,100,93.0,84.6,83.2,null],
+  ['HCM','pg','27.1 – 33.5',27.1,33.5,30.4,27.6,26.7,null],
+  ['ADE (RDW)','%','11.8 – 17.6',11.8,17.6,11.5,13.9,14.9,null],
   ['Hierro','µg/dL','65 – 175',65,175,106.54,26,null,null],
   ['__','Riñón, hígado y química'],
   ['Creatinina','mg/dL','0.60 – 1.30',0.6,1.3,null,0.70,null,null],
@@ -1475,7 +1489,11 @@ const RLAB=[
   ['Cloro','mmol/L','98 – 107',98,107,110.6,null,null,null],
   ['TGO (AST)','U/L','11 – 34',11,34,null,24,null,null],
   ['TGP (ALT)','U/L','0 – 45',0,45,null,36,null,null],
-  ['Albúmina','g/dL','3.5 – 5.0',3.5,5,null,4.22,null,null],
+  ['Albúmina','g/dL','3.5 – 5.0',3.5,5,4.26,4.22,null,null],
+  ['Proteínas totales','g/dL','6.4 – 8.3',6.4,8.3,7.08,7.56,null,null],
+  ['Calcio','mg/dL','8.4 – 10.3',8.4,10.3,10.17,9.4,null,null],
+  ['Magnesio','mg/dL','1.7 – 2.4',1.7,2.4,2.35,null,null,null],
+  ['Fósforo','mg/dL','2.5 – 4.5',2.5,4.5,3.19,null,null,null],
   ['__','Coagulación'],
   ['TP','s','12.0 – 16.5',12,16.5,null,12.6,null,null],
   ['INR','','0.88 – 1.25',.88,1.25,null,0.94,null,null],
@@ -1491,6 +1509,12 @@ const RIMG=[
   {d:'30 oct 2026',t:'Resonancia magnética de control',w:'Clínica GRIC · Dra. Kena Zaragoza Velasco',r:'Derrame abundante con sinovitis activa y edema óseo femorotibial (compatible con artritis séptica); artrofibrosis severa con retracción de la grasa de Hoffa; cambios posquirúrgicos en ambos meniscos; LCA y LCM grado 1; cartílago y hueso íntegros.',src:'Expediente Clínico Consolidado (Drive)'},
   {d:'29–30 oct 2026',t:'Rayos X',w:'—',r:'Hueso y cartílago sin lesión, según la valoración del Dr. Axotla.',src:'Mencionado en la historia; no tenemos el reporte',miss:true}
 ];
+const RDOCS=[
+  ['docs/2026-09-01-gartner-biometria.jpg','Biometría hemática','1 sep 2026 · Laboratorio Clínico Gartner · folio 0126244004'],
+  ['docs/2026-09-01-gartner-quimica-p2.jpg','Química sanguínea, página 2','1 sep 2026 · Gartner · folio 0126244004'],
+  ['docs/2026-09-01-receta-dr-esau.jpg','Receta inicial','1 sep 2026 · Dr. Esaú Hernández (Med Centro Médico) · folio 0226: etoricoxib 120 mg c/12 h × 5 días, aceclofenaco crema, rodillera articulada, muletas'],
+  ['docs/2026-09-11-ecg-olab.jpg','Electrocardiograma prequirúrgico','11 sep 2026 · Olab · trazo de 12 derivaciones, sin interpretación escrita']
+];
 const RMISS=[
   ['Resultado del laboratorio de hoy (9 dic)','Biometría, PCR, VSG y química de control. Pídelo al laboratorio antes de la consulta de mañana.','alta'],
   ['Citoquímico y Gram del líquido de la punción (5 dic)','Cuenta de células, glucosa y tinción de Gram del líquido. Si no se pidió, pregúntale al Dr. Axotla.','alta'],
@@ -1500,7 +1524,8 @@ const RMISS=[
   ['Reporte del cultivo de la 1ª cirugía (oct)','El que se informó «sin crecimiento a 2 días».','media'],
   ['Nota operatoria de la artrolisis (1 nov, Clínica Vigo)','Descripción de la cirugía y de las muestras tomadas.','media'],
   ['Reporte de rayos X (29–30 oct)','Solo está mencionado.','baja'],
-  ['PDF original del laboratorio del 1 sep (Gartner)','Solo tenemos fotos y la transcripción.','baja'],
+  ['Página 1 de la química del 1 sep (Gartner)','Glucosa, urea, creatinina y enzimas del hígado de antes de la primera cirugía.','baja'],
+  ['Interpretación del electrocardiograma (11 sep, Olab)','Solo tenemos el trazo, sin la lectura del médico.','baja'],
   ['Perfil de hierro y ferritina','La hemoglobina bajó a 12.8 y el hierro estaba en 26. Pregunta si conviene medirlos.','media'],
   ['Receta firmada con el ajuste de ciprofloxacino a 500 mg','Para tenerla en el expediente.','baja']
 ];
@@ -1534,7 +1559,8 @@ function renderRes(){
   $('rSum').innerHTML=`<div class="rk"><span>PCR</span><b>1.85</b><small>de 4.64 · ${tr(4.64,1.85,true)}</small></div><div class="rk"><span>VSG</span><b>41</b><small>de 20 · ${tr(20,41,true)}</small></div><div class="rk"><span>Leucocitos</span><b>7.88</b><small>normal otra vez</small></div><div class="rk"><span>Hemoglobina</span><b>12.8</b><small>de 16.4 en sep · baja</small></div>`;
   $('rCult').innerHTML=RCULT.map(c=>`<div class="rc ${c.st}"><div class="rh"><b>${c.t}</b><span class="tag ${c.st}">${c.st==='pos'?'Positivo':c.st==='neg'?'Negativo':'En proceso'}</span></div><small class="rd">${c.d}</small><p>${c.r}</p>${c.ab?`<p class="ab"><b>Sensible:</b> ${c.ab.s}<br><b>Resistente:</b> ${c.ab.r}</p>`:''}<p class="src">Fuente: ${c.src}</p></div>`).join('');
   $('rImg').innerHTML=RIMG.map(c=>`<div class="rc"><div class="rh"><b>${c.t}</b><small class="rd">${c.d}</small></div><small class="rd">${c.w}</small><p>${c.r}</p><p class="src">Fuente: ${c.src}</p></div>`).join('');
-  $('rSrc').innerHTML=Object.values(RSRC).map(s=>`<li><b>${s.n}</b> · ${s.d} · ${s.ref}<br><small>${s.where}</small></li>`).join('')+'<li><b>Expediente Clínico Consolidado</b> · 9 dic 2026<br><small>Documento en el Drive de Marcelo, carpeta «Expediente Clínico Marcelo Planchart – Rodilla Izquierda»</small></li><li><b>Cuaderno «Recovery»</b> · Gemini Notebook, 60 fuentes<br><small>Fotos de estudios, recetas e informe clínico cronológico</small></li>';
+  $('rSrc').innerHTML=Object.values(RSRC).map(s=>`<li><b>${s.n}</b> · ${s.d} · ${s.ref}<br><small>${s.where}</small></li>`).join('')+'<li><b>Olab</b> · 11 sep 2026 · Electrocardiograma<br><small>Foto del trazo</small></li><li><b>Expediente Clínico Consolidado</b> · 9 dic 2026<br><small>Documento en el Drive de Marcelo, carpeta «Expediente Clínico Marcelo Planchart – Rodilla Izquierda»</small></li><li><b>Cuaderno «Recovery»</b> · Gemini Notebook, 60 fuentes<br><small>Fotos de estudios, recetas e informe clínico cronológico</small></li>';
+  $('rDocs').innerHTML=RDOCS.map(([u,t,d])=>`<a class="rdoc" href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${t}" loading="lazy"><span><b>${t}</b><small>${d}</small></span></a>`).join('');
   $('rMiss').innerHTML=RMISS.map(([t,d,p])=>`<li class="${p}"><span class="pr">${p==='alta'?'Urgente':p==='media'?'Importante':'Para completar'}</span><b>${t}</b><small>${d}</small></li>`).join('');
 }
 $('qaRes')&&($('qaRes').onclick=()=>showTab('res'));
