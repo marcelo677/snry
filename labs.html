@@ -77,6 +77,13 @@ td.last{background:#fbf7e9}
 .cu.pos{border-left-color:var(--hi)}.cu.pos .st2{background:#fbe9e7;color:var(--hi)}
 .cu.pend{border-left-color:#c9a227}.cu.pend .st2{background:#fbf3dc;color:#7a5d00}
 .ab{display:grid;gap:8px;margin-top:8px;font-size:13.5px}.ab small{display:block;font-size:11px;font-weight:600;color:var(--mut);text-transform:none}
+.fc{perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}.fc:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:12px}
+.fc .in{display:grid;transition:transform .5s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d;height:100%}
+.fc.on .in{transform:rotateY(180deg)}
+.fc .card,.fc .bk{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc .bk{transform:rotateY(180deg);background:#16202a;color:#eef1f3;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45}
+.fc .bk b{font-size:12.5px;color:#fff}.fc .bk .q{color:#aeb8c1;font-size:12px}.fc .bk p{margin:0}
+@media(prefers-reduced-motion:reduce){.fc .in{transition:none}}
 footer{margin-top:40px;font-size:12px;color:var(--mut)}
 @media print{body{background:#fff}main{padding:0}.docs a,.ch,.tw,.pt,.chip{break-inside:avoid}h2{break-after:avoid}a{color:inherit}}
 </style>
@@ -96,7 +103,7 @@ footer{margin-top:40px;font-size:12px;color:var(--mut)}
 
 <h2>Último estudio · 9 dic 2026</h2>
 <div class="chips" id="cards"></div>
-<p class="leg">Cambio contra el estudio anterior (4 dic). <b style="color:var(--ok)">Mejor</b> = se acerca al rango normal · <b class="h">peor</b> = se aleja · estable = cambio menor al 5%.</p>
+<p class="leg">Toca una tarjeta para ver qué significa el cambio. Cambio contra el estudio anterior (4 dic). <b style="color:var(--ok)">Mejor</b> = se acerca al rango normal · <b class="h">peor</b> = se aleja · estable = cambio menor al 5%.</p>
 
 <h2>Tabla comparativa</h2>
 <div class="tw"><table id="tbl"></table></div>
@@ -195,6 +202,16 @@ for(const r of RLAB){if(r[0]==='__'){h+=`<tr class="sec"><td colspan="6">${r[1]}
   const [n,u,rg,lo,hi,...v]=r;_k=n;if(v.every(x=>x==null))continue;
   h+=`<tr><td>${n} <span style="color:var(--mut);font-size:12px">${u}</span></td><td class="rg">${rg}</td>`+v.map((x,i)=>`<td class="${fl(x,lo,hi)}${i===3?' last':''}">${fmt(x)}</td>`).join('')+'</tr>'}
 document.getElementById('tbl').innerHTML=h+'</tbody>';
+const INTERP={
+'PCR':['Mide inflamación aguda; sube y baja en días.','Estable frente al 4 dic (+0.09, dentro de la variación entre mediciones) y 58% por debajo de octubre.','Interpretación posible: inflamación residual de baja intensidad en la articulación o el hueso; la punción del 5 dic puede sostenerla unos días. Aún no regresa al rango normal (<0.5).'],
+'VSG':['Mide inflamación de cambio lento; también sube con la anemia.','Bajó a la mitad en 5 días (41 → 21).','Interpretación posible: el pico del 4 dic coincidió con 35 mL de líquido purulento acumulado; el drenaje del 5 dic retiró ese estímulo. Tendencia favorable, aún arriba de 15.'],
+'Leucocitos':['Total de glóbulos blancos; suben con infección activa.','Normales y estables desde el 4 dic (11.23 en octubre).','Interpretación posible: sin datos de infección sistémica; el proceso parece localizado.'],
+'Neutrófilos':['Glóbulos blancos que responden a bacterias.','Normales y sin cambio (4.40 → 4.46).','Interpretación posible: no hay respuesta bacteriana elevada en sangre; no descarta un foco local controlado.'],
+'Hemoglobina':['Proteína que transporta oxígeno; baja en la anemia.','Descenso continuo desde septiembre: 16.4 → 13.8 → 12.8 → 12.5.','Interpretación posible: anemia leve por pérdidas en cirugías y punciones, inflamación crónica y/o falta de hierro (hierro 26 en octubre). Útil medir ferritina, hierro y transferrina.'],
+'Plaquetas':['Células de la coagulación; también responden a inflamación.','Subieron a 476 tras bajar a 346 el 4 dic.','Interpretación posible: trombocitosis reactiva por inflamación, el procedimiento del 5 dic y/o falta de hierro. A este nivel no suele tener consecuencias por sí misma.'],
+'VGM (tamaño)':['Tamaño promedio del glóbulo rojo.','Baja en cada estudio: 93 → 84.6 → 83.2 → 81.2 fL.','Interpretación posible: glóbulos cada vez más pequeños (microcitosis), patrón compatible con falta de hierro o anemia de inflamación crónica.'],
+'Potasio':['Mineral que regula el ritmo cardiaco y la función muscular.','5.0, en el límite alto (4.84 en septiembre).','Interpretación posible: el trimetoprim-sulfametoxazol puede retener potasio. Conviene repetirlo en el siguiente control.'],
+'Creatinina':['Función de los riñones.','Normal y estable (0.70 → 0.75).','Interpretación posible: función renal conservada, relevante porque ambos antibióticos se eliminan por el riñón.']};
 const CARDS=[['PCR','PCR ultrasensible'],['VSG','VSG'],['Leucocitos','Leucocitos'],['Neutrófilos','Neutrófilos'],['Hemoglobina','Hemoglobina'],['Plaquetas','Plaquetas'],['VGM (tamaño)','VGM (tamaño de glóbulo)'],['Potasio','Potasio'],['Creatinina','Creatinina']];
 const dist=(v,lo,hi)=>v>hi?v-hi:v<lo?lo-v:0;
 document.getElementById('cards').innerHTML=CARDS.map(([k,lab])=>{const r=RLAB.find(x=>x[0]===k);if(!r)return'';const [n,u,rg,lo,hi,...v]=r;_k=n;const cur=v[3];
@@ -203,8 +220,10 @@ document.getElementById('cards').innerHTML=CARDS.map(([k,lab])=>{const r=RLAB.fi
     const diff=(cur-prev>=0?'+':'−')+fmt(Math.abs(cur-prev));
     if(ch<0.05||(d0===0&&d1===0))tag=`<span class="tag eq">${diff} · estable</span>`;else if(d1<d0)tag=`<span class="tag up">${diff} · mejor</span>`;else tag=`<span class="tag dn">${diff} · peor</span>`;
     if(pi!==2)tag=tag.replace('</span>',` vs ${D[pi]}</span>`)}
-  return `<div class="card"><div class="t"><span>${lab}</span>${tag}</div><div class="v ${fl(cur,lo,hi)}">${fmt(cur)}<small>${u}</small></div>
-  <div class="tl">${v.map((x,i)=>`<div class="${i===3?'cur ':''}${fl(x,lo,hi)}">${fmt(x)}<small>${D[i]}</small></div>`).join('')}</div><div class="rg">Normal ${rg}</div></div>`}).join('');
+  const I=INTERP[k]||['','',''];
+  return `<div class="fc" tabindex="0" role="button" aria-pressed="false" aria-label="${lab}: ver interpretación"><div class="in"><div class="card"><div class="t"><span>${lab}</span>${tag}</div><div class="v ${fl(cur,lo,hi)}">${fmt(cur)}<small>${u}</small></div>
+  <div class="tl">${v.map((x,i)=>`<div class="${i===3?'cur ':''}${fl(x,lo,hi)}">${fmt(x)}<small>${D[i]}</small></div>`).join('')}</div><div class="rg">Normal ${rg}</div></div><div class="bk"><b>${lab}</b><p class="q">${I[0]}</p><p>${I[1]}</p><p>${I[2]}</p></div></div></div>`}).join('');
+{const cc=document.getElementById('cards');const flip=f=>{f.classList.toggle('on');f.setAttribute('aria-pressed',f.classList.contains('on'))};cc.addEventListener('click',e=>{const f=e.target.closest('.fc');if(f)flip(f)});cc.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('fc')){e.preventDefault();flip(e.target)}})}
 
 function chart(name,note){const r=RLAB.find(x=>x[0]===name);const [n,u,rg,lo,hi,...v]=r;_k=n;const W=300,H=150,P=28;
   const vals=v.filter(x=>x!=null),mx=Math.max(hi,...vals)*1.15,mn=0;const X=i=>P+i*(W-P-12)/3,Y=y=>H-22-(y-mn)/(mx-mn)*(H-40);
