@@ -1376,7 +1376,7 @@ ${vm.length?'- Volumen estimado en fotos de la mañana (0–10): '+vm.join(' · 
 ${lm.length?'Últimas medidas:\n'+lm.join('\n'):''}
 
 LABORATORIO DEL 9 DIC (Dimogen)
-- PCR 2.08 mg/dL (4 dic: 1.85; 29 oct: 4.64)
+- PCR ultrasensible 1.94 mg/dL (4 dic: 1.85; 29 oct: 4.64) — estable
 - VSG 21 mm/h (4 dic: 41)
 - Leucocitos 7.50, neutrófilos 4.46: normales
 - Hemoglobina 12.5, VGM 81.2, HCM 25.9: anemia leve con glóbulos chicos
@@ -1455,7 +1455,7 @@ const FIXED=[
   ['2026-12-08','','cita','Infectología · segunda opinión','En la mañana'],
   ['2026-12-10','17:00','cita','Consulta con infectólogo','Lleva los documentos de la sección Medicinas'],
   ['2026-12-08','','med','Ciprofloxacino sube a 500 mg c/12 h','Ajuste de dosis'],
-  ['2026-12-09','','estudio','Laboratorio de control (Dimogen)','PCR 2.08 · VSG 21 · Leucocitos 7.50 · Hb 12.5 · Plaquetas 476 · K 5.0'],
+  ['2026-12-09','','estudio','Laboratorio de control (Dimogen)','PCR 1.94 · VSG 21 · Leucocitos 7.50 · Hb 12.5 · Plaquetas 476 · K 5.0'],
   ['2026-12-12','','estudio','Resultado del cultivo','Powered by Ester Marant · ¿Se eliminó la bacteria?']
 ].map(([d,h,k,t,n,img],i)=>({id:'f'+i,d,h,k,t,n,img,fixed:true}));
 function allEvents(){const ev=Object.entries((meds.ev)||{}).filter(([,v])=>v&&v.d).map(([id,v])=>({id,...v,k:v.k||'mio'}));return FIXED.concat(ev).sort((a,b)=>(a.d+(a.h||'')).localeCompare(b.d+(b.h||'')))}
@@ -1514,12 +1514,12 @@ const RSRC={
   g:{n:'Laboratorio Clínico Gartner',d:'1 sep 2026',ref:'Folio 0126244004',where:'Reporte original (fotos): biometría y química, página 2. Falta la página 1 de la química',ok:true},
   d1:{n:'Dimogen (Centro de Diagnóstico Molecular y Genética)',d:'29 oct 2026',ref:'Orden 261029000013',where:'PDF en el correo de Marcelo (labdimogen@dimogen.com.mx, 29 oct)',ok:true},
   d2:{n:'Dimogen',d:'4 dic 2026',ref:'Orden 261204000012',where:'PDF en el correo de Marcelo (4 y 5 dic)',ok:true},
-  d3:{n:'Dimogen',d:'9 dic 2026',ref:'Orden 261209000006',where:'PDF enviado por Marcelo (9 dic): <a href="docs/2026-12-09-dimogen-laboratorio.pdf" target="_blank" rel="noopener">ver PDF</a>',ok:true}
+  d3:{n:'Dimogen',d:'9 dic 2026',ref:'Órdenes 261209000006 y 261209000022',where:'PDFs enviados por Marcelo (9 dic): <a href="docs/2026-12-09-dimogen-laboratorio.pdf" target="_blank" rel="noopener">laboratorio</a> · <a href="docs/2026-12-09-dimogen-pcr-ultrasensible.pdf" target="_blank" rel="noopener">PCR ultrasensible 1.94</a> (misma muestra; la cuantitativa dio 2.08)',ok:true}
 };
 const RLAB=[
   // [parámetro, unidad, rango, lo, hi, g, d1, d2, d3]
   ['__','Inflamación e infección'],
-  ['PCR','mg/dL','0 – 0.50',0,0.5,null,4.64,1.85,2.08],
+  ['PCR','mg/dL','0 – 0.50',0,0.5,null,4.64,1.85,1.94],
   ['VSG','mm/h','0 – 15',0,15,null,20,41,21],
   ['Leucocitos','×10³/µL','3.84 – 9.79',3.84,9.79,8.40,11.23,7.88,7.5],
   ['Neutrófilos','×10³/µL','1.71 – 6.48',1.71,6.48,null,7.92,4.40,4.46],
@@ -1619,7 +1619,7 @@ function renderRes(){
   h+='</tbody></table></div>';
   $('rLab').innerHTML=h;
   const tr=(a,b,good)=>{const d=b-a,p=Math.round(d/a*100);return `<b class="${(good?d<0:d>0)?'up':'dn'}">${d<0?'↓':'↑'} ${Math.abs(p)}%</b>`};
-  $('rSum').innerHTML=`<div class="rk"><span>PCR</span><b>2.08</b><small>de 1.85 · ${tr(1.85,2.08,true)}</small></div><div class="rk"><span>VSG</span><b>21</b><small>de 41 · ${tr(41,21,true)}</small></div><div class="rk"><span>Leucocitos</span><b>7.50</b><small>normales</small></div><div class="rk"><span>Hemoglobina</span><b>12.5</b><small>de 12.8 · baja</small></div>`;
+  $('rSum').innerHTML=`<div class="rk"><span>PCR</span><b>1.94</b><small>de 1.85 · estable</small></div><div class="rk"><span>VSG</span><b>21</b><small>de 41 · ${tr(41,21,true)}</small></div><div class="rk"><span>Leucocitos</span><b>7.50</b><small>normales</small></div><div class="rk"><span>Hemoglobina</span><b>12.5</b><small>de 12.8 · baja</small></div>`;
   $('rCult').innerHTML=RCULT.map(c=>`<div class="rc ${c.st}"><div class="rh"><b>${c.t}</b><span class="tag ${c.st}">${c.st==='pos'?'Positivo':c.st==='neg'?'Negativo':'En proceso'}</span></div><small class="rd">${c.d}</small><p>${c.r}</p>${c.ab?`<p class="ab"><b>Sensible:</b> ${c.ab.s}<br><b>Resistente:</b> ${c.ab.r}</p>`:''}<p class="src">Fuente: ${c.src}</p></div>`).join('');
   $('rImg').innerHTML=RIMG.map(c=>`<div class="rc"><div class="rh"><b>${c.t}</b><small class="rd">${c.d}</small></div><small class="rd">${c.w}</small><p>${c.r}</p>${c.imgs?`<div class="rimgs">${c.imgs.map(u=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Imagen de ${c.t}"></a>`).join('')}</div>`:''}${c.links?`<div class="row" style="margin-top:8px">${c.links.map(([t,u])=>`<a class="btn sm${u.startsWith('http')?' pri':''}" href="${u}" target="_blank" rel="noopener" style="text-decoration:none">${t}</a>`).join('')}</div>`:''}<p class="src">Fuente: ${c.src}</p></div>`).join('');
   $('rSrc').innerHTML=Object.values(RSRC).map(s=>`<li><b>${s.n}</b> · ${s.d} · ${s.ref}<br><small>${s.where}</small></li>`).join('')+'<li><b>Olab</b> · 11 sep 2026 · Electrocardiograma<br><small>Foto del trazo</small></li><li><b>Expediente Clínico Consolidado</b> · 9 dic 2026<br><small>Documento en el Drive de Marcelo, carpeta «Expediente Clínico Marcelo Planchart – Rodilla Izquierda»</small></li><li><b>Cuaderno «Recovery»</b> · Gemini Notebook, 60 fuentes<br><small>Fotos de estudios, recetas e informe clínico cronológico</small></li>';
