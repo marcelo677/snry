@@ -55,6 +55,20 @@ td.last{background:#fbf7e9}
 .lb{position:fixed;inset:0;background:rgba(10,14,18,.94);z-index:50;display:none;flex-direction:column}.lb.on{display:flex}
 .lb .bar{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 14px;font-size:14px}.lb .bar button{font:inherit;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:4px 12px;cursor:pointer}
 .lb .st{flex:1;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px 14px}.lb .st img{height:100%;max-width:92vw;object-fit:contain;scroll-snap-align:center;flex:none}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;margin:0 0 8px;scrollbar-width:none}.stories::-webkit-scrollbar{display:none}
+.st{flex:none;width:68px;border:0;background:none;padding:0;text-align:center;font-size:11px;color:var(--mut);cursor:pointer;font-family:inherit}
+.st .ring{display:block;width:64px;height:64px;border-radius:50%;padding:3px;margin:0 auto 4px}
+.st .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg);display:block}.st b{display:block;color:var(--ink);font-size:12px}
+#story{position:fixed;inset:0;z-index:60;background:#000;color:#fff;display:none;touch-action:none;user-select:none;-webkit-user-select:none}#story.on{display:block}
+#story .img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#story .ghost{opacity:0;transition:opacity .15s}#story.hold .ghost{opacity:1}
+#story .bars{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;gap:3px}#story .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}#story .bars i.on{background:#fff}
+#story .top{position:absolute;top:calc(18px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+#story .top b{font-size:15px;display:block}#story .top small{font-size:12px;opacity:.9}
+#story .x{background:rgba(0,0,0,.35);border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;flex:none;cursor:pointer}
+#story .tag{position:absolute;left:12px;top:calc(76px + env(safe-area-inset-top));background:#ffd24a;color:#000;font-weight:800;font-size:12px;padding:3px 8px;border-radius:6px;display:none}#story.hold .tag{display:block}
+#story .bottom{position:absolute;left:0;right:0;bottom:0;padding:40px 12px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.75))}
+#story .chips2{display:flex;flex-wrap:wrap;gap:6px}#story .chip{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:600}#story .chip em{font-style:normal;font-weight:700}
+#story .chip .up{color:#ff9b8f}#story .chip .down{color:#8fe3a8}#story .hint2{font-size:11.5px;opacity:.75;margin:8px 0 0;text-align:center}
 footer{margin-top:40px;font-size:12px;color:var(--mut)}
 @media print{body{background:#fff}main{padding:0}.docs a,.ch,.tw,.pt,.chip{break-inside:avoid}h2{break-after:avoid}a{color:inherit}}
 </style>
@@ -114,10 +128,15 @@ footer{margin-top:40px;font-size:12px;color:var(--mut)}
 <p class="note">29 oct, 4 dic y 9 dic: Dimogen (Centro de Diagnóstico Molecular y Genética), mismo laboratorio. La PCR del 9 dic se midió también como cuantitativa en la misma muestra (2.08 mg/dL); en la tabla va la ultrasensible, igual que la de octubre. La del 4 dic fue cuantitativa (1.85). El 4 dic fue un día antes de la punción.</p>
 
 <h2>Fotos de la semana</h2>
+<div class="stories" id="stories" aria-label="Historias por día"></div>
 <div class="wkh"><p class="sub" id="wkT" style="margin:0 0 8px"></p><span><button id="wkP" aria-label="Semana anterior">‹</button> <button id="wkN" aria-label="Semana siguiente">›</button></span></div>
 <div class="wkg" id="wkG"><p class="sub" style="grid-column:1/-1">Cargando fotos…</p></div>
-<p class="leg">Tres fotos al día: 8 AM, 2 PM y 8 PM. Toca una celda para ver todas las fotos de ese turno.</p>
+<p class="leg">Toca un círculo para ver las historias del día (mantén presionado para ver la foto anterior del mismo turno). Tres fotos al día: 8 AM, 2 PM y 8 PM; toca una celda para ver todas las fotos de ese turno.</p>
 <div class="lb" id="lb" role="dialog" aria-modal="true"><div class="bar"><span id="lbT"></span><button id="lbX">Cerrar</button></div><div class="st" id="lbS"></div></div>
+
+<div id="story" role="dialog" aria-label="Historias"><img class="img" id="sImg" alt=""><img class="img ghost" id="sGhost" alt=""><div class="bars" id="sBars"></div>
+<div class="top"><div><b id="sTitle"></b><small id="sSub"></small></div><button class="x" id="sX" aria-label="Cerrar">×</button></div><div class="tag" id="sTag">ANTES</div>
+<div class="bottom"><div class="chips2" id="sChips"></div><p class="hint2">Toca a la derecha para avanzar · mantén presionado para ver el antes · desliza hacia abajo para cerrar</p></div></div>
 
 <footer>Datos transcritos de los reportes originales enlazados arriba. Ante cualquier diferencia, vale el reporte del laboratorio.</footer>
 </main>
@@ -192,7 +211,7 @@ document.getElementById('charts').innerHTML=[['PCR','Inflamación aguda'],['VSG'
 (async()=>{const MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],DOW=['dom','lun','mar','mié','jue','vie','sáb'],SL={am:'8 AM',md:'2 PM',pm:'8 PM'};
   const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const hm=t=>new Date(t).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
-  let ph=[];try{const st=await fetch('api/state',{cache:'no-store'}).then(r=>r.json());ph=(st.photos||[]).filter(p=>!(st.deleted||[]).includes(p.id));}catch(e){}
+  let ph=[],logs={};try{const st=await fetch('api/state',{cache:'no-store'}).then(r=>r.json());logs=st.logs||{};ph=(st.photos||[]).filter(p=>!(st.deleted||[]).includes(p.id));}catch(e){}
   ph.forEach(p=>{p.k=p.day||dk(new Date(p.ts))});ph.sort((a,b)=>a.ts-b.ts);
   const today=new Date();today.setHours(0,0,0,0);let end=new Date(today);
   const g=document.getElementById('wkG'),lb=document.getElementById('lb');
@@ -208,6 +227,33 @@ document.getElementById('charts').innerHTML=[['PCR','Inflamación aguda'],['VSG'
     g.innerHTML=h;document.getElementById('wkN').disabled=dk(end)===dk(today)}
   g.addEventListener('click',e=>{const b=e.target.closest('button.cell');if(b)open(ph.filter(p=>p.k===b.dataset.k&&p.slot===b.dataset.s))});
   document.getElementById('wkP').onclick=()=>{end.setDate(end.getDate()-7);draw()};document.getElementById('wkN').onclick=()=>{end.setDate(end.getDate()+7);if(end>today)end=new Date(today);draw()};
+  // ----- historias -----
+  const DAYMS=864e5,ASP=new Date(2026,11,5,12),SURG=new Date(2026,10,1,12),SN={am:'Mañana',md:'Mediodía',pm:'Noche'};
+  const ddays=(t,ref)=>Math.floor((new Date(t).setHours(12,0,0,0)-ref)/DAYMS);
+  const fday=k=>{const [y,m,d]=k.split('-').map(Number);const x=new Date(y,m-1,d);return `${DOW[x.getDay()]} ${d} ${MON[m-1]}`};
+  const S=document.getElementById('stories'),sv=document.getElementById('story');let si=0;
+  const days=[...new Set(ph.map(p=>p.k))].sort().reverse();
+  S.innerHTML=days.map(d=>{const ps=ph.filter(p=>p.k===d);const cv=ps.find(x=>x.cover)||ps[ps.length-1];const done=['am','md','pm'].map(x=>ps.some(p=>p.slot===x));
+    const seg=done.map((ok,i)=>`${ok?'#0f6b78':'#c9d3d8'} ${i*120+4}deg ${i*120+116}deg, transparent ${i*120+116}deg ${i*120+124}deg`).join(',');const [y,m,dd]=d.split('-').map(Number);
+    return `<button class="st" data-d="${d}"><span class="ring" style="background:conic-gradient(${seg})"><img src="api/img?k=thumb&id=${encodeURIComponent(cv.id)}" alt="" loading="lazy"></span><b>${DOW[new Date(y,m-1,dd).getDay()]} ${dd}</b>${done.filter(Boolean).length}/3</button>`}).join('');
+  const prevSame=p=>{const c=ph.filter(x=>x.slot===p.slot&&x.k<p.k);return c[c.length-1]};
+  const chip=(lbl,v,u,pv,dir)=>{if(v==null||v==='')return '';let d='';if(pv!=null&&pv!==''){const x=+(v-pv).toFixed(1);if(x)d=` <span class="${x*dir>0?'up':'down'}">${x>0?'+':''}${x}</span>`}return `<span class="chip">${lbl} <em>${v}${u}</em>${d}</span>`};
+  function show(){const p=ph[si];if(!p){close();return}const dp=ph.filter(x=>x.k===p.k);const ix=dp.indexOf(p);
+    document.getElementById('sBars').innerHTML=dp.map((x,i)=>`<i class="${i<=ix?'on':''}"></i>`).join('');
+    document.getElementById('sImg').src='api/img?k=full&id='+encodeURIComponent(p.id);const g=prevSame(p);document.getElementById('sGhost').src=g?'api/img?k=full&id='+encodeURIComponent(g.id):'';
+    document.getElementById('sTag').textContent=g?`ANTES · ${fday(g.k)} ${SL[g.slot]}`:'Sin foto anterior de este turno';
+    document.getElementById('sTitle').textContent=`${fday(p.k)} · ${SN[p.slot]||''} ${hm(p.ts)}`;const dA=ddays(p.ts,ASP),dS=ddays(p.ts,SURG);
+    document.getElementById('sSub').textContent=`Día ${dS} tras la artrolisis · `+(dA>=0?`día ${dA} tras la punción`:`${-dA} días antes de la punción`);
+    const l=logs[p.k+'|'+p.slot]||{},pl=g?(logs[g.k+'|'+g.slot]||{}):{};
+    document.getElementById('sChips').innerHTML=[chip('Arriba rótula',l.sup,' cm',pl.sup,1),chip('Dolor',l.pain,'/10',pl.pain,1),chip('Temp',l.temp,'°',pl.temp,1),chip('Falta estirar',l.ext,'°',pl.ext,1),chip('Flexión',l.flex,'°',pl.flex,-1),l.red?`<span class="chip">Rojo: <em>${l.red}</em></span>`:''].join('')}
+  function close(){sv.classList.remove('on','hold');document.body.style.overflow=''}
+  S.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const i=ph.findIndex(p=>p.k===b.dataset.d);si=i<0?0:i;sv.classList.add('on');document.body.style.overflow='hidden';show()});
+  document.getElementById('sX').onclick=e=>{e.stopPropagation();close()};
+  {let x0=0,y0=0,ht=null,held=false;sv.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;y0=e.clientY;held=false;ht=setTimeout(()=>{held=true;sv.classList.add('hold')},280)});
+   sv.addEventListener('pointerup',e=>{if(e.target.closest('button'))return;clearTimeout(ht);sv.classList.remove('hold');const dy=e.clientY-y0,dx=e.clientX-x0;if(dy>90&&Math.abs(dx)<80){close();return}if(held)return;
+     if(Math.abs(dx)>50){si=Math.max(0,Math.min(ph.length-1,si+(dx<0?1:-1)));show();return}if(e.clientX<innerWidth*.33){if(si>0){si--;show()}}else{if(si<ph.length-1){si++;show()}else close()}});
+   sv.addEventListener('pointercancel',()=>{clearTimeout(ht);sv.classList.remove('hold')});
+   document.addEventListener('keydown',e=>{if(!sv.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&si<ph.length-1){si++;show()}if(e.key==='ArrowLeft'&&si>0){si--;show()}})}
   draw()})();
 
 </script>
