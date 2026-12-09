@@ -176,6 +176,10 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 /* ---------- inicio / splash ---------- */
 .hero{position:relative;border-radius:20px;overflow:hidden;background:#0d1a20;color:#fff;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:14px}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hk3{position:absolute;left:0;right:0;top:0;height:64%;display:none}.hk3 .k3d{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.hero.k3on .hk3{display:block}.hero.k3on img{opacity:.18}
+.hero.k3on{min-height:500px}.hk3{height:250px;top:6px}@media(min-width:700px){.hero.k3on{min-height:520px}.hk3{height:290px}}
+.k3cred{display:none;text-align:center;font-size:10.5px;opacity:.5;margin:0 0 8px}body.k3on .k3cred{display:block}
 .hero .hin{position:relative;padding:22px 20px 20px;background:linear-gradient(transparent,rgba(5,14,18,.85) 45%)}
 .hero .kick{font-size:13px;letter-spacing:.02em;opacity:.85;margin:0 0 6px}
 .hero h1{font-size:40px;line-height:1.02;letter-spacing:-.02em;margin:0 0 14px;color:#fff;font-weight:800}
@@ -345,6 +349,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 <div data-p="inicio">
   <div class="hero">
     <img id="hImg" alt="">
+    <div class="hk3" id="hK3" aria-hidden="true"></div>
     <div class="hin">
       <p class="kick" id="hKick"></p>
       <h1>La Rodilla<br>de <em>Marcelo</em></h1>
@@ -680,6 +685,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   </section>
 </div>
 <p class="egg" style="margin:28px 0 calc(90px + env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:.02em;opacity:.35;color:inherit">un saludito para Esther Marant</p>
+<p class="k3cred" id="k3cred"></p>
 </main>
 <input id="file" class="vh" type="file" accept="image/*" multiple>
 <input id="cam" class="vh" type="file" accept="image/*" capture="environment">
@@ -1567,6 +1573,18 @@ function renderRes(){
 $('qaRes')&&($('qaRes').onclick=()=>showTab('res'));
 window.addEventListener('hashchange',()=>{if(location.hash==='#res')showTab('res')});
 window.addEventListener('hashchange',()=>{const t=tabFromHash();if(t)showTab(t)});
+
+// ---------- rodilla 3D de RCVRY en el banner de Inicio ----------
+(async()=>{if(!/^https?:/.test(location.protocol)||!window.WebGLRenderingContext)return;const hero=document.querySelector('.hero'),el=$('hK3');if(!hero||!el)return;
+  try{const m=await import('./rcvry/vendor/knee3d.js');hero.classList.add('k3on');
+    const ok=await m.mount(el,{mode:'show',hl:['quad','pat','ptend'],angle:0,rotY:-1.25,rotX:.08,full:false});
+    if(!ok){hero.classList.remove('k3on');return}
+    $('k3cred').textContent=m.CREDIT;document.body.classList.add('k3on');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){m.set({angle:35});return}
+    const wait=t=>new Promise(r=>setTimeout(r,t));let side=1;
+    while(true){if(document.hidden||hero.offsetParent===null){await wait(800);continue}
+      m.animateAngle(60,3500);m.spin(-1.25+.3*side,7000);await wait(4700);m.animateAngle(0,3500);await wait(4800);side*=-1}
+  }catch(e){hero.classList.remove('k3on')}})();
 /* ---------- boot ---------- */
 (async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();{const t0=tabFromHash();if(t0)showTab(t0)}})();
 })();
