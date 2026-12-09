@@ -272,6 +272,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 .cform input,.cform select{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;min-height:44px;flex:1}
 @media (max-width:700px){.cday{font-size:13px}}
 /* resultados */
+.rimgs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.rimgs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:#000;display:block}
 .rdocs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}@media(min-width:700px){.rdocs{grid-template-columns:repeat(4,1fr)}}
 .rdoc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
 .rdoc img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#eee}.rdoc span{padding:8px 10px}.rdoc b{display:block;font-size:13.5px}.rdoc small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
@@ -1505,7 +1506,7 @@ const RCULT=[
   {d:'5 dic 2026 · resultado ~12 dic',t:'Cultivo de la punción (35 mL)',r:'En proceso: cultivo extendido de 7 días.',st:'pend',src:'Consultorio Dr. Axotla (Dalinde)'}
 ];
 const RIMG=[
-  {d:'1 sep 2026',t:'Resonancia magnética',w:'Hospital Escandón · Dr. Oscar Moreno Camacho',r:'Rotura en asa de cubo del menisco medial con fragmento luxado a la escotadura (signo del doble LCA); rotura vertical del menisco lateral; edema óseo subcondral medial; derrame leve a moderado; ligamentos cruzados íntegros.',src:'PDF «REPORTE RESONANCIA MAGNÉTICA» (correo del 2 sep) e imágenes en PACS'},
+  {d:'1 sep 2026',t:'Resonancia magnética',w:'Hospital Escandón · Dr. Oscar Moreno Camacho',r:'Rotura compleja en asa de cubo del menisco medial con extrusión >3 mm y fragmento luxado a la escotadura (signo del doble LCA); fractura vertical traumática del menisco lateral (2 mm); edema óseo subcondral en platillo tibial y cóndilo femoral mediales; discreto adelgazamiento del cartílago del cóndilo medial; derrame leve a moderado con edema reactivo de la grasa de Hoffa; ligamentos cruzados, colaterales y aparato extensor íntegros.',src:'Reporte firmado por el Dr. Oscar Moreno Camacho (Céd. esp. 8404886)',imgs:['docs/2026-09-01-rm-sagital.jpg','docs/2026-09-01-rm-coronal-stir.jpg','docs/2026-09-01-rm-sagital-t2.jpg'],links:[['Ver estudio completo (visor PACS)','https://pacs.dao-diagnostics.com:5006/viewer?StudyInstanceUIDs=1.2.840.113619.2.312.6945.225166.10184.1788282211.134'],['Reporte en PDF','docs/2026-09-01-resonancia-reporte.pdf']]},
   {d:'30 oct 2026',t:'Resonancia magnética de control',w:'Clínica GRIC · Dra. Kena Zaragoza Velasco',r:'Derrame abundante con sinovitis activa y edema óseo femorotibial (compatible con artritis séptica); artrofibrosis severa con retracción de la grasa de Hoffa; cambios posquirúrgicos en ambos meniscos; LCA y LCM grado 1; cartílago y hueso íntegros.',src:'Expediente Clínico Consolidado (Drive)'},
   {d:'29–30 oct 2026',t:'Rayos X',w:'—',r:'Hueso y cartílago sin lesión, según la valoración del Dr. Axotla.',src:'Mencionado en la historia; no tenemos el reporte',miss:true}
 ];
@@ -1524,6 +1525,7 @@ const RMISS=[
   ['Reporte del cultivo de la 1ª cirugía (oct)','El que se informó «sin crecimiento a 2 días».','media'],
   ['Nota operatoria de la artrolisis (1 nov, Clínica Vigo)','Descripción de la cirugía y de las muestras tomadas.','media'],
   ['Reporte de rayos X (29–30 oct)','Solo está mencionado.','baja'],
+  ['Reporte en PDF y enlace a las imágenes de la resonancia del 30 oct (Clínica GRIC)','Para compararla con la del 1 sep.','media'],
   ['Página 1 de la química del 1 sep (Gartner)','Glucosa, urea, creatinina y enzimas del hígado de antes de la primera cirugía.','baja'],
   ['Interpretación del electrocardiograma (11 sep, Olab)','Solo tenemos el trazo, sin la lectura del médico.','baja'],
   ['Perfil de hierro y ferritina','La hemoglobina bajó a 12.8 y el hierro estaba en 26. Pregunta si conviene medirlos.','media'],
@@ -1558,7 +1560,7 @@ function renderRes(){
   const tr=(a,b,good)=>{const d=b-a,p=Math.round(d/a*100);return `<b class="${(good?d<0:d>0)?'up':'dn'}">${d<0?'↓':'↑'} ${Math.abs(p)}%</b>`};
   $('rSum').innerHTML=`<div class="rk"><span>PCR</span><b>1.85</b><small>de 4.64 · ${tr(4.64,1.85,true)}</small></div><div class="rk"><span>VSG</span><b>41</b><small>de 20 · ${tr(20,41,true)}</small></div><div class="rk"><span>Leucocitos</span><b>7.88</b><small>normal otra vez</small></div><div class="rk"><span>Hemoglobina</span><b>12.8</b><small>de 16.4 en sep · baja</small></div>`;
   $('rCult').innerHTML=RCULT.map(c=>`<div class="rc ${c.st}"><div class="rh"><b>${c.t}</b><span class="tag ${c.st}">${c.st==='pos'?'Positivo':c.st==='neg'?'Negativo':'En proceso'}</span></div><small class="rd">${c.d}</small><p>${c.r}</p>${c.ab?`<p class="ab"><b>Sensible:</b> ${c.ab.s}<br><b>Resistente:</b> ${c.ab.r}</p>`:''}<p class="src">Fuente: ${c.src}</p></div>`).join('');
-  $('rImg').innerHTML=RIMG.map(c=>`<div class="rc"><div class="rh"><b>${c.t}</b><small class="rd">${c.d}</small></div><small class="rd">${c.w}</small><p>${c.r}</p><p class="src">Fuente: ${c.src}</p></div>`).join('');
+  $('rImg').innerHTML=RIMG.map(c=>`<div class="rc"><div class="rh"><b>${c.t}</b><small class="rd">${c.d}</small></div><small class="rd">${c.w}</small><p>${c.r}</p>${c.imgs?`<div class="rimgs">${c.imgs.map(u=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Imagen de ${c.t}" loading="lazy"></a>`).join('')}</div>`:''}${c.links?`<div class="row" style="margin-top:8px">${c.links.map(([t,u])=>`<a class="btn sm${u.startsWith('http')?' pri':''}" href="${u}" target="_blank" rel="noopener" style="text-decoration:none">${t}</a>`).join('')}</div>`:''}<p class="src">Fuente: ${c.src}</p></div>`).join('');
   $('rSrc').innerHTML=Object.values(RSRC).map(s=>`<li><b>${s.n}</b> · ${s.d} · ${s.ref}<br><small>${s.where}</small></li>`).join('')+'<li><b>Olab</b> · 11 sep 2026 · Electrocardiograma<br><small>Foto del trazo</small></li><li><b>Expediente Clínico Consolidado</b> · 9 dic 2026<br><small>Documento en el Drive de Marcelo, carpeta «Expediente Clínico Marcelo Planchart – Rodilla Izquierda»</small></li><li><b>Cuaderno «Recovery»</b> · Gemini Notebook, 60 fuentes<br><small>Fotos de estudios, recetas e informe clínico cronológico</small></li>';
   $('rDocs').innerHTML=RDOCS.map(([u,t,d])=>`<a class="rdoc" href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${t}" loading="lazy"><span><b>${t}</b><small>${d}</small></span></a>`).join('');
   $('rMiss').innerHTML=RMISS.map(([t,d,p])=>`<li class="${p}"><span class="pr">${p==='alta'?'Urgente':p==='media'?'Importante':'Para completar'}</span><b>${t}</b><small>${d}</small></li>`).join('');
