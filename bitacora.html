@@ -271,6 +271,36 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 .cimgs{display:flex;gap:6px;margin-top:6px}.cimgs img{width:64px;height:86px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .cform input,.cform select{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;min-height:44px;flex:1}
 @media (max-width:700px){.cday{font-size:13px}}
+/* resultados */
+.rks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.rk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rk span{display:block;font-size:12px;color:var(--mute)}.rk>b{font-size:22px;font-variant-numeric:tabular-nums}.rk small{display:block;font-size:12px;color:var(--mute)}
+.rk b.up{color:var(--good)}.rk b.dn{color:var(--bad)}
+@media(min-width:700px){.rks{grid-template-columns:repeat(4,1fr)}}
+.rtw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:#fff}
+.rt{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.rt th,.rt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.rt thead th{font-size:12.5px;vertical-align:bottom;background:#f7f8f9}
+.rt th small,.rt thead small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+.rt tbody th,.rt thead th:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1}
+.rt thead th:first-child{background:#f7f8f9}
+.rt tr.sec td{text-align:left;font-weight:700;font-size:12px;color:var(--mute);background:#f7f8f9;padding:6px 10px}
+.rt td.hi{color:var(--bad);font-weight:700}.rt td.lo{color:#b5651d;font-weight:700}.rt td.rg{color:var(--mute);font-size:12px}
+.rt .pd{color:var(--mute);font-style:italic}
+.lg.hi{color:var(--bad);font-weight:700}.lg.lo{color:#b5651d;font-weight:700}
+.rc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.rc .rh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rc p{margin:6px 0 0;font-size:14px}.rc .rd{color:var(--mute);font-size:12.5px}
+.rc .src{font-size:12px;color:var(--mute)}.rc .ab{font-size:13px}
+.rc.pos{border-color:#e7b9a8}.rc.pend{border-style:dashed}
+.tag{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tag.pos{background:#fbe9e3;color:var(--bad)}.tag.neg{background:#e8f3ec;color:var(--good)}.tag.pend{background:#eef1f4;color:var(--mute)}
+.rmiss,.rsrc{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.rmiss li,.rsrc li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.rmiss li small,.rsrc li small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.rmiss .pr{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:6px;background:#eef1f4;color:var(--mute)}
+.rmiss li.alta .pr{background:#fbe9e3;color:var(--bad)}.rmiss li.media .pr{background:#fdf1dc;color:#9a6a12}
+.rmiss li.alta{border-color:#e7b9a8}
 </style>
 </head>
 <body class="on-inicio">
@@ -293,6 +323,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <button class="tab" role="tab" data-t="registro" aria-selected="false">Registro</button>
   <button class="tab" role="tab" data-t="progreso" aria-selected="false">Progreso</button>
   <button class="tab" role="tab" data-t="opinion" aria-selected="false">Opinión</button>
+  <button class="tab" role="tab" data-t="res" aria-selected="false">Resultados</button>
   <button class="tab" role="tab" data-t="cal" aria-selected="false">Calendario</button>
   <button class="tab" role="tab" data-t="meds" aria-selected="false">Medicinas</button>
   <button class="tab" role="tab" data-t="historia" aria-selected="false">Historia</button>
@@ -330,6 +361,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
       <button id="qaOp">Opinión<small>Última evaluación</small></button>
       <button id="qaMed">Medicinas<small id="qaMedS">Tomas y documentos</small></button>
       <button id="qaRc">RCVRY<small>Práctica suave</small></button>
+      <button id="qaRes">Resultados<small>Labs, cultivos, imagen</small></button>
       <button id="qaCal">Calendario<small id="qaCalS">Citas y estudios</small></button>
       <button id="qaZip">Descargar fotos<small>Todas, en un .zip</small></button>
     </div>
@@ -498,6 +530,38 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   </section>
 </div>
 
+<!-- RESULTADOS -->
+<div data-p="res" hidden>
+  <section>
+    <h2>Resultados y estudios</h2>
+    <p class="hint">Todos los laboratorios, cultivos e imágenes de la rodilla izquierda en un solo lugar, cada uno con su fuente. Lo que está fuera de rango va en color.</p>
+    <div class="rks" id="rSum"></div>
+  </section>
+  <section>
+    <h2>Laboratorios</h2>
+    <div id="rLab"></div>
+    <p class="hint" style="margin-top:8px"><span class="lg hi">↑ alto</span> <span class="lg lo">↓ bajo</span> · Desliza la tabla hacia los lados en el celular.</p>
+  </section>
+  <section>
+    <h2>Cultivos</h2>
+    <div id="rCult"></div>
+  </section>
+  <section>
+    <h2>Imagen</h2>
+    <div id="rImg"></div>
+  </section>
+  <section>
+    <h2>Documentos que faltan</h2>
+    <p class="hint">Para completar el expediente. Los urgentes conviene tenerlos para el infectólogo.</p>
+    <ul class="rmiss" id="rMiss"></ul>
+  </section>
+  <section>
+    <h2>Fuentes</h2>
+    <ul class="rsrc" id="rSrc"></ul>
+    <p class="hint">Los valores se copiaron de los reportes originales. Si algo no coincide, manda la foto del reporte y se corrige.</p>
+  </section>
+</div>
+
 <!-- CALENDARIO -->
 <div data-p="cal" hidden>
   <section>
@@ -619,6 +683,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 <dialog id="more"><div class="vb">
   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Más</b><button class="btn sm" id="moreX">Cerrar</button></div>
   <div style="display:grid;gap:8px">
+    <button class="btn pri" data-g2="res">Resultados y estudios</button>
     <button class="btn pri" data-g2="cal">Calendario</button>
     <button class="btn pri" data-g2="meds">Medicamentos y documentos</button>
     <a class="btn" href="rcvry/" style="text-align:center;text-decoration:none">Práctica RCVRY (yoga y fisio)</a>
@@ -801,7 +866,7 @@ document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)addFiles([
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-function showTab(t){const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio';document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='meds')renderMeds();if(t==='opinion'&&CLOUD)fetch('/api/state',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(st=>{if(st){applyState(st);renderOp()}}).catch(()=>{});if(t==='cal')renderCal();if(t==='inicio')renderHome()}
+function showTab(t){const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio';document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='meds')renderMeds();if(t==='opinion'&&CLOUD)fetch('/api/state',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(st=>{if(st){applyState(st);renderOp()}}).catch(()=>{});if(t==='cal')renderCal();if(t==='res')renderRes();if(t==='inicio')renderHome()}
 
 /* ---------- week ---------- */
 function startOfWeek(d){const t=new Date();const ref=d>t?d:t;const x=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate());x.setDate(x.getDate()-6);return x}
@@ -1157,7 +1222,7 @@ $('qaOp').onclick=()=>showTab('opinion');
 // ---------- medicamentos y documentos ----------
 let meds={};
 const MEDS=[
-  {k:'cipro',n:'Ciprofloxacino 250 mg',d:'1 tableta cada 12 h · lejos de lácteos y minerales',t:['am','pm']},
+  {k:'cipro',n:'Ciprofloxacino 500 mg',d:'1 tableta cada 12 h · lejos de lácteos y minerales',t:['am','pm']},
   {k:'tmp',n:'Trimetoprim/sulfametoxazol',d:'1 tableta cada 12 h · con mucha agua',t:['am','pm']},
   {k:'rabe',n:'Tiazopir (rabeprazol 10 mg)',d:'1 al día, en ayunas',t:['am']},
   {k:'bisenka',n:'Bisenka (tramadol/diclofenaco)',d:'solo si hay dolor',prn:true}
@@ -1201,7 +1266,7 @@ function buildDocs(){
 
 - Artritis séptica de rodilla izquierda por Enterobacter cloacae (cultivo del 1 nov).
 - Cirugía de menisco y lavado el 1 oct; artrolisis artroscópica con desbridamiento y lavado el 1 nov.
-- Tratamiento desde el 14 nov (${dAb} días): ciprofloxacino 250 mg c/12 h + TMP-SMX 1 tab c/12 h.
+- Tratamiento desde el 14 nov (${dAb} días): ciprofloxacino c/12 h (250 mg; subió a 500 mg el 8 dic) + TMP-SMX 1 tab c/12 h.
 - 5 dic: punción con 35 mL, sobre todo pus. Nuevo cultivo, resultado alrededor del 12 dic.
 - Hoy: sin fiebre, hinchazón que va bajando poco a poco, dolor constante leve (3–4/10) en la parte alta de la tibia.
 
@@ -1228,7 +1293,7 @@ Sensible: ciprofloxacino, TMP-SMX, norfloxacino, cefotaxima, amikacina, gentamic
 Resistente: ampicilina, carbenicilina, cefalotina, nitrofurantoína.
 
 MEDICAMENTOS ACTUALES
-- Ciprofloxacino 250 mg c/12 h
+- Ciprofloxacino 500 mg c/12 h (250 mg del 14 nov al 8 dic)
 - Trimetoprim/sulfametoxazol 1 tableta c/12 h
 - Tiazopir (rabeprazol 10 mg) en ayunas
 - Bisenka (tramadol/diclofenaco 50/50) solo si hay dolor
@@ -1245,12 +1310,12 @@ ${lm.length?'Últimas medidas:\n'+lm.join('\n'):''}
 
 PENDIENTES
 - Resultado del cultivo de la punción (alrededor del 12 dic).
-- PCR, VSG y biometría hemática de control (último laboratorio: 3 dic).
+- Resultado del laboratorio de control del 9 dic (el anterior fue el 4 dic: PCR 1.85, VSG 41, Hb 12.8).
 
 Fotos diarias, medidas y evolución: ${APP_URL}/bitacora`.replace(/\n{3,}/g,'\n\n');
   const qs=`PREGUNTAS PARA EL INFECTÓLOGO
-1. ¿La dosis de ciprofloxacino de 250 mg c/12 h es suficiente para una infección de articulación? (La ficha técnica indica 500–750 mg c/12 h para hueso y articulación.) ¿Conviene ajustarla?
-2. ¿La dosis de TMP-SMX es la correcta para mi peso?
+1. El ciprofloxacino subió de 250 a 500 mg c/12 h el 8 dic. ¿Es suficiente o conviene 750 mg? (La ficha técnica indica 500–750 mg c/12 h para hueso y articulación.)
+2. ¿El TMP-SMX que tomo es simple (400/80) o Forte (800/160)? ¿La dosis es correcta para mi peso?
 3. ¿Cuál es la concentración mínima (CMI) del Enterobacter a ciprofloxacino en el antibiograma?
 4. Enterobacter cloacae puede volverse resistente durante el tratamiento (AmpC). ¿Esto cambia algo en mi caso?
 5. Si el nuevo cultivo sale positivo, ¿qué sigue: cambio de antibiótico, otro lavado o los dos?
@@ -1266,7 +1331,7 @@ Fotos diarias, medidas y evolución: ${APP_URL}/bitacora`.replace(/\n{3,}/g,'\n\
 4. Valoración por infectología.
 5. Avisar de inmediato si hay fiebre o empeora.`;
   const med=`MEDICAMENTOS ACTUALES — Marcelo Planchart-Navia
-- Ciprofloxacino 250 mg · 1 tableta c/12 h (${mCfg().am} y ${mCfg().pm}) · desde el 14 nov
+- Ciprofloxacino 500 mg · c/12 h (antes 250 mg) (${mCfg().am} y ${mCfg().pm}) · desde el 14 nov
 - Trimetoprim/sulfametoxazol · 1 tableta c/12 h (${mCfg().am} y ${mCfg().pm}) · desde el 14 nov
 - Tiazopir (rabeprazol 10 mg) · 1 al día en ayunas
 - Bisenka (tramadol/diclofenaco 50/50) · solo si hay dolor
@@ -1304,14 +1369,15 @@ const FIXED=[
   ['2026-11-01','','proc','Artrolisis artroscópica y lavado','Manipulación bajo anestesia: 0° a 90°'],
   ['2026-11-07','','cita','Retiro de vendaje y puntos','Heridas limpias'],
   ['2026-11-14','','med','Inicia ciprofloxacino + TMP-SMX','Cultivo: Enterobacter cloacae. Inicia fisioterapia'],
-  ['2026-12-03','','estudio','Laboratorio','Último control de sangre'],
+  ['2026-12-04','','estudio','Laboratorio (Dimogen)','PCR 1.85 · VSG 41 · Leucocitos 7.88 · Hb 12.8'],
   ['2026-12-05','','proc','Punción lateral (35 mL)','Sobre todo pus. Nuevo cultivo de 7 días'],
   ['2026-12-06','','terapia','Bioenergética con Jenny','Biomagnetismo (pares de imanes) y emociones. Rodilla, meniscos, sistema circulatorio, endocrino. Fecha según la foto de las notas','jenny/2026-12-06-a.jpg|jenny/2026-12-06-b.jpg'],
   ['2026-12-07','','terapia','Bioenergética con Jenny','Integrar ADN y ARN, liberar sistema linfático; chakras 3 y 7','jenny/2026-12-07.jpg'],
   ['2026-12-07','','cita','Indicaciones del Dr. Axotla','Labs esta semana, sin apoyo, movilidad suave, infectología'],
   ['2026-12-08','','cita','Infectología · segunda opinión','En la mañana'],
-  ['2026-12-10','','cita','Consulta con infectólogo','Lleva los documentos de la sección Medicinas'],
-  ['2026-12-11','','estudio','Laboratorio: PCR, VSG y biometría','Pedido para esta semana'],
+  ['2026-12-10','17:00','cita','Consulta con infectólogo','Lleva los documentos de la sección Medicinas'],
+  ['2026-12-08','','med','Ciprofloxacino sube a 500 mg c/12 h','Ajuste de dosis'],
+  ['2026-12-09','','estudio','Laboratorio de control','PCR, VSG, biometría y química, antes del infectólogo'],
   ['2026-12-12','','estudio','Resultado del cultivo','Powered by Ester Marant · ¿Se eliminó la bacteria?']
 ].map(([d,h,k,t,n,img],i)=>({id:'f'+i,d,h,k,t,n,img,fixed:true}));
 function allEvents(){const ev=Object.entries((meds.ev)||{}).filter(([,v])=>v&&v.d).map(([id,v])=>({id,...v,k:v.k||'mio'}));return FIXED.concat(ev).sort((a,b)=>(a.d+(a.h||'')).localeCompare(b.d+(b.h||'')))}
@@ -1352,7 +1418,7 @@ $('cIcs').onclick=()=>{const tk=dayKey(new Date());const evs=allEvents().filter(
   const name='rodilla-eventos.ics';
   if(window.claude&&claude.use){try{claude.use('downloads').save({filename:name,data:blob}).then(()=>toast('Archivo listo'),()=>toast('No se pudo descargar'));return}catch(e){}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
-window.addEventListener('hashchange',()=>{if(location.hash==='#cal')showTab('cal')});
+window.addEventListener('hashchange',()=>{if(location.hash==='#cal')showTab('cal');if(location.hash==='#res')showTab('res')});
 $('qaCal').onclick=()=>showTab('cal');$('qaZip').onclick=()=>$('moreZip').click();
 function calHint(){try{const tk=dayKey(new Date());const n=allEvents().find(x=>x.d>=tk);if(n){const k=dd(new Date(n.d+'T12:00'),new Date());$('qaCalS').textContent=(k===0?'Hoy':k===1?'Mañana':'En '+k+' días')+': '+n.t.split(' ·')[0]}}catch(e){}}
 
@@ -1365,8 +1431,86 @@ $('moreZip').onclick=async()=>{const b=$('moreZip');if(!photos.length){toast('No
     if(window.claude&&claude.use){try{await claude.use('downloads').save({filename:name,data:blob});toast('Listo');return}catch(e){}}
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);toast(`${ps.length} fotos descargadas`)}
   catch(e){toast('No se pudo preparar el archivo')}finally{b.disabled=false;b.textContent='Descargar todas las fotos (.zip)'}};
+// ---------- resultados (todos los estudios, con su fuente) ----------
+const RSRC={
+  g:{n:'Laboratorio Clínico Gartner',d:'1 sep 2026',ref:'Folio 0126244004',where:'Fotos del reporte (WhatsApp) y Expediente Clínico Consolidado',ok:false},
+  d1:{n:'Dimogen (Centro de Diagnóstico Molecular y Genética)',d:'29 oct 2026',ref:'Orden 261029000013',where:'PDF en el correo de Marcelo (labdimogen@dimogen.com.mx, 29 oct)',ok:true},
+  d2:{n:'Dimogen',d:'4 dic 2026',ref:'Orden 261204000012',where:'PDF en el correo de Marcelo (4 y 5 dic)',ok:true},
+  d3:{n:'Control',d:'9 dic 2026',ref:'Pendiente',where:'Se tomó hoy; falta el resultado',ok:false}
+};
+const RLAB=[
+  // [parámetro, unidad, rango, lo, hi, g, d1, d2, d3]
+  ['__','Inflamación e infección'],
+  ['PCR','mg/dL','0 – 0.50',0,0.5,null,4.64,1.85,null],
+  ['VSG','mm/h','0 – 15',0,15,null,20,41,null],
+  ['Leucocitos','×10³/µL','3.84 – 9.79',3.84,9.79,8.40,11.23,7.88,null],
+  ['Neutrófilos','×10³/µL','1.71 – 6.48',1.71,6.48,null,7.92,4.40,null],
+  ['Neutrófilos %','%','39.6 – 76.1',39.6,76.1,72.2,70.4,55.8,null],
+  ['Linfocitos','×10³/µL','0.99 – 3.24',0.99,3.24,null,2.40,2.74,null],
+  ['Plaquetas','×10³/µL','147 – 384',147,384,322,470,346,null],
+  ['__','Sangre roja y hierro'],
+  ['Hemoglobina','g/dL','13.8 – 18.5',13.8,18.5,16.4,13.8,12.8,null],
+  ['Hematocrito','%','35.4 – 49.4',35.4,49.4,50.2,42.4,39.8,null],
+  ['VGM (tamaño)','fL','84.4 – 100',84.4,100,null,84.6,83.2,null],
+  ['Hierro','µg/dL','65 – 175',65,175,106.54,26,null,null],
+  ['__','Riñón, hígado y química'],
+  ['Creatinina','mg/dL','0.60 – 1.30',0.6,1.3,null,0.70,null,null],
+  ['Urea','mg/dL','19 – 44',19,44,null,32.3,null,null],
+  ['Glucosa','mg/dL','74 – 100',74,100,null,91,null,null],
+  ['Potasio','mmol/L','3.5 – 5.1',3.5,5.1,4.84,null,null,null],
+  ['Sodio','mmol/L','135 – 145',135,145,139.4,null,null,null],
+  ['Cloro','mmol/L','98 – 107',98,107,110.6,null,null,null],
+  ['TGO (AST)','U/L','11 – 34',11,34,null,24,null,null],
+  ['TGP (ALT)','U/L','0 – 45',0,45,null,36,null,null],
+  ['Albúmina','g/dL','3.5 – 5.0',3.5,5,null,4.22,null,null],
+  ['__','Coagulación'],
+  ['TP','s','12.0 – 16.5',12,16.5,null,12.6,null,null],
+  ['INR','','0.88 – 1.25',.88,1.25,null,0.94,null,null],
+  ['TTPa','s','24.8 – 34.4',24.8,34.4,null,31.0,null,null]
+];
+const RCULT=[
+  {d:'1 oct 2026',t:'Cultivo del lavado (1ª cirugía)',r:'Sin crecimiento a 2 días.',st:'neg',src:'Lo que le dijeron a Marcelo; no tenemos el reporte',miss:true},
+  {d:'1 nov 2026 · reporte 14 nov',t:'Cultivo intraoperatorio (artrolisis)',r:'Enterobacter cloacae, abundantes colonias (bacilos Gram negativos).',ab:{s:'Ciprofloxacino, TMP-SMX, norfloxacino, cefotaxima, amikacina, gentamicina, netilmicina, cloranfenicol',r:'Ampicilina, carbenicilina, cefalotina, nitrofurantoína'},st:'pos',src:'M&Lab (Clínica Vigo). Reporte y antibiograma; falta la CMI de cada antibiótico'},
+  {d:'5 dic 2026 · resultado ~12 dic',t:'Cultivo de la punción (35 mL)',r:'En proceso: cultivo extendido de 7 días.',st:'pend',src:'Consultorio Dr. Axotla (Dalinde)'}
+];
+const RIMG=[
+  {d:'1 sep 2026',t:'Resonancia magnética',w:'Hospital Escandón · Dr. Oscar Moreno Camacho',r:'Rotura en asa de cubo del menisco medial con fragmento luxado a la escotadura (signo del doble LCA); rotura vertical del menisco lateral; edema óseo subcondral medial; derrame leve a moderado; ligamentos cruzados íntegros.',src:'PDF «REPORTE RESONANCIA MAGNÉTICA» (correo del 2 sep) e imágenes en PACS'},
+  {d:'30 oct 2026',t:'Resonancia magnética de control',w:'Clínica GRIC · Dra. Kena Zaragoza Velasco',r:'Derrame abundante con sinovitis activa y edema óseo femorotibial (compatible con artritis séptica); artrofibrosis severa con retracción de la grasa de Hoffa; cambios posquirúrgicos en ambos meniscos; LCA y LCM grado 1; cartílago y hueso íntegros.',src:'Expediente Clínico Consolidado (Drive)'},
+  {d:'29–30 oct 2026',t:'Rayos X',w:'—',r:'Hueso y cartílago sin lesión, según la valoración del Dr. Axotla.',src:'Mencionado en la historia; no tenemos el reporte',miss:true}
+];
+const RMISS=[
+  ['Resultado del laboratorio de hoy (9 dic)','Biometría, PCR, VSG y química de control. Pídelo al laboratorio antes de la consulta de mañana.','alta'],
+  ['Citoquímico y Gram del líquido de la punción (5 dic)','Cuenta de células, glucosa y tinción de Gram del líquido. Si no se pidió, pregúntale al Dr. Axotla.','alta'],
+  ['CMI del antibiograma de Enterobacter (M&Lab)','La concentración mínima de cada antibiótico. Ayuda al infectólogo a decidir la dosis.','alta'],
+  ['Resultado del 2º cultivo (5 dic)','Se espera alrededor del 12 dic.','alta'],
+  ['Notas quirúrgicas de la 1ª cirugía y del lavado (sep–oct)','Dr. Esaú Hernández y clínica de Coyoacán: nota operatoria, hoja de enfermería y egreso.','media'],
+  ['Reporte del cultivo de la 1ª cirugía (oct)','El que se informó «sin crecimiento a 2 días».','media'],
+  ['Nota operatoria de la artrolisis (1 nov, Clínica Vigo)','Descripción de la cirugía y de las muestras tomadas.','media'],
+  ['Reporte de rayos X (29–30 oct)','Solo está mencionado.','baja'],
+  ['PDF original del laboratorio del 1 sep (Gartner)','Solo tenemos fotos y la transcripción.','baja'],
+  ['Perfil de hierro y ferritina','La hemoglobina bajó a 12.8 y el hierro estaba en 26. Pregunta si conviene medirlos.','media'],
+  ['Receta firmada con el ajuste de ciprofloxacino a 500 mg','Para tenerla en el expediente.','baja']
+];
+function rFlag(v,lo,hi){if(v==null)return '';return v>hi?'hi':v<lo?'lo':'ok'}
+function renderRes(){
+  const cols=['d3','d2','d1','g'],ix={g:0,d1:1,d2:2,d3:3};
+  let h='<div class="rtw"><table class="rt"><thead><tr><th>Estudio</th>'+cols.map(c=>`<th>${RSRC[c].d.replace(' 2026','')}<small>${RSRC[c].n.split(' (')[0]}</small></th>`).join('')+'<th>Normal</th></tr></thead><tbody>';
+  RLAB.forEach(r=>{if(r[0]==='__'){h+=`<tr class="sec"><td colspan="6">${r[1]}</td></tr>`;return}
+    const [n,u,rg,lo,hi,...v0]=r;const v=cols.map(c=>v0[ix[c]]);
+    h+=`<tr><th>${n}<small>${u}</small></th>`+v.map((x,i)=>{const f=rFlag(x,lo,hi);return `<td class="${f}">${x==null?(cols[i]==='d3'?'<span class="pd">pend.</span>':'—'):x+(f==='hi'?' ↑':f==='lo'?' ↓':'')}</td>`}).join('')+`<td class="rg">${rg}</td></tr>`});
+  h+='</tbody></table></div>';
+  $('rLab').innerHTML=h;
+  const tr=(a,b,good)=>{const d=b-a,p=Math.round(d/a*100);return `<b class="${(good?d<0:d>0)?'up':'dn'}">${d<0?'↓':'↑'} ${Math.abs(p)}%</b>`};
+  $('rSum').innerHTML=`<div class="rk"><span>PCR</span><b>1.85</b><small>de 4.64 · ${tr(4.64,1.85,true)}</small></div><div class="rk"><span>VSG</span><b>41</b><small>de 20 · ${tr(20,41,true)}</small></div><div class="rk"><span>Leucocitos</span><b>7.88</b><small>normal otra vez</small></div><div class="rk"><span>Hemoglobina</span><b>12.8</b><small>de 16.4 en sep · baja</small></div>`;
+  $('rCult').innerHTML=RCULT.map(c=>`<div class="rc ${c.st}"><div class="rh"><b>${c.t}</b><span class="tag ${c.st}">${c.st==='pos'?'Positivo':c.st==='neg'?'Negativo':'En proceso'}</span></div><small class="rd">${c.d}</small><p>${c.r}</p>${c.ab?`<p class="ab"><b>Sensible:</b> ${c.ab.s}<br><b>Resistente:</b> ${c.ab.r}</p>`:''}<p class="src">Fuente: ${c.src}</p></div>`).join('');
+  $('rImg').innerHTML=RIMG.map(c=>`<div class="rc"><div class="rh"><b>${c.t}</b><small class="rd">${c.d}</small></div><small class="rd">${c.w}</small><p>${c.r}</p><p class="src">Fuente: ${c.src}</p></div>`).join('');
+  $('rSrc').innerHTML=Object.values(RSRC).map(s=>`<li><b>${s.n}</b> · ${s.d} · ${s.ref}<br><small>${s.where}</small></li>`).join('')+'<li><b>Expediente Clínico Consolidado</b> · 9 dic 2026<br><small>Documento en el Drive de Marcelo, carpeta «Expediente Clínico Marcelo Planchart – Rodilla Izquierda»</small></li><li><b>Cuaderno «Recovery»</b> · Gemini Notebook, 60 fuentes<br><small>Fotos de estudios, recetas e informe clínico cronológico</small></li>';
+  $('rMiss').innerHTML=RMISS.map(([t,d,p])=>`<li class="${p}"><span class="pr">${p==='alta'?'Urgente':p==='media'?'Importante':'Para completar'}</span><b>${t}</b><small>${d}</small></li>`).join('');
+}
+$('qaRes')&&($('qaRes').onclick=()=>showTab('res'));
+window.addEventListener('hashchange',()=>{if(location.hash==='#res')showTab('res')});
 /* ---------- boot ---------- */
-(async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();if(location.hash==='#meds')showTab('meds');if(location.hash==='#cal')showTab('cal')})();
+(async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();if(location.hash==='#meds')showTab('meds');if(location.hash==='#cal')showTab('cal');if(location.hash==='#res')showTab('res')})();
 })();
 </script>
 </body>
