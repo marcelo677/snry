@@ -1107,7 +1107,7 @@ $('loginF').onsubmit=async e=>{e.preventDefault();$('loginErr').textContent='';c
   if(!r.ok){$('loginErr').textContent='Código incorrecto';return}$('login').close();const st=await (await api('state')).json();applyState(st);if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();toast('Listo')};
 
 function volPoints(){const pts=[];const seen=new Set();
-  [...opinions].sort((a,b)=>a.at-b.at).forEach(o=>{const r=o.result;if(!r||!r.fotos)return;r.fotos.forEach(f=>{const v=parseFloat(f.volumen_relativo);if(isNaN(v))return;const id=(o.ids||[])[(+f.n||0)-1];const p=photos.find(x=>x.id===id);if(!p)return;const k=p.id;if(seen.has(k)){const q=pts.find(z=>z.id===k);q.v=v;return}seen.add(k);pts.push({id:k,ts:p.ts,v,p})})});
+  [...opinions].sort((a,b)=>a.at-b.at).forEach(o=>{const r=o.result;if(!r||!Array.isArray(r.fotos))return;r.fotos.forEach(f=>{const v=parseFloat(f.volumen_relativo);if(isNaN(v))return;const id=(o.ids||[])[(+f.n||0)-1];const p=photos.find(x=>x.id===id);if(!p)return;const k=p.id;if(seen.has(k)){const q=pts.find(z=>z.id===k);q.v=v;return}seen.add(k);pts.push({id:k,ts:p.ts,v,p})})});
   return pts.sort((a,b)=>a.ts-b.ts)}
 let volMode='am';
 document.querySelectorAll('#vMode .tab').forEach(b=>b.onclick=()=>{volMode=b.dataset.v;document.querySelectorAll('#vMode .tab').forEach(x=>x.setAttribute('aria-selected',x===b));renderVolChart()});
@@ -1147,17 +1147,17 @@ function opCard(o){
   let h=`<div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px">
   <div class="row" style="justify-content:space-between"><b style="font-size:18px;color:${col}">${esc((r.tendencia||'').replace(/^./,c=>c.toUpperCase()))}</b><span class="hint" style="margin:0">confianza ${esc(r.confianza)} · ${o.n} fotos · ${new Date(o.at).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div>
   <p style="margin:8px 0">${esc(r.resumen)}</p>`;
-  if(r.alertas&&r.alertas.length)h+=`<div class="flag"><b>Para tu doctor hoy:</b> ${r.alertas.map(esc).join(' ')}</div>`;
+  {const al=[].concat(r.alertas||[]).filter(x=>x&&String(x).trim());if(al.length)h+=`<div class="flag"><b>Para tu doctor hoy:</b> ${al.map(x=>esc(String(x))).join(' ')}</div>`;}
   if(r.comparacion)h+=`<p style="margin:8px 0"><b>Qué cambió:</b> ${esc(r.comparacion)}</p>`;
   if(r.color_piel)h+=`<p style="margin:8px 0"><b>Piel:</b> ${esc(r.color_piel)}</p>`;
-  if(r.fotos&&r.fotos.length)h+=`<details><summary style="font-weight:600;cursor:pointer">Foto por foto</summary><div class="tblwrap"><table><tr><th>#</th><th>Cuándo</th><th>Ángulo</th><th>Volumen 0–10</th><th>Observaciones</th></tr>${r.fotos.map(f=>`<tr><td>${esc(f.n)}</td><td>${esc(f.cuando)}</td><td>${esc(f.angulo)}</td><td>${esc(f.volumen_relativo)}</td><td style="white-space:normal;min-width:220px">${esc(f.observaciones)}</td></tr>`).join('')}</table></div></details>`;
+  if(Array.isArray(r.fotos)&&r.fotos.length)h+=`<details><summary style="font-weight:600;cursor:pointer">Foto por foto</summary><div class="tblwrap"><table><tr><th>#</th><th>Cuándo</th><th>Ángulo</th><th>Volumen 0–10</th><th>Observaciones</th></tr>${r.fotos.map(f=>`<tr><td>${esc(f.n)}</td><td>${esc(f.cuando)}</td><td>${esc(f.angulo)}</td><td>${esc(f.volumen_relativo)}</td><td style="white-space:normal;min-width:220px">${esc(f.observaciones)}</td></tr>`).join('')}</table></div></details>`;
   if(r.para_la_proxima_foto)h+=`<p class="hint">Próxima foto: ${esc(r.para_la_proxima_foto)}</p>`;
   return h+'</div>';
 }
 function renderOp(){
   const ps=opPhotos();$('opPrev').innerHTML=ps.length?ps.map(p=>`<img src="${p.thumbUrl}" alt="" style="height:72px;border-radius:8px;flex:none">`).join(''):'<p class="hint">No hay fotos para esta opción.</p>';
   $('opGo').disabled=!ps.length;
-  $('opHist').innerHTML=opinions.length?[...opinions].sort((a,b)=>(b.at||0)-(a.at||0)).map(o=>`<div style="margin-bottom:10px">${opCard(o)}</div>`).join(''):'<p class="hint">Aún no hay opiniones.</p>';
+  $('opHist').innerHTML=opinions.length?[...opinions].sort((a,b)=>(b.at||0)-(a.at||0)).map(o=>{try{return `<div style="margin-bottom:10px">${opCard(o)}</div>`}catch(e){return ''}}).join(''):'<p class="hint">Aún no hay opiniones.</p>';
 }
 $('opGo').onclick=async()=>{
   if(!CLOUD){$('opOut').innerHTML='<div class="note">La opinión funciona en la versión publicada: rodilla-bitacora.vercel.app</div>';return}
