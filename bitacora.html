@@ -179,10 +179,19 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 .hk3{position:absolute;left:0;right:0;top:0;height:64%;display:none}.hk3 .k3d{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 .hero.k3on .hk3{display:block}.hero.k3on img{opacity:.18}
 .hero.k3on{min-height:500px}.hk3{height:250px;top:6px}@media(min-width:700px){.hero.k3on{min-height:520px}.hk3{height:290px}}
-.zon{display:none;margin-top:-6px}body.k3on .zon{display:block}.zon .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.zon button{font:inherit;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid #d9d6d0;background:#fff;color:#222;cursor:pointer}
-.zon button[aria-pressed=true]{background:#c43c1c;border-color:#c43c1c;color:#fff}.zon button:active{transform:scale(.97)}
-.zon .zd{font-size:14px;line-height:1.45;margin:4px 0 0;min-height:2.9em}.zon .zs{font-size:11.5px;opacity:.6;margin:6px 0 0}
+.on-r3d{background:#0e1416}.on-r3d .fab,.on-r3d #fab,.on-r3d .stories{display:none!important}.r3{margin:-8px -16px 0;background:#0e1416;color:#eef1f0;min-height:100vh}
+.r3stage{position:relative;height:68vh;min-height:380px}.r3k{position:absolute;inset:0}.r3k .k3d{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.r3hud{position:absolute;left:18px;top:16px;pointer-events:none}.r3hud h2{margin:0;font-size:22px;color:#fff}.r3hud p{margin:4px 0 0;font-size:13px;opacity:.65}
+.r3ang{position:absolute;left:18px;right:18px;bottom:14px;display:flex;align-items:center;gap:10px;font-size:13px;color:#cfd6d4}.r3ang b{min-width:38px;color:#fff}.r3ang input{flex:1;accent-color:#e4572e}
+.r3body{padding:16px 18px 40px;max-width:900px;margin:0 auto}
+.zchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.zchips button{font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid #3a4447;background:#172023;color:#e8ecea;cursor:pointer;transition:transform 120ms}
+.zchips button[aria-pressed=true]{background:#c43c1c;border-color:#c43c1c;color:#fff}.zchips button:active{transform:scale(.97)}
+.r3 .zd{font-size:15px;line-height:1.5;margin:6px 0 0;min-height:3em}.r3 .zs{font-size:12px;opacity:.55;margin:8px 0 0}
+.r3h{color:#fff;margin:28px 0 4px}.r3 .hint{color:#9aa6a3}
+.r3frame{border-radius:12px;overflow:hidden;background:#000;height:78vh;min-height:420px}.r3frame iframe{width:100%;height:100%;border:0;display:block}
+.r3 .k3c{font-size:10.5px;opacity:.45;margin:18px 0 0;text-align:center}
+.hk3go{position:absolute;right:14px;top:14px;z-index:3;font-size:12.5px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.22);display:none}.hero.k3on .hk3go{display:block}
 .k3cred{display:none;text-align:center;font-size:10.5px;opacity:.5;margin:0 0 8px}body.k3on .k3cred{display:block}
 .hero .hin{position:relative;padding:22px 20px 20px;background:linear-gradient(transparent,rgba(5,14,18,.85) 45%)}
 .hero .kick{font-size:13px;letter-spacing:.02em;opacity:.85;margin:0 0 6px}
@@ -341,6 +350,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <button class="tab" role="tab" data-t="registro" aria-selected="false">Registro</button>
   <button class="tab" role="tab" data-t="progreso" aria-selected="false">Progreso</button>
   <button class="tab" role="tab" data-t="opinion" aria-selected="false">Opinión</button>
+  <button class="tab" role="tab" data-t="r3d" aria-selected="false">Rodilla 3D</button>
   <button class="tab" role="tab" data-t="res" aria-selected="false">Resultados</button>
   <button class="tab" role="tab" data-t="cal" aria-selected="false">Calendario</button>
   <button class="tab" role="tab" data-t="meds" aria-selected="false">Medicinas</button>
@@ -354,6 +364,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <div class="hero">
     <img id="hImg" alt="">
     <div class="hk3" id="hK3" aria-hidden="true"></div>
+    <a class="hk3go" href="#rodilla-3d">Ver en 3D</a>
     <div class="hin">
       <p class="kick" id="hKick"></p>
       <h1>La Rodilla<br>de <em>Marcelo</em></h1>
@@ -364,12 +375,6 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
       </div>
     </div>
   </div>
-  <section class="zon" id="inicio-zonas">
-    <h2 style="margin:0">Zonas afectadas</h2>
-    <div class="chips" id="zChips"></div>
-    <p class="zd" id="zDesc"></p>
-    <p class="zs">En rojo, según la resonancia del 30 oct (antes de la artrolisis y del antibiótico). El ligamento cruzado anterior también salió con cambios leves pero el modelo no lo incluye. No es un diagnóstico de hoy.</p>
-  </section>
   <section>
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">Hoy</h2><span class="hint" style="margin:0" id="hToday"></span></div>
     <div class="today" id="hSlots"></div>
@@ -386,6 +391,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
       <button id="qaOp">Opinión<small>Última evaluación</small></button>
       <button id="qaMed">Medicinas<small id="qaMedS">Tomas y documentos</small></button>
       <button id="qaRc">RCVRY<small>Práctica suave</small></button>
+      <button id="qa3d">Rodilla 3D<small>Zonas afectadas y resonancia</small></button>
       <button id="qaRes">Resultados<small>Labs, cultivos, imagen</small></button>
       <button id="qaCal">Calendario<small id="qaCalS">Citas y estudios</small></button>
       <button id="qaZip">Descargar fotos<small>Todas, en un .zip</small></button>
@@ -556,6 +562,25 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 </div>
 
 <!-- RESULTADOS -->
+<div data-p="r3d" hidden>
+  <div class="r3">
+    <div class="r3stage"><div class="r3k" id="k3full"></div>
+      <div class="r3hud"><h2>Rodilla izquierda</h2><p>Arrastra para girar. Toca una zona para verla sola.</p></div>
+      <label class="r3ang">Flexión <b id="r3angV">0°</b><input type="range" id="r3ang" min="0" max="120" value="0" aria-label="Ángulo de flexión"></label>
+    </div>
+    <div class="r3body">
+      <div class="zchips" id="zChips"></div>
+      <p class="zd" id="zDesc"></p>
+      <p class="zs">Zonas en rojo según la resonancia del 30 oct, antes de la artrolisis y del antibiótico. El ligamento cruzado anterior también salió con cambios leves, pero el modelo no lo incluye. No es un diagnóstico de hoy.</p>
+      <h2 class="r3h">Resonancia del 30 oct</h2>
+      <p class="hint">Visor del estudio completo (Clínica GRIC). Si no carga aquí, ábrelo en otra pestaña.</p>
+      <div class="r3frame"><iframe id="rmFrame" title="Resonancia magnética del 30 de octubre" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe></div>
+      <div class="row" style="margin-top:10px"><a class="btn pri" id="rmOpen" target="_blank" rel="noopener" style="text-decoration:none">Abrir el visor en pantalla completa</a><a class="btn" href="#resultados" style="text-decoration:none">Ver el reporte en Resultados</a></div>
+      <p class="k3c" id="k3credF"></p>
+    </div>
+  </div>
+</div>
+
 <div data-p="res" hidden>
   <section>
     <h2>Resultados y estudios</h2>
@@ -719,6 +744,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 <dialog id="more"><div class="vb">
   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Más</b><button class="btn sm" id="moreX">Cerrar</button></div>
   <div style="display:grid;gap:8px">
+    <button class="btn pri" data-g2="r3d">Rodilla 3D y resonancia</button>
     <button class="btn pri" data-g2="res">Resultados y estudios</button>
     <button class="btn pri" data-g2="cal">Calendario</button>
     <button class="btn pri" data-g2="meds">Medicamentos y documentos</button>
@@ -902,9 +928,9 @@ document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)addFiles([
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-const TAB2H={meds:'medicinas',cal:'calendario',res:'resultados',opinion:'opinion',inicio:'inicio'},H2TAB={medicinas:'meds',calendario:'cal',resultados:'res',meds:'meds',cal:'cal',res:'res',opiniones:'opinion',fotos:'semana',comparacion:'comparar'};
+const TAB2H={r3d:'rodilla-3d',meds:'medicinas',cal:'calendario',res:'resultados',opinion:'opinion',inicio:'inicio'},H2TAB={'rodilla-3d':'r3d','3d':'r3d',rodilla3d:'r3d',medicinas:'meds',calendario:'cal',resultados:'res',meds:'meds',cal:'cal',res:'res',opiniones:'opinion',fotos:'semana',comparacion:'comparar'};
 const tabFromHash=()=>{const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const t=H2TAB[h]||h;return t&&document.querySelector(`[data-p="${t}"]`)?t:null};
-function showTab(t){try{const h=t==='inicio'?location.pathname+location.search:'#'+(TAB2H[t]||t);if((t==='inicio'&&location.hash)||(t!=='inicio'&&location.hash!==h))history.replaceState(null,'',h)}catch(e){}const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio';document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='meds')renderMeds();if(t==='opinion'&&CLOUD)fetch('/api/state',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(st=>{if(st){applyState(st);renderOp()}}).catch(()=>{});if(t==='cal')renderCal();if(t==='res')renderRes();if(t==='inicio')renderHome()}
+function showTab(t){try{const h=t==='inicio'?location.pathname+location.search:'#'+(TAB2H[t]||t);if((t==='inicio'&&location.hash)||(t!=='inicio'&&location.hash!==h))history.replaceState(null,'',h)}catch(e){}const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio'||t==='r3d';document.body.classList.toggle('on-r3d',t==='r3d');document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='meds')renderMeds();if(t==='opinion'&&CLOUD)fetch('/api/state',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(st=>{if(st){applyState(st);renderOp()}}).catch(()=>{});if(t==='cal')renderCal();if(t==='res')renderRes();if(t==='inicio')renderHome();if(window.__k3go)window.__k3go(t)}
 
 /* ---------- week ---------- */
 function startOfWeek(d){const t=new Date();const ref=d>t?d:t;const x=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate());x.setDate(x.getDate()-6);return x}
@@ -1589,33 +1615,40 @@ function renderRes(){
   $('rDocs').innerHTML=RDOCS.map(([u,t,d])=>`<a class="rdoc" href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${t}"><span><b>${t}</b><small>${d}</small></span></a>`).join('');
   $('rMiss').innerHTML=RMISS.map(([t,d,p])=>`<li class="${p}"><span class="pr">${p==='alta'?'Urgente':p==='media'?'Importante':'Para completar'}</span><b>${t}</b><small>${d}</small></li>`).join('');
 }
-$('qaRes')&&($('qaRes').onclick=()=>showTab('res'));
+$('qaRes')&&($('qaRes').onclick=()=>showTab('res'));$('qa3d')&&($('qa3d').onclick=()=>showTab('r3d'));
 window.addEventListener('hashchange',()=>{if(location.hash==='#res')showTab('res')});
 window.addEventListener('hashchange',()=>{const t=tabFromHash();if(t)showTab(t)});
 
-// ---------- rodilla 3D de RCVRY en el banner de Inicio ----------
-(async()=>{if(!/^https?:/.test(location.protocol)||!window.WebGLRenderingContext)return;const hero=document.querySelector('.hero'),el=$('hK3');if(!hero||!el)return;
-  try{const m=await import('./rcvry/vendor/knee3d.js');hero.classList.add('k3on');
-    const Z=[
-      {k:'all',t:'Todas',d:'Las zonas blandas que la resonancia del 30 oct marcó como afectadas. El edema del hueso va aparte para que se vea. Toca una para verla sola.'},
-      {k:'bursa',p:['bursa'],t:'Derrame y sinovitis',d:'Líquido abundante dentro de la articulación, sobre todo en la bolsa de arriba de la rótula, con la membrana sinovial inflamada. Es el líquido infectado que se drenó en las punciones.'},
-      {k:'bone',p:['fem','tib'],t:'Edema óseo',d:'Inflamación dentro del hueso del fémur y la tibia, cerca de la articulación. La radióloga lo relaciona con la artritis séptica. Las superficies del hueso y el cartílago se veían intactos.'},
-      {k:'hoffa',p:['hoffa'],t:'Grasa de Hoffa',d:'La grasa bajo la rótula se veía con cicatriz y retraída: artrofibrosis. Es la causa principal de la rigidez y lo que trabaja la fisioterapia.'},
-      {k:'men',p:['menM','menL'],t:'Meniscos',d:'Operados antes. El reporte menciona posibles desgarros en el cuerno posterior: longitudinal en el externo y horizontal en el interno.'},
-      {k:'mcl',p:['mcl'],t:'Ligamento colateral medial',d:'Cambios grado 1 (leves) en el ligamento del lado interno.'},
-      {k:'pop',p:['pop'],t:'Poplíteo',d:'Líquido a lo largo del tendón del poplíteo, por detrás de la rodilla.'}];
-    const ALL=Z.filter(z=>z.k!=='bone').flatMap(z=>z.p||[]);
-    const ok=await m.mount(el,{mode:'show',hl:ALL,angle:0,rotY:-1.25,rotX:.08,full:false});
-    if(!ok){hero.classList.remove('k3on');return}
-    $('k3cred').textContent=m.CREDIT;document.body.classList.add('k3on');
-    const zc=$('zChips'),pick=k=>{const z=Z.find(x=>x.k===k)||Z[0];m.set({hl:z.p||ALL});$('zDesc').textContent=z.d;zc.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===z.k))};
-    zc.innerHTML=Z.map(z=>`<button type="button" data-k="${z.k}" aria-pressed="false">${z.t}</button>`).join('');
-    zc.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});pick('all');
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){m.set({angle:35});return}
+// ---------- rodilla 3D: banner de Inicio + sección Rodilla 3D ----------
+(()=>{const RM='https://pacs.evacenter.com/v2/mobile_viewer/?studyId=86783361-492f-41c0-81ae-fd1c3c9ad915&ac=dXNlcj10cm1AdmlzaXRhbnQuY29tJnBhc3N3b3JkPTI2NTRmZjg2LTBhZDctNGJiOC04ODliLTNmZjVmNTllMmUwMiZleHRyYV92YWxpZGF0aW9uPTJlMzUwY2I3LTk1OGItNDc5Mi04ZTIzLTgwZjg0NDhkMWU4Mw====&mv=1&md=1';
+  $('rmOpen').href=RM;let framed=false;
+  const Z=[
+    {k:'all',t:'Todas',d:'Las zonas blandas que la resonancia del 30 oct marcó como afectadas. El edema del hueso va aparte para que se vea. Toca una para verla sola.'},
+    {k:'bursa',p:['bursa'],t:'Derrame y sinovitis',d:'Líquido abundante dentro de la articulación, sobre todo en la bolsa de arriba de la rótula, con la membrana sinovial inflamada. Es el líquido infectado que se drenó en las punciones.'},
+    {k:'bone',p:['fem','tib'],t:'Edema óseo',d:'Inflamación dentro del hueso del fémur y la tibia, cerca de la articulación. La radióloga lo relaciona con la artritis séptica. Las superficies del hueso y el cartílago se veían intactos.'},
+    {k:'hoffa',p:['hoffa'],t:'Grasa de Hoffa',d:'La grasa bajo la rótula se veía con cicatriz y retraída: artrofibrosis. Es la causa principal de la rigidez y lo que trabaja la fisioterapia.'},
+    {k:'men',p:['menM','menL'],t:'Meniscos',d:'Operados antes. El reporte menciona posibles desgarros en el cuerno posterior: longitudinal en el externo y horizontal en el interno.'},
+    {k:'mcl',p:['mcl'],t:'Ligamento colateral medial',d:'Cambios grado 1 (leves) en el ligamento del lado interno.'},
+    {k:'pop',p:['pop'],t:'Poplíteo',d:'Líquido a lo largo del tendón del poplíteo, por detrás de la rodilla.'}];
+  const ALL=Z.filter(z=>z.k!=='bone').flatMap(z=>z.p||[]),HERO_HL=['quad','pat','ptend'];
+  let cur=Z[0],ang=0,mP=null;
+  const zc=$('zChips');zc.innerHTML=Z.map(z=>`<button type="button" data-k="${z.k}" aria-pressed="false">${z.t}</button>`).join('');
+  const pick=k=>{cur=Z.find(x=>x.k===k)||Z[0];$('zDesc').textContent=cur.d;zc.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur.k));mP&&mP.then(m=>m&&m.set({hl:cur.p||ALL}))};
+  zc.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});pick('all');
+  $('r3ang').addEventListener('input',e=>{ang=+e.target.value;$('r3angV').textContent=ang+'°';mP&&mP.then(m=>m&&m.set({angle:ang}))});
+  const ok3=/^https?:/.test(location.protocol)&&!!window.WebGLRenderingContext;
+  const load=()=>mP||(mP=ok3?import('./rcvry/vendor/knee3d.js').catch(()=>null):Promise.resolve(null));
+  const hero=document.querySelector('.hero'),hel=$('hK3');let where='';
+  async function toHero(){const m=await load();if(!m||!hero)return;const ok=await m.mount(hel,{mode:'show',hl:HERO_HL,angle:0,rotY:-1.25,rotX:.08,full:false});if(!ok)return;where='hero';hero.classList.add('k3on');$('k3cred').textContent=m.CREDIT;document.body.classList.add('k3on')}
+  async function toFull(){if(!framed){$('rmFrame').src=RM;framed=true}const m=await load();if(!m){$('k3full').innerHTML='<p style="padding:24px;opacity:.7">El modelo 3D no está disponible en este navegador.</p>';return}
+    await m.mount($('k3full'),{mode:'show',hl:cur.p||ALL,angle:ang,rotY:-1.1,rotX:.1,full:false});where='full';$('k3credF').textContent=m.CREDIT}
+  window.__k3go=t=>{if(t==='r3d')toFull();else if(t==='inicio'&&where!=='hero')toHero()};
+  toHero();
+  (async()=>{const m=await load();if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches){m&&where==='hero'&&m.set({angle:35});return}
     const wait=t=>new Promise(r=>setTimeout(r,t));let side=1;
-    while(true){if(document.hidden||hero.offsetParent===null){await wait(800);continue}
-      m.animateAngle(60,3500);m.spin(-1.25+.3*side,7000);await wait(4700);m.animateAngle(0,3500);await wait(4800);side*=-1}
-  }catch(e){hero.classList.remove('k3on')}})();
+    while(true){if(document.hidden||where!=='hero'||hero.offsetParent===null){await wait(800);continue}
+      m.animateAngle(60,3500);m.spin(-1.25+.3*side,7000);await wait(4700);if(where!=='hero')continue;m.animateAngle(0,3500);await wait(4800);side*=-1}})();
+})();
 /* ---------- boot ---------- */
 (async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();{const t0=tabFromHash();if(t0)showTab(t0)}})();
 })();
