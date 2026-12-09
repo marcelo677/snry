@@ -1518,19 +1518,28 @@ const RLAB=[
 ];
 const RCULT=[
   {d:'1 oct 2026',t:'Cultivo del lavado (1ª cirugía)',r:'Sin crecimiento a 2 días.',st:'neg',src:'Lo que le dijeron a Marcelo; no tenemos el reporte',miss:true},
-  {d:'1 nov 2026 · reporte 14 nov',t:'Cultivo intraoperatorio (artrolisis)',r:'Enterobacter cloacae, abundantes colonias (bacilos Gram negativos).',ab:{s:'Ciprofloxacino, TMP-SMX, norfloxacino, cefotaxima, amikacina, gentamicina, netilmicina, cloranfenicol',r:'Ampicilina, carbenicilina, cefalotina, nitrofurantoína'},st:'pos',src:'M&Lab (Clínica Vigo). Reporte y antibiograma; falta la CMI de cada antibiótico'},
+  {d:'1 nov 2026 · reporte 14 nov',t:'Cultivo intraoperatorio (artrolisis)',r:'Enterobacter cloacae, abundantes colonias (bacilos Gram negativos).',ab:{s:'Ciprofloxacino, TMP-SMX, norfloxacino, cefotaxima, amikacina, gentamicina, netilmicina, cloranfenicol',r:'Ampicilina, carbenicilina, cefalotina, nitrofurantoína'},st:'pos',src:'M&Lab (Clínica Vigo). Reporte y antibiograma (foto en Documentos); falta la CMI de cada antibiótico'},
   {d:'5 dic 2026 · resultado ~12 dic',t:'Cultivo de la punción (35 mL)',r:'En proceso: cultivo extendido de 7 días.',st:'pend',src:'Consultorio Dr. Axotla (Dalinde)'}
 ];
 const RIMG=[
   {d:'1 sep 2026',t:'Resonancia magnética',w:'Hospital Escandón · Dr. Oscar Moreno Camacho',r:'Rotura compleja en asa de cubo del menisco medial con extrusión >3 mm y fragmento luxado a la escotadura (signo del doble LCA); fractura vertical traumática del menisco lateral (2 mm); edema óseo subcondral en platillo tibial y cóndilo femoral mediales; discreto adelgazamiento del cartílago del cóndilo medial; derrame leve a moderado con edema reactivo de la grasa de Hoffa; ligamentos cruzados, colaterales y aparato extensor íntegros.',src:'Reporte firmado por el Dr. Oscar Moreno Camacho (Céd. esp. 8404886)',imgs:['docs/2026-09-01-rm-sagital.jpg','docs/2026-09-01-rm-coronal-stir.jpg','docs/2026-09-01-rm-sagital-t2.jpg'],links:[['Ver estudio completo (visor PACS)','https://pacs.dao-diagnostics.com:5006/viewer?StudyInstanceUIDs=1.2.840.113619.2.312.6945.225166.10184.1788282211.134'],['Reporte en PDF','docs/2026-09-01-resonancia-reporte.pdf']]},
   {d:'30 oct 2026',t:'Resonancia magnética de control',w:'Clínica GRIC · Dra. Kena Zaragoza Velasco',r:'Derrame con sinovitis (membrana engrosada) y edema óseo de predominio femorotibial, que sugiere proceso inflamatorio/infeccioso (artritis séptica). Artrofibrosis: grasa de Hoffa con cambios fibrocicatriciales y retracción. Meniscos más pequeños por la cirugía; no se descarta desgarro longitudinal en el cuerno posterior del lateral ni horizontal en el del medial. Lesión grado 1 del LCA y del colateral medial; líquido en el trayecto del poplíteo. Cartílago normal, superficies óseas íntegras, rótula y tróclea normales. Edema de tejidos blandos.',src:'Reporte firmado por la Dra. Kena Zaragoza Velasco (Céd. esp. 7930510), en el visor de GRIC; médico referente Dr. Axotla',imgs:['docs/2026-10-30-rm-sagital-dp.jpg','docs/2026-10-30-rm-stir.jpg'],links:[['Ver estudio completo (visor PACS)','https://pacs.evacenter.com/v2/mobile_viewer/?studyId=86783361-492f-41c0-81ae-fd1c3c9ad915&ac=dXNlcj10cm1AdmlzaXRhbnQuY29tJnBhc3N3b3JkPTI2NTRmZjg2LTBhZDctNGJiOC04ODliLTNmZjVmNTllMmUwMiZleHRyYV92YWxpZGF0aW9uPTJlMzUwY2I3LTk1OGItNDc5Mi04ZTIzLTgwZjg0NDhkMWU4Mw====&mv=1&md=1']]},
-  {d:'29–30 oct 2026',t:'Rayos X',w:'—',r:'Hueso y cartílago sin lesión, según la valoración del Dr. Axotla.',src:'Mencionado en la historia; no tenemos el reporte',miss:true}
+  {d:'29 oct 2026',t:'Rayos X de rodillas',w:'Hospital (estudio 20915)',r:'Tres proyecciones: lateral de la rodilla izquierda, AP de pie de ambas rodillas y lateral de la derecha. Según la valoración del Dr. Axotla, hueso y cartílago sin lesión. No hay reporte escrito del radiólogo.',src:'Imágenes del notebook «Recovery» (Gemini); falta el reporte escrito',imgs:['api/img?k=full&id=nb-4c5331f9-bafc-41cd-b0a7-f91e4b22d427','api/img?k=full&id=nb-bbd1da37-807f-42cf-94d1-84dcb0e1617b','api/img?k=full&id=nb-be62349c-add4-4963-bf0d-af8309acdccb']}
 ];
 const RDOCS=[
   ['docs/2026-09-01-gartner-biometria.jpg','Biometría hemática','1 sep 2026 · Laboratorio Clínico Gartner · folio 0126244004'],
   ['docs/2026-09-01-gartner-quimica-p2.jpg','Química sanguínea, página 2','1 sep 2026 · Gartner · folio 0126244004'],
   ['docs/2026-09-01-receta-dr-esau.jpg','Receta inicial','1 sep 2026 · Dr. Esaú Hernández (Med Centro Médico) · folio 0226: etoricoxib 120 mg c/12 h × 5 días, aceclofenaco crema, rodillera articulada, muletas'],
-  ['docs/2026-09-11-ecg-olab.jpg','Electrocardiograma prequirúrgico','11 sep 2026 · Olab · trazo de 12 derivaciones, sin interpretación escrita']
+  ['docs/2026-09-11-ecg-olab.jpg','Electrocardiograma prequirúrgico','11 sep 2026 · Olab · trazo de 12 derivaciones, sin interpretación escrita'],
+  ['api/img?k=full&id=nb-img-1882-01','Receta antes de la artrolisis','29 oct 2026 · Dra. Mariafernanda Castillo Durand (OMD/Dalinde): Fosfocil 500 mg c/8 h, Avelox 400 mg c/24 h, Bisenka 50/50 por la noche, empezar después de los laboratorios'],
+  ['api/img?k=full&id=nb-img-1883-01','Receta de apoyo','29 oct 2026 · Dra. Castillo Durand: loperamida, bromuro de pinaverio c/12 h × 5 días, Tiazopir 10 mg en ayunas, Tafirol Flex c/12 h × 2 semanas'],
+  ['api/img?k=full&id=nb-img-1884-01','Receta de Bisenka','29 oct 2026 · Dra. Castillo Durand: Bisenka 50/50 c/12 h × 20 días · Dx: artrosis (artritis) séptica'],
+  ['api/img?k=full&id=nb-eden-p01','Reporte de la resonancia del 30 oct, página 1','Clínica GRIC · Dra. Kena Zaragoza Velasco'],
+  ['api/img?k=full&id=nb-eden-p02','Reporte de la resonancia del 30 oct, página 2','Clínica GRIC'],
+  ['api/img?k=full&id=nb-img-1912-01','Nota de evolución posoperatoria y alta, página 1','1 nov 2026 · Dr. Víctor Axotla: artroscopía + artrolisis + movilización bajo anestesia + toma de cultivo; al alta 90° de flexión y 0° de extensión'],
+  ['api/img?k=full&id=nb-img-1913-01','Nota de evolución posoperatoria y alta, página 2','1 nov 2026 · Dr. Axotla: Fosfocil, Avelox, Bisenka, Tiazopir; máquina de movilización 3–5 veces al día a 90°; no apoyar la pierna; incapacidad 3 semanas'],
+  ['api/img?k=full&id=nb-img-2058-01','Reporte del cultivo y antibiograma','1 nov 2026 · M&Lab (Clínica Vigo): Enterobacter cloacae; sensible a ciprofloxacino y TMP-SMX'],
+  ['api/img?k=full&id=nb-img-1914-01','Máquina de movilización pasiva (CPM)','Noviembre 2026 · en casa, después de la artrolisis']
 ];
 const RMISS=[
   ['Resultado del laboratorio de hoy (9 dic)','Biometría, PCR, VSG y química de control. Pídelo al laboratorio antes de la consulta de mañana.','alta'],
@@ -1539,8 +1548,8 @@ const RMISS=[
   ['Resultado del 2º cultivo (5 dic)','Se espera alrededor del 12 dic.','alta'],
   ['Notas quirúrgicas de la 1ª cirugía y del lavado (sep–oct)','Dr. Esaú Hernández y clínica de Coyoacán: nota operatoria, hoja de enfermería y egreso.','media'],
   ['Reporte del cultivo de la 1ª cirugía (oct)','El que se informó «sin crecimiento a 2 días».','media'],
-  ['Nota operatoria de la artrolisis (1 nov, Clínica Vigo)','Descripción de la cirugía y de las muestras tomadas.','media'],
-  ['Reporte de rayos X (29–30 oct)','Solo está mencionado.','baja'],
+  ['Nota operatoria detallada de la artrolisis (1 nov, Clínica Vigo)','Ya tenemos la nota de evolución y alta; falta la descripción técnica de la cirugía.','baja'],
+  ['Reporte escrito de los rayos X (29 oct)','Ya están las imágenes; falta la lectura del radiólogo.','baja'],
     ['Página 1 de la química del 1 sep (Gartner)','Glucosa, urea, creatinina y enzimas del hígado de antes de la primera cirugía.','baja'],
   ['Interpretación del electrocardiograma (11 sep, Olab)','Solo tenemos el trazo, sin la lectura del médico.','baja'],
   ['Perfil de hierro y ferritina','La hemoglobina bajó a 12.8 y el hierro estaba en 26. Pregunta si conviene medirlos.','media'],
