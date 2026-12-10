@@ -476,6 +476,9 @@ b,strong,.lv,.num{font-weight:500}
 }
 @media (min-aspect-ratio:16/9) and (min-width:1024px){.vid video{width:auto;height:118vh;left:50%;transform:translateX(-50%);top:calc(44% - var(--fy)*118vh)}}
 a.ic{display:inline-grid;place-items:center;color:inherit;text-decoration:none}a.ic svg{width:20px;height:20px}
+.fisio{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:0 0 14px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(19,35,58,.1);color:var(--ink,#13233a);font:inherit;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.fisio:active{transform:scale(.98)}.fisio .th{width:84px;aspect-ratio:334/150;flex:none;border-radius:10px;background:#e6eefa;overflow:hidden;display:block}.fisio .th>svg{width:100%;height:100%;display:block}.fisio b{display:block;font-size:16px}.fisio small{display:block;color:#5a6577;font-size:13px;margin-top:2px}.fisio .fp{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;background:#c43c1c;display:grid;place-items:center}.fisio .fp svg{width:14px}
+.fisio.done{opacity:.78}.fisio.done .fp{background:#22543d}
 </style>
 </head>
 <body>
@@ -522,7 +525,7 @@ a.ic{display:inline-grid;place-items:center;color:inherit;text-decoration:none}a
       <button class="ic glass" id="openProg" aria-label="Progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20c-4-2-7-5-7-9 2 0 4 1 7 4 3-3 5-4 7-4 0 4-3 7-7 9zM12 15c-1.5-2-2-4-2-6 1 .5 1.6 1.2 2 2 .4-.8 1-1.5 2-2 0 2-.5 4-2 6z"/></svg></button>
     </div></div>
     <div class="low">
-      <div class="body"><h1 class="ttl">Tu práctica de hoy</h1>
+      <div class="body"><button class="fisio" id="hFisio" hidden></button><h1 class="ttl">Tu práctica de hoy</h1>
       <p class="hmeta" id="hKick"></p>
       <p class="why" id="hWhy"></p>
       <div class="objs" id="hObjs"></div>
@@ -1173,11 +1176,24 @@ function renderHome(){
   $('hDisc').textContent=discName(ans.discipline);
   const al=clinAlert();$('hAlert').hidden=!al;$('hAlert').textContent=al?'Temperatura ≥ 38.0 °C detectada. No entrenes hoy: eleva la pierna, aplica hielo y contacta al Dr. Axotla.':'';
   $('openClin').classList.toggle('dot',al||medsPending());$('hNight').disabled=al;
+  renderFisio();
   $('hNightT').textContent='Rutina nocturna · '+mins(NIGHT.reduce((a,k)=>a+T[k].t,0));
 }
-$('hPlay').onclick=()=>openPlayer(Q.slice(),0,'Tu práctica de hoy');
+$('hPlay').onclick=()=>{FP=null;openPlayer(Q.slice(),0,'Tu práctica de hoy')};
+/* plan que manda la fisio desde /jenny */
+let JP=null,FP=null,FPdone=new Set();
+const jpSave=patch=>{if(!JP)return;Object.assign(JP,patch);fetch('../api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},jenny:[JP]})}).catch(()=>{})};
+function renderFisio(){const b=$('hFisio');if(!b)return;const fresh=JP&&Date.now()-JP.at<3*864e5&&(JP.picks||[]).some(k=>T[k]);if(!fresh){b.hidden=true;return}
+  const ks=JP.picks.filter(k=>T[k]),sec=ks.reduce((a,k)=>a+T[k].t,0),done=!!JP.doneAt,k0=ks.find(k=>!T[k].vis)??ks[0];
+  b.hidden=false;b.classList.toggle('done',done);
+  b.innerHTML=`<span class="th">${figSVG(k0,false,'28 236 334 150')}</span><span><b>${done?'Ejercicios de tu fisio, hechos':'Tus ejercicios de hoy'}</b><small>${done?'Puedes repetirlos cuando quieras':'Te los mandó tu fisio · '+ks.length+' ejercicios · '+mins(sec)}</small></span><span class="fp" aria-hidden="true">${done?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>':'<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg>'}</span>`;
+  b.setAttribute('aria-label',done?'Repetir los ejercicios de tu fisio':'Empezar los ejercicios que te mandó tu fisio');
+  if(!JP.seenAt)jpSave({seenAt:Date.now()})}
+$('hFisio').onclick=()=>{const ks=JP.picks.filter(k=>T[k]);FP=JP.at;FPdone=new Set(JP.doneIds||[]);if(!JP.startedAt)jpSave({startedAt:Date.now()});openPlayer(ks,0,'De tu fisio')};
+fetch('../api/state',{cache:'no-store'}).then(r=>r.json()).then(st=>{const j=st.jenny||[];JP=j[j.length-1]||null;renderFisio()}).catch(()=>{});
+
 const NIGHT=[0,1,20,29];
-$('hNight').onclick=()=>openPlayer(NIGHT.slice(),0,'Protocolo nocturno');
+$('hNight').onclick=()=>(FP=null,openPlayer)(NIGHT.slice(),0,'Protocolo nocturno');
 $('hDisc').onclick=()=>{const i=DISC.findIndex(d=>d[0]===(ans.discipline||'hybrid'));ans.discipline=DISC[(i+1)%DISC.length][0];const ci=store.get('snry6-ci',null);if(ci&&ci.day===today){ci.ans=ans;store.set('snry6-ci',ci)}build();renderHome();toast('Sesión '+discName(ans.discipline).toLowerCase())};
 
 /* v2 · semáforo clínico: temperatura y medicamentos (se reinicia cada día) */
@@ -1368,7 +1384,7 @@ function stepT(){const n=Date.now(),dt=n-last;last=n;left-=dt/1000;bt+=dt;spent+
 async function wake(on){try{if(on&&!lock&&navigator.wakeLock)lock=await navigator.wakeLock.request('screen');if(!on&&lock){lock.release();lock=null}}catch(e){}}
 function play(){if(run)return;musStart();{const v=document.querySelector('#plArt video');v&&v.play().catch(()=>{})}$('upnext').hidden=true;clearInterval(cdT);run=true;last=Date.now();tick=setInterval(stepT,200);audio();wake(true);if(VG.need&&VG.on)narrate(cur());draw()}
 function pause(){run=false;{const v=document.querySelector('#plArt video');v&&v.pause()}clearInterval(tick);wake(false);if(VG.speaking)VG.need=true;hush(true);draw()}
-function trackEnd(full){pause();hush();VG.need=false;if(full){const d=getDone();d[cur().k]=(d[cur().k]||0)+1;store.set('snry6-done',d)}
+function trackEnd(full){pause();hush();VG.need=false;if(full){const d=getDone();d[cur().k]=(d[cur().k]||0)+1;store.set('snry6-done',d);if(FP&&JP&&JP.at===FP){FPdone.add(cur().k);jpSave({doneIds:[...FPdone],lastAt:Date.now()})}}
   if(qi>=PL.length-1){gong(73,10);setTimeout(finishCard,900);return}gong();showNext()}
 function finishCard(){setTimeout(musStop,4000);say('Práctica completa. Eleva la pierna veinte minutos y, si sientes calor en la rodilla, pon hielo envuelto en una toalla.');$('after').value=ans.pain;$('afterv').textContent=ans.pain;
   const n=getLog().filter(e=>new Date(e.d)>=weekStart()).length;$('fGoal').textContent=`Sesión ${n+1} de ${goal} esta semana · +${Math.round(spent/60)+10+(listen?15:0)} gotas.`;$('finish').hidden=false}
@@ -1404,7 +1420,7 @@ let iceT=null,ice=1200;
 $('after').oninput=()=>$('afterv').textContent=$('after').value;
 $('ice').onclick=()=>{audio();if(iceT){clearInterval(iceT);iceT=null;$('ice').textContent='Seguir '+fmt(ice);return}
   let l=Date.now();iceT=setInterval(()=>{const n=Date.now();ice-=(n-l)/1000;l=n;if(ice<=0){ice=0;clearInterval(iceT);iceT=null;gong(73,10);say('Listo. Tu rodilla descansó. Hasta mañana.');$('ice').textContent='Hielo listo'}else $('ice').textContent='Pausa '+fmt(ice)},250)};
-$('save').onclick=()=>{const bef=unlocked(stats()),log=getLog(),m=Math.round(spent/60);
+$('save').onclick=()=>{if(FP&&JP&&JP.at===FP)jpSave({doneAt:Date.now(),doneIds:[...FPdone],painBefore:ans.pain,painAfter:+$('after').value,listen});const bef=unlocked(stats()),log=getLog(),m=Math.round(spent/60);
   log.unshift({d:new Date().toISOString(),mode:MODE[mode],before:ans.pain,after:+$('after').value,n:PL.length,m,listen,mood:MOODS[ans.mood??2],wh:ans.where.slice(),ty:ans.type.slice(),disc:ans.discipline||'hybrid'});store.set('snry6-log',log.slice(0,120));
   toast(`+${m+10+(listen?15:0)} gotas para tu loto`);setTimeout(()=>{closePlayer();setTimeout(()=>celebrate(bef),700)},600)};
 
@@ -1413,7 +1429,7 @@ paint($('spArt'),'k',3,false);$('spMark').innerHTML=`<svg class="lotus" viewBox=
   ${[-24,0,24].map((a,i)=>`<ellipse cx="100" cy="70" rx="13" ry="38" fill="${i===1?'#e0603f':'#e2b45a'}" opacity=".85" transform="rotate(${a} 100 112)"/>`).join('')}
   <circle cx="100" cy="110" r="8" fill="#13233a"/></g></svg>`;
 $('spGo').onclick=()=>{audio();try{if(SS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}}catch(e){}renderStep();show('s-ci')};
-renderStep();show('s-splash');
+if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else{renderStep();show('s-splash')}
 }
 </script>
 </body>
