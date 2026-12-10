@@ -479,7 +479,10 @@ a.ic{display:inline-grid;place-items:center;color:inherit;text-decoration:none}a
 .fisio{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:0 0 14px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(19,35,58,.1);color:var(--ink,#13233a);font:inherit;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
 .fisio:active{transform:scale(.98)}.fisio .th{width:84px;aspect-ratio:334/150;flex:none;border-radius:10px;background:#e6eefa;overflow:hidden;display:block}.fisio .th>svg{width:100%;height:100%;display:block}.fisio b{display:block;font-size:16px}.fisio small{display:block;color:#5a6577;font-size:13px;margin-top:2px}.fisio .fp{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;background:#c43c1c;display:grid;place-items:center}.fisio .fp svg{width:14px}
 .fisio.done{opacity:.78}.fisio.done .fp{background:#22543d}
+.qbox{display:flex;gap:14px;align-items:center;margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(246,211,106,.16)}.qbox .qs{width:120px;flex:none}.qbox b{display:block;font-size:15px}.qbox small{display:block;color:var(--mute,#5a6577);font-size:13px}
+.qshelf{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.qshelf .qi{width:92px;text-align:center;font-size:11.5px;color:var(--mute,#5a6577)}.qshelf .qi.cur{width:130px}
 </style>
+<script src="../quesa.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -575,6 +578,7 @@ a.ic{display:inline-grid;place-items:center;color:inherit;text-decoration:none}a
   <div class="card" id="finish" hidden>
     <h3>Práctica completa</h3>
     <p class="note" id="fGoal"></p>
+    <div class="qbox" id="fQ"></div>
     <p class="note">Eleva la pierna 20 min. Hielo si sientes calor.</p>
     <div class="row" style="margin-top:8px"><span>Dolor ahora</span><b id="afterv" style="margin-left:auto;font:600 24px/1 var(--d)">2</b></div>
     <input type="range" id="after" min="0" max="10" value="2" aria-label="Dolor ahora, de 0 a 10">
@@ -609,6 +613,7 @@ a.ic{display:inline-grid;place-items:center;color:inherit;text-decoration:none}a
   </div>
   <div class="btnrow"><button class="ghost" id="exportRep">Exportar reporte para médico</button></div>
   <h3 class="h3">Hitos funcionales</h3><p class="sub">Criterios clínicos para avanzar de fase. Revísalos con tu fisio.</p><div id="miles"></div>
+  <h3 class="h3">Tus quesadillas</h3><p class="sub">Cada sesión que terminas suma un cuarto.</p><div class="qshelf" id="qShelf"></div>
   <h3 class="h3">Logros</h3><p class="sub">Escuchar a tu cuerpo también es avanzar.</p><div class="badges" id="badges"></div>
   <h3 class="h3">Dolor antes y después</h3><p class="sub">Azul: antes. Siena: después. Solo en este navegador.</p><div id="logrows"></div>
   <div class="btnrow" style="margin-top:16px"><button class="ghost" id="bkExp">Exportar respaldo (.json)</button><button class="ghost" id="bkImp">Importar respaldo</button><input type="file" id="bkFile" accept="application/json,.json" hidden></div>
@@ -1180,6 +1185,16 @@ function renderHome(){
   $('hNightT').textContent='Rutina nocturna · '+mins(NIGHT.reduce((a,k)=>a+T[k].t,0));
 }
 $('hPlay').onclick=()=>{FP=null;openPlayer(Q.slice(),0,'Tu práctica de hoy')};
+
+/* quesadillas: cada sesión guardada suma 1/4 (se guarda en el servidor; si no hay red, queda pendiente) */
+let QZ=[];const qPend=()=>store.get('quesa-pend',[]);
+const qAll=()=>{const m=new Map(QZ.map(o=>[o.at,o]));qPend().forEach(o=>m.set(o.at,o));return [...m.values()]};
+function qFlush(){const p=qPend();if(!p.length)return;fetch('../api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},quesa:p})}).then(r=>{if(r.ok){QZ=qAll();store.set('quesa-pend',[])}}).catch(()=>{})}
+function qFinishPreview(){const el=$('fQ');if(!el||!window.QUESA)return;const st=QUESA.status(qAll()),n=st.n+1,kind=st.n?st.curKind:QUESA.kindOf(Date.now());
+  el.innerHTML=`<span class="qs">${QUESA.svg(n,kind,{fresh:true})}</span><span><b>${n===4?'¡Quesadilla completa!':`+¼ de quesadilla`}</b><small>${n===4?`Te ganaste una quesadilla ${QUESA.NAME[kind]}.`:`Llevas ${n} de 4 · quesadilla ${QUESA.NAME[kind]}`}</small><small>Se suma al guardar.</small></span>`;el.dataset.kind=kind}
+function qShelf(){const el=$('qShelf');if(!el||!window.QUESA)return;const st=QUESA.status(qAll());
+  el.innerHTML=st.groups.map(k=>`<div class="qi">${QUESA.svg(4,k)}${QUESA.NAME[k]}</div>`).join('')+`<div class="qi cur">${QUESA.svg(st.n,st.curKind||'queso')}${st.n?`${st.n} de 4`:'La siguiente'}</div>`+(st.whole?'':'')}
+
 /* plan que manda la fisio desde /jenny */
 let JP=null,FP=null,FPdone=new Set();
 const jpSave=patch=>{if(!JP)return;Object.assign(JP,patch);fetch('../api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},jenny:[JP]})}).catch(()=>{})};
@@ -1190,7 +1205,7 @@ function renderFisio(){const b=$('hFisio');if(!b)return;const fresh=JP&&Date.now
   b.setAttribute('aria-label',done?'Repetir los ejercicios de tu fisio':'Empezar los ejercicios que te mandó tu fisio');
   if(!JP.seenAt)jpSave({seenAt:Date.now()})}
 $('hFisio').onclick=()=>{const ks=JP.picks.filter(k=>T[k]);FP=JP.at;FPdone=new Set(JP.doneIds||[]);if(!JP.startedAt)jpSave({startedAt:Date.now()});openPlayer(ks,0,'De tu fisio')};
-fetch('../api/state',{cache:'no-store'}).then(r=>r.json()).then(st=>{const j=st.jenny||[];JP=j[j.length-1]||null;renderFisio()}).catch(()=>{});
+fetch('../api/state',{cache:'no-store'}).then(r=>r.json()).then(st=>{const j=st.jenny||[];JP=j[j.length-1]||null;QZ=st.quesa||[];renderFisio();qFlush()}).catch(()=>{});
 
 const NIGHT=[0,1,20,29];
 $('hNight').onclick=()=>(FP=null,openPlayer)(NIGHT.slice(),0,'Protocolo nocturno');
@@ -1309,7 +1324,7 @@ function renderProg(){const s=stats(),cur=LV[s.lv],nx=LV[s.lv+1],pct=nx?(s.drops
   $('miles').innerHTML=MILES.map((m,i)=>`<button class="mile${s.mi[i]?' on':''}" data-i="${i}" aria-pressed="${!!s.mi[i]}"><span class="bx"></span><span><b>${m[0]}</b><span>${m[1]}${s.mi[i]?' · '+esc(new Date(s.mi[i]).toLocaleDateString('es-MX',{day:'numeric',month:'short'})):''}</span></span></button>`).join('');
   $('logrows').innerHTML=s.log.length?s.log.map(e=>`<div class="lrow"><span>${esc(new Date(e.d).toLocaleDateString('es-MX',{day:'numeric',month:'short'}))}<br><span class="small">${esc(e.mode)} · ${+e.m||0} min</span></span><div><div class="meter a"><i style="width:${(+e.before||0)*10}%"></i></div><div class="meter"><i style="width:${(+e.after||0)*10}%"></i></div></div><span class="num">${+e.before||0} → ${+e.after||0}</span></div>`).join(''):'<p class="sub">Aún no hay sesiones. Guarda una para regar tu loto.</p>'}
 function celebrate(before){unlocked(stats()).filter(b=>!before.includes(b)).forEach((b,i)=>setTimeout(()=>{toast('Nuevo logro: '+b);gong(196,3)},i*3400))}
-$('openProg').onclick=()=>{renderProg();romInit();openSheet('prog');romView='flx';
+$('openProg').onclick=()=>{renderProg();qShelf();romInit();openSheet('prog');romView='flx';
   k3().then(m=>{if(!m)return;m.mount($('k3rom'),{mode:'rom',angle:0,rotY:-1.35,rotX:.05}).then(ok=>{if(!ok)return;m.spin(-1.15,700);setTimeout(()=>{m.animateAngle(+$('rFlx').value,1100);rom3d()},350);rom3d()})})};
 $('miles').onclick=e=>{const b=e.target.closest('.mile');if(!b)return;const bef=unlocked(stats()),mi=getMiles(),i=b.dataset.i;if(mi[i])delete mi[i];else{mi[i]=new Date().toISOString();toast('Hito alcanzado: +50 gotas')}store.set('snry6-miles',mi);renderProg();renderHome();celebrate(bef)};
 $('gMinus').onclick=()=>{goal=Math.max(1,goal-1);store.set('snry6-goal',goal);renderProg()};
@@ -1387,7 +1402,7 @@ function pause(){run=false;{const v=document.querySelector('#plArt video');v&&v.
 function trackEnd(full){pause();hush();VG.need=false;if(full){const d=getDone();d[cur().k]=(d[cur().k]||0)+1;store.set('snry6-done',d);if(FP&&JP&&JP.at===FP){FPdone.add(cur().k);jpSave({doneIds:[...FPdone],lastAt:Date.now()})}}
   if(qi>=PL.length-1){gong(73,10);setTimeout(finishCard,900);return}gong();showNext()}
 function finishCard(){setTimeout(musStop,4000);say('Práctica completa. Eleva la pierna veinte minutos y, si sientes calor en la rodilla, pon hielo envuelto en una toalla.');$('after').value=ans.pain;$('afterv').textContent=ans.pain;
-  const n=getLog().filter(e=>new Date(e.d)>=weekStart()).length;$('fGoal').textContent=`Sesión ${n+1} de ${goal} esta semana · +${Math.round(spent/60)+10+(listen?15:0)} gotas.`;$('finish').hidden=false}
+  const n=getLog().filter(e=>new Date(e.d)>=weekStart()).length;$('fGoal').textContent=`Sesión ${n+1} de ${goal} esta semana · +${Math.round(spent/60)+10+(listen?15:0)} gotas.`;$('finish').hidden=false;qFinishPreview()}
 let qn=0;
 function showNext(){qn++;setTimeout(()=>{if(!$('upnext').hidden)say('¿Cómo se sintió?')},2600);const[qa,qb]=qt(qn);$('unQ').textContent='“'+qa+'”';$('unQA').textContent=qb;const nx=T[PL[qi+1]];$('unName').textContent=nx.n;$('unThumb').innerHTML=thumb(nx.k);$('unHold').textContent='esperar';
   [...$('feel').children].forEach(b=>b.setAttribute('aria-pressed','false'));$('feelNote').hidden=true;
@@ -1420,7 +1435,7 @@ let iceT=null,ice=1200;
 $('after').oninput=()=>$('afterv').textContent=$('after').value;
 $('ice').onclick=()=>{audio();if(iceT){clearInterval(iceT);iceT=null;$('ice').textContent='Seguir '+fmt(ice);return}
   let l=Date.now();iceT=setInterval(()=>{const n=Date.now();ice-=(n-l)/1000;l=n;if(ice<=0){ice=0;clearInterval(iceT);iceT=null;gong(73,10);say('Listo. Tu rodilla descansó. Hasta mañana.');$('ice').textContent='Hielo listo'}else $('ice').textContent='Pausa '+fmt(ice)},250)};
-$('save').onclick=()=>{if(FP&&JP&&JP.at===FP)jpSave({doneAt:Date.now(),doneIds:[...FPdone],painBefore:ans.pain,painAfter:+$('after').value,listen});const bef=unlocked(stats()),log=getLog(),m=Math.round(spent/60);
+$('save').onclick=()=>{{const p=qPend();p.push({at:Date.now(),src:FP?'fisio':'rcvry'});store.set('quesa-pend',p);qFlush();const k=$('fQ').dataset.kind;const st=window.QUESA&&QUESA.status(qAll());if(st&&st.n===0&&st.whole)setTimeout(()=>toast('¡Quesadilla '+QUESA.NAME[k]+' completa!'),2600)}if(FP&&JP&&JP.at===FP)jpSave({doneAt:Date.now(),doneIds:[...FPdone],painBefore:ans.pain,painAfter:+$('after').value,listen});const bef=unlocked(stats()),log=getLog(),m=Math.round(spent/60);
   log.unshift({d:new Date().toISOString(),mode:MODE[mode],before:ans.pain,after:+$('after').value,n:PL.length,m,listen,mood:MOODS[ans.mood??2],wh:ans.where.slice(),ty:ans.type.slice(),disc:ans.discipline||'hybrid'});store.set('snry6-log',log.slice(0,120));
   toast(`+${m+10+(listen?15:0)} gotas para tu loto`);setTimeout(()=>{closePlayer();setTimeout(()=>celebrate(bef),700)},600)};
 

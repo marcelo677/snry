@@ -149,7 +149,9 @@ h1.gr{font-size:clamp(38px,8.5vw,66px);line-height:1;letter-spacing:-.03em;font-
 @media(prefers-reduced-motion:reduce){.shb,.sheet,.tile .tn{transition:none}}
 #cnt{white-space:nowrap;font-weight:600}.send{white-space:nowrap}@media(max-width:420px){.bth i:nth-child(n+4){display:none}.bar .send{padding:12px 18px}}
 @media(min-width:800px){.bar{padding-left:calc((100vw - 760px)/2 + 20px);padding-right:calc((100vw - 760px)/2 + 20px)}}
-</style></head>
+.qrow{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}.qrow .qs{width:84px;flex:none}.qrow b{display:block;font-size:15px}.qrow small{display:block;color:var(--mute);font-size:13px}
+</style><script src="quesa.js"></script>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="br" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <section class="view" id="v1"><div class="hero"><div class="tint"></div><div class="stars" id="stars"></div><div class="moon"></div><div class="ex"><svg viewBox="0 0 400 190" id="exSvg">
@@ -315,6 +317,9 @@ $('send').onclick=async()=>{if(!pick.size)return;const btn=$('send');btn.disable
     ST=st;renderLast();pick.clear();draw();upd();$('note').value='';$('done').scrollIntoView({behavior:'smooth',block:'center'})}
   catch(e){$('done').textContent='No se pudo mandar. Revisa tu conexión e inténtalo de nuevo.';$('done').classList.add('on')}
   btn.disabled=false;btn.textContent='Mandar a Marcelo'};
+function qRow(){if(!window.QUESA||!ST)return '';const st=QUESA.status(ST.quesa||[]);if(!st.total)return '';
+  const frac=['','¼','½','¾'][st.n];const txt=st.whole?`${st.whole} quesadilla${st.whole>1?'s':''}${st.n?' y '+frac:''}`:`${frac} de quesadilla`;
+  return `<div class="qrow"><span class="qs">${QUESA.svg(st.n||4,st.n?st.curKind:st.groups[st.groups.length-1])}</span><span><b>${txt}</b><small>Cada sesión que termina suma un cuarto.</small></span></div>`}
 function renderLast(){const el=$('last'),j=(ST&&ST.jenny||[]).slice(-1)[0];if(!j){el.innerHTML='<p class="tmut">Todavía no le has mandado ejercicios. Escógelos abajo.</p>';return}
   const f=t=>new Date(t).toLocaleString('es-MX',{weekday:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace(/\./g,'');
   const ids=new Set(j.doneIds||[]),n=j.picks.length,k=j.doneAt?n:ids.size,pc=n?k/n:0,C=2*Math.PI*26;
@@ -324,8 +329,9 @@ function renderLast(){const el=$('last'),j=(ST&&ST.jenny||[]).slice(-1)[0];if(!j
     :j.seenAt?`<b>Ya lo vio</b><small>${f(j.seenAt)} · todavía no empieza</small>`
     :`<b>Enviado</b><small>todavía no lo abre</small>`;
   el.innerHTML=`<div class="lr"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#ebe8e1" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="${j.doneAt?'#2f7a4f':'#c43c1c'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*pc).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#1c1b19">${k}/${n}</text></svg><div class="ls">${st}<small class="lsent">Se lo mandaste ${f(j.at)}</small></div></div>
+  ${qRow()}
   <div class="lx">${j.picks.map(i=>EX[i]?`<span class="${ids.has(i)||j.doneAt?'d':''}" style="--cc:${CC[EX[i].cat]}">${ILL(i)}<i aria-hidden="true">✓</i><em>${esc(EX[i].es)}</em></span>`:'').join('')}</div>`}
-setInterval(async()=>{if(document.hidden||!ST)return;try{const st=await fetch('api/state',{cache:'no-store'}).then(r=>r.json());ST.jenny=st.jenny||[];renderLast()}catch(e){}},45000);
+setInterval(async()=>{if(document.hidden||!ST)return;try{const st=await fetch('api/state',{cache:'no-store'}).then(r=>r.json());ST.jenny=st.jenny||[];ST.quesa=st.quesa||[];renderLast()}catch(e){}},45000);
 // ---------- pestañas ----------
 const tab=w=>{$('tEx').setAttribute('aria-selected',w==='ex');$('tBio').setAttribute('aria-selected',w==='bio');$('pEx').classList.toggle('on',w==='ex');$('pBio').classList.toggle('on',w==='bio');$('bar').style.visibility=w==='ex'?'':'hidden';if(w==='bio')renderDb()};
 $('tEx').onclick=()=>tab('ex');$('tBio').onclick=()=>tab('bio');
