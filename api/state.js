@@ -1,7 +1,7 @@
 import { put, get, list } from '@vercel/blob';
 import { authed, deny, json } from './_lib.js';
 const PATH = 'data/state.json';
-const EMPTY = () => ({ photos: [], logs: {}, opinions: [], meds: {} });
+const EMPTY = () => ({ photos: [], logs: {}, opinions: [], meds: {}, jenny: [] });
 export async function readState() {
   const r = await get(PATH, { access: 'private', useCache: false }).catch(() => null);
   if (!r || !r.stream) return EMPTY();
@@ -63,11 +63,14 @@ export async function PUT(req) {
   for (const id of gone) map.delete(id);
   const ops = new Map((cur.opinions || []).map(o => [o.at, o]));
   for (const o of inc.opinions || []) if (o && o.at) ops.set(o.at, o);
+  const jen = new Map((cur.jenny || []).map(o => [o.at, o]));
+  for (const o of inc.jenny || []) if (o && o.at) jen.set(o.at, o);
   const out = {
     photos: [...map.values()].sort((a, b) => a.ts - b.ts),
     logs: { ...(cur.logs || {}), ...(inc.logs || {}) },
     opinions: [...ops.values()].sort((a, b) => a.at - b.at),
     meds: mergeMeds(cur.meds || {}, inc.meds || {}),
+    jenny: [...jen.values()].sort((a, b) => a.at - b.at).slice(-200),
     deleted: [...gone].slice(-500)
   };
   await writeState(out);

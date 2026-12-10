@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Hola, Jenny</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f4f2;--ink:#1c1b19;--mute:#6b6862;--line:#dedbd4;--accent:#c43c1c;--d:"Inter Tight",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--d)}
+.hero{position:relative;height:64svh;min-height:420px;background:url(art-m.jpg) center top/cover no-repeat;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(rgba(244,244,242,0),var(--paper))}
+.tint{position:absolute;inset:0;pointer-events:none;transition:background .6s}
+body.tarde .tint{background:rgba(232,140,60,.28);mix-blend-mode:multiply}
+body.noche .tint{background:rgba(18,26,70,.62);mix-blend-mode:multiply}
+body.madrugada .tint{background:rgba(6,10,30,.82);mix-blend-mode:multiply}
+.moon,.stars{position:absolute;display:none}body.noche .moon,body.madrugada .moon,body.noche .stars,body.madrugada .stars{display:block}
+.moon{left:calc(61% - 46px);top:calc(28% - 50px);width:92px;height:92px;border-radius:50%;background:#f3ecd2;box-shadow:inset -18px -5px 0 #d8cfa9,0 0 34px 64px var(--sky)}
+body.noche{--sky:#4a5784}body.madrugada{--sky:#232a42}
+.stars{inset:0 0 55% 0}.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.85}
+.ex{position:absolute;left:50%;top:38%;transform:translateX(-50%);width:min(80vw,360px);z-index:1}.ex svg{width:100%;height:auto;overflow:visible;display:block}
+body.madrugada .ex{opacity:.5}
+.kglow{animation:kg 4.5s ease-in-out infinite}@keyframes kg{50%{opacity:.55}}
+main{position:relative;max-width:760px;margin:-70px auto 0;padding:0 20px 120px;z-index:2}
+h1{font-size:clamp(52px,12vw,104px);line-height:.92;letter-spacing:-.035em;font-weight:800;margin:0}
+h1 span{display:block}.hi2{font-size:20px;color:var(--mute);margin:12px 0 0;max-width:34ch}
+.eat{margin:34px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.eat p{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}.eat .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}.pill{border:1px solid var(--ink);background:none;border-radius:999px;padding:8px 18px;font-weight:600;transition:transform 120ms}.pill:active{transform:scale(.97)}
+.pill.on{background:var(--ink);color:var(--paper)}.reply{margin:10px 0 0;color:var(--mute);min-height:1.5em}
+.st{margin:30px 0 0;padding:16px 20px;border-left:3px solid var(--accent);background:#fff;border-radius:0}
+.st b{display:block;font-size:13px;letter-spacing:.01em;color:var(--accent);font-weight:700}.st p{margin:4px 0 0}.st a{color:var(--ink)}
+h2{font-size:30px;letter-spacing:-.02em;margin:44px 0 6px;line-height:1.1}.sub{color:var(--mute);margin:0 0 14px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:14px}.cats button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.list{display:grid;gap:10px;margin-top:12px}
+.exc{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;width:100%;color:inherit;transition:border-color 150ms,transform 120ms}
+.exc:active{transform:scale(.99)}.exc[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.box{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;margin-top:2px}
+.exc[aria-pressed=true] .box{background:var(--accent);border-color:var(--accent)}.exc[aria-pressed=true] .box::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.exc b{font-size:17px;letter-spacing:-.01em}.exc .sk{font-size:13px;color:var(--mute)}.exc .meta{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:#efede8;color:#4a4740}.tag.l3{background:#f6e2dc;color:#8a2c14}
+.exc .why{font-size:14px;color:#3e3c38;margin:0}.exc details{margin-top:6px;font-size:14px;color:var(--mute)}.exc summary{cursor:pointer;color:var(--ink);font-weight:500}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:#fff;resize:vertical;margin-top:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(244,244,242,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.bar.on{transform:none}.bar span{font-weight:600}.send{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;transition:transform 120ms}.send:active{transform:scale(.97)}.send:disabled{opacity:.5}
+.done{margin-top:16px;padding:14px 18px;border-radius:14px;background:#e8f1ea;color:#1f5a33;display:none}.done.on{display:block}
+.last{font-size:14px;color:var(--mute);margin-top:10px}
+footer{margin-top:60px;text-align:center;font-size:11px;opacity:.35}
+@media(min-width:900px){.hero{height:70vh;background-image:url(art-d.jpg);background-position:center 30%}.ex{width:min(34vw,460px);top:40%}.moon{width:84px;height:84px;left:calc(77% - 42px);top:28px}body.noche .hero,body.madrugada .hero{background-position:center 0}}
+@media(prefers-reduced-motion:reduce){.kglow{animation:none}.bar{transition:none}}
+</style></head>
+<body>
+<div class="hero" aria-hidden="true"><div class="tint"></div><div class="stars" id="stars"></div><div class="moon"></div><div class="ex"><svg viewBox="0 0 400 190" id="exSvg">
+    <defs>
+      <filter id="wc" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/><feGaussianBlur stdDeviation=".5"/></filter>
+      <radialGradient id="kg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="205" cy="168" rx="185" ry="10" fill="#6f8fbf" opacity=".28"/>
+    <g filter="url(#wc)">
+      <rect x="28" y="150" width="350" height="12" rx="6" fill="#e9c46a" opacity=".75"/>
+      <ellipse cx="62" cy="143" rx="26" ry="9" fill="#f2e3c4" opacity=".95"/>
+      <path d="M205 144 L352 144" stroke="#9db4d8" stroke-width="19" stroke-linecap="round"/>
+      <path d="M352 144 l7 -22" stroke="#9db4d8" stroke-width="11" stroke-linecap="round"/>
+      <path d="M92 132 L205 138" stroke="#5b7fb5" stroke-width="31" stroke-linecap="round"/>
+      <path d="M112 143 L184 149" stroke="#4a6a9c" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="70" cy="122" r="18" fill="#3e5f8a"/>
+      <path id="exThigh" stroke="#e07a5f" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <path id="exShin" stroke="#e8957a" stroke-width="18" stroke-linecap="round" fill="none"/>
+      <path id="exFoot" stroke="#e8957a" stroke-width="11" stroke-linecap="round" fill="none"/>
+    </g>
+    <circle id="exGlow" class="kglow" r="22" fill="url(#kg)"/>
+  </svg></div></div>
+<main>
+<h1 id="hello"><span id="h1a">Buenos días,</span><span>Jenny</span></h1>
+<p class="hi2" id="hi2">Gracias por cuidar mi rodilla.</p>
+
+<section class="eat" aria-labelledby="eatq"><p id="eatq">¿Ya comiste?</p>
+<div class="row"><button class="pill" data-a="si">Sí</button><button class="pill" data-a="no">Todavía no</button></div>
+<p class="reply" id="eatR" aria-live="polite"></p></section>
+
+<section class="st" id="today"><b>Cómo va Marcelo</b><p id="todayT">Cargando…</p><p><a href="labs">Ver laboratorios y fotos</a></p></section>
+
+<h2>¿Qué ejercicios le mandas hoy?</h2>
+<p class="sub">Toca los que quieras. Le llegan a su bitácora con tu nota.</p>
+<div class="cats" id="cats" role="toolbar" aria-label="Filtrar por tipo"></div>
+<div class="list" id="list"></div>
+
+<h2 style="font-size:22px;margin-top:34px">Una nota para Marcelo</h2>
+<textarea id="note" placeholder="Por ejemplo: 3 series de cada uno, sin forzar la flexión."></textarea>
+<div class="done" id="done" aria-live="polite"></div>
+<p class="last" id="last"></p>
+<footer>un saludito para Esther Marant</footer>
+</main>
+<div class="bar" id="bar"><span id="cnt">0 ejercicios</span><button class="send" id="send">Mandar a Marcelo</button></div>
+<script>
+const EX=[{"id": 0, "es": "Bombeo de tobillo", "sk": "Constructive Rest", "how": "Rodilla derecha doblada, pierna izquierda estirada sobre una rampa baja de almohada. Bombea el tobillo izquierdo arriba y abajo y dibuja círculos lentos con el dedo gordo.", "why": "Bomba venosa en la pantorrilla: drena el edema de la rodilla y desliza el nervio ciático.", "cat": "edm", "lvl": 0, "dose": "3 × 20"}, {"id": 1, "es": "Quad set con pelota", "sk": "Supta Dandasana", "how": "Rodilla derecha doblada. Pelota suave bajo el hueco de la rodilla izquierda. Presiona la rodilla contra la pelota 5–7 s y suelta lento.", "why": "Inhibición recíproca: activa cuádriceps y VMO y apaga el espasmo de isquiotibiales.", "cat": "fza", "lvl": 1, "dose": "3 × 10 · 5–7 s"}, {"id": 2, "es": "Extensión terminal (TKE)", "sk": "Supta Dandasana", "how": "Toalla enrollada bajo la rodilla izquierda. Estira la rodilla para elevar el talón, sostén 3 s en extensión completa sin dolor y baja lento.", "why": "Recupera los 0° de extensión sin comprimir ni cizallar la grasa de Hoffa.", "cat": "ext", "lvl": 1, "dose": "3 × 10 · 3 s"}, {"id": 3, "es": "Elevación de pierna recta", "sk": "Eka Pada Urdhva Prasarita", "how": "Pie derecho apoyado. Activa el cuádriceps izquierdo, puntas hacia ti, eleva la pierna recta 25–30 cm y baja en 4 tiempos.", "why": "Fortalece recto femoral y flexor de cadera sin carga articular en la rodilla.", "cat": "fza", "lvl": 1, "dose": "3 × 8–10"}, {"id": 4, "es": "Deslizamiento de talón", "sk": "Apanasana", "how": "Piernas largas. Desliza el talón izquierdo hacia ti con los dedos al techo, solo hasta donde no pellizque. Regresa lento.", "why": "Flexión axial sin torsión: cero estrés en el menisco lateral y la zona poplítea.", "cat": "flx", "lvl": 0, "dose": "2 × 10"}, {"id": 5, "es": "Flossing ciático", "sk": "Supta Padangusthasana", "how": "Cinta en la planta izquierda; eleva la pierna solo 25–35° con micro-flexión. Flexiona y extiende el tobillo despacio.", "why": "Deslizamiento neural suave sin bloquear la cápsula posterior de la rodilla.", "cat": "neu", "lvl": 0, "dose": "2 × 10 + 60 s"}, {"id": 6, "es": "Puente con pelota", "sk": "Setu Bandhasana", "how": "Pies al ancho de cadera, pelota entre las rodillas. Aprieta suave, empuja con los talones, sube la cadera y sostén 3 s.", "why": "Activa aductores, VMO y glúteo mayor; descarga la espalda baja y el ciático.", "cat": "fza", "lvl": 2, "dose": "3 × 8–10"}, {"id": 7, "es": "Puente a una pierna", "sk": "Eka Pada Setu Bandhasana", "how": "Pie derecho apoyado, pierna izquierda larga y relajada. Sube la cadera solo con la pierna derecha.", "why": "Estabiliza la pelvis con la pierna sana mientras la izquierda descansa neutra.", "cat": "fza", "lvl": 2, "dose": "3 × 6–8"}, {"id": 8, "es": "Mini-sentadilla isométrica", "sk": "Utkatasana en pared", "how": "Espalda en la pared, puntas al frente. Baja a 30–45°, rodillas sobre tobillos, sostén y respira.", "why": "Carga cerrada controlada: resistencia de cuádriceps y glúteos.", "cat": "fza", "lvl": 3, "dose": "3 × 20–30 s"}, {"id": 9, "es": "Traslado de peso", "sk": "Tadasana", "how": "De pie, pies al ancho de cadera. Pasa el peso de lado a lado: 4 s hacia un lado, 6 s hacia el otro.", "why": "Reeducación propioceptiva y simetría de apoyo sin torsión.", "cat": "eq", "lvl": 2, "dose": "10 ciclos"}, {"id": 10, "es": "Apertura unilateral", "sk": "Ardha Baddha Konasana", "how": "Sentado, pierna izquierda estirada. Deja caer la rodilla derecha hacia afuera con la planta cerca del muslo izquierdo. Respira hacia la cadera derecha.", "why": "Libera psoas y cadera derecha sin rotar la tibia izquierda.", "cat": "mov", "lvl": 0, "dose": "90 s"}, {"id": 11, "es": "Elongación lateral", "sk": "Bananasana", "how": "Boca arriba, lleva pies y brazos a la derecha en forma de media luna. Respira hacia el costado izquierdo y cambia.", "why": "Descomprime cuadrado lumbar y banda iliotibial, que tiran del nervio ciático.", "cat": "mov", "lvl": 0, "dose": "45 s por lado"}, {"id": 12, "es": "Flexión con soporte", "sk": "Janu Sirsasana adaptada", "how": "Sentado en un cojín, rollo bajo la rodilla izquierda, planta derecha adentro. Pliega desde la cadera con las manos sobre un bolster.", "why": "Estira la cadena posterior sin hiperextender la rodilla izquierda.", "cat": "mov", "lvl": 0, "dose": "90 s"}, {"id": 13, "es": "Plegado sobre almohadones", "sk": "Paschimottanasana", "how": "Piernas largas con un rollo bajo las rodillas. Apoya el pecho en un bolster sobre los muslos y respira.", "why": "Descompresión dorsal y lumbar con micro-flexión protegida bajo las rodillas.", "cat": "mov", "lvl": 0, "dose": "90 s"}, {"id": 14, "es": "Piernas en la pared", "sk": "Viparita Karani", "how": "Cadera cerca de la pared, piernas apoyadas en ella con las rodillas suaves. Deja que la gravedad drene.", "why": "La gravedad vacía el líquido de la cápsula suprarrotuliana.", "cat": "edm", "lvl": 0, "dose": "3 min"}, {"id": 15, "es": "Torsión con doble bloque", "sk": "Supta Matsyendrasana", "how": "Rodillas dobladas y juntas. Bájalas a un lado sobre bloques; muslos, rodillas y tobillos alineados.", "why": "Rotación lumbar y de piriforme con fémur, rodilla y tobillo en paralelo.", "cat": "mov", "lvl": 1, "dose": "45 s por lado"}, {"id": 16, "es": "Figura 4, glúteo derecho", "sk": "Sucirandhrasana", "how": "Pie izquierdo apoyado. Cruza el tobillo derecho sobre el muslo izquierdo y abre la rodilla derecha. Nada tira de la rodilla izquierda.", "why": "Libera el piriforme derecho, cargado por las muletas.", "cat": "mov", "lvl": 0, "dose": "90 s"}, {"id": 17, "es": "Abducción lateral de cadera", "sk": "Anantasana", "how": "Acostado sobre el lado derecho, cabeza en la mano. Eleva la pierna de arriba recta unos 30 cm y baja lento.", "why": "Fortalece el glúteo medio y evita el colapso interno de la rodilla.", "cat": "fza", "lvl": 2, "dose": "3 × 10"}, {"id": 18, "es": "Extensión de cadera prono", "sk": "Shalabhasana", "how": "Boca abajo, manta doblada bajo el muslo para liberar la rótula. Eleva la pierna izquierda recta unos centímetros desde el glúteo.", "why": "Activa el glúteo mayor sin usar isquiotibiales acortados; protege la rótula.", "cat": "fza", "lvl": 2, "dose": "3 × 8"}, {"id": 19, "es": "Extensión lumbar suave", "sk": "Bhujangasana baja", "how": "Boca abajo sobre los antebrazos, codos bajo los hombros. Eleva el pecho suave con la espalda baja larga.", "why": "Centraliza la tensión radicular L4–S1 y alivia la corriente ciática.", "cat": "neu", "lvl": 1, "dose": "10 repeticiones"}, {"id": 20, "es": "Báscula pélvica supina", "sk": "Marjaryasana-Bitilasana", "how": "Boca arriba, rodillas dobladas. Aplana la espalda baja al exhalar y arquéala suave al inhalar.", "why": "Moviliza las raíces lumbosacras sin apoyar peso en las rótulas.", "cat": "neu", "lvl": 0, "dose": "10 ciclos"}, {"id": 21, "es": "Estiramiento de psoas", "sk": "Anjaneyasana en silla", "how": "Sentado de lado en el borde de una silla, pie derecho al frente. Lleva la pierna izquierda atrás con la rodilla suave y eleva el pecho.", "why": "Alarga el flexor de cadera izquierdo, acortado por estar sentado, sin arrodillarte.", "cat": "mov", "lvl": 1, "dose": "2 × 30 s"}, {"id": 22, "es": "Estiramiento de gemelo", "sk": "Parsvottanasana en pared", "how": "Manos en la pared, pie derecho adelante, izquierdo atrás con el talón abajo. Inclínate hasta sentir la pantorrilla izquierda.", "why": "Libera el tríceps sural que tracciona la cápsula posterior de la rodilla.", "cat": "mov", "lvl": 1, "dose": "2 × 30 s"}, {"id": 23, "es": "Equilibrio en una pierna", "sk": "Vrksasana asistida", "how": "Sostén una silla. Párate sobre la pierna izquierda con la rodilla suave y el pie derecho en el tobillo izquierdo. Respira.", "why": "Activa los mecanorreceptores de tobillo, cadera y VMO en cadena cerrada.", "cat": "eq", "lvl": 3, "dose": "3 × 20 s"}, {"id": 24, "es": "Movilización rotuliana", "sk": "Dandasana", "how": "Sentado, pierna izquierda estirada y relajada. Con las yemas, desliza la rótula suave arriba, abajo y a los lados.", "why": "Mantiene la rótula móvil y evita adherencias en la grasa de Hoffa.", "cat": "ext", "lvl": 0, "dose": "2 min"}, {"id": 25, "es": "Descarga de muletas", "sk": "Gomukhasana brazos", "how": "Sentado erguido. Mano derecha por la espalda hacia abajo, izquierda hacia arriba; únelas o usa una cinta. Cambia de lado.", "why": "Libera pectoral, trapecio y dorsal, tensos por las muletas.", "cat": "pos", "lvl": 0, "dose": "30 s por lado"}, {"id": 26, "es": "Descompresión escapular", "sk": "Garudasana brazos", "how": "Sentado erguido. Cruza el codo derecho bajo el izquierdo, entrelaza los antebrazos y sube los codos a la altura de los hombros.", "why": "Abre el espacio entre escápulas y relaja la cadena posterior superior.", "cat": "pos", "lvl": 0, "dose": "30 s por lado"}, {"id": 27, "es": "Expansión torácica", "sk": "Matsyasana con bolster", "how": "Bolster bajo la espalda alta, cabeza apoyada, piernas largas. Abre el pecho y respira 4 dentro, 6 fuera.", "why": "Corrige la cifosis de silla y mejora la mecánica del diafragma.", "cat": "pos", "lvl": 0, "dose": "90 s"}, {"id": 28, "es": "Isométrico de isquiotibiales", "sk": "Apanasana", "how": "Rodilla izquierda doblada a unos 45°. Presiona el talón contra el suelo al 20% de fuerza durante 5 s y suelta.", "why": "Contracción submáxima en ángulo medio para calmar el tendón.", "cat": "fza", "lvl": 1, "dose": "5 × 5 s"}, {"id": 29, "es": "Reset parasimpático", "sk": "Savasana con bolster", "how": "Bolster bajo ambas rodillas, brazos abiertos. Deja las piernas pesadas y respira 4 dentro, 6 fuera.", "why": "Flexión neutra de 20° que apaga el tono simpático y descarga la grasa de Hoffa.", "cat": "cal", "lvl": 0, "dose": "3 min"}];
+const CAT={edm:'Edema',fza:'Fuerza',ext:'Extensión',flx:'Flexión',neu:'Nervio',mov:'Movilidad',eq:'Equilibrio',pos:'Postura',cal:'Calma'};
+const LV=['Suave','Básico','Medio','Avanzado'];
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// saludo según la hora
+(()=>{const h=new Date().getHours();let m,a,b;
+  if(h<5){m='madrugada';a='Oye, ¿qué haces aquí?';b='Vete a dormir, Jenny. Los ejercicios pueden esperar a mañana.'}
+  else if(h<12){m='dia';a='Buenos días,';b='Gracias por cuidar mi rodilla.'}
+  else if(h<19){m='tarde';a='Buenas tardes,';b='Gracias por cuidar mi rodilla.'}
+  else{m='noche';a='Buenas noches,';b='Gracias por seguir pendiente a esta hora.'}
+  document.body.classList.add(m);$('h1a').textContent=a;$('hi2').textContent=b;
+  if(m==='madrugada'){$('hello').innerHTML='<span>Oye, ¿qué haces</span><span>aquí?</span>'}
+  const S=$('stars');for(let i=0;i<46;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.opacity=.3+Math.random()*.7;S.append(e)}})();
+// ¿ya comiste?
+document.querySelector('.eat').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;document.querySelectorAll('.eat .pill').forEach(x=>x.classList.toggle('on',x===b));
+  $('eatR').textContent=b.dataset.a==='si'?'Bien. Ahora sí, a trabajar.':'Primero come algo. Aquí te espero.'});
+// estado de Marcelo
+let ST=null;(async()=>{try{ST=await fetch('api/state',{cache:'no-store'}).then(r=>r.json());const o=(ST.opinions||[]).slice(-1)[0];
+  if(o&&o.result){const r=o.result;const d=new Date(o.at).toLocaleString('es-MX',{weekday:'long',hour:'numeric',minute:'2-digit'});$('todayT').textContent=`Última revisión de fotos (${d}): ${r.tendencia||''}. `+(r.resumen||'').split('. ').slice(0,2).join('. ')+'.'}
+  else $('todayT').textContent='Todavía no hay revisión de fotos hoy.';
+  const j=(ST.jenny||[]).slice(-1)[0];if(j)$('last').textContent='Lo último que le mandaste ('+new Date(j.at).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'short'})+'): '+j.picks.map(i=>EX[i]?EX[i].es:'').filter(Boolean).join(', ')+'.';}catch(e){$('todayT').textContent='No se pudo cargar el estado ahora.'}})();
+// lista de ejercicios
+let cat='all';const pick=new Set();
+$('cats').innerHTML=[['all','Todos'],...Object.entries(CAT).filter(([k])=>EX.some(e=>e.cat===k))].map(([k,v])=>`<button data-c="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$('cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+function draw(){$('list').innerHTML=EX.filter(e=>cat==='all'||e.cat===cat).map(e=>`<div class="exc" role="button" tabindex="0" data-i="${e.id}" aria-pressed="${pick.has(e.id)}"><span class="box" aria-hidden="true"></span><span><b>${esc(e.es)}</b> <span class="sk">${esc(e.sk)}</span>
+<span class="meta"><span class="tag">${CAT[e.cat]||e.cat}</span><span class="tag${e.lvl>=3?' l3':''}">${LV[e.lvl]||''}</span><span class="tag">${esc(e.dose)}</span></span>
+<p class="why">${esc(e.why)}</p><details><summary>Cómo se hace</summary>${esc(e.how)}</details></span></div>`).join('')}
+draw();
+const upd=()=>{$('cnt').textContent=pick.size+(pick.size===1?' ejercicio':' ejercicios');$('bar').classList.toggle('on',pick.size>0)};
+const tog=el=>{const i=+el.dataset.i;pick.has(i)?pick.delete(i):pick.add(i);el.setAttribute('aria-pressed',pick.has(i));upd()};
+$('list').addEventListener('click',e=>{if(e.target.closest('details'))return;const c=e.target.closest('.exc');if(c)tog(c)});
+$('list').addEventListener('keydown',e=>{const c=e.target.closest('.exc');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(c)}});
+$('send').onclick=async()=>{if(!pick.size)return;const btn=$('send');btn.disabled=true;btn.textContent='Mandando…';
+  try{const st=await fetch('api/state',{cache:'no-store'}).then(r=>r.json());const entry={at:Date.now(),from:'Jenny',picks:[...pick],note:$('note').value.trim()};
+    st.jenny=(st.jenny||[]).concat([entry]);const r=await fetch('api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(st)});if(!r.ok)throw 0;
+    $('done').textContent='Listo. Marcelo ya los ve en su bitácora: '+entry.picks.map(i=>EX[i].es).join(', ')+'.';$('done').classList.add('on');
+    pick.clear();draw();upd();$('note').value='';$('done').scrollIntoView({behavior:'smooth',block:'center'})}
+  catch(e){$('done').textContent='No se pudo mandar. Revisa tu conexión e inténtalo de nuevo.';$('done').classList.add('on')}
+  btn.disabled=false;btn.textContent='Mandar a Marcelo'};
+// ---------- ilustración animada: deslizamiento de talón ----------
+(()=>{const H={x:203,y:139},L1=80,L2=78,AY=144,DMAX=Math.sqrt((L1+L2-1)**2-(AY-H.y)**2),DMIN=96;
+const th=document.getElementById('exThigh'),sh=document.getElementById('exShin'),ft=document.getElementById('exFoot'),gl=document.getElementById('exGlow'),cue=document.getElementById('exCue'),rep=document.getElementById('exRep');
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function pose(f){const d=DMAX-(DMAX-DMIN)*f;const A={x:H.x+d,y:AY};const dx=A.x-H.x,dy=A.y-H.y,D=Math.hypot(dx,dy);const a=(L1*L1-L2*L2+D*D)/(2*D),h=Math.sqrt(Math.max(0,L1*L1-a*a));const ux=dx/D,uy=dy/D;const K={x:H.x+a*ux+h*uy,y:H.y+a*uy-h*ux};
+  th.setAttribute('d',`M${H.x} ${H.y}L${K.x.toFixed(1)} ${K.y.toFixed(1)}`);sh.setAttribute('d',`M${K.x.toFixed(1)} ${K.y.toFixed(1)}L${A.x.toFixed(1)} ${A.y}`);ft.setAttribute('d',`M${A.x.toFixed(1)} ${A.y}l7 -22`);gl.setAttribute('cx',K.x.toFixed(1));gl.setAttribute('cy',K.y.toFixed(1))}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){pose(.55);return}
+const C=[[3.5,'Dobla despacio'],[1.2,'Sostén y respira'],[3.5,'Regresa despacio'],[1.3,'Descansa']];const T=C.reduce((a,c)=>a+c[0],0);const t0=performance.now();let last='';
+function frame(now){const s=((now-t0)/1000);const n=Math.floor(s/T)%10+1;let t=s%T,f=0,label='';
+  if(t<C[0][0]){f=ease(t/C[0][0]);label=C[0][1]}else if((t-=C[0][0])<C[1][0]){f=1;label=C[1][1]}else if((t-=C[1][0])<C[2][0]){f=1-ease(t/C[2][0]);label=C[2][1]}else{f=0;label=C[3][1]}
+  pose(f*.62);requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
+</script>
+</body></html>
