@@ -159,6 +159,7 @@ h1.gr{font-size:clamp(38px,8.5vw,66px);line-height:1;letter-spacing:-.03em;font-
 .istrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0 2px}.istrip::-webkit-scrollbar{display:none}
 .istrip button{flex:none;width:96px;border:0;padding:0;background:none;text-align:left;font:inherit;cursor:zoom-in}.istrip img{display:block;width:96px;height:128px;object-fit:cover;border-radius:12px;background:#eee}
 .istrip b{display:block;font-size:12.5px;margin-top:5px}.istrip small{display:block;font-size:11.5px;color:var(--mute);line-height:1.3}.istrip .up{color:#a32d2d}.istrip .dn{color:#2f7a4f}
+.istrip .ib{display:block;height:4px;border-radius:2px;background:#ece8e0;margin-top:5px;overflow:hidden}.istrip .ib i{display:block;height:100%;background:#d0743c;border-radius:2px}
 </style><script src="quesa.js"></script>
 </head>
 <body>
@@ -195,7 +196,7 @@ h1.gr{font-size:clamp(38px,8.5vw,66px);line-height:1;letter-spacing:-.03em;font-
 <div class="today">
 <article class="tcard" id="today"><header>Cómo va Marcelo</header>
 <div id="sumB"><p class="tmut" id="todayT">Cargando…</p></div>
-<div class="infl"><div class="ih"><b>Inflamación, día a día</b><small>Foto de la mañana de cada día</small></div><div class="istrip" id="iStrip"></div></div>
+<div class="infl"><div class="ih"><b>Inflamación, día a día</b><small>Volumen estimado en las fotos, 0 a 10</small></div><div class="istrip" id="iStrip"></div></div>
 <a class="tlink" href="labs">Laboratorios completos</a></article>
 <article class="tcard" id="planC"><header>Su último plan</header><div id="last"><p class="tmut">Cargando…</p></div></article>
 </div>
@@ -344,16 +345,17 @@ function renderLast(){const el=$('last'),j=(ST&&ST.jenny||[]).slice(-1)[0];if(!j
 function renderSum(){const S=ST.summary,o=(ST.opinions||[]).slice(-1)[0];const f=t=>new Date(t).toLocaleString('es-MX',{weekday:'long',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).replace(/\./g,'');
   if(!S){$('sumB').innerHTML=o&&o.result?`<p class="tmut">Última revisión de fotos: ${esc(o.result.tendencia||'')}. ${esc((o.result.resumen||'').split('. ')[0])}.</p>`:'<p class="tmut">Todavía no hay resumen.</p>';return}
   $('sumB').innerHTML=`<div class="sum">${[...S.sections.filter((x,i)=>i===0||x.warn),...S.sections.filter((x,i)=>i>0&&!x.warn)].map((x,i)=>`<details class="${x.warn?'warn':''}" ${i<2?'open':''}><summary><h4>${esc(x.t)}</h4></summary><ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></details>`).join('')}</div><p class="sumf">Resumen de Claude con lo que Marcelo ha contado, sus fotos y sus laboratorios · ${f(S.at)}</p>`}
-function renderStrip(){const el=$('iStrip');const ph=(ST.photos||[]).filter(p=>!(ST.deleted||[]).includes(p.id));const logs=ST.logs||{};
+function renderStrip(){const el=$('iStrip');const ph=(ST.photos||[]).filter(p=>!(ST.deleted||[]).includes(p.id));
   const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  // volumen relativo (0-10) que estimó la revisión de fotos para cada foto
+  const vol={};(ST.opinions||[]).slice().sort((a,b)=>a.at-b.at).forEach(o=>{const ids=o.ids||[],F=(o.result&&o.result.fotos)||[];F.forEach(f=>{const id=ids[(f.n||0)-1];const m=String(f.volumen_relativo||'').match(/[\d.]+/g);if(id&&m){const v=m.map(Number);vol[id]=v.reduce((a,b)=>a+b,0)/v.length}})});
   const byDay={};ph.forEach(p=>{const k=p.day||dk(p.ts);(byDay[k]=byDay[k]||[]).push(p)});
-  const days=Object.keys(byDay).sort().slice(-10);
-  const ops=(ST.opinions||[]);
-  let prevSup=null;const cells=days.map(k=>{const L=byDay[k].sort((a,b)=>a.ts-b.ts);const p=L.find(x=>x.slot==='am')||L[0];
-    const lg=logs[k+'|'+p.slot]||{},sup=lg.sup!=null&&lg.sup!==''?+lg.sup:null;let d='';if(sup!=null&&prevSup!=null){const x=+(sup-prevSup).toFixed(1);d=x?` <span class="${x>0?'up':'dn'}">${x>0?'+':''}${x}</span>`:''}if(sup!=null)prevSup=sup;
-    const op=ops.filter(o=>dk(o.at)===k).slice(-1)[0],ten=op&&op.result&&op.result.tendencia;
+  const days=Object.keys(byDay).sort().slice(-10);let prev=null;
+  const cells=days.map(k=>{const L=byDay[k].sort((a,b)=>a.ts-b.ts);const am=L.filter(x=>x.slot==='am');const p=(am.find(x=>vol[x.id]!=null)||am[0]||L.find(x=>vol[x.id]!=null)||L[0]);
+    const vs=(am.length?am:L).map(x=>vol[x.id]).filter(v=>v!=null);const v=vs.length?Math.round(vs.reduce((a,b)=>a+b,0)/vs.length*2)/2:null;
+    let d='';if(v!=null&&prev!=null){const x=+(v-prev).toFixed(1);d=x?` <span class="${x>0?'up':'dn'}">${x>0?'+':''}${x}</span>`:' <span>=</span>'}if(v!=null)prev=v;
     const [y,m,dd]=k.split('-').map(Number),lab=new Date(y,m-1,dd).toLocaleDateString('es-MX',{weekday:'short',day:'numeric'}).replace('.','');
-    return `<button data-full="api/img?k=full&id=${encodeURIComponent(p.id)}" aria-label="Foto ${lab}"><img src="api/img?k=thumb&id=${encodeURIComponent(p.id)}" alt="" loading="lazy"><b>${lab}</b><small>${sup!=null?`${sup} cm arriba de la rótula${d}`:''}${ten?`${sup!=null?'<br>':''}${esc(ten)}`:''}</small></button>`});
+    return `<button data-full="api/img?k=full&id=${encodeURIComponent(p.id)}" aria-label="Foto ${lab}"><img src="api/img?k=thumb&id=${encodeURIComponent(p.id)}" alt="" loading="lazy"><b>${lab}</b><small>${v!=null?`Inflamación ${v}/10${d}`:'Sin medir'}</small>${v!=null?`<i class="ib"><i style="width:${v*10}%"></i></i>`:''}</button>`});
   el.innerHTML=cells.reverse().join('')||'<p class="tmut">Todavía no hay fotos.</p>'}
 
 setInterval(async()=>{if(document.hidden||!ST)return;try{const st=await fetch('api/state',{cache:'no-store'}).then(r=>r.json());ST.jenny=st.jenny||[];ST.quesa=st.quesa||[];renderLast()}catch(e){}},45000);
