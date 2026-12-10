@@ -316,7 +316,7 @@ $('send').onclick=async()=>{if(!pick.size)return;const btn=$('send');btn.disable
   catch(e){$('done').textContent='No se pudo mandar. Revisa tu conexión e inténtalo de nuevo.';$('done').classList.add('on')}
   btn.disabled=false;btn.textContent='Mandar a Marcelo'};
 function renderLast(){const el=$('last'),j=(ST&&ST.jenny||[]).slice(-1)[0];if(!j){el.innerHTML='<p class="tmut">Todavía no le has mandado ejercicios. Escógelos abajo.</p>';return}
-  const f=t=>new Date(t).toLocaleString('es-MX',{weekday:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace('.','');
+  const f=t=>new Date(t).toLocaleString('es-MX',{weekday:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace(/\./g,'');
   const ids=new Set(j.doneIds||[]),n=j.picks.length,k=j.doneAt?n:ids.size,pc=n?k/n:0,C=2*Math.PI*26;
   const st=j.doneAt?`<b class="ok">Los hizo</b><small>${f(j.doneAt)}${j.painBefore!=null?` · dolor ${j.painBefore} → ${j.painAfter}/10`:''}${j.listen?' · bajó la carga por dolor':''}</small>`
     :k?`<b>Va en ${k} de ${n}</b><small>último ${f(j.lastAt||j.startedAt)}</small>`
