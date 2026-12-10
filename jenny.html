@@ -150,6 +150,15 @@ h1.gr{font-size:clamp(38px,8.5vw,66px);line-height:1;letter-spacing:-.03em;font-
 #cnt{white-space:nowrap;font-weight:600}.send{white-space:nowrap}@media(max-width:420px){.bth i:nth-child(n+4){display:none}.bar .send{padding:12px 18px}}
 @media(min-width:800px){.bar{padding-left:calc((100vw - 760px)/2 + 20px);padding-right:calc((100vw - 760px)/2 + 20px)}}
 .qrow{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}.qrow .qs{width:84px;flex:none}.qrow b{display:block;font-size:15px}.qrow small{display:block;color:var(--mute);font-size:13px}
+#today{grid-column:1/-1}
+.sum{display:grid;gap:12px}@media(min-width:700px){.sum{grid-template-columns:1fr 1fr;gap:14px 24px}}
+.sum details summary{cursor:pointer;list-style:none}.sum details summary::-webkit-details-marker{display:none}.sum details summary h4::after{content:" +";color:var(--mute);font-weight:500}.sum details[open] summary h4::after{content:""}.sum details h4{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--ink)}.sum ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.45}.sum li{margin:2px 0}
+.sum .warn{background:#fbeee9;border-radius:12px;padding:10px 12px}.sum .warn h4{color:#8a2c14}
+.sumf{font-size:12px;color:var(--mute);margin:2px 0 0}
+.infl{border-top:1px solid var(--line);padding-top:12px}.ih{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.ih b{font-size:15px}.ih small{color:var(--mute);font-size:12px}
+.istrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0 2px}.istrip::-webkit-scrollbar{display:none}
+.istrip button{flex:none;width:96px;border:0;padding:0;background:none;text-align:left;font:inherit;cursor:zoom-in}.istrip img{display:block;width:96px;height:128px;object-fit:cover;border-radius:12px;background:#eee}
+.istrip b{display:block;font-size:12.5px;margin-top:5px}.istrip small{display:block;font-size:11.5px;color:var(--mute);line-height:1.3}.istrip .up{color:#a32d2d}.istrip .dn{color:#2f7a4f}
 </style><script src="quesa.js"></script>
 </head>
 <body>
@@ -184,7 +193,10 @@ h1.gr{font-size:clamp(38px,8.5vw,66px);line-height:1;letter-spacing:-.03em;font-
 <div class="top"><small id="dateT"></small><button class="again" id="again">Ver el saludo</button></div>
 <h1 id="greet2" class="gr"></h1>
 <div class="today">
-<article class="tcard" id="today"><header>Cómo va Marcelo</header><div class="trow"><span class="tph" id="tPh"></span><p id="todayT">Cargando…</p></div><a class="tlink" href="labs">Laboratorios y fotos</a></article>
+<article class="tcard" id="today"><header>Cómo va Marcelo</header>
+<div id="sumB"><p class="tmut" id="todayT">Cargando…</p></div>
+<div class="infl"><div class="ih"><b>Inflamación, día a día</b><small>Foto de la mañana de cada día</small></div><div class="istrip" id="iStrip"></div></div>
+<a class="tlink" href="labs">Laboratorios completos</a></article>
 <article class="tcard" id="planC"><header>Su último plan</header><div id="last"><p class="tmut">Cargando…</p></div></article>
 </div>
 <div class="tabs" role="tablist"><button role="tab" id="tEx" aria-selected="true">Ejercicios</button><button role="tab" id="tBio" aria-selected="false">Bioenergética</button></div>
@@ -285,9 +297,7 @@ document.querySelector('.eat').addEventListener('click',e=>{const b=e.target.clo
   else{$('eatR').innerHTML='<b style="color:var(--accent);font-size:22px">Jenny, tienes que comer.</b><br>Aquí te espero.';$('cont').textContent='Ya comí, déjame entrar';$('cont').classList.add('on')}});
 // estado de Marcelo
 let ST=null;(async()=>{try{ST=await fetch('api/state',{cache:'no-store'}).then(r=>r.json());const o=(ST.opinions||[]).slice(-1)[0];
-  if(o&&o.result){const r=o.result;const d=new Date(o.at).toLocaleString('es-MX',{weekday:'long',hour:'numeric',minute:'2-digit'});$('todayT').textContent=`Última revisión de fotos (${d}): ${r.tendencia||''}. `+(r.resumen||'').split('. ').slice(0,2).join('. ').replace(/\.*$/,'')+'.'}
-  else $('todayT').textContent='Todavía no hay revisión de fotos hoy.';
-  {const ph=(ST.photos||[]).filter(p=>!(ST.deleted||[]).includes(p.id)).sort((a,b)=>b.ts-a.ts)[0];if(ph)$('tPh').innerHTML=`<img src="api/img?k=thumb&id=${encodeURIComponent(ph.id)}" alt="Última foto de la rodilla"><small>${new Date(ph.ts).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})}</small>`;else $('tPh').remove()}
+  renderSum();renderStrip();
   renderLast();}catch(e){$('todayT').textContent='No se pudo cargar el estado ahora.'}})();
 // lista de ejercicios
 let cat='all';const pick=new Set();
@@ -331,6 +341,21 @@ function renderLast(){const el=$('last'),j=(ST&&ST.jenny||[]).slice(-1)[0];if(!j
   el.innerHTML=`<div class="lr"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#ebe8e1" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="${j.doneAt?'#2f7a4f':'#c43c1c'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*pc).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#1c1b19">${k}/${n}</text></svg><div class="ls">${st}<small class="lsent">Se lo mandaste ${f(j.at)}</small></div></div>
   ${qRow()}
   <div class="lx">${j.picks.map(i=>EX[i]?`<span class="${ids.has(i)||j.doneAt?'d':''}" style="--cc:${CC[EX[i].cat]}">${ILL(i)}<i aria-hidden="true">✓</i><em>${esc(EX[i].es)}</em></span>`:'').join('')}</div>`}
+function renderSum(){const S=ST.summary,o=(ST.opinions||[]).slice(-1)[0];const f=t=>new Date(t).toLocaleString('es-MX',{weekday:'long',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).replace(/\./g,'');
+  if(!S){$('sumB').innerHTML=o&&o.result?`<p class="tmut">Última revisión de fotos: ${esc(o.result.tendencia||'')}. ${esc((o.result.resumen||'').split('. ')[0])}.</p>`:'<p class="tmut">Todavía no hay resumen.</p>';return}
+  $('sumB').innerHTML=`<div class="sum">${[...S.sections.filter((x,i)=>i===0||x.warn),...S.sections.filter((x,i)=>i>0&&!x.warn)].map((x,i)=>`<details class="${x.warn?'warn':''}" ${i<2?'open':''}><summary><h4>${esc(x.t)}</h4></summary><ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></details>`).join('')}</div><p class="sumf">Resumen de Claude con lo que Marcelo ha contado, sus fotos y sus laboratorios · ${f(S.at)}</p>`}
+function renderStrip(){const el=$('iStrip');const ph=(ST.photos||[]).filter(p=>!(ST.deleted||[]).includes(p.id));const logs=ST.logs||{};
+  const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  const byDay={};ph.forEach(p=>{const k=p.day||dk(p.ts);(byDay[k]=byDay[k]||[]).push(p)});
+  const days=Object.keys(byDay).sort().slice(-10);
+  const ops=(ST.opinions||[]);
+  let prevSup=null;const cells=days.map(k=>{const L=byDay[k].sort((a,b)=>a.ts-b.ts);const p=L.find(x=>x.slot==='am')||L[0];
+    const lg=logs[k+'|'+p.slot]||{},sup=lg.sup!=null&&lg.sup!==''?+lg.sup:null;let d='';if(sup!=null&&prevSup!=null){const x=+(sup-prevSup).toFixed(1);d=x?` <span class="${x>0?'up':'dn'}">${x>0?'+':''}${x}</span>`:''}if(sup!=null)prevSup=sup;
+    const op=ops.filter(o=>dk(o.at)===k).slice(-1)[0],ten=op&&op.result&&op.result.tendencia;
+    const [y,m,dd]=k.split('-').map(Number),lab=new Date(y,m-1,dd).toLocaleDateString('es-MX',{weekday:'short',day:'numeric'}).replace('.','');
+    return `<button data-full="api/img?k=full&id=${encodeURIComponent(p.id)}" aria-label="Foto ${lab}"><img src="api/img?k=thumb&id=${encodeURIComponent(p.id)}" alt="" loading="lazy"><b>${lab}</b><small>${sup!=null?`${sup} cm arriba de la rótula${d}`:''}${ten?`${sup!=null?'<br>':''}${esc(ten)}`:''}</small></button>`});
+  el.innerHTML=cells.reverse().join('')||'<p class="tmut">Todavía no hay fotos.</p>'}
+
 setInterval(async()=>{if(document.hidden||!ST)return;try{const st=await fetch('api/state',{cache:'no-store'}).then(r=>r.json());ST.jenny=st.jenny||[];ST.quesa=st.quesa||[];renderLast()}catch(e){}},45000);
 // ---------- pestañas ----------
 const tab=w=>{$('tEx').setAttribute('aria-selected',w==='ex');$('tBio').setAttribute('aria-selected',w==='bio');$('pEx').classList.toggle('on',w==='ex');$('pBio').classList.toggle('on',w==='bio');$('bar').style.visibility=w==='ex'?'':'hidden';if(w==='bio')renderDb()};
@@ -379,6 +404,7 @@ ${(b.pares||[]).length?`<div class="pares">${b.pares.map(x=>`<span>${esc(x)}</sp
 ${(b.photos||[]).length||(b.imgs||[]).length?`<div class="thumbs" style="margin-top:10px">${(b.photos||[]).map(id=>`<img src="api/img?k=thumb&id=${id}" data-full="api/img?k=full&id=${id}" alt="Foto de la sesión">`).join('')}${(b.imgs||[]).map(u=>`<img src="${u}" data-full="${u}" alt="Notas de la sesión">`).join('')}</div>`:''}
 ${b.audio?`<audio controls preload="none" src="api/audio?id=${b.audio.id}"></audio>`:''}</article>`).join(''):'<p class="hint2">No hay sesiones que coincidan.</p>'}
 $('bQ').addEventListener('input',renderDb);
+$('iStrip').addEventListener('click',e=>{const b=e.target.closest('[data-full]');if(!b)return;$('zoom').querySelector('img').src=b.dataset.full;$('zoom').classList.add('on')});
 $('bDb').addEventListener('click',e=>{const i=e.target.closest('img[data-full]');if(!i)return;$('zoom').querySelector('img').src=i.dataset.full;$('zoom').classList.add('on')});
 $('zX').onclick=()=>$('zoom').classList.remove('on');$('zoom').addEventListener('click',e=>{if(e.target.id==='zoom')$('zoom').classList.remove('on')});
 

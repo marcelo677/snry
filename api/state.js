@@ -75,6 +75,7 @@ export async function PUT(req) {
     opinions: [...ops.values()].sort((a, b) => a.at - b.at),
     meds: mergeMeds(cur.meds || {}, inc.meds || {}),
     jenny: [...jen.values()].sort((a, b) => a.at - b.at).slice(-200),
+    summary: (inc.summary && inc.summary.at > ((cur.summary && cur.summary.at) || 0)) ? inc.summary : (cur.summary || null),
     quesa: [...qz.values()].sort((a, b) => a.at - b.at).slice(-2000),
     bio: [...bio.values()].sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-500),
     deleted: [...gone].slice(-500)
