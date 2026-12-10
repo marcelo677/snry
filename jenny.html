@@ -149,7 +149,7 @@ h1.gr{font-size:clamp(38px,8.5vw,66px);line-height:1;letter-spacing:-.03em;font-
 @media(prefers-reduced-motion:reduce){.shb,.sheet,.tile .tn{transition:none}}
 #cnt{white-space:nowrap;font-weight:600}.send{white-space:nowrap}@media(max-width:420px){.bth i:nth-child(n+4){display:none}.bar .send{padding:12px 18px}}
 @media(min-width:800px){.bar{padding-left:calc((100vw - 760px)/2 + 20px);padding-right:calc((100vw - 760px)/2 + 20px)}}
-.qrow{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}.qrow .qs{width:84px;flex:none}.qrow b{display:block;font-size:15px}.qrow small{display:block;color:var(--mute);font-size:13px}
+.qrow{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}.qrow .qs{width:112px;flex:none}.qrow b{display:block;font-size:15px}.qrow small{display:block;color:var(--mute);font-size:13px}
 #today{grid-column:1/-1}
 .sum{display:grid;gap:12px}@media(min-width:700px){.sum{grid-template-columns:1fr 1fr;gap:14px 24px}}
 .sum details summary{cursor:pointer;list-style:none}.sum details summary::-webkit-details-marker{display:none}.sum details summary h4::after{content:" +";color:var(--mute);font-weight:500}.sum details[open] summary h4::after{content:""}.sum details h4{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--ink)}.sum ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.45}.sum li{margin:2px 0}
@@ -160,6 +160,15 @@ h1.gr{font-size:clamp(38px,8.5vw,66px);line-height:1;letter-spacing:-.03em;font-
 .istrip button{flex:none;width:96px;border:0;padding:0;background:none;text-align:left;font:inherit;cursor:zoom-in}.istrip img{display:block;width:96px;height:128px;object-fit:cover;border-radius:12px;background:#eee}
 .istrip b{display:block;font-size:12.5px;margin-top:5px}.istrip small{display:block;font-size:11.5px;color:var(--mute);line-height:1.3}.istrip .up{color:#a32d2d}.istrip .dn{color:#2f7a4f}
 .istrip .ib{display:block;height:4px;border-radius:2px;background:#ece8e0;margin-top:5px;overflow:hidden}.istrip .ib i{display:block;height:100%;background:#d0743c;border-radius:2px}
+.flip{cursor:pointer;perspective:900px;-webkit-tap-highlight-color:transparent;outline:none}.flip:focus-visible .fface{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
+.fface{transition:transform .17s cubic-bezier(.55,0,.75,.2),opacity .17s;transform-origin:center}
+.flip.out .fface{transform:rotateY(90deg);opacity:.2}.flip.in .fface{transform:rotateY(-90deg);opacity:.2;transition:none}
+.flip:not(.out):not(.in) .fface{transition:transform .2s cubic-bezier(.23,1,.32,1),opacity .2s}
+.sh3{margin:0;padding-left:18px;font-size:16px;line-height:1.45}.sh3 li{margin:3px 0}
+.fh{display:block;margin-top:8px;font-size:12.5px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.sum section h4{margin:0 0 4px;font-size:13px;font-weight:700}
+.qsh{display:flex;gap:4px;margin-top:6px}.qmini{width:44px;display:block}
+@media(prefers-reduced-motion:reduce){.fface{transition:none!important}}
 </style><script src="quesa.js"></script>
 </head>
 <body>
@@ -260,7 +269,7 @@ h1.gr{font-size:clamp(38px,8.5vw,66px);line-height:1;letter-spacing:-.03em;font-
 <path d="M172 282 C184 300 216 300 228 282" fill="none" stroke="#e8957a" stroke-width="9" stroke-linecap="round"/>
 </g><rect x="187" y="212" width="26" height="46" rx="11" fill="#d98a6c"/>
 <ellipse cx="200" cy="170" rx="40" ry="50" fill="#e8957a"/>
-<g fill="#3a2a22" opacity=".95"><circle cx="161" cy="133" r="12"/><circle cx="229" cy="121" r="11"/><circle cx="242" cy="131" r="11"/><circle cx="183" cy="123" r="12"/><circle cx="189" cy="128" r="11"/><circle cx="235" cy="130" r="9"/><circle cx="156" cy="119" r="10"/><circle cx="208" cy="130" r="12"/><circle cx="160" cy="131" r="12"/><circle cx="232" cy="125" r="9"/><circle cx="231" cy="130" r="11"/><circle cx="236" cy="121" r="8"/><circle cx="205" cy="130" r="9"/><circle cx="222" cy="133" r="9"/><circle cx="209" cy="128" r="10"/><circle cx="174" cy="119" r="12"/><circle cx="226" cy="123" r="8"/><circle cx="227" cy="129" r="9"/><circle cx="207" cy="132" r="12"/><circle cx="202" cy="124" r="11"/><circle cx="173" cy="118" r="9"/><circle cx="218" cy="121" r="11"/></g>
+<g fill="#3a2a22" opacity=".95"><circle cx="161" cy="133" r="12"/><circle cx="229" cy="121" r="11"/><circle cx="242" cy="131" r="11"/><circle cx="183" cy="123" r="12"/><circle cx="189" cy="128" r="11"/><circle cx="235" cy="130" r="9"/><circle cx="156" cy="119" r="10"/><circle cx="208" cy="130" r="12"/><circle cx="160" cy="131" r="12"/><circle cx="232" cy="125" r="9"/><circle cx="231" cy="130" r="11"/><circle cx="236" cy="121" r="8"/><circle cx="205" cy="130" r="9"/><circle cx="222" cy="133" r="9"/><circle cx="209" cy="128" r="10"/><circle cx="174" cy="119" r="12"/><circle cx="226" cy="123" r="8"/><circle cx="227" cy="129" r="9"/><circle cx="207" cy="132" r="12"/><circle cx="202" cy="124" r="11"/><circle cx="173" cy="118" r="9"/><circle cx="218" cy="121" r="11"/></g><g class="cap"><path d="M146 132 C146 86 172 70 200 70 C228 70 254 86 254 132 Z" fill="#7b4fa8"/><path d="M200 72 L200 130" stroke="#5f3a8a" stroke-width="2" opacity=".6"/><path d="M172 78 C166 96 164 114 165 131" stroke="#5f3a8a" stroke-width="1.6" fill="none" opacity=".5"/><path d="M228 78 C234 96 236 114 235 131" stroke="#5f3a8a" stroke-width="1.6" fill="none" opacity=".5"/><circle cx="200" cy="71" r="4.5" fill="#5f3a8a"/><path d="M140 131 C160 144 240 144 260 131 C252 150 148 150 140 131 Z" fill="#5f3a8a"/></g>
 </g>
 <rect width="400" height="440" filter="url(#jgr)" opacity=".5"/>
 </svg></div>
@@ -328,9 +337,12 @@ $('send').onclick=async()=>{if(!pick.size)return;const btn=$('send');btn.disable
     ST=st;renderLast();pick.clear();draw();upd();$('note').value='';$('done').scrollIntoView({behavior:'smooth',block:'center'})}
   catch(e){$('done').textContent='No se pudo mandar. Revisa tu conexión e inténtalo de nuevo.';$('done').classList.add('on')}
   btn.disabled=false;btn.textContent='Mandar a Marcelo'};
-function qRow(){if(!window.QUESA||!ST)return '';const st=QUESA.status(ST.quesa||[]);if(!st.total)return '';
-  const frac=['','¼','½','¾'][st.n];const txt=st.whole?`${st.whole} quesadilla${st.whole>1?'s':''}${st.n?' y '+frac:''}`:`${frac} de quesadilla`;
-  return `<div class="qrow"><span class="qs">${QUESA.svg(st.n||4,st.n?st.curKind:st.groups[st.groups.length-1])}</span><span><b>${txt}</b><small>Cada sesión que termina suma un cuarto.</small></span></div>`}
+function qRow(j){if(!window.QUESA||!ST)return '';const plans=(ST.jenny||[]).slice().sort((a,b)=>a.at-b.at);
+  const got=x=>x.doneAt?x.picks.length:(x.doneIds||[]).length;const total=plans.reduce((a,x)=>a+got(x),0),mine=got(j);if(!total&&!mine)return `<div class="qrow"><span class="qs">${QUESA.svg(0,'queso')}</span><span><b>Tu quesadilla</b><small>Por cada ejercicio que Marcelo termine de tu plan, te ganas ¼.</small></span></div>`;
+  const whole=Math.floor(total/4),n=total%4,base=plans[0].at,kind=q=>QUESA.kindOf(base+q*86400000);
+  const F=['','¼','½','¾'],amt=k=>k>=4?`${Math.floor(k/4)} quesadilla${k>=8?'s':''}${k%4?' y '+F[k%4]:''}`:`${F[k]} de quesadilla`;
+  const shelf=Array.from({length:Math.min(whole,6)},(_,q)=>`<span class="qmini" title="Quesadilla ${QUESA.NAME[kind(q)]}">${QUESA.svg(4,kind(q))}</span>`).join('');
+  return `<div class="qrow"><span class="qs">${QUESA.svg(n||4,n?kind(whole):kind(whole-1),{fresh:mine>0&&n>0})}</span><span><b>${mine?`Con este plan te ganaste ${amt(mine)}`:'Todavía no te gana nada este plan'}</b><small>Un cuarto por cada ejercicio que termina. En total llevas ${amt(total)}${n?` · esta va ${QUESA.NAME[kind(whole)]}`:''}.</small>${shelf?`<span class="qsh">${shelf}</span>`:''}</span></div>`}
 function renderLast(){const el=$('last'),j=(ST&&ST.jenny||[]).slice(-1)[0];if(!j){el.innerHTML='<p class="tmut">Todavía no le has mandado ejercicios. Escógelos abajo.</p>';return}
   const f=t=>new Date(t).toLocaleString('es-MX',{weekday:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace(/\./g,'');
   const ids=new Set(j.doneIds||[]),n=j.picks.length,k=j.doneAt?n:ids.size,pc=n?k/n:0,C=2*Math.PI*26;
@@ -340,11 +352,17 @@ function renderLast(){const el=$('last'),j=(ST&&ST.jenny||[]).slice(-1)[0];if(!j
     :j.seenAt?`<b>Ya lo vio</b><small>${f(j.seenAt)} · todavía no empieza</small>`
     :`<b>Enviado</b><small>todavía no lo abre</small>`;
   el.innerHTML=`<div class="lr"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#ebe8e1" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="${j.doneAt?'#2f7a4f':'#c43c1c'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*pc).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#1c1b19">${k}/${n}</text></svg><div class="ls">${st}<small class="lsent">Se lo mandaste ${f(j.at)}</small></div></div>
-  ${qRow()}
+  ${qRow(j)}
   <div class="lx">${j.picks.map(i=>EX[i]?`<span class="${ids.has(i)||j.doneAt?'d':''}" style="--cc:${CC[EX[i].cat]}">${ILL(i)}<i aria-hidden="true">✓</i><em>${esc(EX[i].es)}</em></span>`:'').join('')}</div>`}
 function renderSum(){const S=ST.summary,o=(ST.opinions||[]).slice(-1)[0];const f=t=>new Date(t).toLocaleString('es-MX',{weekday:'long',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).replace(/\./g,'');
   if(!S){$('sumB').innerHTML=o&&o.result?`<p class="tmut">Última revisión de fotos: ${esc(o.result.tendencia||'')}. ${esc((o.result.resumen||'').split('. ')[0])}.</p>`:'<p class="tmut">Todavía no hay resumen.</p>';return}
-  $('sumB').innerHTML=`<div class="sum">${[...S.sections.filter((x,i)=>i===0||x.warn),...S.sections.filter((x,i)=>i>0&&!x.warn)].map((x,i)=>`<details class="${x.warn?'warn':''}" ${i<2?'open':''}><summary><h4>${esc(x.t)}</h4></summary><ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></details>`).join('')}</div><p class="sumf">Resumen de Claude con lo que Marcelo ha contado, sus fotos y sus laboratorios · ${f(S.at)}</p>`}
+  const short=S.short||S.sections[0].items.slice(0,3);
+  const front=`<ul class="sh3">${short.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><span class="fh">Ver todo</span>`;
+  const back=`<div class="sum">${[...S.sections.filter((x,i)=>i===0||x.warn),...S.sections.filter((x,i)=>i>0&&!x.warn)].map(x=>`<section class="${x.warn?'warn':''}"><h4>${esc(x.t)}</h4><ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section>`).join('')}</div><span class="fh">Volver al resumen</span>`;
+  $('sumB').innerHTML=`<div class="flip" id="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Resumen. Toca para ver el detalle"><div class="fface">${front}</div></div><p class="sumf">Resumen de Claude con lo que Marcelo ha contado · ${f(S.at)}</p>`;
+  const fl=$('flip');let busy=false;const turn=()=>{if(busy)return;busy=true;const on=fl.getAttribute('aria-pressed')!=='true';fl.classList.add('out');
+    setTimeout(()=>{fl.firstElementChild.innerHTML=on?back:front;fl.setAttribute('aria-pressed',on);fl.classList.remove('out');fl.classList.add('in');requestAnimationFrame(()=>requestAnimationFrame(()=>{fl.classList.remove('in');setTimeout(()=>busy=false,200)}))},170)};
+  fl.addEventListener('click',turn);fl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}})}
 function renderStrip(){const el=$('iStrip');const ph=(ST.photos||[]).filter(p=>!(ST.deleted||[]).includes(p.id));
   const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
   // volumen relativo (0-10) que estimó la revisión de fotos para cada foto
