@@ -558,7 +558,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
     <h3>Medicamentos</h3>
     <ul>
       <li>Ciprofloxacino 500 mg · cada 8 h · separado 2 h o más de lácteos y minerales</li>
-      <li>Trimetoprim/sulfametoxazol · cada 8 h</li>
+      <li>Trimetoprim/sulfametoxazol 160/800 mg (forte) · cada 8 h</li>
       <li>Fosfocil (fosfomicina) · cada 8 h, hasta el resultado del cultivo</li>
       <li>Tiazopir (rabeprazol 10 mg) · en ayunas</li>
       <li>Bisenka (tramadol/diclofenaco 50/50) · solo si hay dolor</li>
@@ -1306,7 +1306,7 @@ $('qaOp').onclick=()=>showTab('opinion');
 let meds={};
 const MEDS=[
   {k:'cipro',n:'Ciprofloxacino 500 mg',d:'1 tableta cada 8 h · lejos de lácteos y minerales',t8:true},
-  {k:'tmp',n:'Trimetoprim/sulfametoxazol',d:'1 tableta cada 8 h · con mucha agua',t8:true},
+  {k:'tmp',n:'Trimetoprim/sulfametoxazol 160/800 mg',d:'1 tableta cada 8 h · con mucha agua',t8:true},
   {k:'fosfo',n:'Fosfocil (fosfomicina)',d:'cada 8 h · hasta que salga el cultivo',t8:true,from:'2026-12-11'},
   {k:'rabe',n:'Tiazopir (rabeprazol 10 mg)',d:'1 al día, en ayunas',t:['am']},
   {k:'bisenka',n:'Bisenka (tramadol/diclofenaco)',d:'solo si hay dolor',prn:true}
@@ -1337,7 +1337,7 @@ function renderMeds(){
   // semana
   const ds=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push(dayKey(d))}
   let w=`<div class="mwk"><span></span>${ds.map(d=>`<span class="h">${fmtDay(d).split(' ').slice(0,2).join(' ')}</span>`).join('')}`;
-  MEDS.filter(x=>!x.prn).forEach(x=>{w+=`<span class="n">${x.n.split(' (')[0].replace(' 500 mg','').replace('Trimetoprim/sulfametoxazol','TMP-SMX')}</span>`+ds.map(d=>{const r=meds[d]||{};const T=tSlots(x,d);if(!T.length)return '<i style="opacity:.25"></i>';const n=T.filter(s=>r[x.k+'_'+s]).length;return `<i class="${n===T.length?'ok':n?'half':''}" title="${n}/${T.length}"></i>`}).join('')});
+  MEDS.filter(x=>!x.prn).forEach(x=>{w+=`<span class="n">${x.n.split(' (')[0].replace(' 500 mg','').replace('Trimetoprim/sulfametoxazol 160/800 mg','TMP-SMX').replace('Trimetoprim/sulfametoxazol','TMP-SMX')}</span>`+ds.map(d=>{const r=meds[d]||{};const T=tSlots(x,d);if(!T.length)return '<i style="opacity:.25"></i>';const n=T.filter(s=>r[x.k+'_'+s]).length;return `<i class="${n===T.length?'ok':n?'half':''}" title="${n}/${T.length}"></i>`}).join('')});
   $('mWeek').innerHTML=w+'</div><p class="hint" style="margin-top:8px">Verde: todas las tomas del día · mitad: algunas · gris: sin registro. Desde el 11 dic los antibióticos son cada 8 h.</p>';
   // agenda
   const AG=[['2026-12-05','Punción lateral (35 mL) y nuevo cultivo'],['2026-12-08','Segunda opinión de infectología (mañana)'],['2026-12-10','Consulta con infectólogo'],['2026-12-11','Laboratorio: PCR, VSG y biometría hemática (esta semana)'],['2026-12-12','Resultado del cultivo']];
@@ -1385,7 +1385,7 @@ Resistente: ampicilina, carbenicilina, cefalotina, nitrofurantoína.
 MEDICAMENTOS ACTUALES
 - Ciprofloxacino 500 mg c/8 h desde el 10 dic (250 mg c/12 h del 14 nov al 7 dic; 500 mg c/12 h el 8–9 dic)
 - Fosfocil (fosfomicina) c/8 h desde el 10 dic, hasta el resultado del cultivo
-- Trimetoprim/sulfametoxazol 1 tableta c/8 h desde el 10 dic (antes c/12 h)
+- Trimetoprim/sulfametoxazol 160/800 mg (forte) 1 tableta c/8 h desde el 10 dic (antes c/12 h)
 - Tiazopir (rabeprazol 10 mg) en ayunas
 - Bisenka (tramadol/diclofenaco 50/50) solo si hay dolor
 ${adherence(7)}.
@@ -1432,7 +1432,7 @@ Fotos diarias, medidas y evolución: ${APP_URL}/bitacora`.replace(/\n{3,}/g,'\n\
 5. Avisar de inmediato si hay fiebre o empeora.`;
   const med=`MEDICAMENTOS ACTUALES — Marcelo Planchart-Navia
 - Ciprofloxacino 500 mg · c/8 h (${mCfg().am}, ${mCfg().md} y ${mCfg().pm}) · desde el 14 nov; c/8 h desde el 10 dic
-- Trimetoprim/sulfametoxazol · 1 tableta c/8 h · desde el 14 nov; c/8 h desde el 10 dic
+- Trimetoprim/sulfametoxazol 160/800 mg (forte) · 1 tableta c/8 h · desde el 14 nov; c/8 h desde el 10 dic
 - Fosfocil (fosfomicina) · c/8 h · desde el 10 dic, hasta el resultado del cultivo
 - Tiazopir (rabeprazol 10 mg) · 1 al día en ayunas
 - Bisenka (tramadol/diclofenaco 50/50) · solo si hay dolor
