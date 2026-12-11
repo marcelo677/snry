@@ -557,8 +557,9 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
     </ul>
     <h3>Medicamentos</h3>
     <ul>
-      <li>Ciprofloxacino 250 mg · cada 12 h · separado 2 h o más de lácteos y minerales</li>
-      <li>Trimetoprim/sulfametoxazol · cada 12 h</li>
+      <li>Ciprofloxacino 500 mg · cada 8 h · separado 2 h o más de lácteos y minerales</li>
+      <li>Trimetoprim/sulfametoxazol · cada 8 h</li>
+      <li>Fosfocil (fosfomicina) · cada 8 h, hasta el resultado del cultivo</li>
       <li>Tiazopir (rabeprazol 10 mg) · en ayunas</li>
       <li>Bisenka (tramadol/diclofenaco 50/50) · solo si hay dolor</li>
     </ul>
@@ -669,7 +670,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
     <div class="mlist" id="mToday"></div>
     <p class="hint" style="margin-top:10px">Toca una toma para marcarla. Se guarda en la nube y se ve en los dos teléfonos.</p>
     <details class="mset"><summary>Ajustar horarios</summary>
-      <div class="row" style="margin-top:8px"><label>Mañana <input type="time" id="mTAm"></label><label>Noche <input type="time" id="mTPm"></label></div>
+      <div class="row" style="margin-top:8px"><label>Primera toma del día <input type="time" id="mTAm"></label><span class="hint" id="mT8" style="align-self:end"></span></div>
     </details>
   </section>
   <section>
@@ -1304,21 +1305,28 @@ $('qaOp').onclick=()=>showTab('opinion');
 // ---------- medicamentos y documentos ----------
 let meds={};
 const MEDS=[
-  {k:'cipro',n:'Ciprofloxacino 500 mg',d:'1 tableta cada 12 h · lejos de lácteos y minerales',t:['am','pm']},
-  {k:'tmp',n:'Trimetoprim/sulfametoxazol',d:'1 tableta cada 12 h · con mucha agua',t:['am','pm']},
+  {k:'cipro',n:'Ciprofloxacino 500 mg',d:'1 tableta cada 8 h · lejos de lácteos y minerales',t8:true},
+  {k:'tmp',n:'Trimetoprim/sulfametoxazol',d:'1 tableta cada 8 h · con mucha agua',t8:true},
+  {k:'fosfo',n:'Fosfocil (fosfomicina)',d:'cada 8 h · hasta que salga el cultivo',t8:true,from:'2026-12-11'},
   {k:'rabe',n:'Tiazopir (rabeprazol 10 mg)',d:'1 al día, en ayunas',t:['am']},
   {k:'bisenka',n:'Bisenka (tramadol/diclofenaco)',d:'solo si hay dolor',prn:true}
 ];
-const mCfg=()=>Object.assign({am:'08:00',pm:'20:00'},meds.cfg||{});
+const Q8='2026-12-11'; // desde este día los antibióticos van cada 8 h (antes cada 12 h)
+const slotsOn=dk=>dk>=Q8?['am','md','pm']:['am','pm'];
+const tSlots=(x,dk)=>x.prn?[]:x.t8?(x.from&&dk<x.from?[]:slotsOn(dk)):x.t;
+const ABX=['cipro','tmp','fosfo'];
+const abxKeys=dk=>MEDS.filter(x=>ABX.includes(x.k)).flatMap(x=>tSlots(x,dk).map(sl=>x.k+'_'+sl));
+const addH=(t,h)=>{const [a,b]=t.split(':').map(Number);const m=((a+h)%24+24)%24;return String(m).padStart(2,'0')+':'+String(b).padStart(2,'0')};
+const mCfg=()=>{const c=meds.cfg||{};const first=c.q8||'06:00';return {am:first,md:addH(first,8),pm:addH(first,16)}};
 function saveMeds(){try{localStorage.setItem('rod-meds',JSON.stringify(meds))}catch(e){}saveState()}
 function loadMedsLocal(){if(CLOUD)return;try{meds=JSON.parse(localStorage.getItem('rod-meds')||'{}')||{}}catch(e){meds={}}}
 const hm=ts=>new Date(ts).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
 const tToMin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
 function renderMeds(){
   loadMedsLocal();const tk=dayKey(new Date());const m=meds[tk]||{};const cfg=mCfg();const now=new Date();const nm=now.getHours()*60+now.getMinutes();
-  $('mDay').textContent=fmtDay(tk);$('mTAm').value=cfg.am;$('mTPm').value=cfg.pm;
+  $('mDay').textContent=fmtDay(tk);$('mTAm').value=cfg.am;$('mT8').textContent=`Las siguientes: ${cfg.md} y ${cfg.pm}`;
   const rows=[];
-  ['am','pm'].forEach(s=>MEDS.filter(x=>x.t&&x.t.includes(s)).forEach(x=>rows.push({x,s,key:x.k+'_'+s})));
+  ['am','md','pm'].forEach(s=>MEDS.filter(x=>tSlots(x,tk).includes(s)).forEach(x=>rows.push({x,s,key:x.k+'_'+s})));
   let html=rows.map(({x,s,key})=>{const on=m[key];const late=!on&&nm>tToMin(cfg[s])+60;
     return `<button class="mdose${on?' on':''}${late?' late':''}" data-k="${key}"><span class="ck">${on?'✓':''}</span><span><b>${x.n}</b><small>${on?'Tomada a las '+hm(on):x.d}</small></span><span class="tm">${cfg[s]}</span></button>`}).join('');
   const prn=m.bisenka||[];
@@ -1329,15 +1337,15 @@ function renderMeds(){
   // semana
   const ds=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push(dayKey(d))}
   let w=`<div class="mwk"><span></span>${ds.map(d=>`<span class="h">${fmtDay(d).split(' ').slice(0,2).join(' ')}</span>`).join('')}`;
-  MEDS.filter(x=>!x.prn).forEach(x=>{w+=`<span class="n">${x.n.split(' (')[0].replace(' 250 mg','').replace('Trimetoprim/sulfametoxazol','TMP-SMX')}</span>`+ds.map(d=>{const r=meds[d]||{};const n=x.t.filter(s=>r[x.k+'_'+s]).length;return `<i class="${n===x.t.length?'ok':n?'half':''}" title="${n}/${x.t.length}"></i>`}).join('')});
-  $('mWeek').innerHTML=w+'</div><p class="hint" style="margin-top:8px">Verde: todas las tomas del día · mitad: una de dos · gris: sin registro.</p>';
+  MEDS.filter(x=>!x.prn).forEach(x=>{w+=`<span class="n">${x.n.split(' (')[0].replace(' 500 mg','').replace('Trimetoprim/sulfametoxazol','TMP-SMX')}</span>`+ds.map(d=>{const r=meds[d]||{};const T=tSlots(x,d);if(!T.length)return '<i style="opacity:.25"></i>';const n=T.filter(s=>r[x.k+'_'+s]).length;return `<i class="${n===T.length?'ok':n?'half':''}" title="${n}/${T.length}"></i>`}).join('')});
+  $('mWeek').innerHTML=w+'</div><p class="hint" style="margin-top:8px">Verde: todas las tomas del día · mitad: algunas · gris: sin registro. Desde el 11 dic los antibióticos son cada 8 h.</p>';
   // agenda
   const AG=[['2026-12-05','Punción lateral (35 mL) y nuevo cultivo'],['2026-12-08','Segunda opinión de infectología (mañana)'],['2026-12-10','Consulta con infectólogo'],['2026-12-11','Laboratorio: PCR, VSG y biometría hemática (esta semana)'],['2026-12-12','Resultado del cultivo']];
   $('mAgenda').innerHTML=allEvents().filter(x=>x.d>='2026-12-05').map(x=>[x.d,x.t]).map(([d,t])=>`<li class="${d<tk?'past':''}"><b>${fmtDay(d)}</b><span>${t}</span></li>`).join('');
   renderDocs();
 }
-$('mTAm').onchange=$('mTPm').onchange=()=>{meds.cfg={am:$('mTAm').value||'08:00',pm:$('mTPm').value||'20:00'};saveMeds();renderMeds()};
-function adherence(days){let tot=0,ok=0;for(let i=1;i<=days;i++){const d=new Date();d.setDate(d.getDate()-i);const r=meds[dayKey(d)];if(!r)continue;['cipro','tmp'].forEach(k=>['am','pm'].forEach(s=>{tot++;if(r[k+'_'+s])ok++}))}return tot?`${ok} de ${tot} tomas registradas de antibiótico en los últimos ${days} días`:'Registro de tomas iniciado en la app el '+fmtDay(dayKey(new Date()))}
+$('mTAm').onchange=()=>{meds.cfg=Object.assign({},meds.cfg,{q8:$('mTAm').value||'06:00'});saveMeds();renderMeds()};
+function adherence(days){let tot=0,ok=0;for(let i=1;i<=days;i++){const d=new Date();d.setDate(d.getDate()-i);const r=meds[dayKey(d)];if(!r)continue;abxKeys(dayKey(d)).forEach(k=>{tot++;if(r[k])ok++})}return tot?`${ok} de ${tot} tomas registradas de antibiótico en los últimos ${days} días`:'Registro de tomas iniciado en la app el '+fmtDay(dayKey(new Date()))}
 function lastMeasures(){const ks=Object.keys(logs).filter(k=>/^\d{4}-\d\d-\d\d\|/.test(k)).sort();const out=[];ks.slice(-4).forEach(k=>{const r=logs[k];const [d,s]=k.split('|');const f=[r.sup!=null&&r.sup!==''?'arriba de rótula '+r.sup+' cm':'',r.mid!=null&&r.mid!==''?'mitad '+r.mid+' cm':'',r.other!=null&&r.other!==''?'sana '+r.other+' cm':'',r.pain!=null&&r.pain!==''?'dolor '+r.pain+'/10':'',r.temp?'temp '+r.temp+' °C':'',r.flex?'flexión '+r.flex+'°':''].filter(Boolean).join(', ');if(f)out.push(`- ${fmtDay(d)} ${SL[s]}: ${f}`)});return out}
 function volMornings(){const by={};volPoints().filter(p=>p.p.slot==='am').forEach(p=>{(by[p.p.day]=by[p.p.day]||[]).push(p.v)});return Object.keys(by).sort().slice(-5).map(d=>`${fmtDay(d)}: ${(by[d].reduce((a,b)=>a+b,0)/by[d].length).toFixed(1)}`)}
 const APP_URL='https://rodilla-bitacora.vercel.app';
@@ -1348,7 +1356,7 @@ function buildDocs(){
 
 - Artritis séptica de rodilla izquierda por Enterobacter cloacae (cultivo del 1 nov).
 - Cirugía de menisco y lavado el 1 oct; artrolisis artroscópica con desbridamiento y lavado el 1 nov.
-- Tratamiento desde el 14 nov (${dAb} días): ciprofloxacino c/12 h (250 mg; subió a 500 mg el 8 dic) + TMP-SMX 1 tab c/12 h.
+- Tratamiento desde el 14 nov (${dAb} días): ciprofloxacino + TMP-SMX. Cipro 250 mg c/12 h → 500 mg c/12 h el 8 dic. Desde el 10 dic (infectólogo): ciprofloxacino 500 mg c/8 h + TMP-SMX 1 tab c/8 h + Fosfocil c/8 h hasta el cultivo.
 - 5 dic: punción con 35 mL, sobre todo pus. Nuevo cultivo, resultado alrededor del 12 dic.
 - Hoy: sin fiebre, hinchazón que va bajando poco a poco, dolor constante leve (3–4/10) en la parte alta de la tibia.
 
@@ -1375,8 +1383,9 @@ Sensible: ciprofloxacino, TMP-SMX, norfloxacino, cefotaxima, amikacina, gentamic
 Resistente: ampicilina, carbenicilina, cefalotina, nitrofurantoína.
 
 MEDICAMENTOS ACTUALES
-- Ciprofloxacino 500 mg c/12 h (250 mg del 14 nov al 8 dic)
-- Trimetoprim/sulfametoxazol 1 tableta c/12 h
+- Ciprofloxacino 500 mg c/8 h desde el 10 dic (250 mg c/12 h del 14 nov al 7 dic; 500 mg c/12 h el 8–9 dic)
+- Fosfocil (fosfomicina) c/8 h desde el 10 dic, hasta el resultado del cultivo
+- Trimetoprim/sulfametoxazol 1 tableta c/8 h desde el 10 dic (antes c/12 h)
 - Tiazopir (rabeprazol 10 mg) en ayunas
 - Bisenka (tramadol/diclofenaco 50/50) solo si hay dolor
 ${adherence(7)}.
@@ -1422,8 +1431,9 @@ Fotos diarias, medidas y evolución: ${APP_URL}/bitacora`.replace(/\n{3,}/g,'\n\
 4. Valoración por infectología.
 5. Avisar de inmediato si hay fiebre o empeora.`;
   const med=`MEDICAMENTOS ACTUALES — Marcelo Planchart-Navia
-- Ciprofloxacino 500 mg · c/12 h (antes 250 mg) (${mCfg().am} y ${mCfg().pm}) · desde el 14 nov
-- Trimetoprim/sulfametoxazol · 1 tableta c/12 h (${mCfg().am} y ${mCfg().pm}) · desde el 14 nov
+- Ciprofloxacino 500 mg · c/8 h (${mCfg().am}, ${mCfg().md} y ${mCfg().pm}) · desde el 14 nov; c/8 h desde el 10 dic
+- Trimetoprim/sulfametoxazol · 1 tableta c/8 h · desde el 14 nov; c/8 h desde el 10 dic
+- Fosfocil (fosfomicina) · c/8 h · desde el 10 dic, hasta el resultado del cultivo
 - Tiazopir (rabeprazol 10 mg) · 1 al día en ayunas
 - Bisenka (tramadol/diclofenaco 50/50) · solo si hay dolor
 ${adherence(7)}.
@@ -1449,7 +1459,7 @@ function renderDocs(){const D=buildDocs();
   $('docAllWa').onclick=()=>wa(all);$('docAllCp').onclick=()=>copyText(all);$('docAllPr').onclick=()=>printText(D.filter(d=>d[0]!=='short').map(d=>[d[1],d[3]]));
 }
 $('qaMed').onclick=()=>showTab('meds');$('qaRc').onclick=()=>{location.href='rcvry/'};
-function medHint(){try{loadMedsLocal();const m=meds[dayKey(new Date())]||{};const n=new Date().getHours();const need=['cipro_am','tmp_am'].concat(n>=18?['cipro_pm','tmp_pm']:[]);const f=need.filter(k=>!m[k]).length;$('qaMedS').textContent=f?`Faltan ${f} ${f===1?'toma':'tomas'} hoy`:'Tomas al día'}catch(e){}}
+function medHint(){try{loadMedsLocal();const m=meds[dayKey(new Date())]||{};const n=new Date().getHours();const tk2=dayKey(new Date()),c8=mCfg(),nm2=n*60+new Date().getMinutes();const need=abxKeys(tk2).filter(k=>tToMin(c8[k.split('_')[1]])<=nm2);const f=need.filter(k=>!m[k]).length;$('qaMedS').textContent=f?`Faltan ${f} ${f===1?'toma':'tomas'} hoy`:'Tomas al día'}catch(e){}}
 window.addEventListener('hashchange',()=>{if(location.hash==='#meds')showTab('meds')});
 // ---------- calendario ----------
 const CK={proc:['var(--bad)','Procedimiento'],cita:['var(--pm)','Cita'],estudio:['var(--am)','Estudio'],med:['var(--good)','Medicamento'],mio:['#8a6bb8','Mío'],terapia:['#2a9d8f','Terapia']};
@@ -1470,6 +1480,7 @@ const FIXED=[
   ['2026-12-08','','cita','Infectología · segunda opinión','En la mañana'],
   ['2026-12-10','17:00','cita','Consulta con infectólogo','Lleva los documentos de la sección Medicinas'],
   ['2026-12-08','','med','Ciprofloxacino sube a 500 mg c/12 h','Ajuste de dosis'],
+  ['2026-12-10','','med','Antibióticos cada 8 h + Fosfocil','Infectólogo (recomendado por el Dr. Axotla): ciprofloxacino 500 mg c/8 h, TMP-SMX c/8 h y Fosfocil c/8 h hasta el cultivo'],
   ['2026-12-09','','estudio','Laboratorio de control (Dimogen)','PCR 1.94 · VSG 21 · Leucocitos 7.50 · Hb 12.5 · Plaquetas 476 · K 5.0'],
   ['2026-12-12','','estudio','Resultado del cultivo','Powered by Ester Marant · ¿Se eliminó la bacteria?']
 ].map(([d,h,k,t,n,img],i)=>({id:'f'+i,d,h,k,t,n,img,fixed:true}));
@@ -1480,15 +1491,15 @@ function renderCal(){loadMedsLocal();const evs=allEvents();const by={};evs.forEa
   {const t=calM.toLocaleDateString('es-MX',{month:'long'})+' '+calM.getFullYear();$('cTitle').textContent=t[0].toUpperCase()+t.slice(1)}
   const first=new Date(calM);const off=(first.getDay()+6)%7;const start=new Date(first);start.setDate(1-off);const tk=dayKey(new Date());
   let h=['L','M','M','J','V','S','D'].map(d=>`<span class="dw">${d}</span>`).join('');
-  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==calM.getMonth())break;const k=dayKey(d);const e=by[k]||[];const m=meds[k]||{};const took=['cipro_am','tmp_am','cipro_pm','tmp_pm'].some(x=>m[x]);
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==calM.getMonth())break;const k=dayKey(d);const e=by[k]||[];const m=meds[k]||{};const took=abxKeys(k).some(x=>m[x]);
     h+=`<button class="cday${d.getMonth()!==calM.getMonth()?' out':''}${k===tk?' today':''}${k===calSel?' sel':''}" data-d="${k}" aria-label="${fmtDay(k)}${e.length?', '+e.length+' eventos':''}">${d.getDate()}<span class="dots">${e.slice(0,4).map(x=>`<i style="background:${CK[x.k][0]}"></i>`).join('')}${took&&!e.some(x=>x.k==='med')?`<i style="background:var(--good);opacity:.45"></i>`:''}</span>${ph[k]?`<span class="ph">${ph[k]}📷</span>`:''}</button>`}
   $('cGrid').innerHTML=h;$('cGrid').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{calSel=b.dataset.d;renderCal()});
   // detalle del día
   $('cDayT').textContent=fmtDay(calSel);const e=by[calSel]||[];const m=meds[calSel]||{};
-  const tomas=['cipro_am','tmp_am','cipro_pm','tmp_pm'].filter(x=>m[x]).length;
+  const AK=abxKeys(calSel),tomas=AK.filter(x=>m[x]).length;
   let dh=e.map(x=>`<div class="cev"><i style="background:${CK[x.k][0]}"></i><div><b>${x.h?x.h+' · ':''}${esc(x.t)}</b>${x.n?`<small>${esc(x.n)}</small>`:''}${x.img?`<span class="cimgs">${x.img.split('|').map(u=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Notas de la sesión"></a>`).join('')}</span>`:''}</div>${x.fixed?'':`<button class="x" data-del="${x.id}">Borrar</button>`}</div>`).join('');
   if(ph[calSel])dh+=`<div class="cev"><i style="background:var(--ink)"></i><div><b>${ph[calSel]} ${ph[calSel]===1?'foto':'fotos'}</b><small>Toca para verlas como historia</small></div><button class="x" data-story="1">Ver</button></div>`;
-  if(tomas)dh+=`<div class="cev"><i style="background:var(--good);opacity:.6"></i><div><b>${tomas} de 4 tomas de antibiótico</b><small>Registradas en Medicinas</small></div></div>`;
+  if(tomas)dh+=`<div class="cev"><i style="background:var(--good);opacity:.6"></i><div><b>${tomas} de ${AK.length} tomas de antibiótico</b><small>Registradas en Medicinas</small></div></div>`;
   $('cDay').innerHTML=dh||'<p class="hint" style="margin:0">Nada registrado este día.</p>';
   $('cDay').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('¿Borrar este evento?'))return;meds.ev=meds.ev||{};meds.ev[b.dataset.del]=null;saveMeds();renderCal();toast('Evento borrado')});
   const sb=$('cDay').querySelector('[data-story]');if(sb)sb.onclick=()=>openStory(calSel);
