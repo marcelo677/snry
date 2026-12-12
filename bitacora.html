@@ -332,6 +332,28 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 .jen .jil{width:92px;aspect-ratio:200/84;flex:none;border-radius:10px;background:#e6eefa;overflow:hidden}.jen .jil svg{width:100%;height:100%;display:block}
 .jen b{display:block;font-size:16px}.jen small{display:block;color:#7a766e;font-size:13px;margin-top:2px}
 .jen .jgo{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;background:#c43c1c;display:grid;place-items:center}.jen .jgo svg{width:14px}.jen.ok .jgo{background:#22543d}
+
+.tlleg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 0 2px;font-size:12px;color:var(--mute)}.tlleg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.tlwrap{position:relative;margin:6px -14px 0}
+.tlx{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:34px 22px 8px;position:relative;-webkit-overflow-scrolling:touch}.tlx::-webkit-scrollbar{display:none}
+.tlx .tlm{flex:none;align-self:flex-start;position:relative;width:0}.tlx .tlm span{position:absolute;top:-30px;left:0;font-size:11px;font-weight:700;color:var(--mute);white-space:nowrap;letter-spacing:.02em}
+.tlx .tlm::after{content:"";position:absolute;top:-12px;left:0;width:1px;height:58px;background:var(--line)}
+.tle{flex:none;width:92px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.tle::before{content:"";position:absolute;top:13px;left:0;right:0;height:2px;background:var(--line)}
+.tle .d{position:relative;width:14px;height:14px;margin-top:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--card);transition:transform .18s cubic-bezier(.23,1,.32,1)}
+.tle.big .d{width:20px;height:20px;margin-top:4px}
+.tle[aria-pressed=true] .d{transform:scale(1.35);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--c)}
+.tle small{font-size:11.5px;font-weight:700;color:var(--ink);margin-top:4px}.tle em{font-style:normal;font-size:11px;line-height:1.25;color:var(--mute);text-align:center;padding:0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tle[aria-pressed=true] em{color:var(--ink)}
+.tle.now .d{background:var(--card);border:2px solid var(--ink)}
+.tlnav{position:absolute;top:34px;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;line-height:1;color:var(--ink);display:grid;place-items:center;transition:transform .12s}.tlnav:active{transform:scale(.92)}
+#tlPrev{left:6px}#tlNext{right:6px}@media(hover:none){.tlnav{display:none}}
+.tlcard{margin-top:8px;border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:12px;padding:12px 14px;background:var(--bg)}
+.tlcard .k{font-size:12px;font-weight:700;color:var(--c)}.tlcard h3{margin:2px 0 6px;font-size:17px}.tlcard p{margin:0;font-size:14.5px;line-height:1.5}
+.tlcard .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tlcard .pills span{font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tlcard a{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--acc)}
+.tlcard .tnav{display:flex;justify-content:space-between;margin-top:10px}.tlcard .tnav button{border:0;background:none;color:var(--acc);font-weight:600;font-size:13.5px;padding:4px 0}.tlcard .tnav button:disabled{opacity:.35}
+@media(prefers-reduced-motion:reduce){.tle .d{transition:none}}
 </style>
 </head>
 <body class="on-inicio">
@@ -542,19 +564,10 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
     <p class="note" style="margin-top:12px">Hasta el 12 dic: 85–90% reposo protegido con la pierna elevada; 10–15% movilidad suave sin carga (deslizar talón, bombeo de tobillo, contracción suave de cuádriceps). Muletas solo para traslados cortos. Hielo envuelto sobre la zona arriba de la rótula.</p>
   </section>
   <section class="guide">
-    <h2>Línea de tiempo</h2>
-    <ul>
-      <li><b>1 oct</b> · Cirugía de menisco y lavado abierto. 10 días de vancomicina; el cultivo de 2 días no creció nada.</li>
-      <li><b>29 oct</b> · Segunda opinión con el Dr. Víctor M. Axotla Bahena. Rodilla bloqueada, derrame severo. PCR-us 4.64 mg/dL (normal &lt;0.50), leucocitos 11.23, neutrófilos 7.92, VSG 20, plaquetas 470, hierro 26 µg/dL.</li>
-      <li><b>29–30 oct</b> · Rayos X y resonancia: hueso y cartílago intactos; sinovitis severa, derrame, edema óseo femorotibial, artrofibrosis severa.</li>
-      <li><b>1 nov</b> · Artrolisis artroscópica, desbridamiento (escotadura y grasa de Hoffa), lavado y manipulación bajo anestesia: 0° de extensión y 90° de flexión en quirófano. Cultivo extendido.</li>
-      <li><b>7 nov</b> · Retiro de vendaje y puntos; heridas limpias.</li>
-      <li><b>14 nov</b> · Cultivo: <i>Enterobacter cloacae</i>. Cambio a ciprofloxacino 250 mg c/12 h + TMP-SMX c/12 h. Inicia fisioterapia.</li>
-      <li><b>5 dic</b> · Punción lateral: 35 mL de líquido. Nuevo cultivo de 7 días.</li>
-      <li><b>6 dic</b> · Se vuelve a llenar un poco (esperado 24–48 h después de una punción).</li>
-      <li><b>7 dic</b> · Se estabiliza y se ve algo más suave. Punción seca, sin fiebre, pantorrilla blanda.</li>
-      <li><b>12 dic</b> · Resultado del cultivo: ¿se eliminó la bacteria?</li>
-    </ul>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Línea de tiempo</h2><span class="hint" style="margin:0">Desliza y toca un punto</span></div>
+    <div class="tlleg" id="tlLeg"></div>
+    <div class="tlwrap"><button class="tlnav" id="tlPrev" aria-label="Evento anterior">‹</button><div class="tlx" id="tlX" role="list" aria-label="Línea de tiempo del caso"></div><button class="tlnav" id="tlNext" aria-label="Evento siguiente">›</button></div>
+    <article class="tlcard" id="tlCard" aria-live="polite"></article>
     <h3>Medicamentos</h3>
     <ul>
       <li>Ciprofloxacino 500 mg · cada 8 h · separado 2 h o más de lácteos y minerales</li>
@@ -1137,7 +1150,49 @@ function renderStrip(){const el=$('pstrip');const days=[...new Set(photos.map(p=
 /* ---------- historia ---------- */
 function renderHist(){const now=Date.now();const d=x=>dd(now,x);
   $('hPost').textContent=`día ${d(SURG)}`;$('hAsp').textContent=d(ASP)<1?'hoy':`${d(ASP)} día${d(ASP)>1?'s':''}`;
-  const left=Math.ceil((CULT-new Date(new Date().toDateString()))/DAY);$('hCult').textContent=left>0?`en ${left} día${left>1?'s':''} (sáb 12 dic)`:left===0?'hoy (sáb 12 dic)':'ya debería estar listo';}
+  const left=Math.ceil((CULT-new Date(new Date().toDateString()))/DAY);$('hCult').textContent=left>0?`en ${left} día${left>1?'s':''} (sáb 12 dic)`:'Sin desarrollo bacteriano (negativo)';renderTL();}
+
+/* ---------- línea de tiempo horizontal ---------- */
+const TLK={les:['#8a6bb8','Lesión e imagen'],cir:['var(--bad)','Cirugía o procedimiento'],cul:['#c98a1a','Cultivo'],med:['var(--good)','Antibióticos'],lab:['var(--pm)','Laboratorio'],cita:['var(--acc)','Consulta']};
+const TL=[
+ ['2026-09-01','les','Lesión y resonancia','Rotura en asa de cubo del menisco medial (fragmento luxado) y fractura vertical del menisco lateral. Edema óseo subcondral en platillo tibial y cóndilo femoral medial por sobrecarga. Ligamentos íntegros.',['RM · Dr. Oscar Moreno'],'docs/2026-09-01-resonancia-reporte.pdf'],
+ ['2026-09-12','cir','Artroscopia de meniscos','Reparación de meniscos por artroscopia en el Hospital MAC Santa Fe.',['Cirugía 1']],
+ ['2026-09-29','cita','Herida con secreción y dolor','A las dos semanas: herida irritada con secreción, dolor fuerte, rodilla sin extender ~30°. Empieza la sospecha de infección.',[]],
+ ['2026-10-01','cir','Lavado articular','Lavado por infección articular temprana. 10 días de vancomicina. El cultivo de solo 48 h salió negativo; alta de la infección y rehabilitación con carga. El dolor no cedió.',['Cirugía 2','Vancomicina 10 días']],
+ ['2026-10-29','cita','Segunda opinión: Dr. Axotla','Rodilla bloqueada, derrame severo a tensión, sin función. PCR-us 4.64, leucocitos 11.23, neutrófilos 7.92, VSG 20, plaquetas 470, hierro 26.',['PCR 4.64','VSG 20']],
+ ['2026-10-30','les','Rayos X y resonancia','Hueso y cartílago íntegros. Sinovitis marcada con derrame, fibrosis de la grasa de Hoffa (artrofibrosis) y edema óseo femorotibial.',[],'#rodilla-3d'],
+ ['2026-11-01','cir','Artrolisis y segundo lavado','Artroscopia con lavado profundo, liberación de fibrosis (escotadura y Hoffa) y movilización bajo anestesia: 0° de extensión y 90° de flexión. Toma de cultivo. Inicia moxifloxacino + fosfomicina.',['Cirugía 3','0°–90° en quirófano']],
+ ['2026-11-07','cita','Retiro de puntos','Heridas limpias.',[]],
+ ['2026-11-14','cul','Cultivo: Enterobacter cloacae','Crece Enterobacter cloacae. Sensible a ciprofloxacino, TMP-SMX, amikacina, gentamicina, cefotaxima. Cambio a ciprofloxacino 250 mg c/12 h + TMP-SMX c/12 h. Inicia fisioterapia.',['Positivo'],'#resultados'],
+ ['2026-12-04','lab','Laboratorio','PCR 1.85 · VSG 41 · leucocitos 7.88 · Hb 12.8.',['PCR 1.85','VSG 41'],'labs'],
+ ['2026-12-05','cir','Punción','Punción lateral: 35 mL de líquido, mayormente purulento. Nuevo cultivo de 7 días.',['35 mL']],
+ ['2026-12-08','med','Ciprofloxacino a 500 mg','Ciprofloxacino sube de 250 a 500 mg c/12 h.',[]],
+ ['2026-12-09','lab','Laboratorio','PCR-us 1.94 (estable) · VSG 21 (bajó de 41) · leucocitos 7.50 · Hb 12.5 · plaquetas 476 · K 5.0.',['PCR 1.94','VSG 21'],'labs'],
+ ['2026-12-10','med','Infectólogo: todo cada 8 h','Ciprofloxacino 500 mg c/8 h + TMP-SMX 160/800 mg c/8 h + Fosfocil c/8 h hasta el resultado del cultivo.',['3 antibióticos']],
+ ['2026-12-12','cul','Cultivo: sin desarrollo','El líquido de la punción del 5 dic no creció ninguna bacteria tras incubación en medios nutritivos y selectivos (Clínica Vigo).',['Negativo']]
+];
+let tlSel=-1;
+function renderTL(){const box=$('tlX');if(!box)return;const tk=dayKey(new Date());
+  $('tlLeg').innerHTML=Object.values(TLK).map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('');
+  let h='',lastM='';
+  TL.forEach(([d,k,t],i)=>{const [y,m,dd]=d.split('-').map(Number),dt=new Date(y,m-1,dd);const mo=dt.toLocaleDateString('es-MX',{month:'long'});
+    if(mo!==lastM){h+=`<span class="tlm" aria-hidden="true"><span>${mo[0].toUpperCase()+mo.slice(1)}</span></span>`;lastM=mo}
+    h+=`<button class="tle${k==='cir'||k==='cul'?' big':''}" role="listitem" data-i="${i}" aria-pressed="false" style="--c:${TLK[k][0]}" aria-label="${dd} de ${mo}: ${esc(t)}"><span class="d"></span><small>${dd} ${mo.slice(0,3)}</small><em>${esc(t)}</em></button>`});
+  h+=`<button class="tle now" data-now="1" style="--c:var(--ink)" aria-label="Hoy"><span class="d"></span><small>Hoy</small><em>${fmtDay(tk).split(' ').slice(0,2).join(' ')}</em></button>`;
+  box.innerHTML=h;
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>tlPick(+b.dataset.i));
+  box.querySelector('[data-now]').onclick=()=>tlPick(TL.length-1);
+  tlPick(tlSel<0?TL.length-1:tlSel,true)}
+function tlPick(i,instant){tlSel=Math.max(0,Math.min(TL.length-1,i));const [d,k,t,txt,pills,link]=TL[tlSel];const c=TLK[k][0];
+  $('tlX').querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===tlSel));
+  const el=$('tlX').querySelector(`[data-i="${tlSel}"]`);if(el){const bx=$('tlX');bx.scrollTo({left:el.offsetLeft-bx.clientWidth/2+el.offsetWidth/2,behavior:instant?'auto':'smooth'})}
+  const card=$('tlCard');card.style.setProperty('--c',c);
+  const lk=link?(link.startsWith('#')?`<a href="${link}">Ver en la bitácora</a>`:`<a href="${link}" target="_blank" rel="noopener">${link.endsWith('.pdf')?'Abrir reporte':'Ver laboratorios'}</a>`):'';
+  card.innerHTML=`<div class="k">${TLK[k][1]} · ${fmtDay(d)}</div><h3>${esc(t)}</h3><p>${esc(txt)}</p>${pills&&pills.length?`<div class="pills">${pills.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${lk}<div class="tnav"><button data-m="-1" ${tlSel===0?'disabled':''}>‹ Anterior</button><button data-m="1" ${tlSel===TL.length-1?'disabled':''}>Siguiente ›</button></div>`;
+  card.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>tlPick(tlSel+ +b.dataset.m));
+  card.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{const h=a.getAttribute('href').slice(1);if(H2TAB[h]){e.preventDefault();showTab(H2TAB[h])}})}
+$('tlPrev').onclick=()=>tlPick(tlSel-1);$('tlNext').onclick=()=>tlPick(tlSel+1);
+$('tlX').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();tlPick(tlSel+1);$('tlX').querySelector(`[data-i="${tlSel}"]`)?.focus()}if(e.key==='ArrowLeft'){e.preventDefault();tlPick(tlSel-1);$('tlX').querySelector(`[data-i="${tlSel}"]`)?.focus()}});
 /* ---------- opinion ---------- */
 let opSet='ult';
 $('opBtn').onclick=()=>showTab('opinion');
