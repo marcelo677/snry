@@ -511,7 +511,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 <div data-p="progreso" hidden>
   <section>
     <div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Volumen estimado en las fotos</h2>
-      <div class="row" role="group" aria-label="Qué fotos" id="vMode"><button class="tab" data-v="am" aria-selected="true">Solo mañanas</button><button class="tab" data-v="all" aria-selected="false">Todas</button></div></div>
+      <div class="row" role="group" aria-label="Qué fotos" id="vMode"><button class="tab" data-v="all" aria-selected="true">Todas</button><button class="tab" data-v="am" aria-selected="false">Mañanas</button><button class="tab" data-v="pm" aria-selected="false">Noches</button></div></div>
     <svg class="chart" id="vchart" viewBox="0 0 640 220" role="img" aria-label="Volumen estimado por foto"></svg>
     <p class="hint" id="vhint">Índice 0–10 de las opiniones (10 = lo más inflamado de la serie). Es una estimación visual, no una medida.</p>
   </section>
@@ -1129,11 +1129,11 @@ $('loginF').onsubmit=async e=>{e.preventDefault();$('loginErr').textContent='';c
 function volPoints(){const pts=[];const seen=new Set();
   [...opinions].sort((a,b)=>a.at-b.at).forEach(o=>{const r=o.result;if(!r||!Array.isArray(r.fotos))return;r.fotos.forEach(f=>{const v=parseFloat(f.volumen_relativo);if(isNaN(v))return;const id=(o.ids||[])[(+f.n||0)-1];const p=photos.find(x=>x.id===id);if(!p)return;const k=p.id;if(seen.has(k)){const q=pts.find(z=>z.id===k);q.v=v;return}seen.add(k);pts.push({id:k,ts:p.ts,v,p})})});
   return pts.sort((a,b)=>a.ts-b.ts)}
-let volMode='am';
+let volMode='all';
 document.querySelectorAll('#vMode .tab').forEach(b=>b.onclick=()=>{volMode=b.dataset.v;document.querySelectorAll('#vMode .tab').forEach(x=>x.setAttribute('aria-selected',x===b));renderVolChart()});
 function renderVolChart(){const S=$('vchart');let pts=volPoints();
-  if(volMode==='am'){const by={};pts.filter(p=>p.p.slot==='am').forEach(p=>{(by[p.p.day]=by[p.p.day]||[]).push(p.v)});
-    pts=Object.keys(by).sort().map(d=>{const [y,m,dd]=d.split('-').map(Number);const v=+(by[d].reduce((a,b)=>a+b,0)/by[d].length).toFixed(1);return {id:d,ts:new Date(y,m-1,dd,8).getTime(),v,p:{day:d,slot:'am',dayLbl:d},avg:by[d].length}});
+  if(volMode!=='all'){const SL=volMode,HR=SL==='am'?8:20;const by={};pts.filter(p=>p.p.slot===SL).forEach(p=>{(by[p.p.day]=by[p.p.day]||[]).push(p.v)});
+    pts=Object.keys(by).sort().map(d=>{const [y,m,dd]=d.split('-').map(Number);const v=+(by[d].reduce((a,b)=>a+b,0)/by[d].length).toFixed(1);return {id:d,ts:new Date(y,m-1,dd,HR).getTime(),v,p:{day:d,slot:SL,dayLbl:d},avg:by[d].length}});
     $('vhint').textContent='Promedio de las fotos de cada mañana (0–10; 10 = lo más inflamado de la serie). Comparar mañana con mañana es lo más justo. Es una estimación visual, no una medida.'}
   else $('vhint').textContent='Cada punto es una foto (amarillo mañana, verde mediodía, azul noche). Índice 0–10 de las opiniones. Estimación visual, no medida.';
   if(!pts.length){S.innerHTML='<text x="320" y="110" text-anchor="middle" font-size="14" fill="#5b6b76">Pide una opinión para ver la curva</text>';return}
