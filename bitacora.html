@@ -378,6 +378,23 @@ body.on-inicio .linkrow{display:none}
 .bt-score b{display:block;font-size:16px;color:#fff}
 .bt-score small{color:#9fb0bb;font-size:12px}
 @media(max-width:560px){.bt-score{grid-template-columns:1fr}}
+
+/* registro con sliders */
+.sls{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.f.sld label{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.f.sld output{font-size:20px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.f.sld.unset output{font-size:13px;font-weight:600;color:var(--mute)}
+.f.sld.unset input[type=range]{opacity:.35}
+.f.sld.warn output{color:var(--bad)}
+.slr{display:grid;grid-template-columns:36px 1fr 36px;gap:8px;align-items:center}
+.slr input[type=range]{width:100%;padding:0;border:0;background:transparent;accent-color:var(--acc);height:32px}
+.stp{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#f7f9fa;font-size:20px;font-weight:700;line-height:1;padding:0}
+.f.sld.chg{background:#eef7f8;border-radius:10px;box-shadow:0 0 0 6px #eef7f8}
+.lognudge{position:fixed;left:12px;right:12px;bottom:84px;z-index:60;max-width:520px;margin:0 auto;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.lognudge b{font-size:14px}.lognudge small{display:block;color:#c9d2d8;font-size:12px}
+.lognudge .btn{white-space:nowrap}
+.hlogask{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--acc);background:#eef7f8;border-radius:14px;padding:12px 14px;margin:10px 0}
+.hlogask b{display:block}.hlogask small{color:var(--mute)}
 </style>
 </head>
 <body class="on-inicio g-bit">
@@ -425,6 +442,7 @@ body.on-inicio .linkrow{display:none}
   <section>
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">Hoy</h2><span class="hint" style="margin:0" id="hToday"></span></div>
     <div class="today" id="hSlots"></div>
+    <div class="hlogask" id="hLogAsk" hidden><span><b>Registro de hoy</b><small id="hLogAskS">Dolor, °C, calor y cinta · 20 segundos</small></span><button class="btn pri sm" id="hLogGo">Registrar</button></div>
   </section>
   <section>
     <h2>Cómo va</h2>
@@ -509,15 +527,17 @@ body.on-inicio .linkrow{display:none}
         <select id="lSlot" class="btn sm" style="padding:5px 10px"><option value="am">8 AM</option><option value="md">2 PM</option><option value="pm">8 PM</option></select>
       </div>
     </div>
-    <div class="form">
-      <div class="f"><label for="cSup">Contorno 5 cm arriba de la rótula (cm)</label><input id="cSup" type="number" step="0.1" inputmode="decimal"><div class="delta" id="dSup"></div></div>
-      <div class="f"><label for="cMid">Contorno a mitad de rótula (cm)</label><input id="cMid" type="number" step="0.1" inputmode="decimal"><div class="delta" id="dMid"></div></div>
-      <div class="f"><label for="cOther">Rodilla sana, mitad de rótula (cm)</label><input id="cOther" type="number" step="0.1" inputmode="decimal"><div class="delta" id="dOther"></div></div>
-      <div class="f"><label for="pain">Dolor (0–10)</label><input id="pain" type="number" min="0" max="10" step="1" inputmode="numeric"><div class="delta" id="dPain"></div></div>
-      <div class="f"><label for="temp">Temperatura corporal (°C)</label><input id="temp" type="number" step="0.1" inputmode="decimal"><div class="delta" id="dTemp"></div></div>
-      <div class="f"><label for="ext">Grados que faltan para estirar (°)</label><input id="ext" type="number" step="1" inputmode="numeric"><div class="delta" id="dExt"></div></div>
-      <div class="f"><label for="flex">Flexión aprox. (°)</label><input id="flex" type="number" step="5" inputmode="numeric"><div class="delta" id="dFlex"></div></div>
-      <div class="f"><label for="heat">Calor al tacto vs rodilla sana</label><select id="heat"><option value="">—</option><option>Igual</option><option>Un poco más caliente</option><option>Mucho más caliente</option></select></div>
+    <p class="hint" style="margin-top:0" id="lPre">Todo empieza como tu último registro. Mueve solo lo que cambió y guarda.</p>
+    <div class="row" style="margin:0 0 12px"><button class="btn" id="lSame">Todo igual que el último registro</button></div>
+    <div class="form sls">
+      <div class="f sld" data-f="pain"><label for="pain"><span>Dolor (0–10)</span><output id="o_pain"></output></label><div class="slr"><button type="button" class="stp" data-d="-1" aria-label="Menos">−</button><input id="pain" type="range" min="0" max="10" step="1" data-u=""><button type="button" class="stp" data-d="1" aria-label="Más">+</button></div><div class="delta" id="d_pain"></div></div>
+      <div class="f sld" data-f="temp"><label for="temp"><span>Temperatura corporal</span><output id="o_temp"></output></label><div class="slr"><button type="button" class="stp" data-d="-1" aria-label="Menos">−</button><input id="temp" type="range" min="35.5" max="40" step="0.1" data-u="°C"><button type="button" class="stp" data-d="1" aria-label="Más">+</button></div><div class="delta" id="d_temp"></div></div>
+      <div class="f sld" data-f="heatR"><label for="heatR"><span>Calor de la rodilla vs la sana</span><output id="o_heatR"></output></label><div class="slr"><button type="button" class="stp" data-d="-1" aria-label="Menos">−</button><input id="heatR" type="range" min="0" max="2" step="1"><button type="button" class="stp" data-d="1" aria-label="Más">+</button></div><select id="heat" hidden><option value="">—</option><option>Igual</option><option>Un poco más caliente</option><option>Mucho más caliente</option></select><div class="delta" id="d_heatR"></div></div>
+      <div class="f sld" data-f="cSup"><label for="cSup"><span>Contorno 5 cm arriba de la rótula</span><output id="o_cSup"></output></label><div class="slr"><button type="button" class="stp" data-d="-1" aria-label="Menos">−</button><input id="cSup" type="range" min="30" max="60" step="0.1" data-u="cm"><button type="button" class="stp" data-d="1" aria-label="Más">+</button></div><div class="delta" id="d_cSup"></div></div>
+      <div class="f sld" data-f="cMid"><label for="cMid"><span>Contorno a mitad de rótula</span><output id="o_cMid"></output></label><div class="slr"><button type="button" class="stp" data-d="-1" aria-label="Menos">−</button><input id="cMid" type="range" min="30" max="60" step="0.1" data-u="cm"><button type="button" class="stp" data-d="1" aria-label="Más">+</button></div><div class="delta" id="d_cMid"></div></div>
+      <div class="f sld" data-f="cOther"><label for="cOther"><span>Rodilla sana, mitad de rótula</span><output id="o_cOther"></output></label><div class="slr"><button type="button" class="stp" data-d="-1" aria-label="Menos">−</button><input id="cOther" type="range" min="30" max="60" step="0.1" data-u="cm"><button type="button" class="stp" data-d="1" aria-label="Más">+</button></div><div class="delta" id="d_cOther"></div></div>
+      <div class="f sld" data-f="ext"><label for="ext"><span>Grados que faltan para estirar</span><output id="o_ext"></output></label><div class="slr"><button type="button" class="stp" data-d="-1" aria-label="Menos">−</button><input id="ext" type="range" min="0" max="30" step="1" data-u="°"><button type="button" class="stp" data-d="1" aria-label="Más">+</button></div><div class="delta" id="d_ext"></div></div>
+      <div class="f sld" data-f="flex"><label for="flex"><span>Flexión aprox.</span><output id="o_flex"></output></label><div class="slr"><button type="button" class="stp" data-d="-1" aria-label="Menos">−</button><input id="flex" type="range" min="0" max="140" step="5" data-u="°"><button type="button" class="stp" data-d="1" aria-label="Más">+</button></div><div class="delta" id="d_flex"></div></div>
       <div class="f"><label for="red">Rojo vs línea marcada</label><select id="red"><option value="">—</option><option>Sin rojo</option><option>Dentro de la línea</option><option>En la línea</option><option>Pasó la línea</option></select></div>
       <div class="f"><label for="punct">Sitio de la punción</label><select id="punct"><option value="">—</option><option>Seco, cerrado</option><option>Sale líquido claro</option><option>Sale pus o turbio</option></select></div>
       <div class="f" style="grid-column:1/-1"><label for="notes">Notas (meds tomados, hielo, cómo dormiste, qué hiciste)</label><textarea id="notes"></textarea></div>
@@ -1271,6 +1291,7 @@ async function addFiles(files){
   if(n){const last=new Date(photos[photos.length-1].ts);weekStart=startOfWeek(last)}
   renderWeek();autoPick();
   if(n===1){const np=photos.reduce((m,p)=>p.ts>m.ts?p:m,photos[0]);if(Date.now()-np.ts<36e5)openViewer([np])}
+  if(n){const lp=photos.reduce((m,p)=>p.ts>m.ts?p:m,photos[0]);if(Date.now()-lp.ts<12*36e5&&!logs[lp.day+'|'+lp.slot])logNudge(lp.day,lp.slot)}
   toast(n?`${n} foto${n>1?'s':''} agregada${n>1?'s':''}`+(noMeta?` · ${noMeta} sin hora en la foto (usé la del archivo)`:''):'Ninguna foto nueva');
 }
 $('file').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
@@ -1403,15 +1424,36 @@ const F={sup:'cSup',mid:'cMid',other:'cOther',pain:'pain',temp:'temp',ext:'ext',
 $('lDate').onchange=()=>{logDate=$('lDate').value;fillLog()};$('lSlot').onchange=()=>{logSlot=$('lSlot').value;fillLog()};
 function prevLog(k){const keys=Object.keys(logs).filter(x=>x<k).sort();return keys.length?logs[keys[keys.length-1]]:null}
 function prevSameSlotLog(day,slot){const keys=Object.keys(logs).filter(x=>x.endsWith('|'+slot)&&x.split('|')[0]<day).sort();return keys.length?logs[keys[keys.length-1]]:null}
+const SLF=['pain','temp','cSup','cMid','cOther','ext','flex'];const F2ID={pain:'pain',temp:'temp',sup:'cSup',mid:'cMid',other:'cOther',ext:'ext',flex:'flex'};
+const HEATS=['Igual','Un poco más caliente','Mucho más caliente'];
+let logBase=null;
+function slFmt(id){const e=$(id),v=+e.value,u=e.dataset.u||'';if(id==='pain')return v+(v===0?' · sin dolor':v>=7?' · fuerte':'');if(id==='heatR')return HEATS[v];return (e.step<1?v.toFixed(1):v)+(u?' '+u:'')}
+function slPaint(id){const f=document.querySelector(`.f.sld[data-f="${id}"]`);if(!f)return;const o=$('o_'+id);o.textContent=f.classList.contains('unset')?'sin medir':slFmt(id);
+  f.classList.toggle('warn',(id==='temp'&&+$(id).value>=38&&!f.classList.contains('unset'))||(id==='heatR'&&+$(id).value===2));
+  const bv=logBase?(id==='heatR'?HEATS.indexOf(logBase.heat):logBase[Object.keys(F2ID).find(k=>F2ID[k]===id)]):null;
+  f.classList.toggle('chg',bv!=null&&bv!==''&&bv!==-1&&!f.classList.contains('unset')&&+$(id).value!==+bv)}
+function slSet(id,v){const e=$(id),f=document.querySelector(`.f.sld[data-f="${id}"]`);if(v==null||v===''||v===-1){f.classList.add('unset');const d=id==='temp'?36.6:id==='pain'?0:id==='heatR'?0:id==='ext'?0:id==='flex'?90:+e.min+(+e.max-e.min)/2;if(/^c/.test(id)){e.min=30;e.max=60}e.value=d}else{f.classList.remove('unset');if(/^c/.test(id)){e.min=Math.floor(v-6);e.max=Math.ceil(v+6)}e.value=v}slPaint(id)}
+document.querySelectorAll('.f.sld').forEach(f=>{const id=f.dataset.f,e=$(id);
+  e.addEventListener('input',()=>{f.classList.remove('unset');if(id==='heatR')$('heat').value=HEATS[+e.value];slPaint(id)});
+  f.querySelectorAll('.stp').forEach(b=>b.onclick=()=>{if(f.classList.contains('unset')){f.classList.remove('unset')}else{const st=+e.step||1;e.value=(+e.value+(+b.dataset.d)*st).toFixed(st<1?1:0)}if(id==='heatR')$('heat').value=HEATS[+e.value];slPaint(id)})});
 function fillLog(){
-  $('lDate').value=logDate;$('lSlot').value=logSlot;const k=logDate+'|'+logSlot;const l=logs[k]||{};
-  Object.entries(F).forEach(([f,id])=>$(id).value=l[f]??'');
+  $('lDate').value=logDate;$('lSlot').value=logSlot;const k=logDate+'|'+logSlot;const own=logs[k];const prev=prevLog(k);
+  logBase=own?null:prev;const l=own||prev||{};
+  $('lPre').textContent=own?'Este turno ya tiene registro. Ajusta lo que quieras y guarda.':prev?`Empieza como tu último registro (${fmtDay(prev.k.split('|')[0])} · ${SL[prev.k.split('|')[1]]}). Mueve solo lo que cambió y guarda.`:'Primer registro: mueve cada barra a tu medida. Lo que no midas se queda como «sin medir».';
+  $('lSame').hidden=!!own||!prev;
+  Object.entries(F2ID).forEach(([f,id])=>slSet(id,l[f]));
+  slSet('heatR',l.heat?HEATS.indexOf(l.heat):null);$('heat').value=l.heat||'';
+  $('red').value=l.red||'';$('punct').value=l.punct||'';$('notes').value=own?(own.notes||''):'';
   const p=prevSameSlotLog(logDate,logSlot);
-  [['sup','dSup',1,'cm'],['mid','dMid',1,'cm'],['other','dOther',0,'cm'],['pain','dPain',1,''],['temp','dTemp',1,'°C'],['ext','dExt',1,'°'],['flex','dFlex',-1,'°']].forEach(([f,id,dir,u])=>{const e=$(id);e.textContent='';e.className='delta';if(!p||p[f]==null||p[f]==='')return;e.textContent=`antes (${fmtDay(p.k.split('|')[0])}): ${p[f]}${u}`;e.classList.add('same')});
+  [['sup','cSup','cm'],['mid','cMid','cm'],['other','cOther','cm'],['pain','pain',''],['temp','temp','°C'],['ext','ext','°'],['flex','flex','°']].forEach(([f,id,u])=>{const e=$('d_'+id);e.textContent='';e.className='delta';if(!p||p[f]==null||p[f]==='')return;e.textContent=`mismo turno antes (${fmtDay(p.k.split('|')[0])}): ${p[f]}${u?' '+u:''}`;e.classList.add('same')});
   $('alert').hidden=true;
 }
+$('lSame').onclick=()=>$('save').click();
+function logNudge(day,slot){let el=$('logNudge');if(!el){el=document.createElement('div');el.id='logNudge';el.className='lognudge';document.body.appendChild(el)}
+  el.innerHTML=`<span><b>¿Registramos este turno?</b><small>${SL[slot]} · 20 segundos con las barras</small></span><span class="row" style="flex-wrap:nowrap"><button class="btn sm" id="lnNo" style="background:transparent;color:#fff;border-color:#4a5a66">Luego</button><button class="btn pri sm" id="lnGo">Registrar</button></span>`;el.hidden=false;
+  $('lnNo').onclick=()=>el.hidden=true;$('lnGo').onclick=()=>{el.hidden=true;logDate=day;logSlot=slot;showTab('registro')};clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,20000)}
 $('save').onclick=async()=>{
-  const k=logDate+'|'+logSlot;const l={k};Object.entries(F).forEach(([f,id])=>{const v=$(id).value;l[f]=($(id).type==='number')?(v===''?null:+v):v});
+  const k=logDate+'|'+logSlot;const l={k};Object.entries(F2ID).forEach(([f,id])=>{const fe=document.querySelector(`.f.sld[data-f="${id}"]`);l[f]=fe.classList.contains('unset')?null:+$(id).value});l.heat=document.querySelector('.f.sld[data-f="heatR"]').classList.contains('unset')?'':HEATS[+$('heatR').value];l.red=$('red').value;l.punct=$('punct').value;l.notes=$('notes').value;
   logs[k]=l;await saveLog(l);renderWeek();toast('Guardado');
   // alerts
   const a=[];const p=prevSameSlotLog(logDate,logSlot);const any=prevLog(k);
@@ -1675,6 +1717,7 @@ function renderHome(){renderJen();
   $('hSlots').innerHTML=['am','md','pm'].map(s=>{const n=photos.filter(p=>p.day===tk&&p.slot===s).length;return `<div class="slotc${n?' done':''}${s===cur&&!n?' now':''}"><b>${SL[s]}</b><span>${n?'✓ '+n+' foto'+(n>1?'s':''):(s===cur?'ahora':'pendiente')}</span></div>`}).join('');
   $('hSlots').querySelectorAll('.slotc').forEach((el,i)=>{const s=['am','md','pm'][i];el.onclick=()=>{const l=photos.filter(p=>p.day===tk&&p.slot===s);if(l.length)openViewer(l);else gStart()}});
   $('hToday').textContent=logs[tk+'|'+cur]?'medidas registradas':'sin medidas en este turno';
+  {const any=Object.keys(logs).some(k=>k.startsWith(tk+'|'));$('hLogAsk').hidden=any;$('hLogGo').onclick=()=>{logDate=tk;logSlot=cur;showTab('registro')}}
   // morning trend from opinions
   const by={};volPoints().filter(p=>p.p.slot==='am').forEach(p=>{(by[p.p.day]=by[p.p.day]||[]).push(p.v)});
   const days=Object.keys(by).sort();
