@@ -1798,9 +1798,6 @@ window.addEventListener('hashchange',()=>{const t=tabFromHash();if(t)showTab(t)}
 })();
 /* ---------- boot ---------- */
 (async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();{const t0=tabFromHash();if(t0)showTab(t0)}})();
-})();
-</script>
-<script>
 {
 const MPV='0.10.14',MPB='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MPV;
 let RK='flex',RIMG=null,RBLOB=null,RLM=null,RSIDE=null,RP=null,RDRAG=-1;
@@ -1837,6 +1834,7 @@ window.renderRom=function(){const L=[...rom].filter(x=>!x.deleted).sort((a,b)=>a
  rq('romList').innerHTML=L.slice().reverse().slice(0,12).map(x=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line,#e5e5e5)">${x.img&&CLOUD?`<img src="/api/img?k=thumb&id=${encodeURIComponent(x.img)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px">`:''}<div style="flex:1"><b>${x.kind==='flex'?'Flexión '+x.deg+'°':'Extensión '+(x.deg<=0?'0°':'−'+x.deg+'°')}</b><br><small class="hint" style="margin:0">${fmtD(x.day)}${x.by==='claude'?' · medida por Claude':''}${x.note?' · '+String(x.note).replace(/[<>&]/g,''):''}</small></div><button class="btn" data-rdel="${x.at}" aria-label="Borrar medida" style="min-height:36px;padding:4px 10px">Borrar</button></div>`).join('');
  rq('romList').querySelectorAll('[data-rdel]').forEach(b=>b.onclick=async()=>{const at=+b.dataset.rdel;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='¿Seguro?';return}rom=rom.filter(x=>x.at!==at);if(CLOUD)await api('state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},rom:[{at,deleted:true}]})}).catch(()=>{});renderRom()})};
 }
+})();
 </script>
 </body>
 </html>
