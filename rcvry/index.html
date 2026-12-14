@@ -908,6 +908,58 @@ VO.push(
 );
 while(VO.length<T.length)VO.push('');
 PHY.forEach(([n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it],i)=>{const k=T.length;T.push({k,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it,mod:'physio'});POSE[k]=PHY_POSE[i];ANIM[k]=PHY_ANIM[i];SK[k]=PHY_SK[i]});
+/* v3 · Método T: 10 ejercicios de flexión y extensión (guía @tmethodx) */
+const MT=[
+ ['mt1','Extensión con Toalla','Método T · sentado en el suelo','k',90,0,0,'Sentado en el suelo con la pierna izquierda estirada y una toalla enrollada bajo la rodilla. Aprieta el cuádriceps y empuja la rodilla hacia la toalla hasta estirar del todo. Mantén 5 s y suelta despacio.','Los últimos grados de extensión cambian cómo caminas; esta es la forma más simple de trabajarlos.','ext',['fza'],'Isométrica','abierta',0,'3 × 10 · 5 s','Empujo hacia mi línea recta.'],
+ ['mt2','Flexión Sentado','Método T · en banco o silla','h',90,0,0,'Sentado en un banco con el pie izquierdo apoyado. Desliza el pie hacia atrás, por debajo del asiento, doblando la rodilla. Vuelve despacio; puedes ayudarte con la otra pierna.','Flexión activa sin material: tú controlas el rango y la velocidad.','flx',[],'Activa','cerrada',0,'3 × 10–15 · lentas','Doblo a mi ritmo.'],
+ ['mt3','Extensión con Banda','Método T · rodillo bajo la rodilla','k',90,0,0,'Sentado en el suelo con un rodillo bajo la rodilla izquierda y la banda en el pie, sujeta con la mano. Empuja la parte de atrás de la rodilla hacia el rodillo hasta estirar del todo. Mantén 5 s.','La banda da una resistencia suave para empujar hacia la extensión completa con control.','ext',['fza'],'Isométrica con resistencia','abierta',1,'3 × 10 · 5 s','Estiro con control.'],
+ ['mt4','Flexión con Banda','Método T · talón al glúteo','h',90,0,0,'Sentado en el suelo, rodilla izquierda doblada y banda en el pie, sujeta con las manos. Tira de la banda para llevar el talón hacia el glúteo. Aguanta 3 s y vuelve sin soltar de golpe.','La banda ayuda a ganar flexión sin forzar, en el rango que tolere la rodilla cada día.','flx',[],'Activa asistida','abierta',0,'3 × 10 · pausa 3 s','Avanzo sin forzar.'],
+ ['mt5','TKE de Pie','Método T · goma detrás de la rodilla','b',90,1,1,'De pie, con una goma anclada delante a la altura de la rodilla y pasada por detrás de la rodilla izquierda. Empuja la rodilla hacia atrás hasta estirarla del todo, aprieta el cuádriceps 2–3 s y vuelve despacio.','Activa el cuádriceps justo en los últimos grados de extensión.','ext',['fza'],'Concéntrica de rango corto','cerrada',2,'3 × 15','Termino de estirar.'],
+ ['mt6','Flexo-extensión en Pared','Método T · pies en la pared','k',90,0,0,'Boca arriba con las plantas de los pies apoyadas en la pared. Deja que los pies bajen por la pared doblando las rodillas y súbelos estirándolas. Repite despacio.','La pared sostiene el peso de la pierna y deja doblar y estirar con control.','flx',['ext'],'Activa asistida por gravedad','cerrada',0,'3 × 10–15','La pared me sostiene.'],
+ ['mt7','Extensión con Fitball','Método T · balón contra la pared','b',90,1,1,'De pie, con un fitball entre la pared y la parte de atrás de la rodilla izquierda. Empuja la rodilla hacia atrás, contra el balón, hasta estirarla del todo. Mantén 5 s y suelta despacio.','Empujar contra el balón enseña al cuádriceps a extender la rodilla del todo.','ext',['fza'],'Isométrica','cerrada',2,'3 × 10 · 5 s','Me apoyo y estiro.'],
+ ['mt8','Flexión en Altura','Método T · pie sobre un escalón','b',90,1,1,'De pie, con el pie izquierdo sobre un cajón o escalón y las manos en la rodilla. Lleva el cuerpo hacia delante para que la rodilla avance y se doble. Vuelve con control.','Con el pie en alto, la rodilla avanza y gana flexión usando tu propio peso.','flx',[],'Activa con peso corporal','cerrada',2,'3 × 10','Mi peso me ayuda a doblar.'],
+ ['mt9','Fitball Sentado','Método T · talón sobre el balón','h',90,0,0,'Sentado en un banco con el talón izquierdo sobre un fitball y la pierna estirada. Lleva el balón hacia ti doblando la rodilla y empújalo de vuelta hasta estirar del todo.','Mover el balón ayuda a ganar flexión y extensión de forma suave y controlada.','flx',['ext'],'Activa','abierta',1,'3 × 12','Ida y vuelta, suave.'],
+ ['mt10','Goma en el Fémur','Método T · goma anclada en alto','b',90,1,1,'De pie, con la goma anclada en alto y pasada por la parte baja del muslo izquierdo, justo encima de la rodilla. Empuja la rodilla hacia atrás hasta estirarla del todo y vuelve despacio, sin dejar que la goma la doble de golpe.','Trabaja la extensión activa de la rodilla con una resistencia suave.','ext',['fza'],'Concéntrica y excéntrica','cerrada',2,'3 × 12','Controlo la vuelta.']
+];
+const MT_POSE=[
+ H(62,34)+L('62,46 62,98')+L('62,56 48,82 50,98')+L('62,100 172,100')+R(110,86,24,13,6)+L('62,95 122,86 174,92',A)+Ds('M122 70 L122 80'),
+ R(34,62,62,8,3)+V(40,70,104)+V(90,70,104)+H(68,16)+L('68,27 66,62')+L('67,34 86,56')+L('66,62 112,64 114,100')+L('66,60 108,66 82,100',A)+Ds('M112 104 L92 104'),
+ H(62,34)+L('62,46 62,98')+L('62,56 100,72')+L('62,100 172,100')+R(110,86,24,14,7)+`<path d="M100 72 L182 76" stroke="${P}" stroke-width="3" fill="none"/>`+L('62,95 122,86 176,88 182,76',A)+Ds('M122 72 L122 80'),
+ H(56,34)+L('56,46 56,98')+L('56,56 80,66')+L('56,100 160,100')+`<path d="M80 66 Q104 100 88 100" stroke="${P}" stroke-width="3" fill="none"/>`+L('56,95 104,58 88,100',A)+Ds('M120 98 L100 98'),
+ PHY_POSE[0],
+ V(178,8,104)+H(28,92)+L('38,96 98,96')+L('44,97 82,101')+L('98,96 138,70 176,76')+L('98,94 142,62 176,56',A)+Ds('M188 58 L188 80'),
+ V(40,6,104)+`<circle cx="64" cy="74" r="14" fill="${P}"/>`+H(100,14)+L('100,25 100,58')+L('100,31 114,52')+L('100,58 106,80 108,100')+L('100,58 82,76 94,100',A)+Ds('M92 64 L80 64'),
+ R(112,72,40,30,3)+H(80,18)+L('80,29 72,60')+L('78,36 118,54')+L('72,60 70,80 68,100')+L('72,60 120,48 128,72',A)+Ds('M128 36 L142 36'),
+ R(26,62,52,8,3)+V(30,70,104)+V(74,70,104)+H(54,16)+L('54,27 54,62')+L('54,34 70,56')+L('54,62 92,64 94,100')+`<circle cx="160" cy="86" r="16" fill="${P}"/>`+L('54,60 104,66 148,70',A)+Ds('M150 52 L128 52'),
+ V(164,6,104)+`<path d="M164 30 L110 72" stroke="${P}" stroke-width="3" fill="none"/>`+H(100,14)+L('100,25 100,58')+L('100,31 92,56')+L('100,31 108,56')+L('100,58 94,80 92,100')+L('100,58 110,76 104,100',A)+Ds('M92 70 L80 70')
+];
+const MT_SK=[
+ {sa:'Método T · Extensión con toalla',p:[],m:'De la guía "10 ejercicios para ganar flexión y extensión" del Método T, pensada para los primeros meses tras una cirugía de rodilla. Movilidad activa: eres tú quien mueve la rodilla.',mu:'Cuádriceps en isométrico, sobre todo el vasto medial.',m2:'Cápsula posterior y gemelos se estiran.'},
+ {sa:'Método T · Flexión sentado',p:[],m:'Flexión activa sin material, de la guía del Método T. La otra pierna puede ayudar a llevar el pie atrás.',mu:'Isquiotibiales (flexión activa).',m2:'Cuádriceps se alarga; poplíteo.'},
+ {sa:'Método T · Extensión con banda',p:[],m:'Versión con resistencia de la extensión con toalla, de la guía del Método T.',mu:'Cuádriceps en isométrico.',m2:'Gemelos y cápsula posterior en estiramiento.'},
+ {sa:'Método T · Flexión con banda',p:[],m:'Flexión asistida con banda, de la guía del Método T. Tirantez al final del rango es normal; dolor agudo, no.',mu:'Isquiotibiales; la banda asiste.',m2:'Cuádriceps y recto femoral se alargan.'},
+ {sa:'Método T · TKE de pie',p:[['TKE','terminal knee extension, extensión terminal de rodilla']],m:'La extensión terminal de pie, como la plantea la guía del Método T.',mu:'Cuádriceps (VMO) en los últimos grados.',m2:'Glúteo mayor y gemelos estabilizan.'},
+ {sa:'Método T · Flexo-extensión en pared',p:[],m:'Boca arriba con los pies en la pared: la gravedad dobla y tú estiras. De la guía del Método T.',mu:'Isquiotibiales y cuádriceps alternando.',m2:'Glúteos y core estabilizan la pelvis.'},
+ {sa:'Método T · Extensión con fitball en pared',p:[],m:'El balón contra la pared da un punto de apoyo para empujar hasta la extensión completa. De la guía del Método T.',mu:'Cuádriceps en isométrico.',m2:'Glúteo mayor y gemelos.'},
+ {sa:'Método T · Flexión en altura',p:[],m:'Con el pie en alto, el propio peso dobla la rodilla. De la guía del Método T.',mu:'Cuádriceps en excéntrico suave.',m2:'Glúteos y tobillo.'},
+ {sa:'Método T · Empuje con fitball sentado',p:[],m:'Rodar el balón con el talón: flexión y extensión en un mismo gesto. De la guía del Método T.',mu:'Isquiotibiales al traer el balón; cuádriceps al empujarlo.',m2:'Tibial anterior y gemelos.'},
+ {sa:'Método T · Goma en el fémur',p:[],m:'Extensión activa de pie con la goma tirando del muslo hacia delante. De la guía del Método T.',mu:'Cuádriceps y glúteo mayor.',m2:'Isquiotibiales controlan la vuelta.'}
+];
+VO.push(
+ 'Sentado en el suelo, pierna izquierda estirada, toalla enrollada bajo la rodilla. [pausa 2] Aprieta el muslo y empuja la rodilla hacia la toalla. [pausa 2] Mantén cinco segundos. [pausa 5] Y suelta despacio. *Empujo hacia mi línea recta.*',
+ 'Sentado en el banco, pie izquierdo en el suelo. [pausa 2] Desliza el pie hacia atrás, por debajo del asiento. [pausa 3] Solo hasta donde hay tirantez, no dolor. [pausa 2] Vuelve despacio. *Doblo a mi ritmo.*',
+ 'Rodillo bajo la rodilla izquierda, banda en el pie. [pausa 2] Empuja la parte de atrás de la rodilla hacia el rodillo hasta estirar del todo. [pausa 2] Mantén cinco segundos. [pausa 5] Suelta despacio. *Estiro con control.*',
+ 'Rodilla doblada, banda en el pie. [pausa 2] Tira de la banda y lleva el talón hacia el glúteo. [pausa 3] Aguanta tres segundos. [pausa 3] Vuelve sin soltar de golpe. *Avanzo sin forzar.*',
+ 'De pie, goma detrás de la rodilla izquierda, anclada delante. [pausa 2] Empuja la rodilla hacia atrás hasta estirarla. [pausa 2] Aprieta el muslo dos o tres segundos. [pausa 3] Vuelve despacio. *Termino de estirar.*',
+ 'Boca arriba, plantas de los pies en la pared. [pausa 2] Deja que los pies bajen por la pared, doblando las rodillas. [pausa 3] Súbelos estirando. [pausa 3] Sigue despacio. *La pared me sostiene.*',
+ 'De pie, el balón entre la pared y la parte de atrás de la rodilla. [pausa 2] Empuja la rodilla contra el balón hasta estirarla. [pausa 2] Mantén cinco segundos. [pausa 5] Suelta. *Me apoyo y estiro.*',
+ 'Pie izquierdo sobre el escalón, manos en la rodilla. [pausa 2] Lleva el cuerpo hacia delante para que la rodilla avance y se doble. [pausa 3] Vuelve con control. *Mi peso me ayuda a doblar.*',
+ 'Sentado en el banco, talón izquierdo sobre el balón, pierna estirada. [pausa 2] Trae el balón hacia ti doblando la rodilla. [pausa 3] Empújalo de vuelta hasta estirar del todo. [pausa 3] *Ida y vuelta, suave.*',
+ 'De pie, goma anclada en alto, por encima de la rodilla. [pausa 2] Empuja la rodilla hacia atrás hasta estirarla. [pausa 2] Vuelve despacio, sin que la goma te la doble de golpe. *Controlo la vuelta.*'
+);
+const MTK={};
+MT.forEach(([id,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it],i)=>{const k=T.length;MTK[id]=k;T.push({k,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it,mod:'physio',src:'mt',mt:id,sc:c.split('. ')[0]+'.'});POSE[k]=MT_POSE[i];ANIM[k]=null;SK[k]=MT_SK[i]});
+window.MTK=MTK;
 T.forEach(x=>{if(!x.mod)x.mod=x.mind?'mind':'yoga'});
 
 const GUIDE={br46:6,box:4,nadi:4,scan:0,five:0,imag:0};
@@ -1284,8 +1336,8 @@ $('bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const 
 function openSheet(id){$(id).classList.add('open');$(id).setAttribute('aria-hidden','false');$(id).scrollTop=0}
 function closeSheet(id){$(id).classList.remove('open');$(id).setAttribute('aria-hidden','true')}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeSheet(b.dataset.close));
-let flt='all',dflt='all';const DF=[['all','Todas'],['yoga','Yoga'],['physio','Fisio'],['mind','Mente']];
-const libList=()=>T.filter(x=>(dflt==='all'||x.mod===dflt)&&(flt==='all'||x.o===flt||x.o2.includes(flt)));
+let flt='all',dflt='all';const DF=[['all','Todas'],['yoga','Yoga'],['physio','Fisio'],['mt','Método T'],['mind','Mente']];
+const libList=()=>T.filter(x=>(dflt==='all'||(dflt==='mt'?x.src==='mt':x.mod===dflt))&&(flt==='all'||x.o===flt||x.o2.includes(flt)));
 function renderLib(){const done=getDone();
   $('dfilters').innerHTML=DF.map(([v,n])=>`<button data-d="${v}" aria-pressed="${dflt===v}">${n}</button>`).join('');
   $('filters').innerHTML=`<button data-g="all" aria-pressed="${flt==='all'}">Todas</button>`+Object.keys(O).map(g=>`<button data-g="${g}" aria-pressed="${g===flt}" style="--c:${O[g].c}"><i></i>${O[g].n}</button>`).join('');
@@ -1444,7 +1496,8 @@ paint($('spArt'),'k',3,false);$('spMark').innerHTML=`<svg class="lotus" viewBox=
   ${[-24,0,24].map((a,i)=>`<ellipse cx="100" cy="70" rx="13" ry="38" fill="${i===1?'#e0603f':'#e2b45a'}" opacity=".85" transform="rotate(${a} 100 112)"/>`).join('')}
   <circle cx="100" cy="110" r="8" fill="#13233a"/></g></svg>`;
 $('spGo').onclick=()=>{audio();try{if(SS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}}catch(e){}renderStep();show('s-ci')};
-if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else{renderStep();show('s-splash')}
+const EXQ=(location.search.match(/[?&]ex=([a-z0-9]+)/i)||[])[1];
+if(EXQ&&(MTK[EXQ]!=null||T[+EXQ])){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');const ek=MTK[EXQ]!=null?MTK[EXQ]:+EXQ;setTimeout(()=>openPlayer([ek],0,'Método T'),60)}else if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else{renderStep();show('s-splash')}
 }
 </script>
 </body>

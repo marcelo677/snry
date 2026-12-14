@@ -538,51 +538,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 
 <!-- MOVILIDAD -->
 <div data-p="rom" hidden>
-  <section>
-    <h2>Últimas medidas</h2>
-    <div id="romLast" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px"></div>
-  </section>
-  <section>
-    <h2>Medir una foto nueva</h2>
-    <p class="hint" style="margin-top:0">Sube una foto de lado. La página encuentra la cadera, la rodilla y el tobillo y mide el ángulo. Si un punto quedó mal, arrástralo a su lugar.</p>
-    <div class="row" role="group" aria-label="Qué mides" id="romKind">
-      <button class="tab" data-k="flex" aria-selected="true">Flexión (doblada al máximo)</button>
-      <button class="tab" data-k="ext" aria-selected="false">Extensión (estirada al máximo)</button>
-    </div>
-    <label class="btn pri" style="display:inline-flex;align-items:center;justify-content:center;margin-top:10px;cursor:pointer">Elegir o tomar foto<input type="file" accept="image/*" id="romFile" hidden></label>
-    <p class="hint" id="romMsg" aria-live="polite"></p>
-    <div id="romWrap" hidden style="margin-top:8px">
-      <canvas id="romCv" style="width:100%;border-radius:12px;touch-action:none;background:#111;display:block"></canvas>
-      <div style="display:flex;align-items:baseline;gap:12px;margin-top:10px;flex-wrap:wrap">
-        <b id="romVal" style="font-size:34px;font-weight:600;font-variant-numeric:tabular-nums"></b>
-        <span class="hint" id="romSub" style="margin:0"></span>
-      </div>
-      <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
-        <button class="btn" id="romSide">Usar la otra pierna</button>
-        <button class="btn" id="romRe">Detectar de nuevo</button>
-        <button class="btn pri" id="romSave">Guardar medida</button>
-      </div>
-    </div>
-  </section>
-  <section>
-    <h2>Avance</h2>
-    <div id="romStats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div>
-    <svg id="romChart" style="width:100%;height:220px;margin-top:12px;display:block"></svg>
-    <div id="romList" style="margin-top:10px"></div>
-  </section>
-  <section>
-    <h2>Cómo tomar la foto</h2>
-    <ul class="hint" style="margin:0;padding-left:18px;line-height:1.6">
-      <li>De lado, con el teléfono a la altura de la rodilla y derecho, no inclinado.</li>
-      <li>Que salga de la cintura al pie, con algo del tronco: el detector necesita ver la cadera para encontrar la pierna. Short o pierna descubierta.</li>
-      <li>Flexión: acostado boca arriba, desliza el talón y dobla lo más que puedas sin dolor fuerte.</li>
-      <li>Extensión: acostado, talón sobre una toalla enrollada, estira y aprieta el muslo.</li>
-      <li>Más preciso: un punto de cinta en el hueso de la cadera (trocánter), el lado de la rodilla y el tobillo.</li>
-      <li>Rutina: en la mañana y en la noche, junto con las fotos de arriba y de lado de la inflamación, agrega una de flexión y una de extensión. Al subirlas con «Subir fotos» se miden solas y aparecen aquí.</li>
-      <li>Misma hora y mismo lugar cada día. Lo normal es 0° de extensión y 135° o más de flexión.</li>
-    </ul>
-  </section>
-  <figure style="margin:28px auto 8px;max-width:760px">
+  <figure style="margin:0 auto 14px;max-width:760px">
     <div style="border-radius:22px;overflow:hidden"><svg style="display:block;width:100%;height:auto" class="ra" viewBox="0 0 800 460" role="img" aria-label="Ilustración: Marcelo acostado en un tapete naranja grita mientras Jenny, sentada en el piso y sonriente, le empuja la rodilla para estirarla; su perro mira desde el piso">
 <style>
 .ra *{transform-box:fill-box}
@@ -689,8 +645,56 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 <text class="zero" x="540" y="402" text-anchor="middle" font-family="'Inter Tight',system-ui,sans-serif" font-weight="700" font-size="20" fill="#13233a" opacity=".75">0°</text>
 <rect width="800" height="460" filter="url(#rgr)" opacity=".5"/>
 </svg></div>
-    <figcaption class="hint" style="text-align:center;margin-top:8px">Extensión completa, cortesía de Jenny.</figcaption>
   </figure>
+  <section>
+    <h2>Últimas medidas</h2>
+    <div id="romLast" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px"></div>
+  </section>
+  <section>
+    <h2>Ejercicios para ganar grados</h2>
+    <p class="hint" style="margin-top:0" id="romRecH">Del Método T. Toca uno para hacerlo en RCVRY.</p>
+    <div id="romRec"></div>
+  </section>
+  <section>
+    <h2>Medir una foto nueva</h2>
+    <p class="hint" style="margin-top:0">Sube una foto de lado. La página encuentra la cadera, la rodilla y el tobillo y mide el ángulo. Si un punto quedó mal, arrástralo a su lugar.</p>
+    <div class="row" role="group" aria-label="Qué mides" id="romKind">
+      <button class="tab" data-k="flex" aria-selected="true">Flexión (doblada al máximo)</button>
+      <button class="tab" data-k="ext" aria-selected="false">Extensión (estirada al máximo)</button>
+    </div>
+    <label class="btn pri" style="display:inline-flex;align-items:center;justify-content:center;margin-top:10px;cursor:pointer">Elegir o tomar foto<input type="file" accept="image/*" id="romFile" hidden></label>
+    <p class="hint" id="romMsg" aria-live="polite"></p>
+    <div id="romWrap" hidden style="margin-top:8px">
+      <canvas id="romCv" style="width:100%;border-radius:12px;touch-action:none;background:#111;display:block"></canvas>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:10px;flex-wrap:wrap">
+        <b id="romVal" style="font-size:34px;font-weight:600;font-variant-numeric:tabular-nums"></b>
+        <span class="hint" id="romSub" style="margin:0"></span>
+      </div>
+      <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="romSide">Usar la otra pierna</button>
+        <button class="btn" id="romRe">Detectar de nuevo</button>
+        <button class="btn pri" id="romSave">Guardar medida</button>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Avance</h2>
+    <div id="romStats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div>
+    <svg id="romChart" style="width:100%;height:220px;margin-top:12px;display:block"></svg>
+    <div id="romList" style="margin-top:10px"></div>
+  </section>
+  <section>
+    <h2>Cómo tomar la foto</h2>
+    <ul class="hint" style="margin:0;padding-left:18px;line-height:1.6">
+      <li>De lado, con el teléfono a la altura de la rodilla y derecho, no inclinado.</li>
+      <li>Que salga de la cintura al pie, con algo del tronco: el detector necesita ver la cadera para encontrar la pierna. Short o pierna descubierta.</li>
+      <li>Flexión: acostado boca arriba, desliza el talón y dobla lo más que puedas sin dolor fuerte.</li>
+      <li>Extensión: acostado, talón sobre una toalla enrollada, estira y aprieta el muslo.</li>
+      <li>Más preciso: un punto de cinta en el hueso de la cadera (trocánter), el lado de la rodilla y el tobillo.</li>
+      <li>Rutina: en la mañana y en la noche, junto con las fotos de arriba y de lado de la inflamación, agrega una de flexión y una de extensión. Al subirlas con «Subir fotos» se miden solas y aparecen aquí.</li>
+      <li>Misma hora y mismo lugar cada día. Lo normal es 0° de extensión y 135° o más de flexión.</li>
+    </ul>
+  </section>
 </div>
 
 <!-- OPINION -->
@@ -1927,7 +1931,7 @@ function txtVal(a){return RK==='flex'?{v:a+'°',s:'de flexión · meta 135° o m
 async function poseOnImg(IMG){const pl=await poseLM();const W=IMG.naturalWidth||IMG.width,H=IMG.naturalHeight||IMG.height;for(const rot of [0,90,270,180]){const c=document.createElement('canvas');const sw=rot%180?H:W,sh=rot%180?W:H;c.width=sw;c.height=sh;const g=c.getContext('2d');g.translate(sw/2,sh/2);g.rotate(rot*Math.PI/180);g.drawImage(IMG,-W/2,-H/2,W,H);const r=pl.detect(c);const lm=r.landmarks&&r.landmarks[0];if(lm)return lm.map(p=>{const X=p.x*sw-sw/2,Y=p.y*sh-sh/2,a=-rot*Math.PI/180;return {x:(X*Math.cos(a)-Y*Math.sin(a)+W/2)/W,y:(X*Math.sin(a)+Y*Math.cos(a)+H/2)/H,visibility:p.visibility}})}return null}
 async function autoRom(list){let k=0;for(const [p,blob] of list){try{if(rom.some(x=>x.img===p.id))continue;const url=URL.createObjectURL(blob);const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});const lm=await poseOnImg(im);URL.revokeObjectURL(url);if(!lm)continue;const W=im.naturalWidth,H=im.naturalHeight;const pick=sd=>(sd==='left'?[23,25,27]:[24,26,28]).map(i=>({x:lm[i].x*W,y:lm[i].y*H,v:lm[i].visibility??1}));let P=pick('left');const Q=pick('right');const sv=A=>A.reduce((a,b)=>a+b.v,0);if(sv(Q)>sv(P)+.3)P=Q;if(P.some(q=>q.v<.6))continue;const deg=angOf(P);const kind=deg>=40?'flex':deg<=20?'ext':null;if(!kind)continue;const e={at:p.ts+7,ts:p.ts,day:p.day,slot:p.slot,kind,deg:Math.max(0,deg),img:p.id,pts:P.map(q=>[+(q.x/W).toFixed(4),+(q.y/H).toFixed(4)]),by:'auto'};rom.push(e);await api('state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},rom:[e]})});k++}catch(e){}}if(k){toast(k===1?'Medí 1 foto de flexión o extensión':'Medí '+k+' fotos de flexión o extensión');const pn=document.querySelector('[data-p="rom"]');if(pn&&!pn.hidden)renderRom()}}
 function paintOn(cv,img,P,kind){const W=img.naturalWidth||img.width,H=img.naturalHeight||img.height;cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(img,0,0,W,H);if(!P)return;const s=Math.max(W,H)/900;g.lineCap='round';g.lineWidth=6*s;g.strokeStyle='#ffd23f';g.beginPath();g.moveTo(P[0].x,P[0].y);g.lineTo(P[1].x,P[1].y);g.lineTo(P[2].x,P[2].y);g.stroke();const a1=Math.atan2(P[0].y-P[1].y,P[0].x-P[1].x),a2=Math.atan2(P[2].y-P[1].y,P[2].x-P[1].x);let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;g.strokeStyle='rgba(255,210,63,.65)';g.lineWidth=4*s;g.beginPath();g.arc(P[1].x,P[1].y,50*s,a1,a1+d,d<0);g.stroke();P.forEach((p,i)=>{g.fillStyle=i===1?'#ff5a36':'#fff';g.strokeStyle='#111';g.lineWidth=3*s;g.beginPath();g.arc(p.x,p.y,14*s,0,7);g.fill();g.stroke()});const a=angOf(P),t=kind==='flex'?a+'°':(a<=0?'0°':'−'+a+'°');g.font=`700 ${48*s}px system-ui,sans-serif`;g.fillStyle='#fff';g.strokeStyle='rgba(0,0,0,.75)';g.lineWidth=7*s;const tx=P[1].x+34*s,ty=P[1].y-34*s;g.strokeText(t,tx,ty);g.fillText(t,tx,ty)}
-function renderLast(L){const box=rq('romLast');if(!box)return;const pick=k=>L.filter(x=>x.kind===k).slice(-1)[0];const fig=(k,x)=>{const t=k==='flex'?'Flexión':'Extensión';if(!x)return `<figure style="margin:0;border:1px dashed var(--line,#ccc);border-radius:14px;min-height:220px;display:grid;place-items:center;padding:16px;text-align:center"><div><b>${t}</b><br><small class="hint" style="margin:0">Sin foto aún. Súbela abajo.</small></div></figure>`;const v=k==='flex'?x.deg+'°':(x.deg<=0?'0°':'−'+x.deg+'°');return `<figure style="margin:0"><canvas data-rl="${x.at}" style="width:100%;border-radius:14px;background:#111;display:block;aspect-ratio:3/4;object-fit:contain"></canvas><figcaption style="display:flex;align-items:baseline;gap:10px;margin-top:8px;flex-wrap:wrap"><b style="font-size:28px;font-variant-numeric:tabular-nums">${t} ${v}</b><small class="hint" style="margin:0">${fmtD(x.day)}${x.by==='claude'?' · medida por Claude':''}${k==='flex'?' · meta 135°+':' · meta 0°'}</small></figcaption></figure>`};const F=pick('flex'),E=pick('ext');box.innerHTML=fig('flex',F)+fig('ext',E);[F,E].forEach(x=>{if(!x||!x.img||!CLOUD)return;const cv=box.querySelector(`[data-rl="${x.at}"]`);const im=new Image();im.onload=()=>{cv.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight;const P=x.pts?x.pts.map(([a,b])=>({x:a*im.naturalWidth,y:b*im.naturalHeight})):null;paintOn(cv,im,P,x.kind)};im.src='/api/img?k=full&id='+encodeURIComponent(x.img)})}
+function renderLast(L){const box=rq('romLast');if(!box)return;const pick=k=>L.filter(x=>x.kind===k).slice(-1)[0];const fig=(k,x)=>{const t=k==='flex'?'Flexión':'Extensión';if(!x)return `<figure style="margin:0;border:1px dashed var(--line,#ccc);border-radius:14px;min-height:220px;display:grid;place-items:center;padding:16px;text-align:center"><div><b>${t}</b><br><small class="hint" style="margin:0">Sin foto aún. Súbela abajo.</small></div></figure>`;const v=k==='flex'?x.deg+'°':(x.deg<=0?'0°':'−'+x.deg+'°');return `<figure style="margin:0"><canvas data-rl="${x.at}" style="width:100%;border-radius:14px;background:#111;display:block;aspect-ratio:3/4;object-fit:contain"></canvas><figcaption style="display:flex;align-items:baseline;gap:10px;margin-top:8px;flex-wrap:wrap"><b style="font-size:28px;font-variant-numeric:tabular-nums">${t} ${v}</b><small class="hint" style="margin:0">${fmtD(x.day)}${x.by==='claude'?' · medida por Claude':''}${k==='flex'?' · meta 135°+':' · meta 0°'}</small></figcaption></figure>`};const F=pick('flex'),E=pick('ext');box.innerHTML=fig('flex',F)+fig('ext',E);[F,E].forEach(x=>{if(!x||!x.img||!CLOUD)return;const cv=box.querySelector(`[data-rl="${x.at}"]`);const im=new Image();im.onload=()=>{cv.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight;const P=x.pts?x.pts.map(([a,b])=>({x:a*im.naturalWidth,y:b*im.naturalHeight})):null;paintOn(cv,im,P,x.kind)};im.onerror=()=>{cv.style.display='none'};im.src='/api/img?k=full&id='+encodeURIComponent(x.img)})}
 function draw(){const cv=rq('romCv');const W=RIMG.width,H=RIMG.height;cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(RIMG,0,0);const s=Math.max(W,H)/900;g.lineWidth=5*s;g.strokeStyle='#ffd23f';g.lineCap='round';g.beginPath();g.moveTo(RP[0].x,RP[0].y);g.lineTo(RP[1].x,RP[1].y);g.lineTo(RP[2].x,RP[2].y);g.stroke();
  const a1=Math.atan2(RP[0].y-RP[1].y,RP[0].x-RP[1].x),a2=Math.atan2(RP[2].y-RP[1].y,RP[2].x-RP[1].x);let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;g.strokeStyle='rgba(255,210,63,.6)';g.lineWidth=3*s;g.beginPath();g.arc(RP[1].x,RP[1].y,46*s,a1,a1+d,d<0);g.stroke();
  RP.forEach((p,i)=>{g.fillStyle=i===1?'#ff5a36':'#fff';g.strokeStyle='#111';g.lineWidth=3*s;g.beginPath();g.arc(p.x,p.y,13*s,0,7);g.fill();g.stroke()});
@@ -1946,9 +1950,11 @@ rq('romSave').onclick=async()=>{const b=rq('romSave'),m=rq('romMsg');if(!RIMG)re
  const e={at,ts:at,day:dayKey(new Date(at)),kind:RK,deg:ang,img:CLOUD?id:null,pts:RP.map(p=>[+(p.x/W).toFixed(4),+(p.y/H).toFixed(4)]),by:'app'};
  if(CLOUD)await api('state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},rom:[e]})});rom.push(e);m.textContent='Guardado: '+txtVal(ang).v+'.';rq('romWrap').hidden=true;RIMG=null;renderRom()}catch(err){m.textContent='No se pudo guardar. Intenta de nuevo.'}b.disabled=false};
 function fmtD(d){const [y,mo,dd]=d.split('-').map(Number);return new Date(y,mo-1,dd).toLocaleDateString('es-MX',{day:'numeric',month:'short'})}
+const MTX=[['mt1','Extensión con toalla','ext',0],['mt3','Extensión con banda','ext',0],['mt5','TKE de pie','ext',1],['mt7','Extensión con fitball en pared','ext',1],['mt10','Goma en el fémur','ext',1],['mt2','Flexión sentado','flx',0],['mt4','Flexión con banda','flx',0],['mt6','Flexo-extensión en pared','flx',0],['mt9','Fitball sentado','flx',0],['mt8','Flexión en altura','flx',1]];
+function renderRec(F,E){const box=rq('romRec');if(!box)return;const lf=F[F.length-1],le=E[E.length-1];const needE=!le||le.v>0,needF=!lf||lf.v<135;const grp=(k,t,need,st)=>`<div style="margin-top:12px"><b>${t}</b> <small class="hint" style="margin:0">${st}</small><div style="display:grid;gap:8px;margin-top:8px">${MTX.filter(x=>x[2]===k).map(([id,n,,f])=>`<a href="/rcvry/?ex=${id}" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line,#ddd);text-decoration:none;color:inherit;min-height:48px"><span>${n}${f?'<br><small class="hint" style="margin:0">De pie, con carga: solo con el visto bueno de Jenny</small>':''}</span><span aria-hidden="true">▶</span></a>`).join('')}</div></div>`;const first=needE||!needF?'ext':'flx';const G={ext:grp('ext','Extensión',needE,le?(le.v>0?'te faltan '+le.v+'° · prioridad':'ya llegas a 0°'):'sin medida aún · prioridad'),flx:grp('flx','Flexión',needF,lf?(lf.v<135?lf.v+'° de 135° · faltan '+(135-lf.v)+'°':'meta alcanzada'):'sin medida aún')};box.innerHTML=first==='ext'?G.ext+G.flx:G.flx+G.ext}
 window.renderRom=function(){const L=[...rom].filter(x=>!x.deleted).sort((a,b)=>a.ts-b.ts);renderLast(L);const best=k=>{const by={};L.filter(x=>x.kind===k).forEach(x=>{const v=by[x.day];by[x.day]=v==null?x.deg:(k==='flex'?Math.max(v,x.deg):Math.min(v,x.deg))});return Object.keys(by).sort().map(d=>({d,v:by[d]}))};const F=best('flex'),E=best('ext');
  const card=(t,arr,fmt,goal)=>{const last=arr[arr.length-1],first=arr[0];return `<div style="background:#fff;border:1px solid var(--line,#ddd);border-radius:14px;padding:12px 14px"><small class="hint" style="margin:0">${t}</small><div style="font-size:30px;font-weight:600;font-variant-numeric:tabular-nums">${last?fmt(last.v):'—'}</div><small class="hint" style="margin:0">${last?(arr.length>1?'desde '+fmt(first.v)+' el '+fmtD(first.d):fmtD(last.d)):'Sin medidas aún'} · meta ${goal}</small></div>`};
- rq('romStats').innerHTML=card('Flexión',F,v=>v+'°','135°+')+card('Extensión',E,v=>v<=0?'0°':'−'+v+'°','0°');
+ renderRec(F,E);rq('romStats').innerHTML=card('Flexión',F,v=>v+'°','135°+')+card('Extensión',E,v=>v<=0?'0°':'−'+v+'°','0°');
  const svg=rq('romChart');const w=svg.clientWidth||600,h=220,pl=34,pr=12,pt=12,pb=26;const days=[...new Set([...F,...E].map(x=>x.d))].sort();if(!days.length){svg.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" font-size="13" fill="#888">Las medidas aparecerán aquí</text>`}else{const t0=new Date(days[0]).getTime(),t1=Math.max(new Date(days[days.length-1]).getTime(),t0+864e5);const X=d=>pl+(new Date(d).getTime()-t0)/(t1-t0)*(w-pl-pr);const Y=v=>pt+(150-v)/160*(h-pt-pb);let o='';[0,45,90,135].forEach(v=>o+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ddd"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#888">${v}°</text>`);o+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(135)}" y2="${Y(135)}" stroke="#2f7a4a" stroke-dasharray="4 4"/>`;
  const line=(arr,col,val)=>arr.length?`<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${arr.map(p=>X(p.d)+','+Y(val(p.v))).join(' ')}"/>`+arr.map(p=>`<circle cx="${X(p.d)}" cy="${Y(val(p.v))}" r="4.5" fill="${col}"/><text x="${X(p.d)}" y="${Y(val(p.v))-9}" text-anchor="middle" font-size="11" font-weight="700" fill="${col}">${p.v}</text>`).join(''):'';o+=line(F,'#1f6f8b',v=>v)+line(E,'#c43c1c',v=>v);days.forEach((d,i)=>{if(days.length<8||i%Math.ceil(days.length/7)===0)o+=`<text x="${X(d)}" y="${h-6}" text-anchor="middle" font-size="11" fill="#888">${fmtD(d)}</text>`});o+=`<text x="${w-pr}" y="${Y(135)-5}" text-anchor="end" font-size="10.5" fill="#2f7a4a">meta flexión</text>`;svg.innerHTML=o}
  rq('romList').innerHTML=L.slice().reverse().slice(0,12).map(x=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line,#e5e5e5)">${x.img&&CLOUD?`<img src="/api/img?k=thumb&id=${encodeURIComponent(x.img)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px">`:''}<div style="flex:1"><b>${x.kind==='flex'?'Flexión '+x.deg+'°':'Extensión '+(x.deg<=0?'0°':'−'+x.deg+'°')}</b><br><small class="hint" style="margin:0">${fmtD(x.day)}${x.by==='claude'?' · medida por Claude':x.by==='auto'?' · medida automática de las fotos del día':''}${x.note?' · '+String(x.note).replace(/[<>&]/g,''):''}</small></div><button class="btn" data-rdel="${x.at}" aria-label="Borrar medida" style="min-height:36px;padding:4px 10px">Borrar</button></div>`).join('');
