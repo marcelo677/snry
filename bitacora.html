@@ -133,16 +133,20 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 #story .acts button.ghostbtn{background:rgba(255,255,255,.18);color:#fff}
 #story .hint2{font-size:11.5px;opacity:.75;margin:8px 0 0;text-align:center}
 .fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--acc);color:#fff;border:0;box-shadow:0 6px 18px rgba(15,107,120,.35);font-size:26px;display:none;align-items:center;justify-content:center;z-index:5}
-.bnav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:none;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
-.bnav button{flex:1;border:0;background:none;font-size:11px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
-.bnav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.bnav{position:fixed;left:0;right:0;bottom:0;max-width:none;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:none;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.bnav button,.bnav a{flex:1;text-decoration:none;border:0;background:none;font-size:11px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+.bnav button svg,.bnav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
 .bnav button[aria-current=true]{color:var(--acc)}
+main{padding-bottom:120px}
+.bnav{display:flex}
+.bnav{justify-content:center}.bnav>*{max-width:140px}
+body:not(.g-bit) .tabs{display:none!important}
 @media (max-width:700px){
   main{padding:12px 12px 150px}
   header{margin-bottom:8px}
   header .row{display:none}
   .sub{font-size:12.5px}
-  .tabs{display:none}
+  .tabs{display:flex;margin:0 -12px 10px;padding:0 12px 2px}
   .bnav{display:flex}
   .fab{display:flex}
   section{padding:12px;border-radius:12px}
@@ -354,9 +358,14 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
 .tlcard a{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--acc)}
 .tlcard .tnav{display:flex;justify-content:space-between;margin-top:10px}.tlcard .tnav button{border:0;background:none;color:var(--acc);font-weight:600;font-size:13.5px;padding:4px 0}.tlcard .tnav button:disabled{opacity:.35}
 @media(prefers-reduced-motion:reduce){.tle .d{transition:none}}
+.linkrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:13px;color:var(--mute)}
+.linkrow b{color:var(--ink)}
+#copyLink{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-weight:600;font-size:13px;color:var(--ink);min-height:36px}
+body.on-inicio .linkrow{display:none}
+.vb a.btn{color:inherit}
 </style>
 </head>
-<body class="on-inicio">
+<body class="on-inicio g-bit">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="jbr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <main>
 <header hidden>
@@ -378,13 +387,8 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <button class="tab" role="tab" data-t="progreso" aria-selected="false">Progreso</button>
   <button class="tab" role="tab" data-t="opinion" aria-selected="false">Opinión</button>
   <button class="tab" role="tab" data-t="rom" aria-selected="false">Movilidad</button>
-  <button class="tab" role="tab" data-t="r3d" aria-selected="false">Rodilla 3D</button>
-  <button class="tab" role="tab" data-t="res" aria-selected="false">Resultados</button>
-  <button class="tab" role="tab" data-t="cal" aria-selected="false">Calendario</button>
-  <button class="tab" role="tab" data-t="meds" aria-selected="false">Medicinas</button>
-  <button class="tab" role="tab" data-t="historia" aria-selected="false">Historia</button>
-  <button class="tab" role="tab" data-t="guia" aria-selected="false">Qué mirar</button>
 </nav>
+<div class="linkrow" id="linkrow"><span id="secName"></span><button id="copyLink" type="button">Copiar enlace</button></div>
 <div class="stories" id="stories" aria-label="Historias por día"></div>
 
 <!-- INICIO -->
@@ -913,11 +917,10 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
 </button>
 <nav class="bnav" aria-label="Secciones">
-  <button data-g="inicio" aria-current="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>Inicio</button>
-  <button data-g="semana"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semana</button>
-  <button data-g="comparar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>Comparar</button>
-  <button data-g="registro"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Registro</button>
-    <button data-g="mas"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Más</button>
+  <button data-g="inicio" aria-current="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Bitácora</button>
+  <a href="/rcvry/" class="bl"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M7 10l5 3 5-3M9 21l3-8 3 8"/></svg>Recovery</a>
+  <button data-g="meds"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="3.5"/><path d="M12 9v7"/></svg>Medicamentos</button>
+  <button data-g="mas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Otros</button>
 </nav>
 <dialog id="addSheet"><div class="vb sheet">
   <b style="font-size:17px">Agregar fotos</b>
@@ -927,21 +930,18 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <button class="btn" id="asX">Cancelar</button>
 </div></dialog>
 <dialog id="more"><div class="vb">
-  <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Más</b><button class="btn sm" id="moreX">Cerrar</button></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Otros</b><button class="btn sm" id="moreX">Cerrar</button></div>
   <div style="display:grid;gap:8px">
-    <button class="btn pri" data-g2="r3d">Rodilla 3D y resonancia</button>
     <button class="btn pri" data-g2="res">Resultados y estudios</button>
+    <a class="btn pri" href="/labs" style="text-align:center;text-decoration:none">Laboratorios (página para el médico)</a>
+    <button class="btn pri" data-g2="r3d">Rodilla 3D y resonancia</button>
     <button class="btn pri" data-g2="cal">Calendario</button>
-    <button class="btn pri" data-g2="meds">Medicamentos y documentos</button>
-    <a class="btn" href="rcvry/" style="text-align:center;text-decoration:none">Práctica RCVRY (yoga y fisio)</a>
-    <button class="btn" data-g2="progreso">Progreso y curva</button>
-    <button class="btn" data-g2="rom">Flexión y extensión</button>
-    <button class="btn" data-g2="opinion">Opinión sobre las fotos</button>
     <button class="btn" data-g2="historia">Historia clínica</button>
     <button class="btn" data-g2="guia">Qué mirar y cuándo llamar al doctor</button>
+    <a class="btn" href="/jenny" style="text-align:center;text-decoration:none">Página de Jenny</a>
     <button class="btn" id="moreUp">Subir fotos de la galería</button>
     <button class="btn" id="moreZip">Descargar todas las fotos (.zip)</button>
-    <a class="btn" href="index.html" style="text-align:center;text-decoration:none">Portada</a>
+    <a class="btn" href="/" style="text-align:center;text-decoration:none">Portada</a>
   </div>
 </div></dialog>
 <div id="gcam" role="dialog" aria-label="Cámara con guía">
@@ -1116,9 +1116,9 @@ document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)addFiles([
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-const TAB2H={rom:'movilidad',r3d:'rodilla-3d',meds:'medicinas',cal:'calendario',res:'resultados',opinion:'opinion',inicio:'inicio'},H2TAB={movilidad:'rom',flexion:'rom','rodilla-3d':'r3d','3d':'r3d',rodilla3d:'r3d',medicinas:'meds',calendario:'cal',resultados:'res',meds:'meds',cal:'cal',res:'res',opiniones:'opinion',fotos:'semana',comparacion:'comparar'};
+const TAB2H={guia:'que-mirar',rom:'movilidad',r3d:'rodilla-3d',meds:'medicinas',cal:'calendario',res:'resultados',opinion:'opinion',inicio:'inicio'},H2TAB={'que-mirar':'guia',extension:'rom',flexion:'rom',bitacora:'inicio',otros:'inicio',movilidad:'rom',flexion:'rom','rodilla-3d':'r3d','3d':'r3d',rodilla3d:'r3d',medicinas:'meds',calendario:'cal',resultados:'res',meds:'meds',cal:'cal',res:'res',opiniones:'opinion',fotos:'semana',comparacion:'comparar'};
 const tabFromHash=()=>{const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const t=H2TAB[h]||h;return t&&document.querySelector(`[data-p="${t}"]`)?t:null};
-function showTab(t){try{const h=t==='inicio'?location.pathname+location.search:'#'+(TAB2H[t]||t);if((t==='inicio'&&location.hash)||(t!=='inicio'&&location.hash!==h))history.replaceState(null,'',h)}catch(e){}const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio'||t==='r3d';document.body.classList.toggle('on-r3d',t==='r3d');document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='rom')renderRom();if(t==='meds')renderMeds();if(t==='opinion'&&CLOUD)fetch('/api/state',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(st=>{if(st){applyState(st);renderOp()}}).catch(()=>{});if(t==='cal')renderCal();if(t==='res')renderRes();if(t==='inicio')renderHome();if(window.__k3go)window.__k3go(t)}
+function showTab(t){try{const h=t==='inicio'?location.pathname+location.search:'#'+(TAB2H[t]||t);if((t==='inicio'&&location.hash)||(t!=='inicio'&&location.hash!==h))history.replaceState(null,'',h)}catch(e){}const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio'||t==='r3d';document.body.classList.toggle('on-r3d',t==='r3d');const GRP=['inicio','semana','comparar','registro','progreso','opinion','rom'].includes(t)?'inicio':t==='meds'?'meds':'mas';document.body.classList.toggle('g-bit',GRP==='inicio');{const NM={semana:'Semana',comparar:'Comparar',registro:'Registro',progreso:'Progreso',opinion:'Opinión',rom:'Movilidad',meds:'Medicamentos',res:'Resultados',r3d:'Rodilla 3D',cal:'Calendario',historia:'Historia clínica',guia:'Qué mirar'};const sn=$('secName');if(sn)sn.innerHTML=NM[t]?'<b>'+NM[t]+'</b> · /bitacora#'+(TAB2H[t]||t):''}document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===GRP));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='rom')renderRom();if(t==='meds')renderMeds();if(t==='opinion'&&CLOUD)fetch('/api/state',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(st=>{if(st){applyState(st);renderOp()}}).catch(()=>{});if(t==='cal')renderCal();if(t==='res')renderRes();if(t==='inicio')renderHome();if(window.__k3go)window.__k3go(t)}
 
 /* ---------- week ---------- */
 function startOfWeek(d){const t=new Date();const ref=d>t?d:t;const x=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate());x.setDate(x.getDate()-6);return x}
@@ -1916,6 +1916,9 @@ window.addEventListener('hashchange',()=>{const t=tabFromHash();if(t)showTab(t)}
     while(true){if(document.hidden||where!=='hero'||hero.offsetParent===null){await wait(800);continue}
       m.animateAngle(60,3500);m.spin(-1.25+.3*side,7000);await wait(4700);if(where!=='hero')continue;m.animateAngle(0,3500);await wait(4800);side*=-1}})();
 })();
+if(/^#(extension|flexion)$/.test(location.hash))setTimeout(()=>{const e=document.getElementById('romRec');if(e)e.scrollIntoView({block:'start'})},900);
+if(location.hash==='#otros')setTimeout(()=>{try{$('more').showModal()}catch(e){}},500);
+$('copyLink').onclick=async()=>{const u=location.origin+'/bitacora'+(location.hash||'');try{await navigator.clipboard.writeText(u);toast('Enlace copiado')}catch(e){try{const t=document.createElement('textarea');t.value=u;document.body.append(t);t.select();document.execCommand('copy');t.remove();toast('Enlace copiado')}catch(_){toast(u)}}};
 /* ---------- boot ---------- */
 (async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();{const t0=tabFromHash();if(t0)showTab(t0)}})();
 {
