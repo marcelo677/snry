@@ -377,6 +377,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
   <button class="tab" role="tab" data-t="registro" aria-selected="false">Registro</button>
   <button class="tab" role="tab" data-t="progreso" aria-selected="false">Progreso</button>
   <button class="tab" role="tab" data-t="opinion" aria-selected="false">Opinión</button>
+  <button class="tab" role="tab" data-t="rom" aria-selected="false">Movilidad</button>
   <button class="tab" role="tab" data-t="r3d" aria-selected="false">Rodilla 3D</button>
   <button class="tab" role="tab" data-t="res" aria-selected="false">Resultados</button>
   <button class="tab" role="tab" data-t="cal" aria-selected="false">Calendario</button>
@@ -532,6 +533,49 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
     <h2>Respaldo</h2>
     <p class="hint" style="margin-top:0">Fotos y medidas viven solo en este navegador. Exporta de vez en cuando.</p>
     <div class="row"><button class="btn sm" id="exp">Exportar medidas (.json)</button><label class="btn sm" for="imp">Importar medidas</label><input id="imp" type="file" accept="application/json" hidden></div>
+  </section>
+</div>
+
+<!-- MOVILIDAD -->
+<div data-p="rom" hidden>
+  <section>
+    <h2>Flexión y extensión</h2>
+    <p class="hint" style="margin-top:0">Sube una foto de lado. La página encuentra la cadera, la rodilla y el tobillo y mide el ángulo. Si un punto quedó mal, arrástralo a su lugar.</p>
+    <div class="row" role="group" aria-label="Qué mides" id="romKind">
+      <button class="tab" data-k="flex" aria-selected="true">Flexión (doblada al máximo)</button>
+      <button class="tab" data-k="ext" aria-selected="false">Extensión (estirada al máximo)</button>
+    </div>
+    <label class="btn pri" style="display:inline-flex;align-items:center;justify-content:center;margin-top:10px;cursor:pointer">Elegir o tomar foto<input type="file" accept="image/*" id="romFile" hidden></label>
+    <p class="hint" id="romMsg" aria-live="polite"></p>
+    <div id="romWrap" hidden style="margin-top:8px">
+      <canvas id="romCv" style="width:100%;border-radius:12px;touch-action:none;background:#111;display:block"></canvas>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:10px;flex-wrap:wrap">
+        <b id="romVal" style="font-size:34px;font-weight:600;font-variant-numeric:tabular-nums"></b>
+        <span class="hint" id="romSub" style="margin:0"></span>
+      </div>
+      <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="romSide">Usar la otra pierna</button>
+        <button class="btn" id="romRe">Detectar de nuevo</button>
+        <button class="btn pri" id="romSave">Guardar medida</button>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Avance</h2>
+    <div id="romStats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div>
+    <svg id="romChart" style="width:100%;height:220px;margin-top:12px;display:block"></svg>
+    <div id="romList" style="margin-top:10px"></div>
+  </section>
+  <section>
+    <h2>Cómo tomar la foto</h2>
+    <ul class="hint" style="margin:0;padding-left:18px;line-height:1.6">
+      <li>De lado, con el teléfono a la altura de la rodilla y derecho, no inclinado.</li>
+      <li>Que se vean cadera, rodilla y tobillo completos. Short o pierna descubierta.</li>
+      <li>Flexión: acostado boca arriba, desliza el talón y dobla lo más que puedas sin dolor fuerte.</li>
+      <li>Extensión: acostado, talón sobre una toalla enrollada, estira y aprieta el muslo.</li>
+      <li>Más preciso: un punto de cinta en el hueso de la cadera (trocánter), el lado de la rodilla y el tobillo.</li>
+      <li>Misma hora y mismo lugar cada día. Lo normal es 0° de extensión y 135° o más de flexión.</li>
+    </ul>
   </section>
 </div>
 
@@ -773,6 +817,7 @@ dialog::backdrop{background:rgba(10,20,25,.7)}
     <button class="btn pri" data-g2="meds">Medicamentos y documentos</button>
     <a class="btn" href="rcvry/" style="text-align:center;text-decoration:none">Práctica RCVRY (yoga y fisio)</a>
     <button class="btn" data-g2="progreso">Progreso y curva</button>
+    <button class="btn" data-g2="rom">Flexión y extensión</button>
     <button class="btn" data-g2="opinion">Opinión sobre las fotos</button>
     <button class="btn" data-g2="historia">Historia clínica</button>
     <button class="btn" data-g2="guia">Qué mirar y cuándo llamar al doctor</button>
@@ -860,7 +905,7 @@ const put=(store,v)=>db?tx(store,'readwrite',s=>s.put(v)):(mem[store].set(v.id||
 const del=(store,k)=>db?tx(store,'readwrite',s=>s.delete(k)):(mem[store].delete(k),Promise.resolve());
 const all=store=>db?tx(store,'readonly',s=>s.getAll()):Promise.resolve([...mem[store].values()]);
 
-let photos=[];let logs={};let CLOUD=false;let opinions=[];let jenny=[];const JEX=[["Bombeo de tobillo", "3 × 20"], ["Quad set con pelota", "3 × 10 · 5–7 s"], ["Extensión terminal (TKE)", "3 × 10 · 3 s"], ["Elevación de pierna recta", "3 × 8–10"], ["Deslizamiento de talón", "2 × 10"], ["Flossing ciático", "2 × 10 + 60 s"], ["Puente con pelota", "3 × 8–10"], ["Puente a una pierna", "3 × 6–8"], ["Mini-sentadilla isométrica", "3 × 20–30 s"], ["Traslado de peso", "10 ciclos"], ["Apertura unilateral", "90 s"], ["Elongación lateral", "45 s por lado"], ["Flexión con soporte", "90 s"], ["Plegado sobre almohadones", "90 s"], ["Piernas en la pared", "3 min"], ["Torsión con doble bloque", "45 s por lado"], ["Figura 4, glúteo derecho", "90 s"], ["Abducción lateral de cadera", "3 × 10"], ["Extensión de cadera prono", "3 × 8"], ["Extensión lumbar suave", "10 repeticiones"], ["Báscula pélvica supina", "10 ciclos"], ["Estiramiento de psoas", "2 × 30 s"], ["Estiramiento de gemelo", "2 × 30 s"], ["Equilibrio en una pierna", "3 × 20 s"], ["Movilización rotuliana", "2 min"], ["Descarga de muletas", "30 s por lado"], ["Descompresión escapular", "30 s por lado"], ["Expansión torácica", "90 s"], ["Isométrico de isquiotibiales", "5 × 5 s"], ["Reset parasimpático", "3 min"]];
+let photos=[];let logs={};let CLOUD=false;let opinions=[];let jenny=[];let rom=[];const JEX=[["Bombeo de tobillo", "3 × 20"], ["Quad set con pelota", "3 × 10 · 5–7 s"], ["Extensión terminal (TKE)", "3 × 10 · 3 s"], ["Elevación de pierna recta", "3 × 8–10"], ["Deslizamiento de talón", "2 × 10"], ["Flossing ciático", "2 × 10 + 60 s"], ["Puente con pelota", "3 × 8–10"], ["Puente a una pierna", "3 × 6–8"], ["Mini-sentadilla isométrica", "3 × 20–30 s"], ["Traslado de peso", "10 ciclos"], ["Apertura unilateral", "90 s"], ["Elongación lateral", "45 s por lado"], ["Flexión con soporte", "90 s"], ["Plegado sobre almohadones", "90 s"], ["Piernas en la pared", "3 min"], ["Torsión con doble bloque", "45 s por lado"], ["Figura 4, glúteo derecho", "90 s"], ["Abducción lateral de cadera", "3 × 10"], ["Extensión de cadera prono", "3 × 8"], ["Extensión lumbar suave", "10 repeticiones"], ["Báscula pélvica supina", "10 ciclos"], ["Estiramiento de psoas", "2 × 30 s"], ["Estiramiento de gemelo", "2 × 30 s"], ["Equilibrio en una pierna", "3 × 20 s"], ["Movilización rotuliana", "2 min"], ["Descarga de muletas", "30 s por lado"], ["Descompresión escapular", "30 s por lado"], ["Expansión torácica", "90 s"], ["Isométrico de isquiotibiales", "5 × 5 s"], ["Reset parasimpático", "3 min"]];
 async function api(path,opt={}){const r=await fetch('/api/'+path,{credentials:'same-origin',...opt});if(r.status===401){showLogin();throw new Error('auth')}if(!r.ok)throw new Error('http '+r.status);return r}
 let saveT=null;
 function saveState(){if(!CLOUD)return;clearTimeout(saveT);saveT=setTimeout(async()=>{try{await api('state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:photos.map(meta),logs,opinions,meds})})}catch(e){toast('No se pudo guardar en la nube')}},600)}
@@ -875,7 +920,7 @@ async function detectCloud(){
     if(r.status===401){CLOUD=true;showLogin();return true}
     if(!r.ok||!(r.headers.get('content-type')||'').includes('json'))return false;
     const st=await r.json();CLOUD=true;applyState(st);return true}catch(e){return false}}
-function applyState(st){photos=(st.photos||[]).map(p=>({...p,al:p.al||{x:0,y:0,s:100,r:0},url:'/api/img?k=full&id='+encodeURIComponent(p.id),thumbUrl:'/api/img?k=thumb&id='+encodeURIComponent(p.id)}));photos.sort((a,b)=>a.ts-b.ts);let fixed=false;photos.forEach(p=>{const dk=dayKey(new Date(p.ts));if(p.day!==dk){p.day=dk;fixed=true}if(!p.slotManual){const s2=slotOf(new Date(p.ts));if(p.slot!==s2){p.slot=s2;fixed=true}}});logs=st.logs||{};opinions=st.opinions||[];jenny=st.jenny||[];meds=st.meds||{};if(fixed)saveState()}
+function applyState(st){photos=(st.photos||[]).map(p=>({...p,al:p.al||{x:0,y:0,s:100,r:0},url:'/api/img?k=full&id='+encodeURIComponent(p.id),thumbUrl:'/api/img?k=thumb&id='+encodeURIComponent(p.id)}));photos.sort((a,b)=>a.ts-b.ts);let fixed=false;photos.forEach(p=>{const dk=dayKey(new Date(p.ts));if(p.day!==dk){p.day=dk;fixed=true}if(!p.slotManual){const s2=slotOf(new Date(p.ts));if(p.slot!==s2){p.slot=s2;fixed=true}}});logs=st.logs||{};opinions=st.opinions||[];jenny=st.jenny||[];rom=st.rom||[];meds=st.meds||{};if(fixed)saveState()}
 async function toJpeg(blob,max,q){const bmp=await createImageBitmap(blob,{imageOrientation:'from-image'});const sc=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',q))}
 async function load(){photos=(await all('photos'))||[];photos.sort((a,b)=>a.ts-b.ts);(await all('logs')||[]).forEach(l=>logs[l.k]=l);photos.forEach(p=>{if(!p.slotManual)p.slot=slotOf(new Date(p.ts));p.url=URL.createObjectURL(p.blob);p.thumbUrl=URL.createObjectURL(p.thumb||p.blob)})}
 
@@ -951,9 +996,9 @@ document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)addFiles([
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-const TAB2H={r3d:'rodilla-3d',meds:'medicinas',cal:'calendario',res:'resultados',opinion:'opinion',inicio:'inicio'},H2TAB={'rodilla-3d':'r3d','3d':'r3d',rodilla3d:'r3d',medicinas:'meds',calendario:'cal',resultados:'res',meds:'meds',cal:'cal',res:'res',opiniones:'opinion',fotos:'semana',comparacion:'comparar'};
+const TAB2H={rom:'movilidad',r3d:'rodilla-3d',meds:'medicinas',cal:'calendario',res:'resultados',opinion:'opinion',inicio:'inicio'},H2TAB={movilidad:'rom',flexion:'rom','rodilla-3d':'r3d','3d':'r3d',rodilla3d:'r3d',medicinas:'meds',calendario:'cal',resultados:'res',meds:'meds',cal:'cal',res:'res',opiniones:'opinion',fotos:'semana',comparacion:'comparar'};
 const tabFromHash=()=>{const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const t=H2TAB[h]||h;return t&&document.querySelector(`[data-p="${t}"]`)?t:null};
-function showTab(t){try{const h=t==='inicio'?location.pathname+location.search:'#'+(TAB2H[t]||t);if((t==='inicio'&&location.hash)||(t!=='inicio'&&location.hash!==h))history.replaceState(null,'',h)}catch(e){}const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio'||t==='r3d';document.body.classList.toggle('on-r3d',t==='r3d');document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='meds')renderMeds();if(t==='opinion'&&CLOUD)fetch('/api/state',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(st=>{if(st){applyState(st);renderOp()}}).catch(()=>{});if(t==='cal')renderCal();if(t==='res')renderRes();if(t==='inicio')renderHome();if(window.__k3go)window.__k3go(t)}
+function showTab(t){try{const h=t==='inicio'?location.pathname+location.search:'#'+(TAB2H[t]||t);if((t==='inicio'&&location.hash)||(t!=='inicio'&&location.hash!==h))history.replaceState(null,'',h)}catch(e){}const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio'||t==='r3d';document.body.classList.toggle('on-r3d',t==='r3d');document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===t));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='rom')renderRom();if(t==='meds')renderMeds();if(t==='opinion'&&CLOUD)fetch('/api/state',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(st=>{if(st){applyState(st);renderOp()}}).catch(()=>{});if(t==='cal')renderCal();if(t==='res')renderRes();if(t==='inicio')renderHome();if(window.__k3go)window.__k3go(t)}
 
 /* ---------- week ---------- */
 function startOfWeek(d){const t=new Date();const ref=d>t?d:t;const x=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate());x.setDate(x.getDate()-6);return x}
@@ -1754,6 +1799,44 @@ window.addEventListener('hashchange',()=>{const t=tabFromHash();if(t)showTab(t)}
 /* ---------- boot ---------- */
 (async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();{const t0=tabFromHash();if(t0)showTab(t0)}})();
 })();
+</script>
+<script>
+{
+const MPV='0.10.14',MPB='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MPV;
+let RK='flex',RIMG=null,RBLOB=null,RLM=null,RSIDE=null,RP=null,RDRAG=-1;
+const rq=id=>document.getElementById(id);
+let plP=null;
+function poseLM(){if(!plP)plP=(async()=>{const v=await import(MPB+'/vision_bundle.mjs');const fs=await v.FilesetResolver.forVisionTasks(MPB+'/wasm');return v.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task'},runningMode:'IMAGE',numPoses:1})})();plP.catch(()=>{plP=null});return plP}
+function angOf(P){const [h,k,a]=P;const v1=[h.x-k.x,h.y-k.y],v2=[a.x-k.x,a.y-k.y];const c=(v1[0]*v2[0]+v1[1]*v2[1])/(Math.hypot(...v1)*Math.hypot(...v2)||1);const inner=Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI;return Math.round(180-inner)}
+function legPts(lm,side){const ix=side==='left'?[23,25,27]:[24,26,28];return ix.map(i=>({x:lm[i].x*RIMG.width,y:lm[i].y*RIMG.height,v:lm[i].visibility??1}))}
+function defPts(){const W=RIMG.width,H=RIMG.height;return [{x:W*.2,y:H*.55},{x:W*.5,y:H*.45},{x:W*.8,y:H*.55}]}
+function txtVal(a){return RK==='flex'?{v:a+'°',s:'de flexión · meta 135° o más'}:{v:(a<=0?'0°':'−'+a+'°'),s:a<=0?'extensión completa':'le faltan '+a+'° para quedar recta'}}
+function draw(){const cv=rq('romCv');const W=RIMG.width,H=RIMG.height;cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(RIMG,0,0);const s=Math.max(W,H)/900;g.lineWidth=5*s;g.strokeStyle='#ffd23f';g.lineCap='round';g.beginPath();g.moveTo(RP[0].x,RP[0].y);g.lineTo(RP[1].x,RP[1].y);g.lineTo(RP[2].x,RP[2].y);g.stroke();
+ const a1=Math.atan2(RP[0].y-RP[1].y,RP[0].x-RP[1].x),a2=Math.atan2(RP[2].y-RP[1].y,RP[2].x-RP[1].x);let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;g.strokeStyle='rgba(255,210,63,.6)';g.lineWidth=3*s;g.beginPath();g.arc(RP[1].x,RP[1].y,46*s,a1,a1+d,d<0);g.stroke();
+ RP.forEach((p,i)=>{g.fillStyle=i===1?'#ff5a36':'#fff';g.strokeStyle='#111';g.lineWidth=3*s;g.beginPath();g.arc(p.x,p.y,13*s,0,7);g.fill();g.stroke()});
+ const a=angOf(RP),t=txtVal(a);g.font=`600 ${40*s}px system-ui,sans-serif`;g.fillStyle='#fff';g.strokeStyle='rgba(0,0,0,.7)';g.lineWidth=6*s;const tx=RP[1].x+30*s,ty=RP[1].y-30*s;g.strokeText(t.v,tx,ty);g.fillText(t.v,tx,ty);
+ rq('romVal').textContent=t.v;rq('romSub').textContent=t.s}
+function cvPt(e){const cv=rq('romCv'),r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height,k:cv.width/r.width}}
+function bindCv(){const cv=rq('romCv');cv.onpointerdown=e=>{const p=cvPt(e);let best=-1,bd=1e9;RP.forEach((q,i)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best=i}});if(bd<60*p.k){RDRAG=best;cv.setPointerCapture(e.pointerId);e.preventDefault()}};cv.onpointermove=e=>{if(RDRAG<0)return;const p=cvPt(e);RP[RDRAG].x=p.x;RP[RDRAG].y=p.y;draw()};cv.onpointerup=cv.onpointercancel=()=>{RDRAG=-1}}
+async function detect(){const m=rq('romMsg');m.textContent='Buscando cadera, rodilla y tobillo…';try{const pl=await poseLM();const r=pl.detect(RIMG);RLM=r.landmarks&&r.landmarks[0];if(!RLM){RP=defPts();m.textContent='No encontré la pierna. Arrastra los tres puntos: cadera, rodilla (naranja) y tobillo.';}else{const vis=s=>legPts(RLM,s).reduce((a,p)=>a+p.v,0);if(!RSIDE)RSIDE=vis('left')>=vis('right')-.3?'left':'right';RP=legPts(RLM,RSIDE);const lo=RP.some(p=>p.v<.5);m.textContent=lo?'Detecté la pierna, pero con poca seguridad. Revisa que los puntos estén en cadera, centro de la rodilla y tobillo.':'Listo. Revisa que los puntos estén en cadera, centro de la rodilla y tobillo.'}}catch(e){RP=defPts();m.textContent='No se pudo cargar el detector. Arrastra los tres puntos a mano.'}rq('romWrap').hidden=false;bindCv();draw()}
+async function loadFile(f){if(!f)return;RSIDE=null;RBLOB=await toJpeg(f,1600,.85);const url=URL.createObjectURL(RBLOB);RIMG=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});await detect()}
+rq('romFile').onchange=e=>loadFile(e.target.files[0]).finally(()=>{e.target.value=''});
+document.querySelectorAll('#romKind .tab').forEach(b=>b.onclick=()=>{RK=b.dataset.k;document.querySelectorAll('#romKind .tab').forEach(x=>x.setAttribute('aria-selected',x===b));if(RIMG)draw()});
+rq('romSide').onclick=()=>{if(!RLM)return;RSIDE=RSIDE==='left'?'right':'left';RP=legPts(RLM,RSIDE);draw()};
+rq('romRe').onclick=()=>{if(RIMG)detect()};
+rq('romSave').onclick=async()=>{const b=rq('romSave'),m=rq('romMsg');if(!RIMG)return;b.disabled=true;m.textContent='Guardando…';try{const at=Date.now(),id='r'+at+'-'+Math.random().toString(36).slice(2,7);const ang=angOf(RP);const W=RIMG.width,H=RIMG.height;
+ if(CLOUD){await api('img?k=full&id='+id,{method:'POST',headers:{'content-type':'image/jpeg'},body:RBLOB});const th=await toJpeg(RBLOB,420,.8);await api('img?k=thumb&id='+id,{method:'POST',headers:{'content-type':'image/jpeg'},body:th})}
+ const e={at,ts:at,day:dayKey(new Date(at)),kind:RK,deg:ang,img:CLOUD?id:null,pts:RP.map(p=>[+(p.x/W).toFixed(4),+(p.y/H).toFixed(4)]),by:'app'};
+ if(CLOUD)await api('state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},rom:[e]})});rom.push(e);m.textContent='Guardado: '+txtVal(ang).v+'.';rq('romWrap').hidden=true;RIMG=null;renderRom()}catch(err){m.textContent='No se pudo guardar. Intenta de nuevo.'}b.disabled=false};
+function fmtD(d){const [y,mo,dd]=d.split('-').map(Number);return new Date(y,mo-1,dd).toLocaleDateString('es-MX',{day:'numeric',month:'short'})}
+window.renderRom=function(){const L=[...rom].filter(x=>!x.deleted).sort((a,b)=>a.ts-b.ts);const best=k=>{const by={};L.filter(x=>x.kind===k).forEach(x=>{const v=by[x.day];by[x.day]=v==null?x.deg:(k==='flex'?Math.max(v,x.deg):Math.min(v,x.deg))});return Object.keys(by).sort().map(d=>({d,v:by[d]}))};const F=best('flex'),E=best('ext');
+ const card=(t,arr,fmt,goal)=>{const last=arr[arr.length-1],first=arr[0];return `<div style="background:#fff;border:1px solid var(--line,#ddd);border-radius:14px;padding:12px 14px"><small class="hint" style="margin:0">${t}</small><div style="font-size:30px;font-weight:600;font-variant-numeric:tabular-nums">${last?fmt(last.v):'—'}</div><small class="hint" style="margin:0">${last?(arr.length>1?'desde '+fmt(first.v)+' el '+fmtD(first.d):fmtD(last.d)):'Sin medidas aún'} · meta ${goal}</small></div>`};
+ rq('romStats').innerHTML=card('Flexión',F,v=>v+'°','135°+')+card('Extensión',E,v=>v<=0?'0°':'−'+v+'°','0°');
+ const svg=rq('romChart');const w=svg.clientWidth||600,h=220,pl=34,pr=12,pt=12,pb=26;const days=[...new Set([...F,...E].map(x=>x.d))].sort();if(!days.length){svg.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" font-size="13" fill="#888">Las medidas aparecerán aquí</text>`}else{const t0=new Date(days[0]).getTime(),t1=Math.max(new Date(days[days.length-1]).getTime(),t0+864e5);const X=d=>pl+(new Date(d).getTime()-t0)/(t1-t0)*(w-pl-pr);const Y=v=>pt+(150-v)/160*(h-pt-pb);let o='';[0,45,90,135].forEach(v=>o+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ddd"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#888">${v}°</text>`);o+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(135)}" y2="${Y(135)}" stroke="#2f7a4a" stroke-dasharray="4 4"/>`;
+ const line=(arr,col,val)=>arr.length?`<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${arr.map(p=>X(p.d)+','+Y(val(p.v))).join(' ')}"/>`+arr.map(p=>`<circle cx="${X(p.d)}" cy="${Y(val(p.v))}" r="4.5" fill="${col}"/><text x="${X(p.d)}" y="${Y(val(p.v))-9}" text-anchor="middle" font-size="11" font-weight="700" fill="${col}">${p.v}</text>`).join(''):'';o+=line(F,'#1f6f8b',v=>v)+line(E,'#c43c1c',v=>v);days.forEach((d,i)=>{if(days.length<8||i%Math.ceil(days.length/7)===0)o+=`<text x="${X(d)}" y="${h-6}" text-anchor="middle" font-size="11" fill="#888">${fmtD(d)}</text>`});o+=`<text x="${w-pr}" y="${Y(135)-5}" text-anchor="end" font-size="10.5" fill="#2f7a4a">meta flexión</text>`;svg.innerHTML=o}
+ rq('romList').innerHTML=L.slice().reverse().slice(0,12).map(x=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line,#e5e5e5)">${x.img&&CLOUD?`<img src="/api/img?k=thumb&id=${encodeURIComponent(x.img)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px">`:''}<div style="flex:1"><b>${x.kind==='flex'?'Flexión '+x.deg+'°':'Extensión '+(x.deg<=0?'0°':'−'+x.deg+'°')}</b><br><small class="hint" style="margin:0">${fmtD(x.day)}${x.by==='claude'?' · medida por Claude':''}${x.note?' · '+String(x.note).replace(/[<>&]/g,''):''}</small></div><button class="btn" data-rdel="${x.at}" aria-label="Borrar medida" style="min-height:36px;padding:4px 10px">Borrar</button></div>`).join('');
+ rq('romList').querySelectorAll('[data-rdel]').forEach(b=>b.onclick=async()=>{const at=+b.dataset.rdel;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='¿Seguro?';return}rom=rom.filter(x=>x.at!==at);if(CLOUD)await api('state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},rom:[{at,deleted:true}]})}).catch(()=>{});renderRom()})};
+}
 </script>
 </body>
 </html>

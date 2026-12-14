@@ -1,7 +1,7 @@
 import { put, get, list } from '@vercel/blob';
 import { authed, deny, json } from './_lib.js';
 const PATH = 'data/state.json';
-const EMPTY = () => ({ photos: [], logs: {}, opinions: [], meds: {}, jenny: [], bio: [], quesa: [] });
+const EMPTY = () => ({ photos: [], logs: {}, opinions: [], meds: {}, jenny: [], bio: [], quesa: [], rom: [] });
 export async function readState() {
   const r = await get(PATH, { access: 'private', useCache: false }).catch(() => null);
   if (!r || !r.stream) return EMPTY();
@@ -69,6 +69,8 @@ export async function PUT(req) {
   for (const o of inc.quesa || []) if (o && o.at) qz.set(o.at, { at: o.at, src: String(o.src || '').slice(0, 10) });
   const bio = new Map((cur.bio || []).map(o => [o.id, o]));
   for (const o of inc.bio || []) if (o && o.id) bio.set(o.id, o.deleted ? { id: o.id, deleted: true } : o);
+  const rom = new Map((cur.rom || []).map(o => [o.at, o]));
+  for (const o of inc.rom || []) if (o && o.at) { if (o.deleted) rom.delete(o.at); else rom.set(o.at, o); }
   const out = {
     photos: [...map.values()].sort((a, b) => a.ts - b.ts),
     logs: { ...(cur.logs || {}), ...(inc.logs || {}) },
@@ -78,6 +80,7 @@ export async function PUT(req) {
     summary: (inc.summary && inc.summary.at > ((cur.summary && cur.summary.at) || 0)) ? inc.summary : (cur.summary || null),
     quesa: [...qz.values()].sort((a, b) => a.at - b.at).slice(-2000),
     bio: [...bio.values()].sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-500),
+    rom: [...rom.values()].sort((a, b) => a.at - b.at).slice(-1000),
     deleted: [...gone].slice(-500)
   };
   await writeState(out);
