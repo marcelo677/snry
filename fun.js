@@ -383,11 +383,6 @@ ${[0,1,2,3,4].map(i=>`<circle class="mv-bub" style="animation-delay:${i*.4}s" cx
 ${knee(240,210,1.2,{mouth:'<path d="M-6 8 q6 -5 12 0" stroke="#14212b" stroke-width="2" fill="none"/>'})}
 <g class="mv-syr"><g transform="translate(360 150) rotate(30)"><rect x="0" y="-16" width="150" height="32" rx="6" fill="#fff" stroke="#14212b" stroke-width="3"/><rect class="mv-fill" x="4" y="-12" width="100" height="24" rx="4" fill="#d9c46a"/><path d="M0 0 h-60" stroke="#6b7280" stroke-width="4"/><rect x="150" y="-24" width="10" height="48" fill="#14212b"/></g></g>
 <text x="470" y="330" text-anchor="middle" font-size="30" font-weight="900" fill="#14212b">35 mL</text>`],
- ['2026-12-06','Llega Jenny','Fisio, imanes y bioenergética. Ese día la rodilla sonrió distinto.',`
-${knee(260,210,1.15,{eyes:'<path d="M-9 -3 q3 -4 6 0 M3 -3 q3 -4 6 0" stroke="#14212b" stroke-width="2.2" fill="none"/>',mouth:'<path d="M-7 5 q7 8 14 0" stroke="#14212b" stroke-width="2.2" fill="none"/>'})}
-<g class="mv-mag"><g transform="translate(420 170)"><path d="M-26 0 v-20 a26 26 0 0 1 52 0 v20" stroke="#b3362b" stroke-width="16" fill="none"/><rect x="-34" y="0" width="16" height="14" fill="#e9eef2"/><rect x="18" y="0" width="16" height="14" fill="#e9eef2"/></g></g>
-<path class="mv-heart" d="M330 120 c-8 -14 -26 -6 -18 8 l18 16 l18 -16 c8 -14 -10 -22 -18 -8z" fill="#ff5a36"/>
-${[0,1,2].map(i=>`<path class="mv-spark" style="animation-delay:${i*.5}s" d="M${360+i*30} ${230-i*40} l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" fill="#ffd166"/>`).join('')}`],
  ['2026-12-10','Todo cada 8 horas','El infectólogo manda los tres: ciprofloxacino, TMP-SMX y Fosfocil.',`
 ${[['CIPRO','#3d5a9e',130,0],['TMP-SMX','#0f6b78',220,-1.2],['FOSFO','#c98a1a',310,-2.4]].map(([n,c,y,d])=>`<g class="mv-plane" style="animation-delay:${d}s"><g transform="translate(0 ${y})"><path d="M-70 0 C-60 -12 40 -12 62 -2 C70 0 70 4 62 6 C40 12 -60 12 -70 0z" fill="#e9eef2" stroke="#14212b" stroke-width="2"/><path d="M-10 -4 L-30 -34 L-14 -34 L12 -4z M-10 6 L-26 30 L-12 30 L10 6z" fill="${c}" stroke="#14212b" stroke-width="1.5"/><text x="-6" y="5" text-anchor="middle" font-size="11" font-weight="800" fill="${c}">${n}</text></g></g>`).join('')}`],
  ['2026-12-12','Sin desarrollo','El cultivo de la punción no creció nada. La VSG bajó de 41 a 21.',`
@@ -416,12 +411,12 @@ function mvInit(root){if(root._mv)return;root._mv=1;const sc=[...root.querySelec
 
 const MQ=matchMedia('(max-width:700px)');
 function fitVB(){document.querySelectorAll('.fun svg[data-vb]').forEach(v=>v.setAttribute('viewBox',MQ.matches?'90 -270 420 747':'0 0 600 220'));document.querySelectorAll('svg[data-vbm]').forEach(v=>{v.setAttribute('viewBox',MQ.matches?'60 -40 480 500':'0 0 600 420');v.setAttribute('preserveAspectRatio','xMidYMid meet')})}
-function addFun(){if(!document.querySelector('[data-p]'))return;document.querySelectorAll('[data-p]').forEach(p=>{const k=p.dataset.p==='historia'?'pelicula':p.dataset.p;if(!FX[k]||p.querySelector(':scope > .fun'))return;p.insertAdjacentHTML('beforeend',FX[k]())})}
+function addFun(){if(!document.querySelector('[data-p]'))return;document.querySelectorAll('[data-p]').forEach(p=>{const k=p.dataset.p==='historia'?'pelicula':p.dataset.p;if(k==='rom'||!FX[k]||p.querySelector(':scope > .fun'))return;p.insertAdjacentHTML('beforeend',FX[k]())})}
 
 // ---------- splash al iniciar sesión ----------
 function splash(){let seen=false;try{seen=sessionStorage.getItem('rodSplash')==='1';sessionStorage.setItem('rodSplash','1')}catch(e){}
   if(seen||new URLSearchParams(location.search).has('nosplash'))return;
-  const keys=Object.keys(FX).filter(k=>k!=='res'&&k!=='pelicula');const k=keys[Math.floor(Math.random()*keys.length)];
+  const keys=Object.keys(FX).filter(k=>k!=='res'&&k!=='pelicula'&&k!=='rom');const k=keys[Math.floor(Math.random()*keys.length)];
   const w=document.createElement('div');w.className='fsplash';w.setAttribute('role','dialog');w.setAttribute('aria-label','Animación de bienvenida. Toca para entrar.');
   w.innerHTML=FX[k]().replace('<section class="','<section class="fs ');
   const v=w.querySelector('svg[data-vb]');if(v){v.removeAttribute('data-vb');v.setAttribute('viewBox','90 -270 420 747');v.setAttribute('preserveAspectRatio','xMidYMid slice')}
