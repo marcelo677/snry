@@ -540,7 +540,7 @@ body:has(#s-home.on) #s-home .ui{padding-bottom:calc(64px + env(safe-area-inset-
       <p class="why" id="hWhy"></p>
       <div class="objs" id="hObjs"></div>
       <div class="alertb" id="hAlert" role="alert" hidden></div>
-      <div class="hx"><button class="chipb" id="hNight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="hNightT">Rutina nocturna</span></button><button class="chipb" id="hDesk" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 20v-6h12v6M8 14V6h8v8M4 20h16"/></svg><span id="hDeskT">Alerta silla 45 min</span></button></div></div>
+      <div class="hx"><button class="chipb" id="hNight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="hNightT">Rutina nocturna</span></button><button class="chipb" id="hZero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/><circle cx="5" cy="17" r="1.5"/></svg><span id="hZeroT">Rutina a 0°</span></button><button class="chipb" id="hDesk" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 20v-6h12v6M8 14V6h8v8M4 20h16"/></svg><span id="hDeskT">Alerta silla 45 min</span></button></div></div>
       <div class="end hrow" style="padding-top:16px;border-top:1px solid var(--line)">
         <div id="hLotus"></div>
         <div><div class="lv" id="hLv"></div><div class="week" id="hWeek"></div><button class="small" id="redo" style="padding:4px 0 0;text-decoration:underline">Rehacer check-in</button></div>
@@ -1023,6 +1023,27 @@ VO.push(
  'Solo los talones apoyados, cadera arriba. [pausa 2] Deja que los pies se alejen despacio. [pausa 4] Mantén la cadera alta. *Bajo despacio, cadera arriba.*'
 );
 MTF.forEach(([id,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it],i)=>{const k=T.length;MTK[id]=k;T.push({k,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it,mod:'physio',src:'mt',mt:id,sc:c.split('. ')[0]+'.'});POSE[k]=MTF_POSE[i];ANIM[k]=null;SK[k]=MTF_SK[i]});
+/* v5 · Rutina a 0°: recuperar la extensión completa (3 veces al día) */
+const KPROP=T.findIndex(x=>x.n==='Talón Elevado'),KHAM=T.findIndex(x=>x.n==='Corva con Cinta');
+const Z0=[
+ ['z0prop','Talón en el Banco','Rutina a 0° · 10 minutos','k',600,0,0,'Talón izquierdo sobre una toalla enrollada o un banco, con nada debajo de la rodilla. Relaja el muslo por completo y deja que la gravedad estire la rodilla. Tensión suave sí; dolor punzante no.','La carga lenta y sostenida durante varios minutos es lo que más extensión devuelve: el tejido cede sin defenderse.','ext',[],'Pasiva sostenida','abierta',0,'10 min seguidos','Suelto y dejo que baje.'],
+ ['z0ice','Hielo y Elevación','Rutina a 0° · cierre','k',900,0,0,'Pierna en alto, por encima del corazón, con el hielo envuelto en una tela sobre la rodilla. Quieto, respirando lento.','Baja la inflamación que deja el estiramiento; menos líquido en la rodilla, más fácil estirarla mañana.','ext',[],'Recuperación','—',0,'15 min','Bajo la inflamación.']
+];
+const Z0_POSE=[
+ R(150,70,40,34,4)+H(30,92)+L('40,96 104,96')+L('46,98 78,100')+L('104,96 132,90 166,72',A)+Ds('M132 74 L132 86'),
+ R(118,78,46,16,7)+H(30,92)+L('40,96 104,96')+L('46,98 78,100')+L('104,96 134,76 176,70',A)+`<rect x="124" y="62" width="24" height="12" rx="4" fill="#7fb3e6"/>`
+];
+const Z0_SK=[
+ {sa:'Rutina a 0° · Talón en el banco',p:[['Prop hang','talón apoyado y rodilla al aire, estiramiento pasivo en extensión']],m:'El paso principal de la rutina para recuperar la extensión. Nunca pongas una almohada debajo de la rodilla.',mu:'Nada trabaja: es pasivo. Se estiran la cápsula posterior, los isquiotibiales y los gemelos.',m2:'Cuádriceps relajado.'},
+ {sa:'Rutina a 0° · Hielo y elevación',p:[],m:'Cierre de la rutina. El hielo siempre envuelto, nunca directo sobre la piel.',mu:'Descanso.',m2:'Retorno venoso y linfático.'}
+];
+VO.push(
+ 'Talón sobre la toalla, nada debajo de la rodilla. [pausa 3] Suelta el muslo por completo. [pausa 5] Deja que la gravedad haga el trabajo. [pausa 8] Respira lento. Tensión suave está bien; dolor punzante, no. *Suelto y dejo que baje.*',
+ 'Pierna en alto, hielo envuelto sobre la rodilla. [pausa 3] Quédate quieto y respira lento. [pausa 8] *Bajo la inflamación.*'
+);
+Z0.forEach(([id,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it],i)=>{const k=T.length;MTK[id]=k;T.push({k,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it,mod:'physio',src:'z0',mt:id,sc:c.split('. ')[0]+'.'});POSE[k]=Z0_POSE[i];ANIM[k]=null;SK[k]=Z0_SK[i]});
+const ZERO=[0,MTK.z0prop,MTK.mt1,KHAM,MTK.z0ice].filter(k=>k>=0&&T[k]);
+window.ZERO=ZERO;
 window.MTK=MTK;
 T.forEach(x=>{if(!x.mod)x.mod=x.mind?'mind':'yoga'});
 
@@ -1264,7 +1285,7 @@ function build(){
   if(mood<=1){W.cal+=3;W.fza-=1;r.push('la calma')}
   if(mood===4&&p<=2){W.fza+=2;W.eq+=2;r.push('fuerza y equilibrio')}
   const inDisc=x=>disc==='yoga'?x.mod==='yoga':disc==='physio'?(x.mod==='physio'||[0,29].includes(x.k)):x.mod!=='mind';
-  const pool=T.filter(x=>!x.mind&&!off(x.k)&&!(supra&&x.l===1)&&!/^mtf[1-6]$/.test(x.mt||'')&&inDisc(x)),budget=Math.round(TIMES[ans.time??3][0]*.78);
+  const pool=T.filter(x=>!x.mind&&!off(x.k)&&!(supra&&x.l===1)&&!/^(mtf[1-6]|z0)/.test(x.mt||'')&&inDisc(x)),budget=Math.round(TIMES[ans.time??3][0]*.78);
   if(!budget||mode==='rest')Q=pool.map(x=>x.k);
   else{const sc=x=>W[x.o]*2+x.o2.reduce((s,o)=>s+W[o],0)+(x.f?-2:0);
     const fixed=[0,29].filter(k=>!off(k));let tot=fixed.reduce((s,k)=>s+T[k].t,0);const pick=new Set(fixed);
@@ -1299,6 +1320,7 @@ function renderHome(){
   $('openClin').classList.toggle('dot',al||medsPending());$('hNight').disabled=al;
   renderFisio();
   $('hNightT').textContent='Rutina nocturna · '+mins(NIGHT.reduce((a,k)=>a+T[k].t,0));
+  $('hZeroT').textContent='Rutina a 0° · '+mins(ZERO.reduce((a,k)=>a+T[k].t,0));$('hZero').disabled=al;
 }
 $('hPlay').onclick=()=>{FP=null;openPlayer(Q.slice(),0,'Tu práctica de hoy')};
 
@@ -1324,6 +1346,7 @@ $('hFisio').onclick=()=>{const ks=JP.picks.filter(k=>T[k]);FP=JP.at;FPdone=new S
 fetch('../api/state',{cache:'no-store'}).then(r=>r.json()).then(st=>{const j=st.jenny||[];JP=j[j.length-1]||null;QZ=st.quesa||[];renderFisio();qFlush()}).catch(()=>{});
 
 const NIGHT=[0,1,20,29];
+$('hZero').onclick=()=>(FP=null,openPlayer)(ZERO.slice(),0,'Rutina a 0°');
 $('hNight').onclick=()=>(FP=null,openPlayer)(NIGHT.slice(),0,'Protocolo nocturno');
 $('hDisc').onclick=()=>{const i=DISC.findIndex(d=>d[0]===(ans.discipline||'hybrid'));ans.discipline=DISC[(i+1)%DISC.length][0];const ci=store.get('snry6-ci',null);if(ci&&ci.day===today){ci.ans=ans;store.set('snry6-ci',ci)}build();renderHome();toast('Sesión '+discName(ans.discipline).toLowerCase())};
 
@@ -1560,8 +1583,9 @@ paint($('spArt'),'k',3,false);$('spMark').innerHTML=`<svg class="lotus" viewBox=
   ${[-24,0,24].map((a,i)=>`<ellipse cx="100" cy="70" rx="13" ry="38" fill="${i===1?'#e0603f':'#e2b45a'}" opacity=".85" transform="rotate(${a} 100 112)"/>`).join('')}
   <circle cx="100" cy="110" r="8" fill="#13233a"/></g></svg>`;
 $('spGo').onclick=()=>{audio();try{if(SS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}}catch(e){}renderStep();show('s-ci')};
+const RQ=/[?&]r=cero\b/.test(location.search);
 const EXQ=(location.search.match(/[?&]ex=([a-z0-9]+)/i)||[])[1];
-if(EXQ&&(MTK[EXQ]!=null||T[+EXQ])){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');const ek=MTK[EXQ]!=null?MTK[EXQ]:+EXQ;setTimeout(()=>openPlayer([ek],0,'Método T'),60)}else if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else{renderStep();show('s-splash')}
+if(RQ){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(ZERO.slice(),0,'Rutina a 0°'),60)}else if(EXQ&&(MTK[EXQ]!=null||T[+EXQ])){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');const ek=MTK[EXQ]!=null?MTK[EXQ]:+EXQ;setTimeout(()=>openPlayer([ek],0,'Método T'),60)}else if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else{renderStep();show('s-splash')}
 }
 </script>
 </body>
