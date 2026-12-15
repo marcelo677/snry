@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <meta charset="utf-8">
 <script>if(/\/rcvry$/.test(location.pathname))document.write('<base href="'+location.pathname+'/">')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1581,7 +1583,7 @@ let iceT=null,ice=1200;
 $('after').oninput=()=>$('afterv').textContent=$('after').value;
 $('ice').onclick=()=>{audio();if(iceT){clearInterval(iceT);iceT=null;$('ice').textContent='Seguir '+fmt(ice);return}
   let l=Date.now();iceT=setInterval(()=>{const n=Date.now();ice-=(n-l)/1000;l=n;if(ice<=0){ice=0;clearInterval(iceT);iceT=null;gong(73,10);say('Listo. Tu rodilla descansó. Hasta mañana.');$('ice').textContent='Hielo listo'}else $('ice').textContent='Pausa '+fmt(ice)},250)};
-$('save').onclick=()=>{{const p=qPend();p.push({at:Date.now(),src:FP?'fisio':'rcvry'});store.set('quesa-pend',p);qFlush();const k=$('fQ').dataset.kind;const st=window.QUESA&&QUESA.status(qAll());if(st&&st.n===0&&st.whole)setTimeout(()=>toast('¡Quesadilla '+QUESA.NAME[k]+' completa!'),2600)}if(FP&&JP&&JP.at===FP)jpSave({doneAt:Date.now(),doneIds:[...FPdone],painBefore:ans.pain,painAfter:+$('after').value,listen});const bef=unlocked(stats()),log=getLog(),m=Math.round(spent/60);
+$('save').onclick=()=>{{const p=qPend();const at0=Date.now();p.push({at:at0,src:FP?'fisio':'rcvry'});fetch('../api/notify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'session',src:FP?'fisio':'rcvry',at:at0})}).catch(()=>{});store.set('quesa-pend',p);qFlush();const k=$('fQ').dataset.kind;const st=window.QUESA&&QUESA.status(qAll());if(st&&st.n===0&&st.whole)setTimeout(()=>toast('¡Quesadilla '+QUESA.NAME[k]+' completa!'),2600)}if(FP&&JP&&JP.at===FP)jpSave({doneAt:Date.now(),doneIds:[...FPdone],painBefore:ans.pain,painAfter:+$('after').value,listen});const bef=unlocked(stats()),log=getLog(),m=Math.round(spent/60);
   log.unshift({d:new Date().toISOString(),mode:MODE[mode],before:ans.pain,after:+$('after').value,n:PL.length,m,listen,mood:MOODS[ans.mood??2],wh:ans.where.slice(),ty:ans.type.slice(),disc:ans.discipline||'hybrid'});store.set('snry6-log',log.slice(0,120));
   toast(`+${m+10+(listen?15:0)} gotas para tu loto`);setTimeout(()=>{closePlayer();setTimeout(()=>celebrate(bef),700)},600)};
 

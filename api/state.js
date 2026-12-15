@@ -81,6 +81,7 @@ export async function PUT(req) {
     quesa: [...qz.values()].sort((a, b) => a.at - b.at).slice(-2000),
     bio: [...bio.values()].sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-500),
     rom: [...rom.values()].sort((a, b) => a.at - b.at).slice(-1000),
+    notif: (inc.notif && (inc.notif.at || 0) >= ((cur.notif && cur.notif.at) || 0)) ? inc.notif : (cur.notif || null),
     deleted: [...gone].slice(-500)
   };
   await writeState(out);

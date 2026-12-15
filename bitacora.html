@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La Rodilla de Marcelo</title>
@@ -431,6 +434,10 @@ body.on-inicio .linkrow{display:none}
   .batalla .bt-score b{font-size:24px!important}
   .batalla .bt-legend{padding:16px 22px 10px!important;font-size:14px!important;gap:8px 16px!important;background:#14212b}
 }
+.nrow{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.nrow input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:#13233a}
+.nfield{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.nfield input{font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 </style>
 </head>
 <body class="on-inicio g-bit">
@@ -773,6 +780,33 @@ body.on-inicio .linkrow{display:none}
   </figure>
 </div>
 
+<!-- NOTIFICACIONES -->
+<div data-p="notif" hidden>
+  <section>
+    <h2>Notificaciones en este teléfono</h2>
+    <p class="hint" id="nStat" style="margin-top:0">Revisando…</p>
+    <p class="hint" id="nIos" hidden>En iPhone primero agrega la app a tu pantalla de inicio: botón Compartir, luego «Agregar a inicio». Ábrela desde ese ícono y vuelve aquí.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" id="nOn">Activar notificaciones</button><button class="btn" id="nTest">Mandar una de prueba</button></div>
+    <div style="display:grid;gap:10px;margin-top:14px">
+      <label class="nrow"><input type="checkbox" id="nP_meds"> <span><b>Tomas de antibióticos</b><br><small class="hint" style="margin:0">A la hora de cada toma</small></span></label>
+      <label class="nrow"><input type="checkbox" id="nP_late"> <span><b>Toma sin marcar</b><br><small class="hint" style="margin:0">Una hora después, si no la marcaste</small></span></label>
+      <label class="nrow"><input type="checkbox" id="nP_dairy"> <span><b>Ventanas de lácteos</b><br><small class="hint" style="margin:0">2 horas después de la toma de la mañana y la de la tarde</small></span></label>
+      <label class="nrow"><input type="checkbox" id="nP_rutina"> <span><b>Rutina a 0°</b><br><small class="hint" style="margin:0">9:00, 15:00 y 21:00</small></span></label>
+    </div>
+  </section>
+  <section>
+    <h2>Correos</h2>
+    <div style="display:grid;gap:10px">
+      <label class="nfield">Tu correo (resumen diario)<input type="email" id="nE_me" autocomplete="email"></label>
+      <label class="nfield">Correo de Jenny (cuando terminas una sesión)<input type="email" id="nE_jenny"></label>
+      <label class="nfield">Correos de tus papás (resumen diario, separados por coma)<input type="text" id="nE_parents"></label>
+      <label class="nfield">Hora del resumen diario<input type="time" id="nSum"></label>
+    </div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" id="nSave">Guardar</button><button class="btn" id="nMail">Mandar correo de prueba</button></div>
+    <p class="hint" id="nMailMsg" aria-live="polite"></p>
+  </section>
+</div>
+
 <!-- OPINION -->
 <div data-p="opinion" hidden>
   <section>
@@ -1010,6 +1044,7 @@ body.on-inicio .linkrow{display:none}
     <button class="btn pri" data-g2="cal">Calendario</button>
     <button class="btn" data-g2="historia">Historia clínica</button>
     <button class="btn" data-g2="guia">Qué mirar y cuándo llamar al doctor</button>
+    <button class="btn pri" data-g2="notif">Notificaciones y correos</button>
     <a class="btn" href="/jenny" style="text-align:center;text-decoration:none">Página de Jenny</a>
     <button class="btn" id="moreUp">Subir fotos de la galería</button>
     <button class="btn" id="moreZip">Descargar todas las fotos (.zip)</button>
@@ -1095,7 +1130,7 @@ const put=(store,v)=>db?tx(store,'readwrite',s=>s.put(v)):(mem[store].set(v.id||
 const del=(store,k)=>db?tx(store,'readwrite',s=>s.delete(k)):(mem[store].delete(k),Promise.resolve());
 const all=store=>db?tx(store,'readonly',s=>s.getAll()):Promise.resolve([...mem[store].values()]);
 
-let photos=[];let logs={};let CLOUD=false;let opinions=[];let jenny=[];let rom=[];const JEX=[["Bombeo de tobillo", "3 × 20"], ["Quad set con pelota", "3 × 10 · 5–7 s"], ["Extensión terminal (TKE)", "3 × 10 · 3 s"], ["Elevación de pierna recta", "3 × 8–10"], ["Deslizamiento de talón", "2 × 10"], ["Flossing ciático", "2 × 10 + 60 s"], ["Puente con pelota", "3 × 8–10"], ["Puente a una pierna", "3 × 6–8"], ["Mini-sentadilla isométrica", "3 × 20–30 s"], ["Traslado de peso", "10 ciclos"], ["Apertura unilateral", "90 s"], ["Elongación lateral", "45 s por lado"], ["Flexión con soporte", "90 s"], ["Plegado sobre almohadones", "90 s"], ["Piernas en la pared", "3 min"], ["Torsión con doble bloque", "45 s por lado"], ["Figura 4, glúteo derecho", "90 s"], ["Abducción lateral de cadera", "3 × 10"], ["Extensión de cadera prono", "3 × 8"], ["Extensión lumbar suave", "10 repeticiones"], ["Báscula pélvica supina", "10 ciclos"], ["Estiramiento de psoas", "2 × 30 s"], ["Estiramiento de gemelo", "2 × 30 s"], ["Equilibrio en una pierna", "3 × 20 s"], ["Movilización rotuliana", "2 min"], ["Descarga de muletas", "30 s por lado"], ["Descompresión escapular", "30 s por lado"], ["Expansión torácica", "90 s"], ["Isométrico de isquiotibiales", "5 × 5 s"], ["Reset parasimpático", "3 min"]];
+let photos=[];let logs={};let CLOUD=false;let opinions=[];let jenny=[];let rom=[];let NOTIF=null;const JEX=[["Bombeo de tobillo", "3 × 20"], ["Quad set con pelota", "3 × 10 · 5–7 s"], ["Extensión terminal (TKE)", "3 × 10 · 3 s"], ["Elevación de pierna recta", "3 × 8–10"], ["Deslizamiento de talón", "2 × 10"], ["Flossing ciático", "2 × 10 + 60 s"], ["Puente con pelota", "3 × 8–10"], ["Puente a una pierna", "3 × 6–8"], ["Mini-sentadilla isométrica", "3 × 20–30 s"], ["Traslado de peso", "10 ciclos"], ["Apertura unilateral", "90 s"], ["Elongación lateral", "45 s por lado"], ["Flexión con soporte", "90 s"], ["Plegado sobre almohadones", "90 s"], ["Piernas en la pared", "3 min"], ["Torsión con doble bloque", "45 s por lado"], ["Figura 4, glúteo derecho", "90 s"], ["Abducción lateral de cadera", "3 × 10"], ["Extensión de cadera prono", "3 × 8"], ["Extensión lumbar suave", "10 repeticiones"], ["Báscula pélvica supina", "10 ciclos"], ["Estiramiento de psoas", "2 × 30 s"], ["Estiramiento de gemelo", "2 × 30 s"], ["Equilibrio en una pierna", "3 × 20 s"], ["Movilización rotuliana", "2 min"], ["Descarga de muletas", "30 s por lado"], ["Descompresión escapular", "30 s por lado"], ["Expansión torácica", "90 s"], ["Isométrico de isquiotibiales", "5 × 5 s"], ["Reset parasimpático", "3 min"]];
 async function api(path,opt={}){const r=await fetch('/api/'+path,{credentials:'same-origin',...opt});if(r.status===401){showLogin();throw new Error('auth')}if(!r.ok)throw new Error('http '+r.status);return r}
 let saveT=null;
 function saveState(){if(!CLOUD)return;clearTimeout(saveT);saveT=setTimeout(async()=>{try{await api('state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:photos.map(meta),logs,opinions,meds})})}catch(e){toast('No se pudo guardar en la nube')}},600)}
@@ -1110,7 +1145,7 @@ async function detectCloud(){
     if(r.status===401){CLOUD=true;showLogin();return true}
     if(!r.ok||!(r.headers.get('content-type')||'').includes('json'))return false;
     const st=await r.json();CLOUD=true;applyState(st);return true}catch(e){return false}}
-function applyState(st){photos=(st.photos||[]).map(p=>({...p,al:p.al||{x:0,y:0,s:100,r:0},url:'/api/img?k=full&id='+encodeURIComponent(p.id),thumbUrl:'/api/img?k=thumb&id='+encodeURIComponent(p.id)}));photos.sort((a,b)=>a.ts-b.ts);let fixed=false;photos.forEach(p=>{const dk=dayKey(new Date(p.ts));if(p.day!==dk){p.day=dk;fixed=true}if(!p.slotManual){const s2=slotOf(new Date(p.ts));if(p.slot!==s2){p.slot=s2;fixed=true}}});logs=st.logs||{};opinions=st.opinions||[];jenny=st.jenny||[];rom=st.rom||[];meds=st.meds||{};if(fixed)saveState()}
+function applyState(st){photos=(st.photos||[]).map(p=>({...p,al:p.al||{x:0,y:0,s:100,r:0},url:'/api/img?k=full&id='+encodeURIComponent(p.id),thumbUrl:'/api/img?k=thumb&id='+encodeURIComponent(p.id)}));photos.sort((a,b)=>a.ts-b.ts);let fixed=false;photos.forEach(p=>{const dk=dayKey(new Date(p.ts));if(p.day!==dk){p.day=dk;fixed=true}if(!p.slotManual){const s2=slotOf(new Date(p.ts));if(p.slot!==s2){p.slot=s2;fixed=true}}});logs=st.logs||{};opinions=st.opinions||[];jenny=st.jenny||[];rom=st.rom||[];NOTIF=st.notif||null;meds=st.meds||{};if(fixed)saveState()}
 async function toJpeg(blob,max,q){const bmp=await createImageBitmap(blob,{imageOrientation:'from-image'});const sc=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',q))}
 async function load(){photos=(await all('photos'))||[];photos.sort((a,b)=>a.ts-b.ts);(await all('logs')||[]).forEach(l=>logs[l.k]=l);photos.forEach(p=>{if(!p.slotManual)p.slot=slotOf(new Date(p.ts));p.url=URL.createObjectURL(p.blob);p.thumbUrl=URL.createObjectURL(p.thumb||p.blob)})}
 
@@ -1189,9 +1224,9 @@ document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)addFiles([
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-const TAB2H={guia:'que-mirar',rom:'movilidad',r3d:'rodilla-3d',meds:'medicinas',cal:'calendario',res:'resultados',opinion:'opinion',inicio:'inicio'},H2TAB={'que-mirar':'guia',extension:'rom',flexion:'rom',bitacora:'inicio',otros:'inicio',movilidad:'rom',flexion:'rom','rodilla-3d':'r3d','3d':'r3d',rodilla3d:'r3d',medicinas:'meds',calendario:'cal',resultados:'res',meds:'meds',cal:'cal',res:'res',opiniones:'opinion',fotos:'semana',comparacion:'comparar'};
+const TAB2H={notif:'notificaciones',guia:'que-mirar',rom:'movilidad',r3d:'rodilla-3d',meds:'medicinas',cal:'calendario',res:'resultados',opinion:'opinion',inicio:'inicio'},H2TAB={notificaciones:'notif',avisos:'notif','que-mirar':'guia',extension:'rom',flexion:'rom',bitacora:'inicio',otros:'inicio',movilidad:'rom',flexion:'rom','rodilla-3d':'r3d','3d':'r3d',rodilla3d:'r3d',medicinas:'meds',calendario:'cal',resultados:'res',meds:'meds',cal:'cal',res:'res',opiniones:'opinion',fotos:'semana',comparacion:'comparar'};
 const tabFromHash=()=>{const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const t=H2TAB[h]||h;return t&&document.querySelector(`[data-p="${t}"]`)?t:null};
-function showTab(t){try{const h=t==='inicio'?location.pathname+location.search:'#'+(TAB2H[t]||t);if((t==='inicio'&&location.hash)||(t!=='inicio'&&location.hash!==h))history.replaceState(null,'',h)}catch(e){}const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio'||t==='r3d';document.body.classList.toggle('on-r3d',t==='r3d');const GRP=['inicio','semana','comparar','registro','progreso','opinion','rom'].includes(t)?'inicio':t==='meds'?'meds':'mas';document.body.classList.toggle('g-bit',GRP==='inicio');{const NM={semana:'Semana',comparar:'Comparar',registro:'Registro',progreso:'Progreso',opinion:'Opinión',rom:'Movilidad',meds:'Medicamentos',res:'Resultados',r3d:'Rodilla 3D',cal:'Calendario',historia:'Historia clínica',guia:'Qué mirar'};const sn=$('secName');if(sn)sn.innerHTML=NM[t]?'<b>'+NM[t]+'</b> · /bitacora#'+(TAB2H[t]||t):''}document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===GRP));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='rom')renderRom();if(t==='meds')renderMeds();if(t==='opinion'&&CLOUD)fetch('/api/state',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(st=>{if(st){applyState(st);renderOp()}}).catch(()=>{});if(t==='cal')renderCal();if(t==='res')renderRes();if(t==='inicio')renderHome();if(window.__k3go)window.__k3go(t)}
+function showTab(t){try{const h=t==='inicio'?location.pathname+location.search:'#'+(TAB2H[t]||t);if((t==='inicio'&&location.hash)||(t!=='inicio'&&location.hash!==h))history.replaceState(null,'',h)}catch(e){}const _st=$('stories');if(_st)_st.hidden=!(t==='inicio'||t==='semana');document.body.classList.toggle('on-inicio',t==='inicio');document.querySelector('header').hidden=t==='inicio'||t==='r3d';document.body.classList.toggle('on-r3d',t==='r3d');const GRP=['inicio','semana','comparar','registro','progreso','opinion','rom'].includes(t)?'inicio':t==='meds'?'meds':'mas';document.body.classList.toggle('g-bit',GRP==='inicio');{const NM={semana:'Semana',comparar:'Comparar',registro:'Registro',progreso:'Progreso',opinion:'Opinión',rom:'Movilidad',meds:'Medicamentos',res:'Resultados',r3d:'Rodilla 3D',cal:'Calendario',historia:'Historia clínica',guia:'Qué mirar',notif:'Notificaciones'};const sn=$('secName');if(sn)sn.innerHTML=NM[t]?'<b>'+NM[t]+'</b> · /bitacora#'+(TAB2H[t]||t):''}document.querySelectorAll('.bnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===GRP));window.scrollTo(0,0);document.querySelectorAll('.tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='comparar')drawCmp();if(t==='progreso')renderProgress();if(t==='registro')fillLog();if(t==='opinion')renderOp();if(t==='historia')renderHist();if(t==='rom')renderRom();if(t==='notif')renderNotif();if(t==='meds')renderMeds();if(t==='opinion'&&CLOUD)fetch('/api/state',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(st=>{if(st){applyState(st);renderOp()}}).catch(()=>{});if(t==='cal')renderCal();if(t==='res')renderRes();if(t==='inicio')renderHome();if(window.__k3go)window.__k3go(t)}
 
 /* ---------- week ---------- */
 function startOfWeek(d){const t=new Date();const ref=d>t?d:t;const x=new Date(ref.getFullYear(),ref.getMonth(),ref.getDate());x.setDate(x.getDate()-6);return x}
@@ -2014,6 +2049,22 @@ window.addEventListener('hashchange',()=>{const t=tabFromHash();if(t)showTab(t)}
 if(/^#(extension|flexion)$/.test(location.hash))setTimeout(()=>{const e=document.getElementById('romRec');if(e)e.scrollIntoView({block:'start'})},900);
 if(location.hash==='#otros')setTimeout(()=>{try{$('more').showModal()}catch(e){}},500);
 $('copyLink').onclick=async()=>{const u=location.origin+'/bitacora'+(location.hash||'');try{await navigator.clipboard.writeText(u);toast('Enlace copiado')}catch(e){try{const t=document.createElement('textarea');t.value=u;document.body.append(t);t.select();document.execCommand('copy');t.remove();toast('Enlace copiado')}catch(_){toast(u)}}};
+const NDEF={push:{meds:true,late:true,dairy:true,rutina:true},emails:{me:'',jenny:'',parents:''},summaryAt:'21:30'};
+const nCfg=()=>{const n=NOTIF||{};return {...NDEF,...n,push:{...NDEF.push,...(n.push||{})},emails:{...NDEF.emails,...(n.emails||{})}}};
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent),isPWA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const u8=b=>{const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+async function pushStatus(){const el=$('nStat');$('nIos').hidden=!(isIOS&&!isPWA);
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)){el.textContent=isIOS&&!isPWA?'Para recibirlas en el iPhone, abre la app desde tu pantalla de inicio.':'Este navegador no permite notificaciones.';$('nOn').disabled=true;return}
+  try{const reg=await navigator.serviceWorker.register('/sw.js');const sb=await reg.pushManager.getSubscription();el.textContent=sb?'Activas en este teléfono.':'Aún no están activas en este teléfono.';$('nOn').textContent=sb?'Volver a activar':'Activar notificaciones'}catch(e){el.textContent='No se pudo revisar: '+e.message}}
+window.renderNotif=function(){const c=nCfg();['meds','late','dairy','rutina'].forEach(k=>$('nP_'+k).checked=!!c.push[k]);$('nE_me').value=c.emails.me||'';$('nE_jenny').value=c.emails.jenny||'';$('nE_parents').value=c.emails.parents||'';$('nSum').value=c.summaryAt||'21:30';pushStatus()};
+const nCollect=()=>({at:Date.now(),push:Object.fromEntries(['meds','late','dairy','rutina'].map(k=>[k,$('nP_'+k).checked])),emails:{me:$('nE_me').value.trim(),jenny:$('nE_jenny').value.trim(),parents:$('nE_parents').value.trim()},summaryAt:$('nSum').value||'21:30',rutinaAt:['09:00','15:00','21:00']});
+const nSave=async()=>{NOTIF=nCollect();const r=await fetch('/api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},notif:NOTIF})});if(!r.ok)throw new Error(r.status)};
+['meds','late','dairy','rutina'].forEach(k=>$('nP_'+k).onchange=()=>nSave().then(()=>toast('Guardado')).catch(()=>toast('No se pudo guardar')));
+$('nSave').onclick=()=>nSave().then(()=>toast('Guardado')).catch(()=>toast('No se pudo guardar'));
+$('nOn').onclick=async()=>{try{const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Sin permiso para notificaciones');return}const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;const {key}=await fetch('/api/push').then(r=>r.json());let sb=await reg.pushManager.getSubscription();if(!sb)sb=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(key)});const r=await fetch('/api/push',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sub:sb.toJSON()})});if(!r.ok)throw new Error(r.status);toast('Notificaciones activadas');pushStatus()}catch(e){toast('No se pudo activar: '+e.message)}};
+$('nTest').onclick=async()=>{try{const r=await fetch('/api/push',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({test:true})}).then(r=>r.json());toast(r.sent?'Enviada a '+r.sent+' dispositivo'+(r.sent>1?'s':''):'No hay dispositivos activados')}catch(e){toast('Falló la prueba')}};
+$('nMail').onclick=async()=>{const m=$('nMailMsg');m.textContent='Enviando…';try{await nSave();const r=await fetch('/api/notify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'test-email'})}).then(r=>r.json());m.textContent=r.skipped==='falta RESEND_API_KEY'?'Falta conectar el servicio de correo (Resend). Las notificaciones push sí funcionan.':r.skipped?'Escribe al menos un correo.':(r.status>=200&&r.status<300?'Enviado. Revisa la bandeja (y spam).':'El servicio de correo respondió '+r.status+'. '+(r.body||''))}catch(e){m.textContent='No se pudo enviar.'}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 /* ---------- boot ---------- */
 (async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();{const t0=tabFromHash();if(t0)showTab(t0)}})();
 {
