@@ -973,6 +973,56 @@ VO.push(
 );
 const MTK={};
 MT.forEach(([id,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it],i)=>{const k=T.length;MTK[id]=k;T.push({k,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it,mod:'physio',src:'mt',mt:id,sc:c.split('. ')[0]+'.'});POSE[k]=MT_POSE[i];ANIM[k]=null;SK[k]=MT_SK[i]});
+/* v4 · Método T: rutina de fuerza (10 ejercicios, de isométrico a unipodal + progresión del puente) */
+const MTF=[
+ ['mtf1','Sentadilla en Pared','Método T fuerza · paso 1 isométrico','b',60,1,1,'Apoya la espalda en la pared y baja hasta un rango que no te genere molestia. Aguanta la posición sin moverte.','Aguantar sin moverte es la forma más sencilla de empezar a cargar el cuádriceps.','fza',[],'Isométrica','cerrada',1,'3 × 30–45 s','El rango lo marca mi rodilla.'],
+ ['mtf2','Sentadilla en Multipower','Método T fuerza · paso 2 dinámico','b',90,1,1,'Coloca las piernas un poco más adelante de la barra y baja con control. Espalda totalmente recta durante todo el movimiento.','La barra guiada te deja mover la sentadilla con control antes de hacerla libre.','fza',[],'Concéntrica y excéntrica','cerrada',3,'3 × 8–10','Bajo con control.'],
+ ['mtf3','Sentadilla con Calzos','Método T fuerza · paso 2 dinámico','b',90,1,1,'Talones sobre una altura. Coge peso con las dos manos y baja hasta un rango que no te genere molestia.','Con los talones elevados, la rodilla avanza más y el cuádriceps trabaja más.','fza',[],'Concéntrica y excéntrica','cerrada',3,'3 × 8–10','Mi rodilla marca el rango.'],
+ ['mtf4','Split Squat Estática','Método T fuerza · paso 3 asimétrico','b',90,1,1,'Una pierna adelante y otra atrás, peso en las dos manos. Baja hasta un rango sin molestia y aguanta 3 segundos abajo antes de subir.','La pausa abajo te obliga a controlar, no a rebotar, y la pierna de delante carga más.','fza',[],'Isométrica y concéntrica','cerrada',3,'3 × 6–8 · pausa 3 s','Controlo, no reboto.'],
+ ['mtf5','Peso Muerto Asimétrico','Método T fuerza · paso 3 asimétrico','b',90,1,1,'Coloca una pierna detrás de la otra y baja el peso inclinando el tronco. Saca pecho y lleva la cadera hacia atrás mientras bajas.','Carga la parte de atrás de la pierna de delante: glúteo e isquiotibiales.','fza',[],'Excéntrica y concéntrica','cerrada',3,'3 × 8','Pecho fuera, cadera atrás.'],
+ ['mtf6','Sentadilla en Pared a 1 Pierna','Método T fuerza · paso 4 unipodal','b',60,1,1,'Espalda en la pared, apoyado solo en la pierna izquierda. Baja hasta un rango tolerable y vuelve. Si no puedes bajar mucho, no pasa nada.','Es el primer paso para que cada pierna trabaje sola.','fza',[],'Unipodal','cerrada',3,'3 × 6–8','Una pierna, a mi rango.'],
+ ['mtf7','Puente de Glúteo','Método T fuerza · puente paso A','u',90,0,0,'Boca arriba, rodillas dobladas y pies apoyados. Sube la cadera con las dos piernas y baja despacio. También puedes aguantar arriba.','Es la base de toda la progresión del puente.','fza',[],'Concéntrica o isométrica','cerrada',0,'3 × 12','Subo desde el glúteo.'],
+ ['mtf8','Puente a 1 Pierna','Método T fuerza · puente paso B','u',90,0,1,'Boca arriba, apoyado solo en el pie izquierdo y la otra pierna estirada. Empuja con el talón y sube la cadera.','Empujar con el talón da más trabajo a la parte de atrás de la pierna.','fza',[],'Concéntrica','cerrada',2,'3 × 8–10','Empujo con el talón.'],
+ ['mtf9','Puente en Altura','Método T fuerza · puente paso C','u',90,0,1,'Pies sobre un banco o cajón a una altura cómoda. Sube la cadera con las dos piernas y aguanta 3 segundos arriba.','La altura alarga el recorrido; empieza baja y súbela poco a poco.','fza',[],'Isométrica arriba','cerrada',2,'3 × 8 · pausa 3 s','Arriba, tres segundos.'],
+ ['mtf10','Puente Excéntrico de Isquios','Método T fuerza · puente paso D','u',90,0,1,'Apoya solo los talones con la cadera arriba y deja que los pies se alejen despacio, controlando. Mantén la cadera lo más arriba posible.','El excéntrico de isquiotibiales es el paso más exigente del puente.','fza',[],'Excéntrica','cerrada',3,'3 × 5–6','Bajo despacio, cadera arriba.']
+];
+const MTF_POSE=[
+ V(38,6,104)+H(52,30)+L('52,41 52,66')+L('52,46 72,60')+L('52,68 92,68 92,100')+L('52,66 90,66 90,100',A),
+ V(48,4,104)+V(152,4,104)+`<line x1="40" y1="34" x2="160" y2="34" stroke="${P}" stroke-width="6" stroke-linecap="round"/>`+H(100,22)+L('100,33 92,64')+L('99,40 114,34')+L('92,66 120,74 112,100')+L('92,64 118,72 108,100',A)+Ds('M134 50 L134 66'),
+ `<path d="M100 104 L134 104 L100 94Z" fill="${P}"/>`+H(96,28)+L('96,39 90,68')+R(100,44,14,14,3)+L('95,46 104,52')+L('90,70 120,76 112,96')+L('90,68 122,74 116,96',A),
+ H(100,18)+L('100,29 100,62')+L('100,34 88,56')+L('100,34 112,56')+R(84,56,8,12,2)+R(108,56,8,12,2)+L('100,62 84,86 62,98')+L('100,62 132,66 130,100',A)+Ds('M146 60 L146 76'),
+ H(124,40)+L('118,46 86,58')+L('110,50 114,78')+R(106,78,16,10,3)+L('86,58 76,80 66,98')+L('86,58 94,80 96,100',A),
+ V(38,6,104)+H(52,30)+L('52,41 52,66')+L('52,46 72,58')+L('52,64 96,58 124,62')+L('52,66 90,68 90,100',A),
+ H(30,96)+L('40,96 92,80')+L('46,98 76,100')+L('92,82 124,70 138,100')+L('92,80 126,68 142,100',A)+Ds('M92 72 L92 60'),
+ H(30,96)+L('40,96 92,80')+L('46,98 76,100')+L('92,78 130,66 172,56')+L('92,80 126,68 140,100',A)+Ds('M92 72 L92 60'),
+ R(134,64,48,40,4)+H(30,96)+L('40,96 92,74')+L('46,98 76,100')+L('92,76 118,56 140,64')+L('92,74 120,54 146,64',A)+Ds('M92 66 L92 54'),
+ H(30,96)+L('40,96 90,82')+L('46,98 76,100')+L('90,84 130,92 166,100')+L('90,82 132,90 172,98',A)+Ds('M150 84 L172 88')
+];
+const MTF_SK=[
+ {sa:'Método T fuerza · Sentadilla en pared',p:[],m:'Paso 1 de la rutina de fuerza del Método T: aguantar antes de moverse. Para pasar de paso: control, sin molestia (ni al día siguiente) y sin hinchazón.',mu:'Cuádriceps en isométrico.',m2:'Glúteos y aductores.'},
+ {sa:'Método T fuerza · Sentadilla en multipower',p:[['Multipower','máquina Smith, barra guiada']],m:'Paso 2: sentadilla dinámica a dos piernas. Espalda recta en todo el recorrido.',mu:'Cuádriceps y glúteo mayor.',m2:'Aductores y core.'},
+ {sa:'Método T fuerza · Sentadilla con calzos',p:[['Calzos','cuña o disco bajo los talones']],m:'Paso 2: con los talones elevados la rodilla avanza más. Baja solo hasta donde no haya molestia.',mu:'Cuádriceps, sobre todo el vasto medial.',m2:'Glúteos y core.'},
+ {sa:'Método T fuerza · Split squat estática',p:[['Split squat','sentadilla con piernas separadas, una adelante y otra atrás']],m:'Paso 3, asimétrico: la pierna de delante lleva más carga. Pausa de 3 s abajo.',mu:'Cuádriceps y glúteo de la pierna de delante.',m2:'Flexor de cadera de la pierna de atrás se estira.'},
+ {sa:'Método T fuerza · Peso muerto asimétrico',p:[],m:'Paso 3: bisagra de cadera con una pierna atrás como apoyo.',mu:'Glúteo mayor e isquiotibiales de la pierna de delante.',m2:'Erectores de la columna.'},
+ {sa:'Método T fuerza · Sentadilla en pared a 1 pierna',p:[['Unipodal','a una sola pierna']],m:'Paso 4: el primer ejercicio a una pierna. Rango tolerable.',mu:'Cuádriceps de la pierna de apoyo.',m2:'Glúteo medio estabiliza la rodilla.'},
+ {sa:'Método T fuerza · Puente de glúteo',p:[],m:'Progresión aparte del Método T que se entrena en paralelo. Paso A.',mu:'Glúteo mayor.',m2:'Isquiotibiales.'},
+ {sa:'Método T fuerza · Puente a 1 pierna',p:[],m:'Paso B de la progresión del puente.',mu:'Glúteo mayor e isquiotibiales de la pierna de apoyo.',m2:'Glúteo medio y core.'},
+ {sa:'Método T fuerza · Puente en altura',p:[],m:'Paso C: pies en alto, pausa de 3 s arriba.',mu:'Glúteo mayor e isquiotibiales.',m2:'Core.'},
+ {sa:'Método T fuerza · Puente excéntrico de isquios',p:[],m:'Paso D, el más exigente: los talones se alejan despacio con la cadera arriba.',mu:'Isquiotibiales en excéntrico.',m2:'Glúteo mayor sostiene la cadera.'}
+];
+VO.push(
+ 'Espalda en la pared. [pausa 2] Baja hasta un rango sin molestia. [pausa 3] Aguanta ahí, sin moverte. [pausa 10] Respira. *El rango lo marca mi rodilla.*',
+ 'Piernas un poco adelante de la barra. [pausa 2] Baja con control, espalda recta. [pausa 3] Y sube. *Bajo con control.*',
+ 'Talones sobre los calzos, peso en las dos manos. [pausa 2] Baja hasta donde no haya molestia. [pausa 3] Y sube. *Mi rodilla marca el rango.*',
+ 'Una pierna adelante, otra atrás. [pausa 2] Baja hasta un rango sin molestia. [pausa 2] Aguanta tres segundos abajo. [pausa 3] Sube. *Controlo, no reboto.*',
+ 'Una pierna detrás de la otra, el peso en las manos. [pausa 2] Saca pecho y lleva la cadera atrás mientras bajas. [pausa 3] Sube apretando el glúteo. *Pecho fuera, cadera atrás.*',
+ 'Espalda en la pared, apoyado solo en la pierna izquierda. [pausa 2] Baja a tu rango. [pausa 3] Si no bajas mucho, está bien. Sube. *Una pierna, a mi rango.*',
+ 'Boca arriba, pies apoyados. [pausa 2] Sube la cadera con las dos piernas. [pausa 2] Baja despacio. *Subo desde el glúteo.*',
+ 'Apoyado solo en el pie izquierdo, la otra pierna estirada. [pausa 2] Empuja con el talón y sube la cadera. [pausa 2] Baja despacio. *Empujo con el talón.*',
+ 'Pies sobre el banco. [pausa 2] Sube la cadera. [pausa 1] Aguanta tres segundos arriba. [pausa 3] Baja. *Arriba, tres segundos.*',
+ 'Solo los talones apoyados, cadera arriba. [pausa 2] Deja que los pies se alejen despacio. [pausa 4] Mantén la cadera alta. *Bajo despacio, cadera arriba.*'
+);
+MTF.forEach(([id,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it],i)=>{const k=T.length;MTK[id]=k;T.push({k,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it,mod:'physio',src:'mt',mt:id,sc:c.split('. ')[0]+'.'});POSE[k]=MTF_POSE[i];ANIM[k]=null;SK[k]=MTF_SK[i]});
 window.MTK=MTK;
 T.forEach(x=>{if(!x.mod)x.mod=x.mind?'mind':'yoga'});
 
@@ -1214,7 +1264,7 @@ function build(){
   if(mood<=1){W.cal+=3;W.fza-=1;r.push('la calma')}
   if(mood===4&&p<=2){W.fza+=2;W.eq+=2;r.push('fuerza y equilibrio')}
   const inDisc=x=>disc==='yoga'?x.mod==='yoga':disc==='physio'?(x.mod==='physio'||[0,29].includes(x.k)):x.mod!=='mind';
-  const pool=T.filter(x=>!x.mind&&!off(x.k)&&!(supra&&x.l===1)&&inDisc(x)),budget=Math.round(TIMES[ans.time??3][0]*.78);
+  const pool=T.filter(x=>!x.mind&&!off(x.k)&&!(supra&&x.l===1)&&!/^mtf[1-6]$/.test(x.mt||'')&&inDisc(x)),budget=Math.round(TIMES[ans.time??3][0]*.78);
   if(!budget||mode==='rest')Q=pool.map(x=>x.k);
   else{const sc=x=>W[x.o]*2+x.o2.reduce((s,o)=>s+W[o],0)+(x.f?-2:0);
     const fixed=[0,29].filter(k=>!off(k));let tot=fixed.reduce((s,k)=>s+T[k].t,0);const pick=new Set(fixed);
