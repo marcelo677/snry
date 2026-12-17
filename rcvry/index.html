@@ -518,9 +518,6 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
 .plsheet .go{width:100%;margin-top:14px;height:50px;border-radius:25px;border:0;background:#1c1a17;color:#fff;font:600 16px/1 inherit;cursor:pointer}
 .plsheet .go:active,.plsheet li:active{transform:scale(.98)}
 
-@media(max-width:700px) and (max-height:780px){#player .low{top:42%}}
-@media(max-width:700px) and (max-height:680px){#player .low{top:39%}#player .bword{top:calc(max(10px,env(safe-area-inset-top)) + 48px)!important}}
-@media(max-width:700px) and (max-height:600px){#player .low{top:32%}}
 
 /* ===== v7 móvil: revisión de diseño ===== */
 .home-top .date{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -558,6 +555,43 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
   .home-top .ic.glass .lb{display:block;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;font:500 11px/1 "Inter Tight",system-ui,sans-serif;white-space:nowrap;color:#111;text-shadow:0 0 6px rgba(244,244,242,.95),0 0 2px rgba(244,244,242,.95)}
   #hKick{display:none}
   #s-home .ttl{font-size:34px}
+}
+
+/* ===== v8 reproductor móvil ===== */
+.pleye{display:none}
+@media(max-width:700px){
+  #player .low{top:auto;bottom:0;height:auto;max-height:53%;background:var(--paper);border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(17,17,17,.06);padding:20px 22px max(14px,env(safe-area-inset-bottom));overflow-y:auto}
+  #player .low::before{content:"";position:absolute;left:50%;top:8px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(17,17,17,.12)}
+  #player .body{padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center}
+  #player .body>.pleye,#player .body>.ttl,#player .body>.cue{flex:0 0 100%}
+  #player .body>.cue{order:2}#player .body>.more{order:3}#player .body>.plnav{order:4;margin-left:auto!important;flex:0 1 auto;min-width:0}
+  #player .pleye{display:block;margin:0 0 4px;font:500 12.5px/1.3 var(--d);color:var(--mute);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #player .ttl{font:500 28px/1.08 var(--d)!important;letter-spacing:-.02em;text-wrap:balance}
+  #player #plMeta{display:none}
+  #player .cue{margin:8px 0 0;font-size:16px!important;line-height:1.4;color:#2b2c2e;max-width:none}
+  #player .intent{display:none}
+  #player .more{margin-top:6px;min-height:36px;font-size:14px;color:var(--mute);padding-left:0;padding-right:12px}
+  #player .more svg{width:15px;height:15px}
+  #player .plnav{margin:6px 0 0;font-size:13px}
+  #player .plnav>:first-child{display:none}
+  #player .plnav button[data-d="1"]{margin-left:0;text-align:left;color:var(--mute);font-weight:500;max-width:100%}
+  #player .end{padding-top:6px}
+  #player .prog{padding-top:6px}
+  #player .times{font-size:12.5px;margin-top:6px;color:var(--mute)}
+  #player .ctl{margin-top:6px}
+  #player .ctl .bigplay{width:64px;height:64px}
+  #player .bword{top:calc(max(10px,env(safe-area-inset-top)) + 58px)!important;left:50%;right:auto;transform:translateX(-50%);display:flex;align-items:baseline;gap:8px;padding:7px 14px;border-radius:99px;background:rgba(244,244,242,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(17,17,17,.04)}
+  #player .bword span{font:500 15px/1 var(--d)!important;letter-spacing:0!important;display:inline}
+  #player .bword b{display:inline!important;margin:0;font:500 15px/1 var(--d);font-variant-numeric:tabular-nums}
+  #player .bword:has(span:empty){display:none}
+  #player #plFicha{visibility:hidden}
+  #player .pl-from{font-size:13px}
+}
+@media(max-width:700px) and (max-height:700px){
+  #player .low{max-height:55%;padding-top:18px}
+  #player .ttl{font-size:25px!important}
+  #player .cue{font-size:15px!important}
+  #player .ctl .bigplay{width:58px;height:58px}
 }
 </style>
 <script src="../quesa.js" defer></script>
@@ -640,10 +674,10 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
     <div class="bword" id="bword"><span id="bwT">Respira</span><b id="bwN"></b></div>
     <div class="swipe" id="plSwipe"></div>
     <div class="low">
-      <div class="body"><h2 class="ttl" id="plName"></h2>
+      <div class="body"><p class="pleye" id="plEye"></p><h2 class="ttl" id="plName"></h2>
       <div class="meta" id="plMeta"></div>
       <div class="plnav" id="plNav"></div>
-      <p class="cue" id="plCue"></p><button class="more" id="plMore">Rodilla 3D y ficha<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
+      <p class="cue" id="plCue"></p><button class="more" id="plMore">Ficha y 3D<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
       <div class="end">
         <div class="prog" id="plProg" role="slider" aria-label="Progreso de la práctica" tabindex="0"><div class="bar"><i id="plFill"></i><b id="plKnob"></b></div>
           <div class="times"><span id="plEl">0:00</span><span id="plRem"></span></div></div>
@@ -1599,14 +1633,15 @@ function voiceUI(){const b=$('plVoice'),on=AMODE==='musica'?MUS.on:VG.on;b.setAt
   b.innerHTML=on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'}
 function openPlayer(list,i,from){if(clinAlert()){toast('Temperatura ≥ 38 °C: hoy no entrenes. Contacta a tu médico.');renderHome();return}VG.intro=mode==='gentle'?'Hoy vamos con suavidad. Escuchar también es parte del tratamiento.':mode==='rest'?'Hoy el cuerpo pide pausa. Moverte poco también es avanzar.':'';voiceUI();PL=list;qi=i;spent=0;audio();$('plFrom').textContent=from;segs();
   $('player').classList.add('on');$('finish').hidden=true;$('upnext').hidden=true;load();if(i===0&&list.length>2){pause();plSheet(true)}else play()}
-function navPaint(){const p=PL[qi-1],n=PL[qi+1],N=k=>esc(T[k].n);$('plNav').innerHTML=(p!=null?`<button data-d="-1">‹ Antes: ${N(p)}</button>`:'<span>Primer ejercicio</span>')+(n!=null?`<button data-d="1">Sigue: ${N(n)} ›</button>`:'<span style="margin-left:auto">Último ejercicio</span>')}
-let SHS=false;function plSheet(start){SHS=start;const tot=PL.reduce((a,k)=>a+T[k].t,0),left=PL.slice(qi).reduce((a,k)=>a+T[k].t,0);$('plSheetT').textContent=$('plFrom').textContent;$('plSheetH').textContent=PL.length+' ejercicios · '+mins(tot)+(qi?' · faltan '+mins(left):'');$('plSheetL').innerHTML=PL.map((k,i)=>`<li class="${i<qi?'done':i===qi?'now':''}" data-i="${i}"><span class="n">${i<qi?'✓':i+1}</span><span class="t">${esc(T[k].n)}<small>${esc(String(T[k].d||'').split(' · ')[0])}</small></span><span class="m">${mins(T[k].t)}</span></li>`).join('');$('plSheetGo').textContent=start?'Empezar':'Seguir';$('plSheet').hidden=false}
+function dName(k){const x=T[k],d0=String(x.d||'').split(' · ')[0];return /^(Método T|Rutina a 0°|Tarea de Jenny|Fuerza en casa|Rutina|Cuádriceps)/i.test(d0)||!d0?x.n:d0}
+function navPaint(){const p=PL[qi-1],n=PL[qi+1],N=k=>esc(dName(k));$('plNav').innerHTML=(p!=null?`<button data-d="-1">‹ Antes: ${N(p)}</button>`:'<span>Primer ejercicio</span>')+(n!=null?`<button data-d="1">Sigue: ${N(n)} ›</button>`:'<span style="margin-left:auto">Último ejercicio</span>')}
+let SHS=false;function plSheet(start){SHS=start;const tot=PL.reduce((a,k)=>a+T[k].t,0),left=PL.slice(qi).reduce((a,k)=>a+T[k].t,0);$('plSheetT').textContent=$('plFrom').textContent;$('plSheetH').textContent=PL.length+' ejercicios · '+mins(tot)+(qi?' · faltan '+mins(left):'');$('plSheetL').innerHTML=PL.map((k,i)=>`<li class="${i<qi?'done':i===qi?'now':''}" data-i="${i}"><span class="n">${i<qi?'✓':i+1}</span><span class="t">${esc(dName(k))}<small>${esc(dName(k)===T[k].n?(T[k].dose||''):T[k].n)}</small></span><span class="m">${mins(T[k].t)}</span></li>`).join('');$('plSheetGo').textContent=start?'Empezar':'Seguir';$('plSheet').hidden=false}
 function plSheetClose(go){$('plSheet').hidden=true;if(go)play()}
 
 const segs=()=>{$('psegs').innerHTML=PL.map(()=>'<i><b></b></i>').join('')};
 function closePlayer(){pause();musStop();hush();clearInterval(cdT);$('player').classList.remove('on');renderHome()}
 function load(){const x=cur();left=x.t;paint($('plArt'),x.g,x.k);$('plDeep').innerHTML=pl3dHTML(x.k)+'<div class="pldeep-in">'+fichaHTML(x.k,false,true)+'</div>';k3deep($('plDeep'));$('player').scrollTop=0;hush();VG.need=true;VG.rel=false;
-  $('plName').textContent=x.n;$('plCue').textContent=x.sc;delete $('plCue').dataset.si;$('plInt').textContent=x.it;
+  {const d0=String(x.d||'').split(' · ')[0],coll=/^(Método T|Rutina a 0°|Tarea de Jenny|Fuerza en casa|Rutina|Cuádriceps)/i.test(d0)||!d0||d0===x.n;$('plName').textContent=coll?x.n:d0;$('plEye').textContent=coll?(x.dose||''):x.n+(x.dose?' · '+x.dose:'')}$('plCue').textContent=x.sc;delete $('plCue').dataset.si;$('plInt').textContent=x.it;
   $('plMeta').innerHTML=`<span class="ob" style="--c:${O[x.o].c}"><i></i>${x.mind?x.kind:O[x.o].n}</span><span>${esc(x.mind?(x.d.split(' · ')[1]||''):x.d)}</span><span class="dose">${esc(x.dose)}</span>${x.f?'<span class="fl">fisio</span>':''}`;
   $('plCount').textContent=(qi+1)+'/'+PL.length;navPaint();draw();if(run&&VG.on)narrate(x)}
 function draw(){const x=cur(),el=x.t-left,f=Math.min(1,el/x.t);
