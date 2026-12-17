@@ -1,0 +1,242 @@
+{
+"v": 1,
+"goal": "31 ene: extensión en 0° o cerca, flexión ≥ 120°, caminar sin muletas.",
+"phases": [
+{
+"id": "p0",
+"name": "Fase 0 · Preparación",
+"from": "2026-12-17",
+"to": "2027-01-03",
+"with": "Tú solo",
+"focus": "Visto bueno del Dr. Axotla, consulta con fisio deportivo de rodilla, Rutina a 0° 3 veces al día, quad sets y elevaciones de pierna recta 3×10, caminar 15–20 min con buena técnica."
+},
+{
+"id": "p1",
+"name": "Fase 1 · Desbloquear",
+"from": "2027-01-04",
+"to": "2027-01-08",
+"with": "Jenny · 21:30",
+"focus": "Medida inicial con goniómetro. Movilización de rótula y articulación, talón en el banco con peso, prone hang, activación del cuádriceps (NMES si hay), bici en vaivén."
+},
+{
+"id": "p2",
+"name": "Fase 2 · Intensivo",
+"from": "2027-01-09",
+"to": "2027-01-17",
+"with": "Jenny · 8:00 (sábado 2:30 pm)",
+"focus": "Sesión de 1.5 h: bici, extensión, cuádriceps, fuerza de cadera y core, marcha, hielo. Alberca 2–3 veces por semana con visto bueno. Gimnasio para el resto del cuerpo."
+},
+{
+"id": "p3",
+"name": "Fase 3 · Fuerza y marcha",
+"from": "2027-01-18",
+"to": "2027-01-31",
+"with": "Jenny · 8:00 (sábados 2:30 pm)",
+"focus": "Con extensión ≤ −5° y flexión ≥ 115°: fuerza progresiva del Método T (pared → split squat → una pierna) solo con control, sin dolor y sin hinchazón. Caminar sin muletas, bici con vueltas completas."
+}
+],
+"sessions": [
+{
+"d": "2027-01-04",
+"h": "21:30",
+"phase": "p1",
+"t": "Sesión con Jenny · Desbloquear"
+},
+{
+"d": "2027-01-05",
+"h": "21:30",
+"phase": "p1",
+"t": "Sesión con Jenny · Desbloquear"
+},
+{
+"d": "2027-01-06",
+"h": "21:30",
+"phase": "p1",
+"t": "Sesión con Jenny · Desbloquear"
+},
+{
+"d": "2027-01-07",
+"h": "21:30",
+"phase": "p1",
+"t": "Sesión con Jenny · Desbloquear"
+},
+{
+"d": "2027-01-08",
+"h": "21:30",
+"phase": "p1",
+"t": "Sesión con Jenny · Desbloquear"
+},
+{
+"d": "2027-01-09",
+"h": "14:30",
+"phase": "p2",
+"t": "Sesión con Jenny · Intensivo"
+},
+{
+"d": "2027-01-10",
+"h": "08:00",
+"phase": "p2",
+"t": "Sesión con Jenny · Intensivo"
+},
+{
+"d": "2027-01-11",
+"h": "08:00",
+"phase": "p2",
+"t": "Sesión con Jenny · Intensivo"
+},
+{
+"d": "2027-01-12",
+"h": "08:00",
+"phase": "p2",
+"t": "Sesión con Jenny · Intensivo"
+},
+{
+"d": "2027-01-13",
+"h": "08:00",
+"phase": "p2",
+"t": "Sesión con Jenny · Intensivo"
+},
+{
+"d": "2027-01-14",
+"h": "08:00",
+"phase": "p2",
+"t": "Sesión con Jenny · Intensivo"
+},
+{
+"d": "2027-01-15",
+"h": "08:00",
+"phase": "p2",
+"t": "Sesión con Jenny · Intensivo"
+},
+{
+"d": "2027-01-17",
+"h": "08:00",
+"phase": "p2",
+"t": "Sesión con Jenny · Intensivo"
+},
+{
+"d": "2027-01-18",
+"h": "08:00",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-19",
+"h": "08:00",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-20",
+"h": "08:00",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-21",
+"h": "08:00",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-22",
+"h": "08:00",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-23",
+"h": "14:30",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-24",
+"h": "08:00",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-25",
+"h": "08:00",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-26",
+"h": "08:00",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-27",
+"h": "08:00",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-28",
+"h": "08:00",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-29",
+"h": "08:00",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-30",
+"h": "14:30",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+},
+{
+"d": "2027-01-31",
+"h": "08:00",
+"phase": "p3",
+"t": "Sesión con Jenny · Fuerza y marcha"
+}
+],
+"checks": [
+{
+"d": "2027-01-05",
+"h": "08:00",
+"t": "Medición semanal",
+"n": "Goniómetro (flexión y extensión), foto de lado y revisión del plan."
+},
+{
+"d": "2027-01-12",
+"h": "08:00",
+"t": "Medición semanal",
+"n": "Goniómetro (flexión y extensión), foto de lado y revisión del plan."
+},
+{
+"d": "2027-01-19",
+"h": "08:00",
+"t": "Medición semanal",
+"n": "Goniómetro (flexión y extensión), foto de lado y revisión del plan."
+},
+{
+"d": "2027-01-26",
+"h": "08:00",
+"t": "Medición semanal",
+"n": "Goniómetro (flexión y extensión), foto de lado y revisión del plan."
+}
+],
+"todo": [
+{
+"d": "2026-12-18",
+"h": "",
+"t": "Pedir visto bueno al Dr. Axotla",
+"n": "¿Cerrada la fase de infección? ¿Gimnasio, alberca, bici y cargas? ¿Restricciones?"
+},
+{
+"d": "2026-12-19",
+"h": "",
+"t": "Agendar consulta con fisio deportivo de rodilla",
+"n": "Una valoración para diseñar el plan; revisión cada 2 semanas."
+}
+]
+}

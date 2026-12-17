@@ -209,6 +209,7 @@ h1.gr{font-size:clamp(38px,8.5vw,66px);line-height:1;letter-spacing:-.03em;font-
 <a class="tlink" href="labs">Laboratorios completos</a></article>
 <article class="tcard" id="planC"><header>Su último plan</header><div id="last"><p class="tmut">Cargando…</p></div></article>
 </div>
+<article class="tcard" id="rehabC" style="margin-top:14px"><header>Plan de rehabilitación · enero</header><div id="rehabP"><p class="tmut">Cargando…</p></div></article>
 <div class="tabs" role="tablist"><button role="tab" id="tEx" aria-selected="true">Ejercicios</button><button role="tab" id="tBio" aria-selected="false">Bioenergética</button></div>
 <div class="pane on" id="pEx"><h2>¿Qué le mandas hoy?</h2>
 <p class="sub">Toca los ejercicios en el orden en que quieres que los haga. Con la <b>i</b> ves cómo se hace cada uno.</p>
@@ -490,4 +491,6 @@ function frame(now){const s=((now-t0)/1000);const n=Math.floor(s/T)%10+1;let t=s
   pose(f*.62);requestAnimationFrame(frame)}
 requestAnimationFrame(frame)})();
 </script>
+<script src="plan-view.js"></script>
+<script>PLANVIEW.render(document.getElementById("rehabP"))</script>
 </body></html>

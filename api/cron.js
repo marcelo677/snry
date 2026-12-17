@@ -1,5 +1,6 @@
 import { json } from './_lib.js';
 import { readState } from './state.js';
+import { PLAN } from './_plan.js';
 import { pushAll, email, readJ, writeJ, local, dayKey, toMin, hm, esc, cfgOf, split } from './_notif.js';
 
 const WIN = 25; // minutes after the due time during which a run may still send it
@@ -23,6 +24,9 @@ export async function GET() {
   }
   if (c.push.rutina) for (const t of c.rutinaAt || []) if (due(nowMin, toMin(t))) await once(`${day}:rutina:${t}`, () => pushAll({ title: 'Rutina a 0°', body: 'Talón en el banco, toalla, corva e hielo · 31 min.', url: '/rcvry/?r=cero' }));
 
+  for (const x of PLAN.sessions.filter(x => x.d === day)) if (due(nowMin, toMin(x.h) - 60)) await once(`${day}:jenny:${x.h}`, () => pushAll({ title: `Sesión con Jenny a las ${x.h}`, body: x.t.split('·')[1] ? x.t.split('·')[1].trim() + '. Prepara toalla, liga e hielo.' : 'Prepara toalla, liga e hielo.', url: '/bitacora#movilidad' }));
+  for (const x of PLAN.checks.filter(x => x.d === day)) if (due(nowMin, toMin(x.h))) await once(`${day}:check`, () => pushAll({ title: 'Medición semanal', body: 'Hoy toca goniómetro y foto de lado de flexión y extensión.', url: '/bitacora#movilidad' }));
+  for (const x of PLAN.todo.filter(x => x.d === day)) if (due(nowMin, toMin('10:00'))) await once(`${day}:todo:${x.t}`, () => pushAll({ title: x.t, body: x.n, url: '/bitacora#calendario' }));
   if (due(nowMin, toMin(c.summaryAt))) await once(`${day}:summary`, async () => {
     const meds = Object.keys(slots).map(s => ['cipro', 'tmp', 'fosfo'].filter(k => taken[k + '_' + s]).length);
     const ph = (st.photos || []).filter(p => p.day === day).length;
