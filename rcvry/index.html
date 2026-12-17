@@ -1058,6 +1058,7 @@ window.ZERO=ZERO;
 const KN=n=>T.findIndex(x=>x.n===n);
 const FUERZA=[KN('Supta Dandasana'),KN('Eka Pada Urdhva Prasarita'),MTK.mtf7,KN('Anantasana'),KN('Marjaryasana-Bitilasana'),KN('Gomukhasana brazos'),KN('Garudasana brazos'),MTK.fzice].filter(k=>k>=0&&T[k]);
 window.FUERZA=FUERZA;
+{const k=T.length,b=KN('Extensión Sentado');MTK.jtoa=k;T.push({k,n:'Toalla en el Piso',d:'Tarea de Jenny · deslizar adelante y atrás',g:'k',t:180,l:0,f:0,c:'Sentado en una silla con el pie izquierdo sobre una toalla en el piso. Desliza el pie hacia adelante hasta estirar la rodilla lo más que puedas y luego hacia atrás, doblando lo más que puedas. Lento, sin dolor fuerte.',w:'Mueve la rodilla en todo su rango sin carga: gana extensión al ir adelante y flexión al ir atrás.',o:'ext',o2:['flex'],ct:'Movilidad activa',ch:'cerrada',ld:0,dose:'3 min · adelante y atrás',it:'Adelante, me estiro. Atrás, me doblo.',mod:'physio',src:'jenny',mt:'jtoa',sc:'Desliza la toalla adelante y atrás.'});POSE[k]=b>=0?POSE[b]:Z0_POSE[0];ANIM[k]=b>=0?ANIM[b]:null;SK[k]=b>=0?SK[b]:Z0_SK[0];VO.push('Siéntate con el pie sobre la toalla. [pausa 2] Desliza hacia adelante, estira la rodilla. [pausa 3] Ahora hacia atrás, dobla. [pausa 3] Lento y sin dolor fuerte. *Adelante, me estiro. Atrás, me doblo.*');ZERO.splice(1,0,k)}
 
 window.MTK=MTK;
 T.forEach(x=>{if(!x.mod)x.mod=x.mind?'mind':'yoga'});
