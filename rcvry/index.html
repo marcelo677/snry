@@ -53,8 +53,9 @@ a{text-underline-offset:3px}
 .low{position:absolute;left:0;right:0;top:50%;bottom:0;padding:14px 26px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;z-index:2}
 .body{margin:auto 0;padding:4px 0 10px}
 .end{padding-top:12px}
-.layer{position:absolute;inset:0;transition:opacity 900ms ease,filter 900ms ease}
-.layer.enter{opacity:0;filter:blur(8px)}
+.layer{position:absolute;inset:0;transition:opacity 700ms ease;will-change:opacity;transform:translateZ(0);backface-visibility:hidden}
+.layer.enter{opacity:0}
+.lay,.fig{will-change:transform;backface-visibility:hidden}
 
 /* escena viva: sol que respira, nubes, montañas en paralaje, bruma */
 .lay{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
@@ -1117,7 +1118,7 @@ function washSVG(g,k,cls='art wash',vb=`0 0 ${VW} ${VH}`){
 }
 function figSVG(k,anim=true,vb=`0 0 ${VW} ${VH}`){
   const a=ANIM[k],st=anim&&a&&a!=='sway'?`--ox:${a[0]}px;--oy:${a[1]}px;--deg:${a[2]}deg`:'';
-  return `<svg class="${anim?'fig'+(a==='sway'?' sway':''):''}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><svg x="28" y="196" width="334" height="187" viewBox="0 0 200 112" overflow="visible" style="${st}"><g filter="url(#br)"><g class="body"><path d="M8 104 Q100 101 192 105" fill="none" stroke="${F}" stroke-opacity=".4" stroke-width="2.5" stroke-linecap="round"/>${POSE[k]}</g></g></svg></svg>`;
+  return `<svg class="${anim?'fig'+(a==='sway'?' sway':''):''}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><svg x="28" y="196" width="334" height="187" viewBox="0 0 200 112" overflow="visible" style="${st}"><g${anim?'':' filter="url(#br)"'}><g class="body"><path d="M8 104 Q100 101 192 105" fill="none" stroke="${F}" stroke-opacity=".4" stroke-width="2.5" stroke-linecap="round"/>${POSE[k]}</g></g></svg></svg>`;
 }
 const THUMB='30 170 330 230';
 const thumb=k=>washSVG(T[k].g,k,'',THUMB)+(T[k].vis?visThumb(k,THUMB):figSVG(k,false,THUMB));
