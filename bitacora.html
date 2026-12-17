@@ -7,6 +7,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi rodilla · RCVRY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#eef2f4;--card:#ffffff;--ink:#14212b;--mute:#5b6b76;--line:#d5dde2;
@@ -438,6 +440,19 @@ body.on-inicio .linkrow{display:none}
 .nrow input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:#13233a}
 .nfield{display:grid;gap:6px;font-size:14px;color:var(--mute)}
 .nfield input{font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+
+/* ===== RCVRY: misma paleta y tipografía ===== */
+:root{--bg:#f4f4f2;--card:#ffffff;--ink:#111111;--mute:#5f6062;--line:rgba(17,17,17,.12);--acc:#111111;--r:18px}
+html,body{font-family:"Inter Tight",system-ui,-apple-system,sans-serif;font-feature-settings:"ss01","cv11";letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em}
+.btn{border-color:var(--line);transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 140ms ease}
+.btn.pri{background:#111;border-color:#111;color:#fff}
+.tab{border-color:var(--line);background:#fff}
+.tab[aria-selected=true]{background:#111;border-color:#111;color:#fff}
+.hero{background:#1c2430;border-radius:24px}
+.hero h1 em{color:#ffb59f}
+.bnav{background:rgba(244,244,242,.96)}
+.bnav button[aria-current=true],.bnav [aria-current=page]{color:#c43c1c}
 </style>
 </head>
 <body class="on-inicio g-bit">
