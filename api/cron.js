@@ -25,7 +25,8 @@ export async function GET() {
   if (c.push.rutina && L.getUTCDay() !== 0 && day <= '2027-01-03' && due(nowMin, toMin('10:00'))) await once(`${day}:fuerza`, () => pushAll({ title: 'Fuerza en casa', body: 'Quad sets, pierna recta, puente, cadera, brazos y core, hielo · 19 min.', url: '/rcvry/?r=fuerza' }));
   const jn = PLAN.sessions.some(x => x.d === day && x.h >= '20:00');
   const rt = day === '2026-12-17' ? ['15:00', '17:30', '20:00'] : (c.rutinaAt || []).filter(t => !(jn && t === '21:00'));
-  if (c.push.rutina) for (const t of rt) if (due(nowMin, toMin(t))) await once(`${day}:rutina:${t}`, () => pushAll({ title: 'Rutina a 0°', body: 'Talón en el banco, toalla en el piso (Jenny), corva e hielo · 34 min.', url: '/rcvry/?r=cero' }));
+  if (c.push.rutina) for (let h = 11; h <= 20; h++) { const hh = String(h).padStart(2, '0') + ':00'; if (rt.some(t => t.slice(0, 2) === hh.slice(0, 2))) continue; if (due(nowMin, toMin(hh))) await once(`${day}:quad:${hh}`, () => pushAll({ title: 'Activa el cuádriceps', body: 'Quad set con pelota y pierna recta · 3 min.', url: '/rcvry/?r=quad' })); }
+  if (c.push.rutina) for (const t of rt) if (due(nowMin, toMin(t))) await once(`${day}:rutina:${t}`, () => pushAll({ title: 'Rutina a 0°', body: 'Toalla en el piso, talón en el banco, cuádriceps, corva e hielo · 37 min.', url: '/rcvry/?r=cero' }));
 
   for (const x of PLAN.sessions.filter(x => x.d === day)) if (due(nowMin, toMin(x.h) - 60)) await once(`${day}:jenny:${x.h}`, () => pushAll({ title: `Sesión con Jenny a las ${x.h}`, body: x.t.split('·')[1] ? x.t.split('·')[1].trim() + '. Prepara toalla, liga e hielo.' : 'Prepara toalla, liga e hielo.', url: '/bitacora#movilidad' }));
   for (const x of PLAN.checks.filter(x => x.d === day)) if (due(nowMin, toMin(x.h))) await once(`${day}:check`, () => pushAll({ title: 'Medición semanal', body: 'Hoy toca goniómetro y foto de lado de flexión y extensión.', url: '/bitacora#movilidad' }));
