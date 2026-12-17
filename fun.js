@@ -415,7 +415,7 @@ function addFun(){if(!document.querySelector('[data-p]'))return;document.querySe
 
 // ---------- splash al iniciar sesión ----------
 function splash(){let seen=false;try{seen=sessionStorage.getItem('rodSplash')==='1';sessionStorage.setItem('rodSplash','1')}catch(e){}
-  if(seen||new URLSearchParams(location.search).has('nosplash'))return;
+  const qs=new URLSearchParams(location.search);if(seen||qs.has('nosplash')||qs.has('add')||(document.referrer&&document.referrer.indexOf(location.origin)===0))return;
   const keys=Object.keys(FX).filter(k=>k!=='res'&&k!=='pelicula'&&k!=='rom');const k=keys[Math.floor(Math.random()*keys.length)];
   const w=document.createElement('div');w.className='fsplash';w.setAttribute('role','dialog');w.setAttribute('aria-label','Animación de bienvenida. Toca para entrar.');
   w.innerHTML=FX[k]().replace('<section class="','<section class="fs ');

@@ -521,6 +521,32 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
 @media(max-width:700px) and (max-height:780px){#player .low{top:42%}}
 @media(max-width:700px) and (max-height:680px){#player .low{top:39%}#player .bword{top:calc(max(10px,env(safe-area-inset-top)) + 48px)!important}}
 @media(max-width:700px) and (max-height:600px){#player .low{top:32%}}
+
+/* ===== v7 móvil: revisión de diseño ===== */
+.home-top .date{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.chipb{min-height:44px}
+#redo{min-height:44px;display:inline-flex;align-items:center}
+.today{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.today li{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 12px 8px 10px;border-radius:18px;background:rgba(255,255,255,.62);border:1px solid rgba(20,30,40,.06);cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 140ms ease}
+.today li:active{transform:scale(.98)}
+.today li.static{cursor:default}.today li.static:active{transform:none}
+.today .ic2{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--c,#e0603f);color:#fff}
+.today .ic2 svg{width:20px;height:20px}
+.today .tx{flex:1;min-width:0}
+.today .tx b{display:block;font-weight:600;font-size:16px;line-height:1.2}
+.today .tx small{display:block;color:var(--mute,#6b665e);font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today .go{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;flex:none}
+.today .go svg{width:14px;height:14px}
+.today li.static .go{display:none}
+.today-h{margin:16px 0 0;font:600 13px/1 var(--d);color:var(--mute,#6b665e)}
+@media(max-width:700px){
+  .home-top>a.ic.glass{display:none}
+  #s-home .objs{display:none}
+  #s-home .ttl{font-size:30px}
+  #hZero,#hFz{display:none}
+  #finish{max-height:calc(100dvh - 24px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain}
+  #finish .btns{position:sticky;bottom:-1px;margin:12px -4px 0;padding:10px 4px max(4px,env(safe-area-inset-bottom));background:linear-gradient(rgba(244,244,242,0),rgba(244,244,242,.98) 30%)}
+}
 </style>
 <script src="../quesa.js" defer></script>
 </head>
@@ -573,6 +599,7 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
       <p class="why" id="hWhy"></p>
       <div class="objs" id="hObjs"></div>
       <div class="alertb" id="hAlert" role="alert" hidden></div>
+      <p class="today-h">Lo de hoy</p><ul class="today" id="hToday"></ul>
       <div class="hx"><a class="chipb" id="hFoto" href="/bitacora?add=1" style="text-decoration:none;color:inherit"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Subir fotos</span></a><button class="chipb" id="hNight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="hNightT">Rutina nocturna</span></button><button class="chipb" id="hPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span id="hPlanT">Plan de enero</span></button><button class="chipb" id="hFz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><span id="hFzT">Fuerza en casa</span></button><button class="chipb" id="hZero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/><circle cx="5" cy="17" r="1.5"/></svg><span id="hZeroT">Rutina a 0°</span></button><button class="chipb" id="hDesk" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 20v-6h12v6M8 14V6h8v8M4 20h16"/></svg><span id="hDeskT">Alerta silla 45 min</span></button></div></div>
       <div class="end hrow" style="padding-top:16px;border-top:1px solid var(--line)">
         <div id="hLotus"></div>
@@ -1085,6 +1112,19 @@ window.ZERO=ZERO;
 const KN=n=>T.findIndex(x=>x.n===n);
 const FUERZA=[KN('Supta Dandasana'),KN('Eka Pada Urdhva Prasarita'),MTK.mtf7,KN('Anantasana'),KN('Marjaryasana-Bitilasana'),KN('Gomukhasana brazos'),KN('Garudasana brazos'),MTK.fzice].filter(k=>k>=0&&T[k]);
 window.FUERZA=FUERZA;
+function todayPaint(){const el=document.getElementById('hToday');if(!el)return;const now=new Date(),hm=now.getHours()*60+now.getMinutes(),day=now.toISOString().slice(0,10);
+  const R0=day==='2026-12-17'?['09:00','15:00','17:30','20:00']:['09:00','15:00','21:00'];const nx=R0.find(t=>{const[a,b]=t.split(':').map(Number);return a*60+b>hm});
+  const IC={leg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/></svg>',q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6 9l6-6 6 6"/></svg>',f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>',j:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
+  const go='<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
+  const tot=l=>mins(l.reduce((a,k)=>a+T[k].t,0));const rows=[];
+  rows.push({r:'cero',c:'#e0603f',i:IC.leg,t:'Rutina a 0°',s:tot(ZERO)+' · '+(nx?'siguiente a las '+nx:'3 veces al día')});
+  rows.push({r:'quad',c:'#8c3b2f',i:IC.q,t:'Cuádriceps',s:tot(QUAD)+' · cada hora, de 11:00 a 20:00'});
+  if(now.getDay()!==0&&day<='2027-01-03')rows.push({r:'fuerza',c:'#d29b3a',i:IC.f,t:'Fuerza en casa',s:tot(FUERZA)+' · 10:00'});
+  el.innerHTML=rows.map(x=>`<li role="button" tabindex="0" data-r="${x.r}" style="--c:${x.c}"><span class="ic2">${x.i}</span><span class="tx"><b>${x.t}</b><small>${esc(x.s)}</small></span>${go}</li>`).join('');
+  if(window.PLANVIEW)PLANVIEW.load().then(p=>{const s=p.sessions.find(z=>z.d===day);if(!s||document.getElementById('hJen'))return;const v=(s.t.split('·')[2]||'').trim();el.insertAdjacentHTML('beforeend',`<li class="static" id="hJen" style="--c:#3f6e8c"><span class="ic2">${IC.j}</span><span class="tx"><b>Jenny · ${s.h}</b><small>${esc((s.t.split('·')[1]||'').trim()+(v?' · '+v:''))}</small></span></li>`)}).catch(()=>{});
+  el.onclick=e=>{const li=e.target.closest('li[data-r]');if(!li)return;const r=li.dataset.r;const L=r==='cero'?ZERO:r==='quad'?QUAD:FUERZA;openPlayer(L.slice(),0,li.querySelector('b').textContent)};
+  el.onkeydown=e=>{if(e.key==='Enter'){const li=e.target.closest('li[data-r]');li&&li.click()}}}
+window.todayPaint=todayPaint;
 {const k=T.length,b=KN('Extensión Sentado');MTK.jtoa=k;T.push({k,n:'Toalla en el Piso',d:'Tarea de Jenny · deslizar adelante y atrás',g:'k',t:180,l:0,f:0,c:'Sentado en una silla con el pie izquierdo sobre una toalla en el piso. Desliza el pie hacia adelante hasta estirar la rodilla lo más que puedas y luego hacia atrás, doblando lo más que puedas. Lento, sin dolor fuerte.',w:'Mueve la rodilla en todo su rango sin carga: gana extensión al ir adelante y flexión al ir atrás.',o:'ext',o2:['flx'],ct:'Movilidad activa',ch:'cerrada',ld:0,dose:'3 min · adelante y atrás',it:'Adelante, me estiro. Atrás, me doblo.',mod:'physio',src:'jenny',mt:'jtoa',sc:'Desliza la toalla adelante y atrás.'});POSE[k]=b>=0?POSE[b]:Z0_POSE[0];ANIM[k]=b>=0?ANIM[b]:null;SK[k]=b>=0?SK[b]:Z0_SK[0];VO.push('Siéntate con el pie sobre la toalla. [pausa 2] Desliza hacia adelante, estira la rodilla. [pausa 3] Ahora hacia atrás, dobla. [pausa 3] Lento y sin dolor fuerte. *Adelante, me estiro. Atrás, me doblo.*');ZERO.splice(1,0,k)}
 const QUAD=[KN('Supta Dandasana'),KN('Eka Pada Urdhva Prasarita')].filter(k=>k>=0&&T[k]);window.QUAD=QUAD;
 {const i=ZERO.indexOf(MTK.z0prop);ZERO.splice(i+1,0,...QUAD)}
@@ -1348,7 +1388,7 @@ function stats(){const log=getLog(),done=getDone(),mi=getMiles();
   return {log,done,mi,drops,lv,weeks}}
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
 let goal=Math.min(7,Math.max(1,+store.get('snry6-goal',5)||5));
-function renderHome(){
+function renderHome(){try{todayPaint()}catch(e){console.warn(e)}
   const s=stats(),sec=Q.reduce((a,k)=>a+T[k].t,0),k0=Q.find(k=>!T[k].vis)??0;
   paint($('hArt'),T[k0].g,k0);
   $('hDate').textContent=new Date().toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'').replace(/^./,c=>c.toUpperCase());
@@ -1640,7 +1680,7 @@ paint($('spArt'),'k',3,false);$('spMark').innerHTML=`<svg class="lotus" viewBox=
 $('spGo').onclick=()=>{audio();try{if(SS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}}catch(e){}renderStep();show('s-ci')};
 const RQ=/[?&]r=cero\b/.test(location.search),RF=/[?&]r=fuerza\b/.test(location.search);const RC=/[?&]r=quad\b/.test(location.search);
 const EXQ=(location.search.match(/[?&]ex=([a-z0-9]+)/i)||[])[1];
-if(RC){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(QUAD.slice(),0,'Cuádriceps'),60)}else if(RF){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FUERZA.slice(),0,'Fuerza en casa'),60)}else if(RQ){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(ZERO.slice(),0,'Rutina a 0°'),60)}else if(EXQ&&(MTK[EXQ]!=null||T[+EXQ])){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');const ek=MTK[EXQ]!=null?MTK[EXQ]:+EXQ;setTimeout(()=>openPlayer([ek],0,'Método T'),60)}else if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else{renderStep();show('s-splash')}
+if(RC){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(QUAD.slice(),0,'Cuádriceps'),60)}else if(RF){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FUERZA.slice(),0,'Fuerza en casa'),60)}else if(RQ){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(ZERO.slice(),0,'Rutina a 0°'),60)}else if(EXQ&&(MTK[EXQ]!=null||T[+EXQ])){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');const ek=MTK[EXQ]!=null?MTK[EXQ]:+EXQ;setTimeout(()=>openPlayer([ek],0,'Método T'),60)}else if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else if(prev&&prev.day===today){ans=prev.ans;build();renderHome();show('s-home')}else{renderStep();show('s-splash')}
 }
 </script>
 <dialog id="planDlg" style="border:0;border-radius:22px;padding:18px;max-width:520px;width:calc(100% - 24px);max-height:86vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:18px">Plan de rehabilitación</b><button id="planX" style="border:0;background:#eef1f4;border-radius:99px;min-height:40px;padding:0 14px;font-weight:600">Cerrar</button></div><div id="planBody"></div></dialog>
