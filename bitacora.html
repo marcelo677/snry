@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>La Rodilla de Marcelo</title>
+<title>Mi rodilla · RCVRY</title>
 <style>
 :root{
   --bg:#eef2f4;--card:#ffffff;--ink:#14212b;--mute:#5b6b76;--line:#d5dde2;
@@ -1025,10 +1025,10 @@ body.on-inicio .linkrow{display:none}
   <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
 </button>
 <nav class="bnav" aria-label="Secciones">
-  <button data-g="inicio" aria-current="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Bitácora</button>
-  <a href="/rcvry/" class="bl"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M7 10l5 3 5-3M9 21l3-8 3 8"/></svg>Recovery</a>
+  <a href="/rcvry/" class="bl"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M7 10l5 3 5-3M9 21l3-8 3 8"/></svg>Práctica</a>
+  <button data-g="inicio" aria-current="true"><svg viewBox="0 0 24 24"><path d="M9 3v7l3 3-2 8M15 3v6l-2 4 3 8"/></svg>Mi rodilla</button>
   <button data-g="meds"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="3.5"/><path d="M12 9v7"/></svg>Medicamentos</button>
-  <button data-g="mas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Otros</button>
+  <button data-g="mas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Más</button>
 </nav>
 <dialog id="addSheet"><div class="vb sheet">
   <b style="font-size:17px">Agregar fotos</b>
@@ -2070,7 +2070,7 @@ $('nMail').onclick=async()=>{const m=$('nMailMsg');m.textContent='Enviando…';t
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 fetch('/plan.json',{cache:'no-store'}).then(r=>r.json()).then(p=>{const ph=Object.fromEntries(p.phases.map(x=>[x.id,x]));PLANEV=[...p.sessions.map((x,i)=>({id:'pl'+i,d:x.d,h:x.h,k:'terapia',t:x.t,n:(ph[x.phase]||{}).focus||'',fixed:true})),...p.checks.map((x,i)=>({id:'pc'+i,d:x.d,h:x.h,k:'estudio',t:x.t,n:x.n,fixed:true})),...p.todo.map((x,i)=>({id:'pt'+i,d:x.d,h:x.h,k:'cita',t:x.t,n:x.n,fixed:true}))];const c=document.querySelector('[data-p="cal"]');if(c&&!c.hidden)renderCal()}).catch(()=>{});
 /* ---------- boot ---------- */
-(async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();{const t0=tabFromHash();if(t0)showTab(t0)}})();
+(async()=>{const c=await detectCloud();if(!c){await openDB();await load()}$('mode').textContent=CLOUD?'Guardado en la nube':'Guardado solo en este navegador';if(photos.length)weekStart=startOfWeek(new Date(photos[photos.length-1].ts));renderWeek();autoPick();outs();medHint();calHint();{const t0=tabFromHash();if(t0)showTab(t0)}if(/[?&]add=1\b/.test(location.search)){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>$('addSheet').showModal(),300)}})();
 {
 const MPV='0.10.14',MPB='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MPV;
 let RK='flex',RIMG=null,RBLOB=null,RLM=null,RSIDE=null,RP=null,RDRAG=-1;
