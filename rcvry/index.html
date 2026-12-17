@@ -347,7 +347,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:40px}
   .painbig{font-size:84px}.intent{font-size:16px}
 }
 @media(max-height:700px){.meta .dose{display:none}.bword{top:calc(max(12px,env(safe-area-inset-top)) + 62px)}.bword span{font-size:28px}}
-@media(max-height:680px){.more{display:none}}
+@media(max-height:680px){.more{min-height:30px;margin-top:4px;font-size:15px}.plnav{margin-top:4px}}
 @media(max-height:600px){.bword b{display:none}.brand{font-size:56px}.ttl{font-size:24px!important}.cue{font-size:15px!important;margin-top:6px}.body{padding:0 0 6px}.ctl .bigplay{width:54px;height:54px}.ctl{margin-top:2px}.prog{padding-top:2px}.times{margin-top:6px}.low{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
 @media(max-height:640px){
   .ttl{font-size:27px}.low{padding-top:10px}.pill{min-height:40px;padding:0 14px;font-size:15px}.pills{margin-top:10px;gap:7px}
@@ -517,6 +517,10 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
 .plsheet li.done{opacity:.5}.plsheet li.now{background:rgba(0,0,0,.05);border-radius:12px}.plsheet li.now .n{background:#1c1a17;color:#fff}
 .plsheet .go{width:100%;margin-top:14px;height:50px;border-radius:25px;border:0;background:#1c1a17;color:#fff;font:600 16px/1 inherit;cursor:pointer}
 .plsheet .go:active,.plsheet li:active{transform:scale(.98)}
+
+@media(max-width:700px) and (max-height:780px){#player .low{top:42%}}
+@media(max-width:700px) and (max-height:680px){#player .low{top:39%}#player .bword{top:calc(max(10px,env(safe-area-inset-top)) + 48px)!important}}
+@media(max-width:700px) and (max-height:600px){#player .low{top:32%}}
 </style>
 <script src="../quesa.js" defer></script>
 </head>
