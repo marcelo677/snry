@@ -497,6 +497,25 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
 #s-home .chipb{flex:none;min-height:40px;padding:0 12px;font-size:13.5px;white-space:nowrap}
 }
 @media (max-width:700px) and (max-height:760px){#s-home .why{display:none}#s-home .ttl{font-size:34px}}
+
+.plnav{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13.5px}
+.plnav button,.plnav span{background:none;border:0;padding:6px 0;color:var(--mute);font:inherit;max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;cursor:pointer}
+.plnav button[data-d="1"]{text-align:right;color:inherit;font-weight:600;margin-left:auto}
+#plCount{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.plsheet{position:fixed;inset:0;z-index:60;background:rgba(20,18,16,.35);display:flex;align-items:flex-end;justify-content:center}
+.plsheet[hidden]{display:none}
+.plsheet>div{background:#f6f3ee;color:#1c1a17;width:100%;max-width:520px;max-height:82vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));animation:shUp .28s cubic-bezier(.23,1,.32,1)}
+@keyframes shUp{from{transform:translateY(24px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.plsheet>div{animation:none}}
+.plsheet h3{margin:0;font-size:20px}.plsheet .sub{margin:4px 0 12px;color:#6b665e;font-size:14px}
+.plsheet ol{list-style:none;margin:0;padding:0}
+.plsheet li{display:flex;align-items:center;gap:12px;padding:11px 6px;border-top:1px solid rgba(0,0,0,.07);cursor:pointer}
+.plsheet li .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:rgba(0,0,0,.06);flex:none}
+.plsheet li .t{flex:1;font-weight:600;font-size:15px}.plsheet li small{display:block;font-weight:400;color:#6b665e;font-size:13px}
+.plsheet li .m{color:#6b665e;font-size:13px}
+.plsheet li.done{opacity:.5}.plsheet li.now{background:rgba(0,0,0,.05);border-radius:12px}.plsheet li.now .n{background:#1c1a17;color:#fff}
+.plsheet .go{width:100%;margin-top:14px;height:50px;border-radius:25px;border:0;background:#1c1a17;color:#fff;font:600 16px/1 inherit;cursor:pointer}
+.plsheet .go:active,.plsheet li:active{transform:scale(.98)}
 </style>
 <script src="../quesa.js" defer></script>
 </head>
@@ -579,11 +598,12 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
     <div class="low">
       <div class="body"><h2 class="ttl" id="plName"></h2>
       <div class="meta" id="plMeta"></div>
+      <div class="plnav" id="plNav"></div>
       <p class="cue" id="plCue"></p><button class="more" id="plMore">Rodilla 3D y ficha<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
       <div class="end">
         <div class="prog" id="plProg" role="slider" aria-label="Progreso de la práctica" tabindex="0"><div class="bar"><i id="plFill"></i><b id="plKnob"></b></div>
           <div class="times"><span id="plEl">0:00</span><span id="plRem"></span></div></div>
-        <div class="ctl"><span class="count" id="plCount"></span>
+        <div class="ctl"><span class="count" id="plCount" role="button" tabindex="0" aria-label="Ver lista de ejercicios"></span>
           <button class="ic" id="plPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM20 6v12l-9.5-6z"/></svg></button>
           <button class="bigplay" id="plPlay" aria-label="Reproducir"></button>
           <button class="ic" id="plNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM4 6v12l9.5-6z"/></svg></button>
@@ -591,6 +611,7 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
       </div>
     </div>
   </div>
+  <div class="plsheet" id="plSheet" hidden><div role="dialog" aria-label="Ejercicios de la práctica"><h3 id="plSheetT"></h3><p class="sub" id="plSheetH"></p><ol id="plSheetL"></ol><button class="go" id="plSheetGo">Empezar</button></div></div>
   <div class="card" id="upnext" hidden>
     <p class="cq" id="unQ"></p><div class="small" id="unQA" style="margin-top:4px"></div>
     <p class="small" style="margin:12px 0 0">¿Cómo se sintió?</p>
@@ -605,6 +626,7 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
     <p class="note">Eleva la pierna 20 min. Hielo si sientes calor.</p>
     <div class="row" style="margin-top:8px"><span>Dolor ahora</span><b id="afterv" style="margin-left:auto;font:600 24px/1 var(--d)">2</b></div>
     <input type="range" id="after" min="0" max="10" value="2" aria-label="Dolor ahora, de 0 a 10">
+    <button class="btn" id="jWa" style="width:100%;margin-top:10px">Avisar a Jenny por WhatsApp</button>
     <div class="btns"><button class="btn" id="ice">Hielo 20:00</button><button class="btn w" id="save">Guardar</button></div>
   </div>
   </div>
@@ -1058,7 +1080,7 @@ window.ZERO=ZERO;
 const KN=n=>T.findIndex(x=>x.n===n);
 const FUERZA=[KN('Supta Dandasana'),KN('Eka Pada Urdhva Prasarita'),MTK.mtf7,KN('Anantasana'),KN('Marjaryasana-Bitilasana'),KN('Gomukhasana brazos'),KN('Garudasana brazos'),MTK.fzice].filter(k=>k>=0&&T[k]);
 window.FUERZA=FUERZA;
-{const k=T.length,b=KN('Extensión Sentado');MTK.jtoa=k;T.push({k,n:'Toalla en el Piso',d:'Tarea de Jenny · deslizar adelante y atrás',g:'k',t:180,l:0,f:0,c:'Sentado en una silla con el pie izquierdo sobre una toalla en el piso. Desliza el pie hacia adelante hasta estirar la rodilla lo más que puedas y luego hacia atrás, doblando lo más que puedas. Lento, sin dolor fuerte.',w:'Mueve la rodilla en todo su rango sin carga: gana extensión al ir adelante y flexión al ir atrás.',o:'ext',o2:['flex'],ct:'Movilidad activa',ch:'cerrada',ld:0,dose:'3 min · adelante y atrás',it:'Adelante, me estiro. Atrás, me doblo.',mod:'physio',src:'jenny',mt:'jtoa',sc:'Desliza la toalla adelante y atrás.'});POSE[k]=b>=0?POSE[b]:Z0_POSE[0];ANIM[k]=b>=0?ANIM[b]:null;SK[k]=b>=0?SK[b]:Z0_SK[0];VO.push('Siéntate con el pie sobre la toalla. [pausa 2] Desliza hacia adelante, estira la rodilla. [pausa 3] Ahora hacia atrás, dobla. [pausa 3] Lento y sin dolor fuerte. *Adelante, me estiro. Atrás, me doblo.*');ZERO.splice(1,0,k)}
+{const k=T.length,b=KN('Extensión Sentado');MTK.jtoa=k;T.push({k,n:'Toalla en el Piso',d:'Tarea de Jenny · deslizar adelante y atrás',g:'k',t:180,l:0,f:0,c:'Sentado en una silla con el pie izquierdo sobre una toalla en el piso. Desliza el pie hacia adelante hasta estirar la rodilla lo más que puedas y luego hacia atrás, doblando lo más que puedas. Lento, sin dolor fuerte.',w:'Mueve la rodilla en todo su rango sin carga: gana extensión al ir adelante y flexión al ir atrás.',o:'ext',o2:['flx'],ct:'Movilidad activa',ch:'cerrada',ld:0,dose:'3 min · adelante y atrás',it:'Adelante, me estiro. Atrás, me doblo.',mod:'physio',src:'jenny',mt:'jtoa',sc:'Desliza la toalla adelante y atrás.'});POSE[k]=b>=0?POSE[b]:Z0_POSE[0];ANIM[k]=b>=0?ANIM[b]:null;SK[k]=b>=0?SK[b]:Z0_SK[0];VO.push('Siéntate con el pie sobre la toalla. [pausa 2] Desliza hacia adelante, estira la rodilla. [pausa 3] Ahora hacia atrás, dobla. [pausa 3] Lento y sin dolor fuerte. *Adelante, me estiro. Atrás, me doblo.*');ZERO.splice(1,0,k)}
 const QUAD=[KN('Supta Dandasana'),KN('Eka Pada Urdhva Prasarita')].filter(k=>k>=0&&T[k]);window.QUAD=QUAD;
 {const i=ZERO.indexOf(MTK.z0prop);ZERO.splice(i+1,0,...QUAD)}
 
@@ -1519,13 +1541,17 @@ async function narrate(x){hush();const my=VG.tok;VG.speaking=true;
 function voiceUI(){const b=$('plVoice'),on=AMODE==='musica'?MUS.on:VG.on;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',AMODE==='musica'?(on?'Silenciar música':'Activar música'):(on?'Silenciar voz guía':'Activar voz guía'));
   b.innerHTML=on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'}
 function openPlayer(list,i,from){if(clinAlert()){toast('Temperatura ≥ 38 °C: hoy no entrenes. Contacta a tu médico.');renderHome();return}VG.intro=mode==='gentle'?'Hoy vamos con suavidad. Escuchar también es parte del tratamiento.':mode==='rest'?'Hoy el cuerpo pide pausa. Moverte poco también es avanzar.':'';voiceUI();PL=list;qi=i;spent=0;audio();$('plFrom').textContent=from;segs();
-  $('player').classList.add('on');$('finish').hidden=true;$('upnext').hidden=true;load();play()}
+  $('player').classList.add('on');$('finish').hidden=true;$('upnext').hidden=true;load();if(i===0&&list.length>2){pause();plSheet(true)}else play()}
+function navPaint(){const p=PL[qi-1],n=PL[qi+1],N=k=>esc(T[k].n);$('plNav').innerHTML=(p!=null?`<button data-d="-1">‹ Antes: ${N(p)}</button>`:'<span>Primer ejercicio</span>')+(n!=null?`<button data-d="1">Sigue: ${N(n)} ›</button>`:'<span style="margin-left:auto">Último ejercicio</span>')}
+let SHS=false;function plSheet(start){SHS=start;const tot=PL.reduce((a,k)=>a+T[k].t,0),left=PL.slice(qi).reduce((a,k)=>a+T[k].t,0);$('plSheetT').textContent=$('plFrom').textContent;$('plSheetH').textContent=PL.length+' ejercicios · '+mins(tot)+(qi?' · faltan '+mins(left):'');$('plSheetL').innerHTML=PL.map((k,i)=>`<li class="${i<qi?'done':i===qi?'now':''}" data-i="${i}"><span class="n">${i<qi?'✓':i+1}</span><span class="t">${esc(T[k].n)}<small>${esc(String(T[k].d||'').split(' · ')[0])}</small></span><span class="m">${mins(T[k].t)}</span></li>`).join('');$('plSheetGo').textContent=start?'Empezar':'Seguir';$('plSheet').hidden=false}
+function plSheetClose(go){$('plSheet').hidden=true;if(go)play()}
+
 const segs=()=>{$('psegs').innerHTML=PL.map(()=>'<i><b></b></i>').join('')};
 function closePlayer(){pause();musStop();hush();clearInterval(cdT);$('player').classList.remove('on');renderHome()}
 function load(){const x=cur();left=x.t;paint($('plArt'),x.g,x.k);$('plDeep').innerHTML=pl3dHTML(x.k)+'<div class="pldeep-in">'+fichaHTML(x.k,false,true)+'</div>';k3deep($('plDeep'));$('player').scrollTop=0;hush();VG.need=true;VG.rel=false;
   $('plName').textContent=x.n;$('plCue').textContent=x.sc;delete $('plCue').dataset.si;$('plInt').textContent=x.it;
   $('plMeta').innerHTML=`<span class="ob" style="--c:${O[x.o].c}"><i></i>${x.mind?x.kind:O[x.o].n}</span><span>${esc(x.mind?(x.d.split(' · ')[1]||''):x.d)}</span><span class="dose">${esc(x.dose)}</span>${x.f?'<span class="fl">fisio</span>':''}`;
-  $('plCount').textContent=(qi+1)+'/'+PL.length;draw();if(run&&VG.on)narrate(x)}
+  $('plCount').textContent=(qi+1)+'/'+PL.length;navPaint();draw();if(run&&VG.on)narrate(x)}
 function draw(){const x=cur(),el=x.t-left,f=Math.min(1,el/x.t);
   $('plFill').style.width=f*100+'%';$('plKnob').style.left=f*100+'%';$('plEl').textContent=fmt(el);$('plRem').textContent='-'+fmt(left);$('plProg').setAttribute('aria-valuenow',Math.round(f*100));
   const tot=PL.reduce((s,k)=>s+T[k].t,0),dn=PL.slice(0,qi).reduce((s,k)=>s+T[k].t,0)+el;
@@ -1593,6 +1619,11 @@ let iceT=null,ice=1200;
 $('after').oninput=()=>$('afterv').textContent=$('after').value;
 $('ice').onclick=()=>{audio();if(iceT){clearInterval(iceT);iceT=null;$('ice').textContent='Seguir '+fmt(ice);return}
   let l=Date.now();iceT=setInterval(()=>{const n=Date.now();ice-=(n-l)/1000;l=n;if(ice<=0){ice=0;clearInterval(iceT);iceT=null;gong(73,10);say('Listo. Tu rodilla descansó. Hasta mañana.');$('ice').textContent='Hielo listo'}else $('ice').textContent='Pausa '+fmt(ice)},250)};
+$('plNav').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.d)};
+$('plCount').onclick=()=>{const w=run;pause();plSheet(false);SHS=w};$('plCount').onkeydown=e=>{if(e.key==='Enter')$('plCount').onclick()};
+$('plSheetGo').onclick=()=>plSheetClose(true);$('plSheet').onclick=e=>{if(e.target.id==='plSheet')plSheetClose(SHS)};
+$('plSheetL').onclick=e=>{const li=e.target.closest('li');if(!li)return;$('plSheet').hidden=true;qi=+li.dataset.i;$('upnext').hidden=true;clearInterval(cdT);load();play()};
+$('jWa').onclick=()=>{let n=store.get('jenny-wa','');if(!n){n=(prompt('WhatsApp de Jenny (10 dígitos)')||'').replace(/\D/g,'');if(!n)return;if(n.length===10)n='52'+n;store.set('jenny-wa',n)}const m=Math.max(1,Math.round(spent/60));const txt='Jenny, terminé '+$('plFrom').textContent+': '+PL.length+' ejercicios, '+m+' min. Dolor después: '+$('after').value+'/10.';window.open('https://wa.me/'+n+'?text='+encodeURIComponent(txt),'_blank')};
 $('save').onclick=()=>{{const p=qPend();const at0=Date.now();p.push({at:at0,src:FP?'fisio':'rcvry'});fetch('../api/notify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'session',src:FP?'fisio':'rcvry',at:at0})}).catch(()=>{});store.set('quesa-pend',p);qFlush();const k=$('fQ').dataset.kind;const st=window.QUESA&&QUESA.status(qAll());if(st&&st.n===0&&st.whole)setTimeout(()=>toast('¡Quesadilla '+QUESA.NAME[k]+' completa!'),2600)}if(FP&&JP&&JP.at===FP)jpSave({doneAt:Date.now(),doneIds:[...FPdone],painBefore:ans.pain,painAfter:+$('after').value,listen});const bef=unlocked(stats()),log=getLog(),m=Math.round(spent/60);
   log.unshift({d:new Date().toISOString(),mode:MODE[mode],before:ans.pain,after:+$('after').value,n:PL.length,m,listen,mood:MOODS[ans.mood??2],wh:ans.where.slice(),ty:ans.type.slice(),disc:ans.discipline||'hybrid'});store.set('snry6-log',log.slice(0,120));
   toast(`+${m+10+(listen?15:0)} gotas para tu loto`);setTimeout(()=>{closePlayer();setTimeout(()=>celebrate(bef),700)},600)};
