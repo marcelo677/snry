@@ -654,6 +654,8 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
 body:has(#player.on) .mini{display:none}
 body:has(#mini:not([hidden])) .hdone{margin-bottom:96px}
 .shr{margin:-4px 0 10px;padding:0;min-height:36px;border:0;background:none;font:600 14px/1 inherit;color:#111;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#hArt .hv{background:radial-gradient(ellipse 90% 70% at 50% 45%,#eeeae0,#e6e1d5 70%)}
+#hArt .hv img{position:absolute;left:0;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;top:calc(38% - .76*min(100vw,560px)*9/16);-webkit-mask-image:linear-gradient(transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 14%,#000 86%,transparent 100%)}
 </style>
 <script src="../quesa.js" defer></script>
 </head>
@@ -1549,7 +1551,7 @@ function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate(
 let goal=Math.min(7,Math.max(1,+store.get('snry6-goal',5)||5));
 function renderHome(){try{todayPaint()}catch(e){console.warn(e)}
   const s=stats(),sec=Q.reduce((a,k)=>a+T[k].t,0),k0=Q.find(k=>!T[k].vis)??0;
-  paint($('hArt'),T[k0].g,k0);
+  {const h=$('hArt');h._p=null;if(!h.querySelector('.hv'))h.innerHTML='<div class="vid hv"><img src="video/1.jpg" alt="Quad set con pelota: acostado boca arriba, pelota bajo la rodilla"></div>'}
   $('hDate').textContent=new Date().toLocaleDateString('es-MX',matchMedia('(max-width:700px)').matches?{day:'numeric',month:'short'}:{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'').replace(/^./,c=>c.toUpperCase());
   $('hKick').textContent=`${mins(sec)} · ${Q.length} prácticas · sesión ${MODE[mode]}`;{const f=$('hFree');if(f)f.textContent='Práctica libre · '+mins(sec)}
   $('hWhy').textContent=why;
