@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>
+/* La app abre siempre en RCVRY. Si el ícono de inicio quedó apuntando a Mi rodilla, o iOS la reanuda aquí tras un rato, vuelve a RCVRY.
+   Se respeta: entrar desde RCVRY (misma sesión), enlaces con #sección o ?parámetros (avisos, "Subir fotos"). */
+(function(){try{var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;var seen=sessionStorage.getItem('rc-open');
+ if(sa&&!seen&&!location.hash&&!location.search){location.replace('/rcvry/');return}
+ var h=0;document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')h=Date.now();else if(sa&&h&&Date.now()-h>20*60*1000)location.replace('/rcvry/')})}catch(e){}})();
+</script>
+
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
