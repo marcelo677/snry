@@ -593,10 +593,44 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
   #player .cue{font-size:15px!important}
   #player .ctl .bigplay{width:58px;height:58px}
 }
+
+/* ===== agenda ===== */
+.aglink{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;padding:0 2px;background:none;border:0;font:600 15px/1 var(--d);color:#111;cursor:pointer}
+.ag{position:fixed;inset:0;z-index:70;background:#f4f4f2;display:flex;flex-direction:column;animation:agIn .26s cubic-bezier(.23,1,.32,1)}
+.ag[hidden]{display:none}
+@keyframes agIn{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.ag{animation:none}}
+.ag-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:max(10px,env(safe-area-inset-top)) 12px 6px}
+.ag-top h2{margin:0;text-align:center;font:600 17px/1 var(--d)}
+.ag-x{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:#111}.ag-x svg{width:22px;height:22px}
+.ag-days{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 12px;scrollbar-width:none;scroll-snap-type:x proximity}
+.ag-days::-webkit-scrollbar{display:none}
+.ag-d{flex:none;width:54px;height:72px;border-radius:16px;border:1px solid rgba(17,17,17,.1);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;scroll-snap-align:start;font-family:var(--d);color:#111;position:relative;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.ag-d:active{transform:scale(.96)}
+.ag-d small{font-size:12px;color:#6b665e;text-transform:capitalize}
+.ag-d b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.ag-d i{position:absolute;bottom:7px;width:6px;height:6px;border-radius:50%;background:#3f6e8c}
+.ag-d[aria-selected=true]{background:#111;border-color:#111;color:#fff}.ag-d[aria-selected=true] small{color:rgba(255,255,255,.7)}.ag-d[aria-selected=true] i{background:#9cc3de}
+.ag-list{flex:1;overflow-y:auto;padding:4px 16px calc(24px + env(safe-area-inset-bottom))}
+.ag-h{margin:6px 2px 10px;font:600 22px/1.15 var(--d);letter-spacing:-.01em}
+.ag-h small{display:block;margin-top:4px;font:500 13.5px/1.3 var(--d);color:#6b665e}
+.ag-r{display:grid;grid-template-columns:52px 10px 1fr auto;gap:10px;align-items:center;min-height:52px;padding:8px 10px;border-radius:14px}
+.ag-r+.ag-r{margin-top:2px}
+.ag-r .t{font:500 14px/1 var(--d);color:#6b665e;font-variant-numeric:tabular-nums}
+.ag-r .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ag-r .x b{display:block;font:600 15.5px/1.25 var(--d);color:#111}
+.ag-r .x small{display:block;margin-top:2px;font-size:13px;color:#6b665e}
+.ag-r.big{background:#fff;border:1px solid rgba(17,17,17,.06)}
+.ag-r.play{cursor:pointer}.ag-r.play:active{transform:scale(.985)}
+.ag-r .go{width:32px;height:32px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center}.ag-r .go svg{width:12px;height:12px}
+.ag-r.past{opacity:.45}
+.ag-r.now{background:#fff;box-shadow:inset 3px 0 0 #c43c1c}
 </style>
 <script src="../quesa.js" defer></script>
 </head>
 <body>
+<div class="ag" id="agView" hidden role="dialog" aria-label="Próximos días"><div class="ag-top"><button class="ag-x" id="agClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Próximos días</h2><span></span></div><div class="ag-days" id="agDays"></div><div class="ag-list" id="agList"></div></div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="w0" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="46" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="2.2"/></filter>
   <filter id="w1" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".015" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="42" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="2.6"/></filter>
@@ -646,6 +680,7 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
       <div class="objs" id="hObjs"></div>
       <div class="alertb" id="hAlert" role="alert" hidden></div>
       <ul class="hoy" id="hToday"></ul>
+      <button class="aglink" id="hAgenda">Próximos días <span aria-hidden="true">›</span></button>
       <div class="hx"><a class="chipb" id="hFoto" href="/bitacora?add=1" style="text-decoration:none;color:inherit"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Subir fotos</span></a><button class="chipb" id="hNight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="hNightT">Rutina nocturna</span></button><button class="chipb" id="hPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span id="hPlanT">Plan de enero</span></button><button class="chipb" id="hFz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><span id="hFzT">Fuerza en casa</span></button><button class="chipb" id="hZero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/><circle cx="5" cy="17" r="1.5"/></svg><span id="hZeroT">Rutina a 0°</span></button><button class="chipb" id="hDesk" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 20v-6h12v6M8 14V6h8v8M4 20h16"/></svg><span id="hDeskT">Alerta silla 45 min</span></button></div></div>
       <div class="end hrow" style="padding-top:16px;border-top:1px solid var(--line)">
         <div id="hLotus"></div>
@@ -689,6 +724,8 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
       </div>
     </div>
   </div>
+  
+  
   <div class="plsheet" id="plSheet" hidden><div role="dialog" aria-label="Ejercicios de la práctica"><h3 id="plSheetT"></h3><p class="sub" id="plSheetH"></p><ol id="plSheetL"></ol><button class="go" id="plSheetGo">Empezar</button></div></div>
   <div class="card" id="upnext" hidden>
     <p class="cq" id="unQ"></p><div class="small" id="unQA" style="margin-top:4px"></div>
@@ -1711,6 +1748,44 @@ let iceT=null,ice=1200;
 $('after').oninput=()=>$('afterv').textContent=$('after').value;
 $('ice').onclick=()=>{audio();if(iceT){clearInterval(iceT);iceT=null;$('ice').textContent='Seguir '+fmt(ice);return}
   let l=Date.now();iceT=setInterval(()=>{const n=Date.now();ice-=(n-l)/1000;l=n;if(ice<=0){ice=0;clearInterval(iceT);iceT=null;gong(73,10);say('Listo. Tu rodilla descansó. Hasta mañana.');$('ice').textContent='Hielo listo'}else $('ice').textContent='Pausa '+fmt(ice)},250)};
+
+/* ===== agenda: próximos días ===== */
+const AGC={meds:'#8c3b2f',rut:'#e0603f',jen:'#3f6e8c',food:'#d29b3a',sun:'#e8b84a',fz:'#b07d2a',q:'#9b6a5a',walk:'#7a8f6b',chk:'#6b665e'};
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function agendaFor(d,plan){const k=iso(d),dow=d.getDay(),S=(plan&&plan.sessions)||[],js=S.filter(x=>x.d===k),jm=js.find(x=>x.h<'12:00'),jn=js.find(x=>x.h>='20:00'),ja=js.find(x=>x.h>='12:00'&&x.h<'20:00');const E=[];const add=(h,c,t,s,r,big)=>E.push({h,c,t,s,r,big});
+  add('06:00',AGC.meds,'Medicamentos','Cipro + TMP-SMX + Fosfocil');
+  add('07:00',AGC.rut,'Rutina a 0°','En casa, solo · 37 min','cero');
+  if(!jm)add('07:45',AGC.food,'Desayuno','Burrito');
+  if(jm)add('08:00',AGC.jen,'Jenny','Fisio · '+((jm.t.split('·')[1]||'').trim()||'mañana')+' · 1 h',null,1);
+  add('09:00',AGC.sun,'Sol en Bin Bin','1 h · caminar talón primero');
+  if(jm)add('09:30',AGC.food,'Desayuno','Burrito, después de Jenny');
+  if(k==='2026-12-18')add('09:00',AGC.chk,'Llamar a fisio deportivo','Valoración, paquetes, electroestimulación');
+  if(dow===1&&k>='2026-12-21'&&k<='2027-01-25')add('08:00',AGC.chk,'Medición semanal','Foto de lado: flexión y extensión');
+  if(!jm&&dow!==0&&k<='2027-01-03')add('10:00',AGC.fz,'Fuerza en casa','20 min','fuerza');
+  add('11:00',AGC.q,'Cuádriceps cada hora','11:00 a 20:00 · 3 min','quad');
+  add('14:00',AGC.meds,'Medicamentos','Cipro + TMP-SMX + Fosfocil');
+  if(ja)add(ja.h,AGC.jen,'Jenny','Fisio · tarde · 1 h',null,1);
+  add('15:00',AGC.rut,'Rutina a 0°','37 min','cero');
+  add('17:30',AGC.walk,'Caminar en el parque','20 min · talón primero');
+  if(!jn)add('21:00',AGC.rut,'Rutina a 0°','Luego a dormir con la pierna recta','cero');
+  if(jn)add('21:30',AGC.jen,'Jenny','Fisio en casa · 1 h',null,1);
+  add('22:00',AGC.meds,'Medicamentos','Cipro + TMP-SMX + Fosfocil');
+  return E.sort((a,b)=>a.h<b.h?-1:a.h>b.h?1:0)}
+let AGP=null,AGSEL=0;
+function agDay(i){return new Date(new Date().setHours(12,0,0,0)+i*864e5)}
+function agPaint(){const days=[];for(let i=0;i<21;i++)days.push(agDay(i));const S=(AGP&&AGP.sessions)||[];
+  $('agDays').innerHTML=days.map((d,i)=>`<button class="ag-d" role="tab" aria-selected="${i===AGSEL}" data-i="${i}"><small>${i===0?'hoy':d.toLocaleDateString('es-MX',{weekday:'short'}).replace('.','')}</small><b>${d.getDate()}</b>${S.some(x=>x.d===iso(d))?'<i></i>':''}</button>`).join('');
+  const d=days[AGSEL],E=agendaFor(d,AGP),now=new Date(),hm=now.getHours()*60+now.getMinutes(),mm=h=>{const[a,b]=h.split(':').map(Number);return a*60+b};
+  const jen=E.filter(e=>e.t==='Jenny').map(e=>e.h).join(' y ');
+  const tt=AGSEL===0?'Hoy':AGSEL===1?'Mañana':d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+  const go='<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
+  $('agList').innerHTML=`<h3 class="ag-h">${tt.charAt(0).toUpperCase()+tt.slice(1)}<small>${jen?'Jenny a las '+jen:'Sin Jenny · día por tu cuenta'}</small></h3>`+E.map((e,i)=>{const t0=mm(e.h),t1=E[i+1]?mm(E[i+1].h):24*60,st=AGSEL===0?(hm>=t1?' past':hm>=t0?' now':''):'';return `<div class="ag-r${e.big?' big':''}${e.r?' play':''}${st}" ${e.r?`role="button" tabindex="0" data-r="${e.r}"`:''} style="--c:${e.c}"><span class="t">${e.h}</span><span class="dot"></span><span class="x"><b>${esc(e.t)}</b><small>${esc(e.s)}</small></span>${e.r?go:''}</div>`}).join('');
+  const sel=$('agDays').querySelector('[aria-selected=true]');sel&&sel.scrollIntoView({inline:'center',block:'nearest'})}
+function agOpen(){$('agView').hidden=false;AGSEL=0;agPaint();if(window.PLANVIEW)PLANVIEW.load().then(p=>{AGP=p;agPaint()}).catch(()=>{})}
+$('hAgenda').onclick=agOpen;$('agClose').onclick=()=>{$('agView').hidden=true;if(/[?&]r=agenda/.test(location.search))history.replaceState(null,'',location.pathname)};
+$('agDays').onclick=e=>{const b=e.target.closest('.ag-d');if(!b)return;AGSEL=+b.dataset.i;agPaint()};
+$('agList').onclick=e=>{const r=e.target.closest('[data-r]');if(!r)return;const L=r.dataset.r==='cero'?ZERO:r.dataset.r==='quad'?QUAD:FUERZA;$('agView').hidden=true;openPlayer(L.slice(),0,r.querySelector('b').textContent)};
+if(/[?&]r=agenda\b/.test(location.search))setTimeout(agOpen,200);
 $('plNav').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.d)};
 $('plCount').onclick=()=>{const w=run;pause();plSheet(false);SHS=w};$('plCount').onkeydown=e=>{if(e.key==='Enter')$('plCount').onclick()};
 $('plSheetGo').onclick=()=>plSheetClose(true);$('plSheet').onclick=e=>{if(e.target.id==='plSheet')plSheetClose(SHS)};
@@ -1731,6 +1806,7 @@ if(RC){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home'
 }
 </script>
 <dialog id="planDlg" style="border:0;border-radius:22px;padding:18px;max-width:520px;width:calc(100% - 24px);max-height:86vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:18px">Plan de rehabilitación</b><button id="planX" style="border:0;background:#eef1f4;border-radius:99px;min-height:40px;padding:0 14px;font-weight:600">Cerrar</button></div><div id="planBody"></div></dialog>
+
 <script src="/plan-view.js"></script>
 <script>{const d=document.getElementById("planDlg");document.getElementById("hPlan").onclick=()=>{PLANVIEW.render(document.getElementById("planBody"));d.showModal()};document.getElementById("planX").onclick=()=>d.close();PLANVIEW.load().then(p=>{const {next}=PLANVIEW.state(p);if(next)document.getElementById("hPlanT").textContent="Jenny · "+PLANVIEW.fd(next.d)+" "+next.h}).catch(()=>{})}</script>
 </body>
