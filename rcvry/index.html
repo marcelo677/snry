@@ -653,6 +653,7 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
 .mi-b{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;display:grid;place-items:center;cursor:pointer;flex:none}.mi-b svg{width:18px;height:18px}.mi-b.x{background:rgba(255,255,255,.14);color:#fff}
 body:has(#player.on) .mini{display:none}
 body:has(#mini:not([hidden])) .hdone{margin-bottom:96px}
+.shr{margin:-4px 0 10px;padding:0;min-height:36px;border:0;background:none;font:600 14px/1 inherit;color:#111;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 <script src="../quesa.js" defer></script>
 </head>
@@ -736,7 +737,7 @@ body:has(#mini:not([hidden])) .hdone{margin-bottom:96px}
   <div class="canvas" id="plArt"></div>
   <div class="ui">
     <div class="top"><div class="psegs" id="psegs"></div>
-      <div class="pl-top"><button class="ic" id="plClose" aria-label="Minimizar: el audio sigue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="pl-from"><span id="plFrom"></span> · <span id="plPct">0%</span></div><div style="display:flex"><button class="ic" id="plVoice" aria-label="Voz guía" aria-pressed="true"></button><button class="ic" id="plFicha" aria-label="Ficha: nombre, músculos y cómo hacerla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button></div></div></div>
+      <div class="pl-top"><button class="ic" id="plClose" aria-label="Minimizar: el audio sigue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="pl-from"><span id="plFrom"></span> · <span id="plPct">0%</span></div><div style="display:flex"><button class="ic" id="plShare" aria-label="Compartir este ejercicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7h14v-7"/></svg></button><button class="ic" id="plVoice" aria-label="Voz guía" aria-pressed="true"></button><button class="ic" id="plFicha" aria-label="Ficha: nombre, músculos y cómo hacerla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button></div></div></div>
     <p class="intent" id="plInt"></p>
     <div class="bword" id="bword"><span id="bwT">Respira</span><b id="bwN"></b></div>
     <div class="swipe" id="plSwipe"></div>
@@ -758,7 +759,7 @@ body:has(#mini:not([hidden])) .hdone{margin-bottom:96px}
   </div>
   
   
-  <div class="plsheet" id="plSheet" hidden><div role="dialog" aria-label="Ejercicios de la práctica"><h3 id="plSheetT"></h3><p class="sub" id="plSheetH"></p><ol id="plSheetL"></ol><button class="go" id="plSheetGo">Empezar</button></div></div>
+  <div class="plsheet" id="plSheet" hidden><div role="dialog" aria-label="Ejercicios de la práctica"><h3 id="plSheetT"></h3><p class="sub" id="plSheetH"></p><button class="shr" id="plSheetSh">Compartir enlace</button><ol id="plSheetL"></ol><button class="go" id="plSheetGo">Empezar</button></div></div>
   <div class="card" id="upnext" hidden>
     <p class="cq" id="unQ"></p><div class="small" id="unQA" style="margin-top:4px"></div>
     <p class="small" style="margin:12px 0 0">¿Cómo se sintió?</p>
@@ -1749,8 +1750,16 @@ function openPlayer(list,i,from){if(clinAlert()){toast('Temperatura ≥ 38 °C: 
   $('mini').hidden=true;$('player').classList.add('on');$('finish').hidden=true;$('upnext').hidden=true;load();if(i===0&&list.length>2){pause();plSheet(true)}else play()}
 function dName(k){const x=T[k],d0=String(x.d||'').split(' · ')[0];return /^(Método T|Rutina a 0°|Tarea de Jenny|Fuerza en casa|Rutina|Cuádriceps)/i.test(d0)||!d0?x.n:d0}
 function navPaint(){const p=PL[qi-1],n=PL[qi+1],N=k=>esc(dName(k));$('plNav').innerHTML=(p!=null?`<button data-d="-1">‹ Antes: ${N(p)}</button>`:'<span>Primer ejercicio</span>')+(n!=null?`<button data-d="1">Sigue: ${N(n)} ›</button>`:'<span style="margin-left:auto">Último ejercicio</span>')}
-let SHS=false,PLR=null,PLF='';function plSheet(start){SHS=start;const tot=PL.reduce((a,k)=>a+T[k].t,0),left=PL.slice(qi).reduce((a,k)=>a+T[k].t,0);$('plSheetT').textContent=$('plFrom').textContent;$('plSheetH').textContent=PL.length+' ejercicios · '+mins(tot)+(qi?' · faltan '+mins(left):'');$('plSheetL').innerHTML=PL.map((k,i)=>`<li class="${i<qi?'done':i===qi?'now':''}" data-i="${i}"><span class="n">${i<qi?'✓':i+1}</span><span class="t">${esc(dName(k))}<small>${esc(dName(k)===T[k].n?(T[k].dose||''):T[k].n)}</small></span><span class="m">${mins(T[k].t)}</span><button class="xd${hToday().some(o=>o.kind==='x'&&o.id===String(k))?' on':''}" data-xd="${k}" aria-label="Marcar hecho">✓</button></li>`).join('');$('plSheetGo').textContent=start?'Empezar':'Seguir';$('plSheet').hidden=false}
+let SHS=false,PLR=null,PLF='';
+const slug=n=>String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let SLG=null;const exSlug=k=>{if(!SLG){const seen={};SLG=T.map(x=>{const b=slug(x.n);seen[b]=(seen[b]||0)+1;return seen[b]>1?b+'-'+seen[b]:b})}return SLG[k]};
+function exFind(q){q=String(q).toLowerCase();if(MTK[q]!=null)return MTK[q];if(/^\d+$/.test(q)&&T[+q])return +q;return T.findIndex((x,k)=>exSlug(k)===q)}
+const BASE=location.origin+'/rcvry/';const exURL=k=>BASE+'?ex='+exSlug(k),rtURL=r=>BASE+'?r='+r;
+window.EXLIST=()=>T.map((x,k)=>[exSlug(k),x.n,x.d,x.src||'']);
+async function shareLink(url,title){try{if(navigator.share){await navigator.share({title,text:title,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);toast('Enlace copiado')}catch(e){prompt('Copia el enlace:',url)}}function plSheet(start){SHS=start;const tot=PL.reduce((a,k)=>a+T[k].t,0),left=PL.slice(qi).reduce((a,k)=>a+T[k].t,0);$('plSheetT').textContent=$('plFrom').textContent;$('plSheetH').textContent=PL.length+' ejercicios · '+mins(tot)+(qi?' · faltan '+mins(left):'');$('plSheetL').innerHTML=PL.map((k,i)=>`<li class="${i<qi?'done':i===qi?'now':''}" data-i="${i}"><span class="n">${i<qi?'✓':i+1}</span><span class="t">${esc(dName(k))}<small>${esc(dName(k)===T[k].n?(T[k].dose||''):T[k].n)}</small></span><span class="m">${mins(T[k].t)}</span><button class="xd${hToday().some(o=>o.kind==='x'&&o.id===String(k))?' on':''}" data-xd="${k}" aria-label="Marcar hecho">✓</button></li>`).join('');$('plSheetGo').textContent=start?'Empezar':'Seguir';$('plSheetSh').textContent=PLR?'Compartir rutina':'Compartir enlace';$('plSheet').hidden=false}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-xd]');if(!b)return;e.stopPropagation();const k=b.dataset.xd,ex=hToday().find(o=>o.kind==='x'&&o.id===k);if(ex)hDel(ex.at);else hAdd('x',k,dName(+k),'manual');b.classList.toggle('on',!ex)},true);
+document.getElementById('plSheetSh').onclick=e=>{e.stopPropagation();if(PLR)shareLink(rtURL(PLR),RNAME[PLR]+' · RCVRY');else{const k=PL[qi];shareLink(exURL(k),dName(k)+' · RCVRY')}};
 function plSheetClose(go){$('plSheet').hidden=true;if(go)play()}
 
 const segs=()=>{$('psegs').innerHTML=PL.map(()=>'<i><b></b></i>').join('')};
@@ -1809,6 +1818,7 @@ function go(d){const n=qi+d;if(n<0)return;if(n>=PL.length){$('upnext').hidden=tr
 $('plPlay').onclick=()=>{if(run){pause();musStop()}else play()};
 $('plNext').onclick=()=>go(1);
 $('plPrev').onclick=()=>{if(cur().t-left>3||qi===0){left=cur().t;draw()}else go(-1)};
+$('plShare').onclick=()=>{const k=cur().k;shareLink(exURL(k),dName(k)+' · RCVRY')};
 $('plClose').onclick=()=>{if(!$('finish').hidden){closePlayer();return}minimize()};
 function minimize(){$('player').classList.remove('on');$('mini').hidden=false;miniPaint();renderHome()}
 function miniPaint(){if($('mini').hidden)return;const x=cur();$('miniT').textContent=dName(x.k);$('miniS').textContent=(PLF?PLF+' · ':'')+(qi+1)+'/'+PL.length+' · '+(run?Math.max(0,Math.ceil(left))+' s':'en pausa');$('miniP').innerHTML=run?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'}
@@ -1887,8 +1897,8 @@ paint($('spArt'),'k',3,false);$('spMark').innerHTML=`<svg class="lotus" viewBox=
   <circle cx="100" cy="110" r="8" fill="#13233a"/></g></svg>`;
 $('spGo').onclick=()=>{audio();try{if(SS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}}catch(e){}renderStep();show('s-ci')};
 const RQ=/[?&]r=cero\b/.test(location.search),RF=/[?&]r=fuerza\b/.test(location.search);const RC=/[?&]r=quad\b/.test(location.search);const RX=/[?&]r=flex\b/.test(location.search);
-const EXQ=(location.search.match(/[?&]ex=([a-z0-9]+)/i)||[])[1];
-if(RX){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FLEXB.slice(),0,'Flexión con banda'),60)}else if(RC){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(QUAD.slice(),0,'Cuádriceps'),60)}else if(RF){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FUERZA.slice(),0,'Fuerza en casa'),60)}else if(RQ){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(ZERO.slice(),0,'Rutina a 0°'),60)}else if(EXQ&&(MTK[EXQ]!=null||T[+EXQ])){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');const ek=MTK[EXQ]!=null?MTK[EXQ]:+EXQ;setTimeout(()=>openPlayer([ek],0,'Método T'),60)}else if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else{if(prev&&prev.ans)ans=Object.assign({},ans,prev.ans,{mood:prev.ans.mood??2});build();renderHome();show('s-home')}
+const EXQ0=(location.search.match(/[?&]ex=([a-z0-9-]+)/i)||[])[1];const EXK=EXQ0?exFind(EXQ0):-1;const EXQ=EXK>=0?String(EXK):null;
+if(RX){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FLEXB.slice(),0,'Flexión con banda'),60)}else if(RC){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(QUAD.slice(),0,'Cuádriceps'),60)}else if(RF){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FUERZA.slice(),0,'Fuerza en casa'),60)}else if(RQ){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(ZERO.slice(),0,'Rutina a 0°'),60)}else if(EXQ&&(MTK[EXQ]!=null||T[+EXQ])){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');const ek=+EXQ;setTimeout(()=>openPlayer([ek],0,dName(ek)),60)}else if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else{if(prev&&prev.ans)ans=Object.assign({},ans,prev.ans,{mood:prev.ans.mood??2});build();renderHome();show('s-home')}
 }
 </script>
 <dialog id="planDlg" style="border:0;border-radius:22px;padding:18px;max-width:520px;width:calc(100% - 24px);max-height:86vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:18px">Plan de rehabilitación</b><button id="planX" style="border:0;background:#eef1f4;border-radius:99px;min-height:40px;padding:0 14px;font-weight:600">Cerrar</button></div><div id="planBody"></div></dialog>
