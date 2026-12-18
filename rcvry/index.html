@@ -626,6 +626,15 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
 .ag-r.past{opacity:.45}
 .ag-r.now{background:#fff;box-shadow:inset 3px 0 0 #c43c1c}
 .gam{display:none!important}
+
+.hoy li.meds{align-items:flex-start;padding-top:10px;padding-bottom:10px}
+.hoy .mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.mslot{min-height:48px;border-radius:12px;border:1px solid rgba(17,17,17,.12);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;color:#111;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.mslot:active{transform:scale(.97)}.mslot b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.mslot small{font-size:11.5px;color:#6b665e}
+.mslot.on{background:#111;border-color:#111;color:#fff}.mslot.on small{color:rgba(255,255,255,.75)}
+.mslot.late{border-color:#c43c1c;box-shadow:inset 0 0 0 1px #c43c1c}.mslot.late small{color:#c43c1c;font-weight:600}
+.hoy li.ciq{background:#111;color:#fff}.hoy li.ciq small{color:rgba(255,255,255,.72)}.hoy li.ciq .ic2{background:#fff;color:#111}.hoy li.ciq .go{background:#fff;color:#111}
+.pushl{margin:10px 2px 0;font-size:13px;color:#5d5a54}.pushl a{color:#111;font-weight:600}.pon{color:#2f7d4f}.poff{color:#c43c1c}
 </style>
 <script src="../quesa.js" defer></script>
 </head>
@@ -682,6 +691,7 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
       <div class="objs" id="hObjs"></div>
       <div class="alertb" id="hAlert" role="alert" hidden></div>
       <ul class="hoy" id="hToday"></ul>
+      <p class="pushl" id="hPush"></p>
       <button class="aglink" id="hAgenda">Próximos días <span aria-hidden="true">›</span></button>
       <div class="hx"><a class="chipb" id="hFoto" href="/bitacora?add=1" style="text-decoration:none;color:inherit"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Subir fotos</span></a><button class="chipb" id="hNight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="hNightT">Rutina nocturna</span></button><button class="chipb" id="hPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span id="hPlanT">Plan de enero</span></button><button class="chipb" id="hFz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><span id="hFzT">Fuerza en casa</span></button><button class="chipb" id="hZero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/><circle cx="5" cy="17" r="1.5"/></svg><span id="hZeroT">Rutina a 0°</span></button><button class="chipb" id="hDesk" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 20v-6h12v6M8 14V6h8v8M4 20h16"/></svg><span id="hDeskT">Alerta silla 45 min</span></button></div></div>
       <div class="end hrow" style="padding-top:16px;border-top:1px solid var(--line)">
@@ -767,8 +777,8 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
   <h3 class="h3">Rango de movimiento hoy</h3><p class="sub">Mide con goniómetro o app. Extensión: grados que faltan para estirar (meta 0°).</p>
   <div class="romcard">
     <div class="k3rom" id="k3rom"></div><p class="kcap" id="k3romCap" style="margin:-2px 0 6px"></p>
-    <div class="romrow"><b>Extensión</b><input type="range" id="rExt" min="-5" max="20" step="1" value="2" aria-label="Extensión en grados"><span class="num" id="rExtV">2°</span></div>
-    <div class="romrow"><b>Flexión</b><input type="range" id="rFlx" min="30" max="140" step="1" value="100" aria-label="Flexión en grados"><span class="num" id="rFlxV">100°</span></div>
+    <div class="romrow"><b>Extensión</b><input type="range" id="rExt" min="0" max="40" step="1" value="2" aria-label="Extensión en grados"><span class="num" id="rExtV">2°</span></div>
+    <div class="romrow"><b>Flexión</b><input type="range" id="rFlx" min="30" max="150" step="1" value="100" aria-label="Flexión en grados"><span class="num" id="rFlxV">100°</span></div>
     <div class="romrow"><b>CPM hoy</b><div style="display:flex;gap:8px;align-items:center"><button class="ic" id="rCpmM" aria-label="Menos sesiones de CPM" style="border:1px solid var(--line)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><button class="ic" id="rCpmP" aria-label="Más sesiones de CPM" style="border:1px solid var(--line)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div><span class="num" id="rCpmV">0</span></div>
     <button class="cta sm" id="rSave">Registrar medición</button>
     <div id="romChart"></div>
@@ -1197,20 +1207,40 @@ window.ZERO=ZERO;
 const KN=n=>T.findIndex(x=>x.n===n);
 const FUERZA=[KN('Supta Dandasana'),KN('Eka Pada Urdhva Prasarita'),MTK.mtf7,KN('Anantasana'),KN('Marjaryasana-Bitilasana'),KN('Gomukhasana brazos'),KN('Garudasana brazos'),MTK.fzice].filter(k=>k>=0&&T[k]);
 window.FUERZA=FUERZA;
+
+/* ===== estado del servidor: medicamentos y medidas ===== */
+let SST=null;const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hmT=ts=>{const d=new Date(ts);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+function stLoad(){return fetch('/api/state',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){SST=j;window.todayPaint&&todayPaint()}}).catch(()=>{})}
+function lastRom(){const L=((SST&&SST.rom)||[]).filter(x=>!x.deleted).sort((a,b)=>a.ts-b.ts);const f=L.filter(x=>x.kind==='flex').pop(),e=L.filter(x=>x.kind==='ext').pop();return {f,e}}
+function medSlots(){const q=((SST&&SST.meds&&SST.meds.cfg)||{}).q8||'06:00';const[h,m]=q.split(':').map(Number);const f=x=>String((h+x)%24).padStart(2,'0')+':'+String(m).padStart(2,'0');return [['am',f(0)],['md',f(8)],['pm',f(16)]]}
+function medsHTML(){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),tk=(SST&&SST.meds&&SST.meds[dkey(now)])||{};
+  const b=medSlots().map(([s,t])=>{const on=tk['cipro_'+s]||tk['tmp_'+s]||tk['fosfo_'+s];const[a,c]=t.split(':').map(Number),late=!on&&nm>a*60+c+30;return `<button class="mslot${on?' on':''}${late?' late':''}" data-ms="${s}" aria-pressed="${!!on}"><b>${t}</b><small>${on?'✓ '+hmT(on):late?'Pendiente':'Por tomar'}</small></button>`}).join('');
+  return `<li class="static meds" style="--c:#8c3b2f"><span class="ic2">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="7" rx="3.5"/><path d="M12 9v7"/></svg>'}</span><span class="tx"><b>Medicamentos</b><small>Toca cada toma al tomarla</small><span class="mrow">${b}</span></span></li>`}
+function medTap(s){const now=new Date(),dk=dkey(now);SST=SST||{};SST.meds=SST.meds||{};const d=SST.meds[dk]=SST.meds[dk]||{};const on=d['cipro_'+s];
+  if(on&&!confirm('¿Desmarcar esta toma?'))return;const v=on?0:Date.now();const patch={};['cipro','tmp','fosfo'].forEach(k=>{d[k+'_'+s]=v;patch[k+'_'+s]=v});
+  todayPaint();toast(v?'Toma registrada':'Toma desmarcada');fetch('/api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},meds:{[dk]:patch}})}).catch(()=>toast('Sin conexión: vuelve a marcarla luego'))}
+async function pushLine(){const el=document.getElementById('hPush');if(!el)return;let ok=false;try{if('serviceWorker' in navigator&&'PushManager' in window){const reg=await navigator.serviceWorker.getRegistration('/');const sb=reg&&await reg.pushManager.getSubscription();ok=!!sb}}catch(e){}
+  el.innerHTML=ok?'<span class="pon">●</span> Avisos activos en este teléfono':'<span class="poff">●</span> Avisos apagados en este teléfono · <a href="/bitacora#notificaciones">Activarlos</a>'}
+setInterval(()=>{if(document.visibilityState==='visible'&&window.todayPaint)todayPaint()},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')stLoad()});
 function todayPaint(){const el=document.getElementById('hToday');if(!el)return;const now=new Date(),hm=now.getHours()*60+now.getMinutes(),day=now.toISOString().slice(0,10);
   const R0=day==='2026-12-17'?['09:00','15:00','17:30','20:00']:['07:00','15:00','21:00'];const nx=R0.find(t=>{const[a,b]=t.split(':').map(Number);return a*60+b>hm});
-  const IC={fx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h9l3-9"/><path d="M16 9c-3-1-7 0-10 3" stroke-dasharray="2 3"/></svg>',leg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/></svg>',q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6 9l6-6 6 6"/></svg>',f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>',j:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
+  const IC={ci:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>',m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M4 20L18 6"/><path d="M10 20a6 6 0 0 0-1.8-4.3"/></svg>',fx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h9l3-9"/><path d="M16 9c-3-1-7 0-10 3" stroke-dasharray="2 3"/></svg>',leg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/></svg>',q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6 9l6-6 6 6"/></svg>',f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>',j:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
   const go='<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
   const tot=l=>mins(l.reduce((a,k)=>a+T[k].t,0));const rows=[];
+  const ciD=store.get('snry6-ci',null);const ciDone=ciD&&ciD.day===new Date().toDateString();
   rows.push({r:'cero',c:'#e0603f',i:IC.leg,t:'Rutina a 0°',s:tot(ZERO)+' · '+(nx?'siguiente a las '+nx:'3 veces al día')});
   rows.push({r:'quad',c:'#8c3b2f',i:IC.q,t:'Cuádriceps',s:tot(QUAD)+' · cada hora, de 11:00 a 20:00'});
   rows.push({r:'flex',c:'#5b5a8a',i:IC.fx,t:'Flexión con banda',s:tot(FLEXB)+' · 13:00 y 19:00'});
   if(now.getDay()!==0&&day<='2027-01-03')rows.push({r:'fuerza',c:'#d29b3a',i:IC.f,t:'Fuerza en casa',s:tot(FUERZA)+' · 10:00'});
-  el.innerHTML=rows.map(x=>`<li role="button" tabindex="0" data-r="${x.r}" style="--c:${x.c}"><span class="ic2">${x.i}</span><span class="tx"><b>${x.t}</b><small>${esc(x.s)}</small></span>${go}</li>`).join('');
+  const lr=lastRom(),dk=dkey(now),todayM=lr.e&&lr.e.day===dk||lr.f&&lr.f.day===dk;
+  rows.push({a:'rom',c:'#1f6f8b',i:IC.m,t:'Medir extensión y flexión',s:(lr.e||lr.f?`Última: ${lr.e?(lr.e.deg>0?'−'+lr.e.deg:'0')+'°':'—'} · ${lr.f?lr.f.deg+'°':'—'}`:'Aún sin medidas')+(todayM?' · hoy ✓':' · mide hoy')});
+  el.innerHTML=(ciDone?'':`<li role="button" tabindex="0" data-a="ci" class="ciq" style="--c:#111"><span class="ic2">${IC.ci}</span><span class="tx"><b>Check-in de hoy</b><small>1 min · cómo amaneció la rodilla</small></span>${go}</li>`)+medsHTML()+rows.map(x=>x.a?`<li role="button" tabindex="0" data-a="${x.a}" style="--c:${x.c}"><span class="ic2">${x.i}</span><span class="tx"><b>${x.t}</b><small>${esc(x.s)}</small></span>${go}</li>`:`<li role="button" tabindex="0" data-r="${x.r}" style="--c:${x.c}"><span class="ic2">${x.i}</span><span class="tx"><b>${x.t}</b><small>${esc(x.s)}</small></span>${go}</li>`).join('');pushLine();
   if(window.PLANVIEW)PLANVIEW.load().then(p=>{const s=p.sessions.find(z=>z.d===day);if(!s||document.getElementById('hJen'))return;const v=(s.t.split('·')[2]||'').trim();el.insertAdjacentHTML('beforeend',`<li class="static" id="hJen" style="--c:#3f6e8c"><span class="ic2">${IC.j}</span><span class="tx"><b>Jenny · ${s.h}</b><small>${esc((s.t.split('·')[1]||'').trim()+(v?' · '+v:''))}</small></span></li>`)}).catch(()=>{});
-  el.onclick=e=>{const li=e.target.closest('li[data-r]');if(!li)return;const r=li.dataset.r;const L=r==='cero'?ZERO:r==='quad'?QUAD:r==='flex'?FLEXB:FUERZA;openPlayer(L.slice(),0,li.querySelector('b').textContent)};
+  el.onclick=e=>{const mb=e.target.closest('[data-ms]');if(mb){medTap(mb.dataset.ms);return}const la=e.target.closest('li[data-a]');if(la){const a=la.dataset.a;if(a==='ci'){$('redo').click()}else if(a==='rom'){$('openProg').click();setTimeout(()=>{const r=document.querySelector('#prog .romcard');r&&r.scrollIntoView({block:'start',behavior:'smooth'})},450)}return}const li=e.target.closest('li[data-r]');if(!li)return;const r=li.dataset.r;const L=r==='cero'?ZERO:r==='quad'?QUAD:r==='flex'?FLEXB:FUERZA;openPlayer(L.slice(),0,li.querySelector('b').textContent)};
   el.onkeydown=e=>{if(e.key==='Enter'){const li=e.target.closest('li[data-r]');li&&li.click()}}}
-window.todayPaint=todayPaint;
+window.todayPaint=todayPaint;stLoad();
 {const k=T.length,b=KN('Extensión Sentado');MTK.jtoa=k;T.push({k,n:'Toalla en el Piso',d:'Tarea de Jenny · deslizar adelante y atrás',g:'k',t:180,l:0,f:0,c:'Sentado en una silla con el pie izquierdo sobre una toalla en el piso. Desliza el pie hacia adelante hasta estirar la rodilla lo más que puedas y luego hacia atrás, doblando lo más que puedas. Lento, sin dolor fuerte.',w:'Mueve la rodilla en todo su rango sin carga: gana extensión al ir adelante y flexión al ir atrás.',o:'ext',o2:['flx'],ct:'Movilidad activa',ch:'cerrada',ld:0,dose:'3 min · adelante y atrás',it:'Adelante, me estiro. Atrás, me doblo.',mod:'physio',src:'jenny',mt:'jtoa',sc:'Desliza la toalla adelante y atrás.'});POSE[k]=b>=0?POSE[b]:Z0_POSE[0];ANIM[k]=b>=0?ANIM[b]:null;SK[k]=b>=0?SK[b]:Z0_SK[0];VO.push('Siéntate con el pie sobre la toalla. [pausa 2] Desliza hacia adelante, estira la rodilla. [pausa 3] Ahora hacia atrás, dobla. [pausa 3] Lento y sin dolor fuerte. *Adelante, me estiro. Atrás, me doblo.*');ZERO.splice(1,0,k)}
 
 
@@ -1558,8 +1588,8 @@ deskSet(!!store.get('snry6-desk',{}).active);
 const getRom=()=>store.get('snry6-rom',[]);
 let cpm=0;
 function romInit(){const r=getRom(),t=new Date().toDateString(),last=r[r.length-1];
-  if(last){$('rExt').value=last.ext;$('rFlx').value=last.flx}cpm=last&&new Date(last.d).toDateString()===t?+last.cpm||0:0;romSync()}
-function romSync(){$('rExtV').textContent=$('rExt').value+'°';$('rFlxV').textContent=$('rFlx').value+'°';$('rCpmV').textContent=cpm;romChart()}
+  if(last){$('rExt').value=last.ext;$('rFlx').value=last.flx}{const lr=lastRom();if(lr.e&&(!last||lr.e.ts>new Date(last.d).getTime()))$('rExt').value=lr.e.deg;if(lr.f&&(!last||lr.f.ts>new Date(last.d).getTime()))$('rFlx').value=lr.f.deg}cpm=last&&new Date(last.d).toDateString()===t?+last.cpm||0:0;romSync()}
+function romSync(){$('rExtV').textContent=(+$('rExt').value>0?'−':'')+$('rExt').value+'°';$('rFlxV').textContent=$('rFlx').value+'°';$('rCpmV').textContent=cpm;romChart()}
 let romView='flx';
 function rom3d(){const a=romView==='flx'?+$('rFlx').value:Math.max(0,+$('rExt').value),f=+$('rFlx').value;
   if(K3)K3.set({angle:a});$('k3romCap').textContent=K3?(romView==='flx'?`Flexión ${f}° · metas 90° y 120°${f>=120?' ✓':''}`:`Extensión: te faltan ${$('rExt').value}° · meta 0°`)+' · gira la rodilla con el dedo':'';const nx=$('k3romCap').nextElementSibling;if(K3&&!(nx&&nx.classList.contains('kcred')))$('k3romCap').insertAdjacentHTML('afterend',`<p class="kcred">${K3.CREDIT}</p>`)}
@@ -1567,7 +1597,9 @@ $('rExt').oninput=()=>{romView='ext';romSync();rom3d()};$('rFlx').oninput=()=>{r
 $('rCpmM').onclick=()=>{cpm=Math.max(0,cpm-1);romSync()};$('rCpmP').onclick=()=>{cpm=Math.min(5,cpm+1);romSync()};
 $('rSave').onclick=()=>{const r=getRom(),ci=store.get('snry6-ci',null),a=ci&&ci.day===new Date().toDateString()?ci.ans:ans;
   r.push({d:new Date().toISOString(),ext:+$('rExt').value,flx:+$('rFlx').value,cpm,swelling:(a.where||[]).includes('Suprarrotuliana')&&(a.type||[]).includes('Hinchazón')?'suprapatellar':''});
-  store.set('snry6-rom',r.slice(-200));romSync();toast('Medición guardada')};
+  store.set('snry6-rom',r.slice(-200));romSync();toast('Medición guardada');
+  {const at=Date.now(),day=dkey(new Date()),E=[{at,ts:at,day,kind:'ext',deg:Math.max(0,+$('rExt').value),by:'rcvry'},{at:at+1,ts:at+1,day,kind:'flex',deg:+$('rFlx').value,by:'rcvry'}];SST=SST||{};SST.rom=(SST.rom||[]).concat(E);todayPaint();
+   fetch('/api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},rom:E})}).catch(()=>toast('Sin conexión: la medida quedó solo en este teléfono'))}};
 function romChart(){const r=getRom().slice(-14);if(!r.length){$('romChart').innerHTML='<p class="sub" style="margin:10px 0 0">Registra tu primera medición para ver la curva.</p>';return}
   const W=320,mk=(key,lo,hi,goals,col,lab)=>{const H=110,x=i=>r.length<2?W/2:14+i*(W-28)/(r.length-1),y=v=>8+(hi-v)/(hi-lo)*(H-20);
     const pts=r.map((e,i)=>`${x(i).toFixed(1)},${y(e[key]).toFixed(1)}`).join(' ');
@@ -1815,7 +1847,7 @@ paint($('spArt'),'k',3,false);$('spMark').innerHTML=`<svg class="lotus" viewBox=
 $('spGo').onclick=()=>{audio();try{if(SS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}}catch(e){}renderStep();show('s-ci')};
 const RQ=/[?&]r=cero\b/.test(location.search),RF=/[?&]r=fuerza\b/.test(location.search);const RC=/[?&]r=quad\b/.test(location.search);const RX=/[?&]r=flex\b/.test(location.search);
 const EXQ=(location.search.match(/[?&]ex=([a-z0-9]+)/i)||[])[1];
-if(RX){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FLEXB.slice(),0,'Flexión con banda'),60)}else if(RC){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(QUAD.slice(),0,'Cuádriceps'),60)}else if(RF){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FUERZA.slice(),0,'Fuerza en casa'),60)}else if(RQ){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(ZERO.slice(),0,'Rutina a 0°'),60)}else if(EXQ&&(MTK[EXQ]!=null||T[+EXQ])){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');const ek=MTK[EXQ]!=null?MTK[EXQ]:+EXQ;setTimeout(()=>openPlayer([ek],0,'Método T'),60)}else if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else if(prev&&prev.day===today){ans=prev.ans;build();renderHome();show('s-home')}else{renderStep();show('s-splash')}
+if(RX){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FLEXB.slice(),0,'Flexión con banda'),60)}else if(RC){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(QUAD.slice(),0,'Cuádriceps'),60)}else if(RF){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FUERZA.slice(),0,'Fuerza en casa'),60)}else if(RQ){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(ZERO.slice(),0,'Rutina a 0°'),60)}else if(EXQ&&(MTK[EXQ]!=null||T[+EXQ])){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');const ek=MTK[EXQ]!=null?MTK[EXQ]:+EXQ;setTimeout(()=>openPlayer([ek],0,'Método T'),60)}else if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else{if(prev&&prev.ans)ans=Object.assign({},ans,prev.ans,{mood:prev.ans.mood??2});build();renderHome();show('s-home')}
 }
 </script>
 <dialog id="planDlg" style="border:0;border-radius:22px;padding:18px;max-width:520px;width:calc(100% - 24px);max-height:86vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:18px">Plan de rehabilitación</b><button id="planX" style="border:0;background:#eef1f4;border-radius:99px;min-height:40px;padding:0 14px;font-weight:600">Cerrar</button></div><div id="planBody"></div></dialog>
