@@ -1159,7 +1159,7 @@ const KN=n=>T.findIndex(x=>x.n===n);
 const FUERZA=[KN('Supta Dandasana'),KN('Eka Pada Urdhva Prasarita'),MTK.mtf7,KN('Anantasana'),KN('Marjaryasana-Bitilasana'),KN('Gomukhasana brazos'),KN('Garudasana brazos'),MTK.fzice].filter(k=>k>=0&&T[k]);
 window.FUERZA=FUERZA;
 function todayPaint(){const el=document.getElementById('hToday');if(!el)return;const now=new Date(),hm=now.getHours()*60+now.getMinutes(),day=now.toISOString().slice(0,10);
-  const R0=day==='2026-12-17'?['09:00','15:00','17:30','20:00']:['09:00','15:00','21:00'];const nx=R0.find(t=>{const[a,b]=t.split(':').map(Number);return a*60+b>hm});
+  const R0=day==='2026-12-17'?['09:00','15:00','17:30','20:00']:['07:00','15:00','21:00'];const nx=R0.find(t=>{const[a,b]=t.split(':').map(Number);return a*60+b>hm});
   const IC={leg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/></svg>',q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6 9l6-6 6 6"/></svg>',f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>',j:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
   const go='<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
   const tot=l=>mins(l.reduce((a,k)=>a+T[k].t,0));const rows=[];

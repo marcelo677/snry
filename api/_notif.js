@@ -50,6 +50,6 @@ export const dayKey = (t) => local(t).toISOString().slice(0, 10);
 export const toMin = (hm) => { const [h, m] = String(hm).split(':').map(Number); return h * 60 + (m || 0); };
 export const hm = (min) => { min = ((min % 1440) + 1440) % 1440; return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); };
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const DEF = { push: { meds: true, late: true, dairy: true, rutina: true }, emails: { me: '', jenny: '', parents: '' }, summaryAt: '21:30', rutinaAt: ['09:00', '15:00', '21:00'] };
+export const DEF = { push: { meds: true, late: true, dairy: true, rutina: true }, emails: { me: '', jenny: '', parents: '' }, summaryAt: '21:30', rutinaAt: ['07:00', '15:00', '21:00'] };
 export const cfgOf = (st) => { const n = st.notif || {}; return { ...DEF, ...n, push: { ...DEF.push, ...(n.push || {}) }, emails: { ...DEF.emails, ...(n.emails || {}) } }; };
 export const split = (s) => String(s || '').split(/[,;\s]+/).filter(Boolean);
