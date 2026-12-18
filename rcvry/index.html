@@ -625,6 +625,7 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
 .ag-r .go{width:32px;height:32px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center}.ag-r .go svg{width:12px;height:12px}
 .ag-r.past{opacity:.45}
 .ag-r.now{background:#fff;box-shadow:inset 3px 0 0 #c43c1c}
+.gam{display:none!important}
 </style>
 <script src="../quesa.js" defer></script>
 </head>
@@ -669,6 +670,7 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
   <div class="ui">
     <div class="top"><div class="home-top"><a class="ic glass" href="/bitacora" aria-label="Ir a Mi rodilla" title="La Rodilla de Marcelo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><span class="date" id="hDate"></span>
       <button class="disc-chip" id="hDisc" aria-label="Disciplina de la sesión"></button>
+      <button class="ic glass" id="openAg" aria-label="Agenda de los próximos días"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="9" cy="14.5" r=".9" fill="currentColor" stroke="none"/><circle cx="13" cy="14.5" r=".9" fill="currentColor" stroke="none"/></svg><span class="lb">Agenda</span></button>
       <button class="ic glass" id="openClin" aria-label="Temperatura y medicamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 13.5V5a2 2 0 1 1 4 0v8.5a4 4 0 1 1-4 0z"/><path d="M12 9v6"/></svg><span class="lb" aria-hidden="true">Temp.</span></button>
       <button class="ic glass" id="openLib" aria-label="Biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb" aria-hidden="true">Lista</span></button>
       <button class="ic glass" id="openProg" aria-label="Progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20c-4-2-7-5-7-9 2 0 4 1 7 4 3-3 5-4 7-4 0 4-3 7-7 9zM12 15c-1.5-2-2-4-2-6 1 .5 1.6 1.2 2 2 .4-.8 1-1.5 2-2 0 2-.5 4-2 6z"/></svg><span class="lb" aria-hidden="true">Avance</span></button>
@@ -683,8 +685,8 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
       <button class="aglink" id="hAgenda">Próximos días <span aria-hidden="true">›</span></button>
       <div class="hx"><a class="chipb" id="hFoto" href="/bitacora?add=1" style="text-decoration:none;color:inherit"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Subir fotos</span></a><button class="chipb" id="hNight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="hNightT">Rutina nocturna</span></button><button class="chipb" id="hPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span id="hPlanT">Plan de enero</span></button><button class="chipb" id="hFz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><span id="hFzT">Fuerza en casa</span></button><button class="chipb" id="hZero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/><circle cx="5" cy="17" r="1.5"/></svg><span id="hZeroT">Rutina a 0°</span></button><button class="chipb" id="hDesk" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 20v-6h12v6M8 14V6h8v8M4 20h16"/></svg><span id="hDeskT">Alerta silla 45 min</span></button></div></div>
       <div class="end hrow" style="padding-top:16px;border-top:1px solid var(--line)">
-        <div id="hLotus"></div>
-        <div><div class="free" id="hFree"></div><div class="lv" id="hLv"></div><div class="week" id="hWeek"></div><button class="small" id="redo" style="padding:4px 0 0;text-decoration:underline">Rehacer check-in</button></div>
+        <div id="hLotus" class="gam"></div>
+        <div><div class="free" id="hFree"></div><div class="lv gam" id="hLv"></div><div class="week gam" id="hWeek"></div><button class="small" id="redo" style="padding:4px 0 0;text-decoration:underline">Rehacer check-in</button></div>
         <button class="bigplay" id="hPlay" aria-label="Empezar"></button>
       </div>
     </div>
@@ -737,7 +739,7 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
   <div class="card" id="finish" hidden>
     <h3>Práctica completa</h3>
     <p class="note" id="fGoal"></p>
-    <div class="qbox" id="fQ"></div>
+    <div class="qbox gam" id="fQ"></div>
     <p class="note">Eleva la pierna 20 min. Hielo si sientes calor.</p>
     <div class="row" style="margin-top:8px"><span>Dolor ahora</span><b id="afterv" style="margin-left:auto;font:600 24px/1 var(--d)">2</b></div>
     <input type="range" id="after" min="0" max="10" value="2" aria-label="Dolor ahora, de 0 a 10">
@@ -759,9 +761,9 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
 <!-- progreso -->
 <div class="sheet" id="prog" role="dialog" aria-label="Progreso" aria-hidden="true"><div class="sc">
   <div class="sh-top"><h2>Progreso</h2><button class="ic" data-close="prog" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
-  <div class="lvcard"><div id="pLotus"></div><div><div class="lv" id="pLv"></div><div class="lvbar"><i id="pBar"></i></div><div class="small" id="pTxt"></div>
+  <div class="lvcard gam"><div id="pLotus"></div><div><div class="lv" id="pLv"></div><div class="lvbar"><i id="pBar"></i></div><div class="small" id="pTxt"></div>
     <ul class="earn"><li>1 gota por minuto</li><li>+10 por sesión</li><li>+15 si bajas la carga por escucharte</li><li>+50 por hito</li></ul></div></div>
-  <div class="small" style="display:flex;align-items:center;gap:8px;margin-top:14px"><span id="gTxt" style="flex:1"></span><button class="ic" id="gMinus" aria-label="Bajar meta" style="border:1px solid var(--line)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><button class="ic" id="gPlus" aria-label="Subir meta" style="border:1px solid var(--line)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
+  <div class="small gam" style="display:flex;align-items:center;gap:8px;margin-top:14px"><span id="gTxt" style="flex:1"></span><button class="ic" id="gMinus" aria-label="Bajar meta" style="border:1px solid var(--line)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><button class="ic" id="gPlus" aria-label="Subir meta" style="border:1px solid var(--line)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
   <h3 class="h3">Rango de movimiento hoy</h3><p class="sub">Mide con goniómetro o app. Extensión: grados que faltan para estirar (meta 0°).</p>
   <div class="romcard">
     <div class="k3rom" id="k3rom"></div><p class="kcap" id="k3romCap" style="margin:-2px 0 6px"></p>
@@ -773,8 +775,8 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
   </div>
   <div class="btnrow"><button class="ghost" id="exportRep">Exportar reporte para médico</button></div>
   <h3 class="h3">Hitos funcionales</h3><p class="sub">Criterios clínicos para avanzar de fase. Revísalos con tu fisio.</p><div id="miles"></div>
-  <h3 class="h3">Tus quesadillas</h3><p class="sub">Cada sesión que terminas suma un cuarto.</p><div class="qshelf" id="qShelf"></div>
-  <h3 class="h3">Logros</h3><p class="sub">Escuchar a tu cuerpo también es avanzar.</p><div class="badges" id="badges"></div>
+  <div class="gam"><h3 class="h3">Tus quesadillas</h3><p class="sub">Cada sesión que terminas suma un cuarto.</p><div class="qshelf" id="qShelf"></div></div>
+  <div class="gam"><h3 class="h3">Logros</h3><p class="sub">Escuchar a tu cuerpo también es avanzar.</p><div class="badges" id="badges"></div></div>
   <h3 class="h3">Dolor antes y después</h3><p class="sub">Azul: antes. Siena: después. Solo en este navegador.</p><div id="logrows"></div>
   <div class="btnrow" style="margin-top:16px"><button class="ghost" id="bkExp">Exportar respaldo (.json)</button><button class="ghost" id="bkImp">Importar respaldo</button><input type="file" id="bkFile" accept="application/json,.json" hidden></div>
   <button class="ghost" id="clear">Borrar registro</button>
@@ -1474,7 +1476,7 @@ let goal=Math.min(7,Math.max(1,+store.get('snry6-goal',5)||5));
 function renderHome(){try{todayPaint()}catch(e){console.warn(e)}
   const s=stats(),sec=Q.reduce((a,k)=>a+T[k].t,0),k0=Q.find(k=>!T[k].vis)??0;
   paint($('hArt'),T[k0].g,k0);
-  $('hDate').textContent=new Date().toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'').replace(/^./,c=>c.toUpperCase());
+  $('hDate').textContent=new Date().toLocaleDateString('es-MX',matchMedia('(max-width:700px)').matches?{day:'numeric',month:'short'}:{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'').replace(/^./,c=>c.toUpperCase());
   $('hKick').textContent=`${mins(sec)} · ${Q.length} prácticas · sesión ${MODE[mode]}`;{const f=$('hFree');if(f)f.textContent='Práctica libre · '+mins(sec)}
   $('hWhy').textContent=why;
   const cnt={};Q.forEach(k=>{cnt[T[k].o]=(cnt[T[k].o]||0)+T[k].t});
@@ -1631,10 +1633,10 @@ function renderProg(){const s=stats(),cur=LV[s.lv],nx=LV[s.lv+1],pct=nx?(s.drops
   $('badges').innerHTML=BADGES.map(b=>`<div class="badge${ul.includes(b[0])?'':' lock'}"><svg viewBox="0 0 64 64"><g filter="url(#ws)"><circle cx="32" cy="32" r="24" fill="${b[3]}" opacity=".8"/><circle cx="25" cy="25" r="8" fill="#fff" opacity=".3"/></g></svg><b>${b[0]}</b>${b[1]}</div>`).join('');
   $('miles').innerHTML=MILES.map((m,i)=>`<button class="mile${s.mi[i]?' on':''}" data-i="${i}" aria-pressed="${!!s.mi[i]}"><span class="bx"></span><span><b>${m[0]}</b><span>${m[1]}${s.mi[i]?' · '+esc(new Date(s.mi[i]).toLocaleDateString('es-MX',{day:'numeric',month:'short'})):''}</span></span></button>`).join('');
   $('logrows').innerHTML=s.log.length?s.log.map(e=>`<div class="lrow"><span>${esc(new Date(e.d).toLocaleDateString('es-MX',{day:'numeric',month:'short'}))}<br><span class="small">${esc(e.mode)} · ${+e.m||0} min</span></span><div><div class="meter a"><i style="width:${(+e.before||0)*10}%"></i></div><div class="meter"><i style="width:${(+e.after||0)*10}%"></i></div></div><span class="num">${+e.before||0} → ${+e.after||0}</span></div>`).join(''):'<p class="sub">Aún no hay sesiones. Guarda una para regar tu loto.</p>'}
-function celebrate(before){unlocked(stats()).filter(b=>!before.includes(b)).forEach((b,i)=>setTimeout(()=>{toast('Nuevo logro: '+b);gong(196,3)},i*3400))}
+function celebrate(before){return;unlocked(stats()).filter(b=>!before.includes(b)).forEach((b,i)=>setTimeout(()=>{toast('Nuevo logro: '+b);gong(196,3)},i*3400))}
 $('openProg').onclick=()=>{renderProg();qShelf();romInit();openSheet('prog');romView='flx';
   k3().then(m=>{if(!m)return;m.mount($('k3rom'),{mode:'rom',angle:0,rotY:-1.35,rotX:.05}).then(ok=>{if(!ok)return;m.spin(-1.15,700);setTimeout(()=>{m.animateAngle(+$('rFlx').value,1100);rom3d()},350);rom3d()})})};
-$('miles').onclick=e=>{const b=e.target.closest('.mile');if(!b)return;const bef=unlocked(stats()),mi=getMiles(),i=b.dataset.i;if(mi[i])delete mi[i];else{mi[i]=new Date().toISOString();toast('Hito alcanzado: +50 gotas')}store.set('snry6-miles',mi);renderProg();renderHome();celebrate(bef)};
+$('miles').onclick=e=>{const b=e.target.closest('.mile');if(!b)return;const bef=unlocked(stats()),mi=getMiles(),i=b.dataset.i;if(mi[i])delete mi[i];else{mi[i]=new Date().toISOString();toast('Hito marcado')}store.set('snry6-miles',mi);renderProg();renderHome();celebrate(bef)};
 $('gMinus').onclick=()=>{goal=Math.max(1,goal-1);store.set('snry6-goal',goal);renderProg()};
 $('gPlus').onclick=()=>{goal=Math.min(7,goal+1);store.set('snry6-goal',goal);renderProg()};
 $('clear').onclick=function(){if(this.dataset.c){store.set('snry6-log',[]);store.set('snry6-done',{});store.set('snry6-miles',{});renderProg();renderHome();this.textContent='Borrar registro';delete this.dataset.c}else{this.dataset.c=1;this.textContent='Toca de nuevo para borrar todo'}};
@@ -1715,7 +1717,7 @@ function pause(){run=false;{const v=document.querySelector('#plArt video');v&&v.
 function trackEnd(full){pause();hush();VG.need=false;if(full){const d=getDone();d[cur().k]=(d[cur().k]||0)+1;store.set('snry6-done',d);if(FP&&JP&&JP.at===FP){FPdone.add(cur().k);jpSave({doneIds:[...FPdone],lastAt:Date.now()})}}
   if(qi>=PL.length-1){gong(73,10);setTimeout(finishCard,900);return}gong();showNext()}
 function finishCard(){setTimeout(musStop,4000);say('Práctica completa. Eleva la pierna veinte minutos y, si sientes calor en la rodilla, pon hielo envuelto en una toalla.');$('after').value=ans.pain;$('afterv').textContent=ans.pain;
-  const n=getLog().filter(e=>new Date(e.d)>=weekStart()).length;$('fGoal').textContent=`Sesión ${n+1} de ${goal} esta semana · +${Math.round(spent/60)+10+(listen?15:0)} gotas.`;$('finish').hidden=false;qFinishPreview()}
+  const n=getLog().filter(e=>new Date(e.d)>=weekStart()).length;$('fGoal').textContent=`${Math.round(spent/60)} min de práctica.`;$('finish').hidden=false;qFinishPreview()}
 let qn=0;
 function showNext(){qn++;setTimeout(()=>{if(!$('upnext').hidden)say('¿Cómo se sintió?')},2600);const[qa,qb]=qt(qn);$('unQ').textContent='“'+qa+'”';$('unQA').textContent=qb;const nx=T[PL[qi+1]];$('unName').textContent=nx.n;$('unThumb').innerHTML=thumb(nx.k);$('unHold').textContent='esperar';
   [...$('feel').children].forEach(b=>b.setAttribute('aria-pressed','false'));$('feelNote').hidden=true;
@@ -1725,7 +1727,7 @@ $('feel').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.
   if(f==='ok'){note.textContent='Bien. Sigue así, sin prisa.';say('Bien. Sigue así, sin prisa.')}
   else if(f==='meh'){note.textContent='Hasta 3/10 está bien si baja al terminar. Reduce el rango.';say('Una molestia leve está bien si baja al terminar. Reduce el rango en la siguiente.')}
   else{const rest=PL.slice(qi+1),keep=rest.filter(k=>!T[k].l),cut=rest.length-keep.length;PL=PL.slice(0,qi+1).concat(keep);listen=true;if(mode==='full')mode='gentle';segs();
-    say('Gracias por escucharte. Seguimos con suavidad.');note.textContent=cut?`Gracias por escucharte. Quitamos ${cut} prácticas con carga (+15 gotas).`:'Gracias por escucharte. Si no baja, para y eleva la pierna.';
+    say('Gracias por escucharte. Seguimos con suavidad.');note.textContent=cut?`Gracias por escucharte. Quitamos ${cut} prácticas con carga.`:'Gracias por escucharte. Si no baja, para y eleva la pierna.';
     if(qi>=PL.length-1){clearInterval(cdT);$('unCd').textContent='';$('unName').textContent='Cierre'}else{const nx=T[PL[qi+1]];$('unName').textContent=nx.n;$('unThumb').innerHTML=thumb(nx.k)}draw()}};
 function go(d){const n=qi+d;if(n<0)return;if(n>=PL.length){$('upnext').hidden=true;clearInterval(cdT);qi=PL.length-1;left=0;draw();pause();trackEnd(false);return}qi=n;$('upnext').hidden=true;clearInterval(cdT);load();play()}
 $('plPlay').onclick=()=>{if(run){pause();musStop()}else play()};
@@ -1782,7 +1784,7 @@ function agPaint(){const days=[];for(let i=0;i<21;i++)days.push(agDay(i));const 
   $('agList').innerHTML=`<h3 class="ag-h">${tt.charAt(0).toUpperCase()+tt.slice(1)}<small>${jen?'Jenny a las '+jen:'Sin Jenny · día por tu cuenta'}</small></h3>`+E.map((e,i)=>{const t0=mm(e.h),t1=E[i+1]?mm(E[i+1].h):24*60,st=AGSEL===0?(hm>=t1?' past':hm>=t0?' now':''):'';return `<div class="ag-r${e.big?' big':''}${e.r?' play':''}${st}" ${e.r?`role="button" tabindex="0" data-r="${e.r}"`:''} style="--c:${e.c}"><span class="t">${e.h}</span><span class="dot"></span><span class="x"><b>${esc(e.t)}</b><small>${esc(e.s)}</small></span>${e.r?go:''}</div>`}).join('');
   const sel=$('agDays').querySelector('[aria-selected=true]');sel&&sel.scrollIntoView({inline:'center',block:'nearest'})}
 function agOpen(){$('agView').hidden=false;AGSEL=0;agPaint();if(window.PLANVIEW)PLANVIEW.load().then(p=>{AGP=p;agPaint()}).catch(()=>{})}
-$('hAgenda').onclick=agOpen;$('agClose').onclick=()=>{$('agView').hidden=true;if(/[?&]r=agenda/.test(location.search))history.replaceState(null,'',location.pathname)};
+$('hAgenda').onclick=agOpen;$('openAg').onclick=agOpen;$('agClose').onclick=()=>{$('agView').hidden=true;if(/[?&]r=agenda/.test(location.search))history.replaceState(null,'',location.pathname)};
 $('agDays').onclick=e=>{const b=e.target.closest('.ag-d');if(!b)return;AGSEL=+b.dataset.i;agPaint()};
 $('agList').onclick=e=>{const r=e.target.closest('[data-r]');if(!r)return;const L=r.dataset.r==='cero'?ZERO:r.dataset.r==='quad'?QUAD:FUERZA;$('agView').hidden=true;openPlayer(L.slice(),0,r.querySelector('b').textContent)};
 if(/[?&]r=agenda\b/.test(location.search))setTimeout(agOpen,200);
@@ -1793,7 +1795,7 @@ $('plSheetL').onclick=e=>{const li=e.target.closest('li');if(!li)return;$('plShe
 $('jWa').onclick=()=>{let n=store.get('jenny-wa','');if(!n){n=(prompt('WhatsApp de Jenny (10 dígitos)')||'').replace(/\D/g,'');if(!n)return;if(n.length===10)n='52'+n;store.set('jenny-wa',n)}const m=Math.max(1,Math.round(spent/60));const txt='Jenny, terminé '+$('plFrom').textContent+': '+PL.length+' ejercicios, '+m+' min. Dolor después: '+$('after').value+'/10.';window.open('https://wa.me/'+n+'?text='+encodeURIComponent(txt),'_blank')};
 $('save').onclick=()=>{{const p=qPend();const at0=Date.now();p.push({at:at0,src:FP?'fisio':'rcvry'});fetch('../api/notify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'session',src:FP?'fisio':'rcvry',at:at0})}).catch(()=>{});store.set('quesa-pend',p);qFlush();const k=$('fQ').dataset.kind;const st=window.QUESA&&QUESA.status(qAll());if(st&&st.n===0&&st.whole)setTimeout(()=>toast('¡Quesadilla '+QUESA.NAME[k]+' completa!'),2600)}if(FP&&JP&&JP.at===FP)jpSave({doneAt:Date.now(),doneIds:[...FPdone],painBefore:ans.pain,painAfter:+$('after').value,listen});const bef=unlocked(stats()),log=getLog(),m=Math.round(spent/60);
   log.unshift({d:new Date().toISOString(),mode:MODE[mode],before:ans.pain,after:+$('after').value,n:PL.length,m,listen,mood:MOODS[ans.mood??2],wh:ans.where.slice(),ty:ans.type.slice(),disc:ans.discipline||'hybrid'});store.set('snry6-log',log.slice(0,120));
-  toast(`+${m+10+(listen?15:0)} gotas para tu loto`);setTimeout(()=>{closePlayer();setTimeout(()=>celebrate(bef),700)},600)};
+  toast('Sesión guardada');setTimeout(()=>{closePlayer();setTimeout(()=>celebrate(bef),700)},600)};
 
 paint($('spArt'),'k',3,false);$('spMark').innerHTML=`<svg class="lotus" viewBox="0 0 200 170" aria-hidden="true"><g filter="url(#ws)"><ellipse cx="100" cy="150" rx="86" ry="9" fill="#9dbbe0" opacity=".6"/><ellipse cx="100" cy="158" rx="54" ry="5" fill="#9dbbe0" opacity=".5"/>
   ${[-78,-56,-34,-12,12,34,56,78].map((a,i)=>`<ellipse cx="100" cy="62" rx="15" ry="44" fill="${['#e0603f','#d9a441','#2c5fa6'][i%3]}" opacity=".72" transform="rotate(${a} 100 112)"/>`).join('')}
