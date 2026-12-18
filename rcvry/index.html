@@ -1199,18 +1199,27 @@ const FUERZA=[KN('Supta Dandasana'),KN('Eka Pada Urdhva Prasarita'),MTK.mtf7,KN(
 window.FUERZA=FUERZA;
 function todayPaint(){const el=document.getElementById('hToday');if(!el)return;const now=new Date(),hm=now.getHours()*60+now.getMinutes(),day=now.toISOString().slice(0,10);
   const R0=day==='2026-12-17'?['09:00','15:00','17:30','20:00']:['07:00','15:00','21:00'];const nx=R0.find(t=>{const[a,b]=t.split(':').map(Number);return a*60+b>hm});
-  const IC={leg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/></svg>',q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6 9l6-6 6 6"/></svg>',f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>',j:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
+  const IC={fx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h9l3-9"/><path d="M16 9c-3-1-7 0-10 3" stroke-dasharray="2 3"/></svg>',leg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/></svg>',q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6 9l6-6 6 6"/></svg>',f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>',j:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
   const go='<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
   const tot=l=>mins(l.reduce((a,k)=>a+T[k].t,0));const rows=[];
   rows.push({r:'cero',c:'#e0603f',i:IC.leg,t:'Rutina a 0°',s:tot(ZERO)+' · '+(nx?'siguiente a las '+nx:'3 veces al día')});
   rows.push({r:'quad',c:'#8c3b2f',i:IC.q,t:'Cuádriceps',s:tot(QUAD)+' · cada hora, de 11:00 a 20:00'});
+  rows.push({r:'flex',c:'#5b5a8a',i:IC.fx,t:'Flexión con banda',s:tot(FLEXB)+' · 13:00 y 19:00'});
   if(now.getDay()!==0&&day<='2027-01-03')rows.push({r:'fuerza',c:'#d29b3a',i:IC.f,t:'Fuerza en casa',s:tot(FUERZA)+' · 10:00'});
   el.innerHTML=rows.map(x=>`<li role="button" tabindex="0" data-r="${x.r}" style="--c:${x.c}"><span class="ic2">${x.i}</span><span class="tx"><b>${x.t}</b><small>${esc(x.s)}</small></span>${go}</li>`).join('');
   if(window.PLANVIEW)PLANVIEW.load().then(p=>{const s=p.sessions.find(z=>z.d===day);if(!s||document.getElementById('hJen'))return;const v=(s.t.split('·')[2]||'').trim();el.insertAdjacentHTML('beforeend',`<li class="static" id="hJen" style="--c:#3f6e8c"><span class="ic2">${IC.j}</span><span class="tx"><b>Jenny · ${s.h}</b><small>${esc((s.t.split('·')[1]||'').trim()+(v?' · '+v:''))}</small></span></li>`)}).catch(()=>{});
-  el.onclick=e=>{const li=e.target.closest('li[data-r]');if(!li)return;const r=li.dataset.r;const L=r==='cero'?ZERO:r==='quad'?QUAD:FUERZA;openPlayer(L.slice(),0,li.querySelector('b').textContent)};
+  el.onclick=e=>{const li=e.target.closest('li[data-r]');if(!li)return;const r=li.dataset.r;const L=r==='cero'?ZERO:r==='quad'?QUAD:r==='flex'?FLEXB:FUERZA;openPlayer(L.slice(),0,li.querySelector('b').textContent)};
   el.onkeydown=e=>{if(e.key==='Enter'){const li=e.target.closest('li[data-r]');li&&li.click()}}}
 window.todayPaint=todayPaint;
 {const k=T.length,b=KN('Extensión Sentado');MTK.jtoa=k;T.push({k,n:'Toalla en el Piso',d:'Tarea de Jenny · deslizar adelante y atrás',g:'k',t:180,l:0,f:0,c:'Sentado en una silla con el pie izquierdo sobre una toalla en el piso. Desliza el pie hacia adelante hasta estirar la rodilla lo más que puedas y luego hacia atrás, doblando lo más que puedas. Lento, sin dolor fuerte.',w:'Mueve la rodilla en todo su rango sin carga: gana extensión al ir adelante y flexión al ir atrás.',o:'ext',o2:['flx'],ct:'Movilidad activa',ch:'cerrada',ld:0,dose:'3 min · adelante y atrás',it:'Adelante, me estiro. Atrás, me doblo.',mod:'physio',src:'jenny',mt:'jtoa',sc:'Desliza la toalla adelante y atrás.'});POSE[k]=b>=0?POSE[b]:Z0_POSE[0];ANIM[k]=b>=0?ANIM[b]:null;SK[k]=b>=0?SK[b]:Z0_SK[0];VO.push('Siéntate con el pie sobre la toalla. [pausa 2] Desliza hacia adelante, estira la rodilla. [pausa 3] Ahora hacia atrás, dobla. [pausa 3] Lento y sin dolor fuerte. *Adelante, me estiro. Atrás, me doblo.*');ZERO.splice(1,0,k)}
+
+
+{const k=T.length;MTK.pflx=k;T.push({k,n:'Flexión Boca Abajo con Banda',d:'Talón al glúteo · jalar y sostener',g:'k',t:150,l:0,f:0,c:'Boca abajo, con una banda alrededor del tobillo izquierdo y los extremos en las manos, sobre el hombro. Jala suave para llevar el talón hacia el glúteo hasta sentir estiramiento al frente del muslo. Sostén 10 segundos y suelta. 6 repeticiones.',w:'Gana flexión con la cadera extendida: el estiramiento va al cuádriceps y a la cápsula, sin cargar la rodilla.',o:'flx',o2:[],ct:'Estiramiento asistido',ch:'abierta',ld:0,dose:'6 × 10 s',it:'Jalo suave, sostengo, suelto.',mod:'physio',src:'clip',mt:'pflx',sc:'Talón al glúteo con la banda, 10 segundos.'});
+ POSE[k]=H(26,90)+L('36,96 104,96')+L('40,94 30,82')+L('104,97 170,98')+`<polyline points="104,96 142,97" fill="none" stroke="${A}" stroke-width="6.5" stroke-linecap="round"/>`+L('142,97 124,62',A)+`<path d="M30 80 Q80 66 124 60" fill="none" stroke="#d29b3a" stroke-width="2.4" stroke-linecap="round"/>`;
+ ANIM[k]=[142,97,-9];
+ SK[k]={sa:'Prone knee flexion with strap',p:[['prone','boca abajo'],['strap','banda o cinta']],m:'Estiramiento clásico para recuperar flexión con la cadera en extensión. El estiramiento debe ser suave: tensión al frente del muslo, nunca dolor agudo en la rodilla.',mu:'Se estiran el cuádriceps (sobre todo el recto femoral) y la cápsula anterior de la rodilla.',m2:'Isquiotibiales relajados: la banda hace el trabajo.'};
+ VO.push('Boca abajo, banda en el tobillo izquierdo, los extremos en tus manos. [pausa 2] Jala suave y lleva el talón hacia el glúteo. [pausa 2] Cuando sientas el estiramiento al frente del muslo, quédate ahí. Sostén diez segundos. [pausa 10] Suelta. [pausa 3] Otra vez. Jala suave, sostén. [pausa 10] Suelta. [pausa 3] Sin dolor agudo. Si arde o pica la rodilla, afloja. *Jalo suave, sostengo, suelto.*')}
+const FLEXB=[MTK.pflx];window.FLEXB=FLEXB;
 const QUAD=[KN('Supta Dandasana'),KN('Eka Pada Urdhva Prasarita')].filter(k=>k>=0&&T[k]);window.QUAD=QUAD;
 {const i=ZERO.indexOf(MTK.z0prop);ZERO.splice(i+1,0,...QUAD)}
 
@@ -1765,10 +1774,12 @@ function agendaFor(d,plan){const k=iso(d),dow=d.getDay(),S=(plan&&plan.sessions)
   if(dow===1&&k>='2026-12-21'&&k<='2027-01-25')add('08:00',AGC.chk,'Medición semanal','Foto de lado: flexión y extensión');
   if(!jm&&dow!==0&&k<='2027-01-03')add('10:00',AGC.fz,'Fuerza en casa','20 min','fuerza');
   add('11:00',AGC.q,'Cuádriceps cada hora','11:00 a 20:00 · 3 min','quad');
+  add('13:00','#5b5a8a','Flexión con banda','Boca abajo · 6 × 10 s','flex');
   add('14:00',AGC.meds,'Medicamentos','Cipro + TMP-SMX + Fosfocil');
   if(ja)add(ja.h,AGC.jen,'Jenny','Fisio · tarde · 1 h',null,1);
   add('15:00',AGC.rut,'Rutina a 0°','37 min','cero');
   add('17:30',AGC.walk,'Caminar en el parque','20 min · talón primero');
+  add('19:00','#5b5a8a','Flexión con banda','Boca abajo · 6 × 10 s','flex');
   if(!jn)add('21:00',AGC.rut,'Rutina a 0°','Luego a dormir con la pierna recta','cero');
   if(jn)add('21:30',AGC.jen,'Jenny','Fisio en casa · 1 h',null,1);
   add('22:00',AGC.meds,'Medicamentos','Cipro + TMP-SMX + Fosfocil');
@@ -1786,7 +1797,7 @@ function agPaint(){const days=[];for(let i=0;i<21;i++)days.push(agDay(i));const 
 function agOpen(){$('agView').hidden=false;AGSEL=0;agPaint();if(window.PLANVIEW)PLANVIEW.load().then(p=>{AGP=p;agPaint()}).catch(()=>{})}
 $('hAgenda').onclick=agOpen;$('openAg').onclick=agOpen;$('agClose').onclick=()=>{$('agView').hidden=true;if(/[?&]r=agenda/.test(location.search))history.replaceState(null,'',location.pathname)};
 $('agDays').onclick=e=>{const b=e.target.closest('.ag-d');if(!b)return;AGSEL=+b.dataset.i;agPaint()};
-$('agList').onclick=e=>{const r=e.target.closest('[data-r]');if(!r)return;const L=r.dataset.r==='cero'?ZERO:r.dataset.r==='quad'?QUAD:FUERZA;$('agView').hidden=true;openPlayer(L.slice(),0,r.querySelector('b').textContent)};
+$('agList').onclick=e=>{const r=e.target.closest('[data-r]');if(!r)return;const L=r.dataset.r==='cero'?ZERO:r.dataset.r==='quad'?QUAD:r.dataset.r==='flex'?FLEXB:FUERZA;$('agView').hidden=true;openPlayer(L.slice(),0,r.querySelector('b').textContent)};
 if(/[?&]r=agenda\b/.test(location.search))setTimeout(agOpen,200);
 $('plNav').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.d)};
 $('plCount').onclick=()=>{const w=run;pause();plSheet(false);SHS=w};$('plCount').onkeydown=e=>{if(e.key==='Enter')$('plCount').onclick()};
@@ -1802,9 +1813,9 @@ paint($('spArt'),'k',3,false);$('spMark').innerHTML=`<svg class="lotus" viewBox=
   ${[-24,0,24].map((a,i)=>`<ellipse cx="100" cy="70" rx="13" ry="38" fill="${i===1?'#e0603f':'#e2b45a'}" opacity=".85" transform="rotate(${a} 100 112)"/>`).join('')}
   <circle cx="100" cy="110" r="8" fill="#13233a"/></g></svg>`;
 $('spGo').onclick=()=>{audio();try{if(SS){const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}}catch(e){}renderStep();show('s-ci')};
-const RQ=/[?&]r=cero\b/.test(location.search),RF=/[?&]r=fuerza\b/.test(location.search);const RC=/[?&]r=quad\b/.test(location.search);
+const RQ=/[?&]r=cero\b/.test(location.search),RF=/[?&]r=fuerza\b/.test(location.search);const RC=/[?&]r=quad\b/.test(location.search);const RX=/[?&]r=flex\b/.test(location.search);
 const EXQ=(location.search.match(/[?&]ex=([a-z0-9]+)/i)||[])[1];
-if(RC){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(QUAD.slice(),0,'Cuádriceps'),60)}else if(RF){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FUERZA.slice(),0,'Fuerza en casa'),60)}else if(RQ){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(ZERO.slice(),0,'Rutina a 0°'),60)}else if(EXQ&&(MTK[EXQ]!=null||T[+EXQ])){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');const ek=MTK[EXQ]!=null?MTK[EXQ]:+EXQ;setTimeout(()=>openPlayer([ek],0,'Método T'),60)}else if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else if(prev&&prev.day===today){ans=prev.ans;build();renderHome();show('s-home')}else{renderStep();show('s-splash')}
+if(RX){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FLEXB.slice(),0,'Flexión con banda'),60)}else if(RC){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(QUAD.slice(),0,'Cuádriceps'),60)}else if(RF){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(FUERZA.slice(),0,'Fuerza en casa'),60)}else if(RQ){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');setTimeout(()=>openPlayer(ZERO.slice(),0,'Rutina a 0°'),60)}else if(EXQ&&(MTK[EXQ]!=null||T[+EXQ])){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home');const ek=MTK[EXQ]!=null?MTK[EXQ]:+EXQ;setTimeout(()=>openPlayer([ek],0,'Método T'),60)}else if(/[?&#]fisio/.test(location.search+location.hash)){if(prev&&prev.day===today)ans=prev.ans;build();renderHome();show('s-home')}else if(prev&&prev.day===today){ans=prev.ans;build();renderHome();show('s-home')}else{renderStep();show('s-splash')}
 }
 </script>
 <dialog id="planDlg" style="border:0;border-radius:22px;padding:18px;max-width:520px;width:calc(100% - 24px);max-height:86vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:18px">Plan de rehabilitación</b><button id="planX" style="border:0;background:#eef1f4;border-radius:99px;min-height:40px;padding:0 14px;font-weight:600">Cerrar</button></div><div id="planBody"></div></dialog>
