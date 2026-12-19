@@ -73,7 +73,7 @@ export async function PUT(req) {
   const rom = new Map((cur.rom || []).map(o => [o.at, o]));
   for (const o of inc.rom || []) if (o && o.at) { if (o.deleted) rom.delete(o.at); else rom.set(o.at, o); }
   const hc = new Map((cur.hecho || []).map(o => [o.at, o]));
-  for (const o of inc.hecho || []) if (o && o.at) { if (o.deleted) hc.delete(o.at); else hc.set(o.at, { at: o.at, day: String(o.day || '').slice(0, 10), kind: o.kind === 'r' ? 'r' : 'x', id: String(o.id ?? '').slice(0, 40), n: String(o.n || '').slice(0, 80), src: String(o.src || '').slice(0, 10) }); }
+  for (const o of inc.hecho || []) if (o && o.at) { if (o.deleted) hc.delete(o.at); else hc.set(o.at, { at: o.at, day: String(o.day || '').slice(0, 10), kind: ['r', 'a'].includes(o.kind) ? o.kind : 'x', id: String(o.id ?? '').slice(0, 80), n: String(o.n || '').slice(0, 80), src: String(o.src || '').slice(0, 10), slot: String(o.slot || '').slice(0, 5) }); }
   const mq = new Map((cur.medq || []).map(o => [o.at, o]));
   for (const o of inc.medq || []) if (o && o.at && JSON.stringify(o).length < 2000) { if (o.deleted) mq.delete(o.at); else mq.set(o.at, o); }
   const out = {
