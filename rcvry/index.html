@@ -657,6 +657,20 @@ body:has(#mini:not([hidden])) .hdone{margin-bottom:96px}
 .shr{margin:-4px 0 10px;padding:0;min-height:36px;border:0;background:none;font:600 14px/1 inherit;color:#111;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #hArt .hv{background:radial-gradient(ellipse 90% 70% at 50% 45%,#eeeae0,#e6e1d5 70%)}
 #hArt .hv img{position:absolute;left:0;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;top:calc(38% - .76*min(100vw,560px)*9/16);-webkit-mask-image:linear-gradient(transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 14%,#000 86%,transparent 100%)}
+
+.thigh .tq{display:block;font-size:14px;font-weight:600;margin-bottom:10px}.thigh .tq small{display:block;font-weight:400;color:#6b665e;font-size:12.5px;margin:2px 0 6px}
+.thigh input,.tqgrid input{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(17,17,17,.15);background:#fff;padding:0 10px;font:500 16px/1 inherit;font-variant-numeric:tabular-nums}
+.tqgrid{display:grid;grid-template-columns:1.25fr 1fr 1fr .9fr;gap:8px;align-items:center;margin-bottom:12px}
+.tqgrid b{font-size:12.5px;font-weight:600}.tqgrid b small{display:block;font-weight:400;color:#6b665e}
+.tqgrid .pt{font-size:14px;font-weight:600}.tqgrid .pt small{display:block;font-weight:400;font-size:11.5px;color:#6b665e}
+.tqgrid em{font-style:normal;font-weight:600;font-size:14px;text-align:center;font-variant-numeric:tabular-nums}
+.g1{color:#2f7d4f}.g2{color:#b07d2a}.g3{color:#c43c1c}
+.tqnext{margin:14px 0 6px;font-size:13.5px;font-weight:600}.tqt{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.tqt th,.tqt td{text-align:left;padding:7px 4px;border-bottom:1px solid rgba(17,17,17,.07)}.tqt th{font-weight:600;color:#6b665e;font-size:12px}.tqt td.g1,.tqt td.g2,.tqt td.g3{font-weight:600}
+.tqkey{font-size:12.5px;margin-top:8px}
+.tests .tsst{margin:0 0 10px;font-size:14px}.tsq{padding:10px 0;border-top:1px solid rgba(17,17,17,.07)}.tsq b{display:block;font-size:15px}.tsq small{display:block;color:#5d5a54;font-size:13px;margin:2px 0 8px}
+.tsb{display:flex;gap:8px}.tsb button{flex:1;min-height:44px;border-radius:12px;border:1px solid rgba(17,17,17,.15);background:#fff;font:600 14px/1 inherit;color:#111;cursor:pointer}
+.tsb button[aria-pressed=true][data-v="1"]{background:#2f7d4f;border-color:#2f7d4f;color:#fff}.tsb button[aria-pressed=true][data-v="0"]{background:#111;border-color:#111;color:#fff}
+#tsSave[disabled]{opacity:.4}
 </style>
 <script src="../quesa.js" defer></script>
 </head>
@@ -807,6 +821,15 @@ body:has(#mini:not([hidden])) .hdone{margin-bottom:96px}
     <button class="cta sm" id="rSave">Registrar medición</button>
     <div id="romChart"></div>
   </div>
+  <h3 class="h3" id="thighH">Muslo · cuádriceps</h3><p class="sub">Cada 2 semanas, misma hora (mejor en la mañana). Pierna recta y relajada, cinta ajustada sin apretar. La pierna derecha es tu meta.</p>
+  <div class="romcard thigh">
+    <label class="tq">Rodilla a cadera (cm) <small>borde superior de la rótula → pliegue de la cadera</small><input type="number" inputmode="decimal" id="tqLen" min="20" max="70" step="0.5" placeholder="40"></label>
+    <div class="tqgrid" id="tqGrid"></div>
+    <button class="cta sm" id="tqSave">Guardar medidas del muslo</button>
+    <div id="tqHist"></div>
+  </div>
+  <h3 class="h3">Pruebas de la Fase 1</h3><p class="sub">Cada 2 semanas. Cuando pases las 3 sin falla, pregúntale a Jenny si pasas a la Fase 2.</p>
+  <div class="romcard tests" id="tsBox"></div>
   <div class="btnrow"><button class="ghost" id="exportRep">Exportar reporte para médico</button></div>
   <h3 class="h3">Hitos funcionales</h3><p class="sub">Criterios clínicos para avanzar de fase. Revísalos con tu fisio.</p><div id="miles"></div>
   <div class="gam"><h3 class="h3">Tus quesadillas</h3><p class="sub">Cada sesión que terminas suma un cuarto.</p><div class="qshelf" id="qShelf"></div></div>
@@ -1236,7 +1259,7 @@ window.FUERZA=FUERZA;
 let SST=null;const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const hmT=ts=>{const d=new Date(ts);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
 function stLoad(){return fetch('/api/state',{cache:'no-store'}).then(r=>{const b=document.getElementById('hPush');if(b&&!r.ok){b.dataset.srv='down';pushLine()}return r.ok?r.json():null}).then(j=>{if(j){SST=j;window.todayPaint&&todayPaint()}}).catch(()=>{})}
-function lastRom(){const L=((SST&&SST.rom)||[]).concat(store.get('snry6-romloc',[])).filter(x=>!x.deleted).sort((a,b)=>a.ts-b.ts);const f=L.filter(x=>x.kind==='flex').pop(),e=L.filter(x=>x.kind==='ext').pop();return {f,e}}
+function lastRom(){const L=((SST&&SST.rom)||[]).concat(store.get('snry6-romloc',[])).concat([{at:1,ts:Date.parse('2026-12-19T21:40:00Z'),day:'2026-12-19',kind:'ext',deg:15},{at:2,ts:Date.parse('2026-12-19T21:40:00Z')+1,day:'2026-12-19',kind:'flex',deg:110}]).filter(x=>!x.deleted).sort((a,b)=>a.ts-b.ts);const f=L.filter(x=>x.kind==='flex').pop(),e=L.filter(x=>x.kind==='ext').pop();return {f,e}}
 function medSlots(){const q=((SST&&SST.meds&&SST.meds.cfg)||{}).q8||'06:00';const[h,m]=q.split(':').map(Number);const f=x=>String((h+x)%24).padStart(2,'0')+':'+String(m).padStart(2,'0');return [['am',f(0)],['md',f(8)],['pm',f(16)]]}
 function medsHTML(){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),tk=Object.assign({},(SST&&SST.meds&&SST.meds[dkey(now)])||{},(store.get('snry6-mloc',{})[dkey(now)])||{});
   const b=medSlots().map(([s,t])=>{const on=tk['cipro_'+s]||tk['tmp_'+s]||tk['fosfo_'+s];const[a,c]=t.split(':').map(Number),late=!on&&nm>a*60+c+30;return `<button class="mslot${on?' on':''}${late?' late':''}" data-ms="${s}" aria-pressed="${!!on}"><b>${t}</b><small>${on?'✓ '+hmT(on):late?'Pendiente':'Por tomar'}</small></button>`}).join('');
@@ -1246,7 +1269,7 @@ function medTap(s){const now=new Date(),dk=dkey(now);SST=SST||{};SST.meds=SST.me
   todayPaint();toast(v?'Toma registrada':'Toma desmarcada');fetch('/api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},meds:{[dk]:patch}})}).catch(()=>toast('Sin conexión: vuelve a marcarla luego'))}
 
 /* ===== hecho hoy: inventario del día (local + servidor) ===== */
-const RNAME={cero:'Rutina a 0°',quad:'Cuádriceps',flex:'Flexión con banda',fuerza:'Fuerza en casa'},RGOAL={cero:3,quad:10,flex:2,fuerza:1};
+const RNAME={cero:'Rutina a 0°',quad:'Cuádriceps',flex:'Flexión con banda',fuerza:'Fuerza en casa'},RGOAL={cero:3,quad:3,flex:2,fuerza:1};
 function hAll(){const loc=store.get('snry6-hecho',[]),srv=(SST&&SST.hecho)||[],m=new Map();srv.concat(loc).forEach(o=>{if(o&&o.at)m.set(o.at,o)});(store.get('snry6-hdel',[])).forEach(a=>m.delete(a));return [...m.values()].sort((a,b)=>a.at-b.at)}
 function hToday(){const dk=dkey(new Date());return hAll().filter(o=>o.day===dk)}
 function hSync(list){fetch('/api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},hecho:list})}).catch(()=>{})}
@@ -1269,14 +1292,17 @@ function todayPaint(){const el=document.getElementById('hToday');if(!el)return;c
   const tot=l=>mins(l.reduce((a,k)=>a+T[k].t,0));const rows=[];
   const ciD=store.get('snry6-ci',null);const ciDone=ciD&&ciD.day===new Date().toDateString();
   rows.push({r:'cero',c:'#e0603f',i:IC.leg,t:'Rutina a 0°',s:tot(ZERO)+' · '+(nx?'siguiente a las '+nx:'3 veces al día')});
-  rows.push({r:'quad',c:'#8c3b2f',i:IC.q,t:'Cuádriceps',s:tot(QUAD)+' · cada hora, de 11:00 a 20:00'});
+  rows.push({r:'quad',c:'#8c3b2f',i:IC.q,t:'Cuádriceps · Fase 1',s:tot(QUAD)+' · 11:00, 15:30 y 18:00'});
   rows.push({r:'flex',c:'#5b5a8a',i:IC.fx,t:'Flexión con banda',s:tot(FLEXB)+' · 13:00 y 19:00'});
   if(now.getDay()!==0&&day<='2027-01-03')rows.push({r:'fuerza',c:'#d29b3a',i:IC.f,t:'Fuerza en casa',s:tot(FUERZA)+' · 10:00'});
   const lr=lastRom(),dk=dkey(now),todayM=lr.e&&lr.e.day===dk||lr.f&&lr.f.day===dk;
+  {const tq=store.get('snry6-thigh',[]).slice(-1)[0],ts=store.get('snry6-tests',[]).slice(-1)[0],due=x=>!x||Date.now()-x.at>13*864e5;
+   const g=tq&&tq.mid?Math.max(0,+(tq.mid.r-tq.mid.l).toFixed(1)):null;
+   rows.push({a:'thigh',c:'#5b5a8a',i:IC.q,t:'Muslo y pruebas · Fase 1',s:(g!=null?`Diferencia media ${g} cm`:'Sin medir')+(ts?` · pruebas ${['qs','st','slr'].filter(k=>ts.r[k]).length}/3`:'')+(due(tq)||due(ts)?' · toca hoy':' · cada 2 semanas')})}
   rows.push({a:'rom',c:'#1f6f8b',i:IC.m,t:'Medir extensión y flexión',s:(lr.e||lr.f?`Última: ${lr.e?(lr.e.deg>0?'−'+lr.e.deg:'0')+'°':'—'} · ${lr.f?lr.f.deg+'°':'—'}`:'Aún sin medidas')+(todayM?' · hoy ✓':' · mide hoy')});
   el.innerHTML=(ciDone?'':`<li role="button" tabindex="0" data-a="ci" class="ciq" style="--c:#111"><span class="ic2">${IC.ci}</span><span class="tx"><b>Check-in de hoy</b><small>1 min · cómo amaneció la rodilla</small></span>${go}</li>`)+medsHTML()+rows.map(x=>x.a?`<li role="button" tabindex="0" data-a="${x.a}" style="--c:${x.c}"><span class="ic2">${x.i}</span><span class="tx"><b>${x.t}</b><small>${esc(x.s)}</small></span>${go}</li>`:`<li role="button" tabindex="0" data-r="${x.r}" style="--c:${x.c}"><span class="ic2">${x.i}</span><span class="tx"><b>${x.t}</b><small>${esc(x.s)}${x.r&&RGOAL[x.r]?` · <em class="${hCount(x.r)>=RGOAL[x.r]?'ok':''}">hecho ${hCount(x.r)}/${RGOAL[x.r]}</em>`:''}</small></span>${x.r?`<button class="dn" data-dn="${x.r}" aria-label="Marcar ${esc(x.t)} como hecho">✓</button>`:''}${go}</li>`).join('');pushLine();doneHTML();
   if(window.PLANVIEW)PLANVIEW.load().then(p=>{const s=p.sessions.find(z=>z.d===day);if(!s||document.getElementById('hJen'))return;const v=(s.t.split('·')[2]||'').trim();el.insertAdjacentHTML('beforeend',`<li class="static" id="hJen" style="--c:#3f6e8c"><span class="ic2">${IC.j}</span><span class="tx"><b>Jenny · ${s.h}</b><small>${esc((s.t.split('·')[1]||'').trim()+(v?' · '+v:''))}</small></span></li>`)}).catch(()=>{});
-  el.onclick=e=>{const dn=e.target.closest('[data-dn]');if(dn){hAdd('r',dn.dataset.dn,RNAME[dn.dataset.dn],'manual');toast(RNAME[dn.dataset.dn]+' ✓');return}const mb=e.target.closest('[data-ms]');if(mb){medTap(mb.dataset.ms);return}const la=e.target.closest('li[data-a]');if(la){const a=la.dataset.a;if(a==='ci'){$('redo').click()}else if(a==='rom'){$('openProg').click();setTimeout(()=>{const r=document.querySelector('#prog .romcard');r&&r.scrollIntoView({block:'start',behavior:'smooth'})},450)}return}const li=e.target.closest('li[data-r]');if(!li)return;const r=li.dataset.r;const L=r==='cero'?ZERO:r==='quad'?QUAD:r==='flex'?FLEXB:FUERZA;openPlayer(L.slice(),0,li.querySelector('b').textContent)};
+  el.onclick=e=>{const dn=e.target.closest('[data-dn]');if(dn){hAdd('r',dn.dataset.dn,RNAME[dn.dataset.dn],'manual');toast(RNAME[dn.dataset.dn]+' ✓');return}const mb=e.target.closest('[data-ms]');if(mb){medTap(mb.dataset.ms);return}const la=e.target.closest('li[data-a]');if(la){const a=la.dataset.a;if(a==='ci'){$('redo').click()}else if(a==='rom'||a==='thigh'){$('openProg').click();setTimeout(()=>{const r=a==='thigh'?$('thighH'):document.querySelector('#prog .romcard');r&&r.scrollIntoView({block:'start',behavior:'smooth'})},450)}return}const li=e.target.closest('li[data-r]');if(!li)return;const r=li.dataset.r;const L=r==='cero'?ZERO:r==='quad'?QUAD:r==='flex'?FLEXB:FUERZA;openPlayer(L.slice(),0,li.querySelector('b').textContent)};
   el.onkeydown=e=>{if(e.key==='Enter'){const li=e.target.closest('li[data-r]');li&&li.click()}}}
 window.todayPaint=todayPaint;stLoad();
 {const k=T.length,b=KN('Extensión Sentado');MTK.jtoa=k;T.push({k,n:'Toalla en el Piso',d:'Tarea de Jenny · deslizar adelante y atrás',g:'k',t:180,l:0,f:0,c:'Sentado en una silla con el pie izquierdo sobre una toalla en el piso. Desliza el pie hacia adelante hasta estirar la rodilla lo más que puedas y luego hacia atrás, doblando lo más que puedas. Lento, sin dolor fuerte.',w:'Mueve la rodilla en todo su rango sin carga: gana extensión al ir adelante y flexión al ir atrás.',o:'ext',o2:['flx'],ct:'Movilidad activa',ch:'cerrada',ld:0,dose:'3 min · adelante y atrás',it:'Adelante, me estiro. Atrás, me doblo.',mod:'physio',src:'jenny',mt:'jtoa',sc:'Desliza la toalla adelante y atrás.'});POSE[k]=b>=0?POSE[b]:Z0_POSE[0];ANIM[k]=b>=0?ANIM[b]:null;SK[k]=b>=0?SK[b]:Z0_SK[0];VO.push('Siéntate con el pie sobre la toalla. [pausa 2] Desliza hacia adelante, estira la rodilla. [pausa 3] Ahora hacia atrás, dobla. [pausa 3] Lento y sin dolor fuerte. *Adelante, me estiro. Atrás, me doblo.*');ZERO.splice(1,0,k)}
@@ -1288,7 +1314,13 @@ window.todayPaint=todayPaint;stLoad();
  SK[k]={sa:'Prone knee flexion with strap',p:[['prone','boca abajo'],['strap','banda o cinta']],m:'Estiramiento clásico para recuperar flexión con la cadera en extensión. El estiramiento debe ser suave: tensión al frente del muslo, nunca dolor agudo en la rodilla.',mu:'Se estiran el cuádriceps (sobre todo el recto femoral) y la cápsula anterior de la rodilla.',m2:'Isquiotibiales relajados: la banda hace el trabajo.'};
  VO.push('Boca abajo, banda en el tobillo izquierdo, los extremos en tus manos. [pausa 2] Jala suave y lleva el talón hacia el glúteo. [pausa 2] Cuando sientas el estiramiento al frente del muslo, quédate ahí. Sostén diez segundos. [pausa 10] Suelta. [pausa 3] Otra vez. Jala suave, sostén. [pausa 10] Suelta. [pausa 3] Sin dolor agudo. Si arde o pica la rodilla, afloja. *Jalo suave, sostengo, suelto.*')}
 const FLEXB=[MTK.pflx];window.FLEXB=FLEXB;
-const QUAD=[KN('Supta Dandasana'),KN('Eka Pada Urdhva Prasarita')].filter(k=>k>=0&&T[k]);window.QUAD=QUAD;
+function clone1(b,over){if(b<0||!T[b])return -1;const k=T.length;T.push(Object.assign({},T[b],{k},over));POSE[k]=POSE[b];ANIM[k]=ANIM[b];SK[k]=SK[b];VO.push(over.vo||VO[b]);return k}
+const QUAD=[
+ clone1(KN('Supta Dandasana'),{n:'Quad Set con Toalla',d:'Quad set con toalla',t:240,dose:'2–3 × 10–15 · sostén 5–10 s',c:'Acostado, toalla enrollada bajo la rodilla izquierda. Aprieta el muslo y empuja la toalla hacia el piso; la rótula sube hacia la cadera. Sostén 5 a 10 segundos y suelta. 2 a 3 series de 10 a 15.',it:'Aprieto, la rótula sube, sostengo.'}),
+ clone1(KN('Eka Pada Urdhva Prasarita'),{d:'Elevación de pierna recta',t:180,dose:'2–3 × 10–15',c:'Acostado, la otra rodilla doblada. Aprieta el cuádriceps primero, sube la pierna recta a la altura de la rodilla doblada y baja lento. Si la rodilla se dobla al subir, vuelve al quad set con toalla. 2 a 3 series de 10 a 15.'}),
+ clone1(KN('TKE con Banda'),{d:'Extensión terminal con banda',t:180,dose:'2–3 × 10–15 · 2 s arriba',c:'De pie, banda detrás de la rodilla anclada al frente. Estira la rodilla contra la banda, aprieta 2 segundos arriba y deja que se doble un poco. 2 a 3 series de 10 a 15.'}),
+ clone1(KN('Extensión Sentado'),{n:'Isométrico a 90°',d:'Isométrico a 90°',t:180,dose:'5–10 sostenidos de 10–20 s',c:'Sentado en una silla alta, rodilla a 90°. Estira la pierna solo hasta donde puedas sostenerla y aguanta 10 a 20 segundos. Baja, descansa y repite 5 a 10 veces.',it:'Solo hasta donde lo sostengo.'})
+].filter(k=>k>=0&&T[k]);window.QUAD=QUAD;
 {const i=ZERO.indexOf(MTK.z0prop);ZERO.splice(i+1,0,...QUAD)}
 
 window.MTK=MTK;
@@ -1623,10 +1655,11 @@ $('hDesk').onclick=()=>{const on=$('hDesk').getAttribute('aria-pressed')!=='true
 deskSet(!!store.get('snry6-desk',{}).active);
 
 /* v2 · rango de movimiento (ROM) y CPM */
-const getRom=()=>store.get('snry6-rom',[]);
+const ROM_SEED=[{d:'2026-12-19T21:40:00.000Z',ext:15,flx:110,cpm:0,by:'goniómetro'}];
+const getRom=()=>{const r=store.get('snry6-rom',[]).slice();ROM_SEED.forEach(x=>{const dd=new Date(x.d).toDateString();if(!r.some(e=>new Date(e.d).toDateString()===dd))r.push(x)});return r.sort((a,b)=>new Date(a.d)-new Date(b.d))};
 let cpm=0;
 function romInit(){const r=getRom(),t=new Date().toDateString(),last=r[r.length-1];
-  if(last){$('rExt').value=last.ext;$('rFlx').value=last.flx}{const lr=lastRom();if(lr.e&&(!last||lr.e.ts>new Date(last.d).getTime()))$('rExt').value=lr.e.deg;if(lr.f&&(!last||lr.f.ts>new Date(last.d).getTime()))$('rFlx').value=lr.f.deg}cpm=last&&new Date(last.d).toDateString()===t?+last.cpm||0:0;romSync()}
+  if(last){$('rExt').value=last.ext;$('rFlx').value=last.flx}{const lr=lastRom();if(lr.e&&(!last||lr.e.ts>new Date(last.d).getTime()))$('rExt').value=lr.e.deg;if(lr.f&&(!last||lr.f.ts>new Date(last.d).getTime()))$('rFlx').value=lr.f.deg}cpm=last&&new Date(last.d).toDateString()===t?+last.cpm||0:0;romSync();try{tqPaint();tsPaint()}catch(e){}}
 function romSync(){$('rExtV').textContent=(+$('rExt').value>0?'−':'')+$('rExt').value+'°';$('rFlxV').textContent=$('rFlx').value+'°';$('rCpmV').textContent=cpm;romChart()}
 let romView='flx';
 function rom3d(){const a=romView==='flx'?+$('rFlx').value:Math.max(0,+$('rExt').value),f=+$('rFlx').value;
@@ -1638,6 +1671,30 @@ $('rSave').onclick=()=>{const r=getRom(),ci=store.get('snry6-ci',null),a=ci&&ci.
   store.set('snry6-rom',r.slice(-200));romSync();toast('Medición guardada');
   {const at=Date.now(),day=dkey(new Date()),E=[{at,ts:at,day,kind:'ext',deg:Math.max(0,+$('rExt').value),by:'rcvry'},{at:at+1,ts:at+1,day,kind:'flex',deg:+$('rFlx').value,by:'rcvry'}];SST=SST||{};SST.rom=(SST.rom||[]).concat(E);store.set('snry6-romloc',store.get('snry6-romloc',[]).concat(E).slice(-60));todayPaint();
    fetch('/api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},rom:E})}).catch(()=>toast('Sin conexión: la medida quedó solo en este teléfono'))}};
+
+/* ===== muslo en 3 puntos + pruebas de Fase 1 (guía Complete ACL) ===== */
+const TQP=[['low','Bajo',.20],['mid','Medio',.35],['high','Alto',.60]];
+const getTQ=()=>store.get('snry6-thigh',[]),getTS=()=>store.get('snry6-tests',[]);
+function medqSync(o){fetch('/api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},medq:[o]})}).catch(()=>{})}
+const gapCls=g=>g==null?'':g<1?'g1':g<=2?'g2':'g3';
+function tqPaint(){const last=getTQ().slice(-1)[0];const L=+$('tqLen').value||(last&&last.len)||0;if(!$('tqLen').value&&last)$('tqLen').value=last.len;
+  $('tqGrid').innerHTML='<span></span><b>Izquierda<small>operada</small></b><b>Derecha<small>meta</small></b><b>Diferencia</b>'+TQP.map(([k,n,f])=>{const pv=last&&last[k]||{};return `<span class="pt">${n}<small>${L?(L*f).toFixed(1)+' cm arriba de la rótula':Math.round(f*100)+'% de la distancia'}</small></span><input type="number" inputmode="decimal" step="0.5" min="20" max="90" id="tq_${k}_l" aria-label="${n} izquierda en cm" placeholder="${pv.l||'cm'}"><input type="number" inputmode="decimal" step="0.5" min="20" max="90" id="tq_${k}_r" aria-label="${n} derecha en cm" placeholder="${pv.r||'cm'}"><em id="tq_${k}_g"></em>`}).join('');
+  TQP.forEach(([k])=>['l','r'].forEach(sd=>{$('tq_'+k+'_'+sd).oninput=tqGaps}));tqGaps();tqHist()}
+function tqGaps(){TQP.forEach(([k])=>{const l=parseFloat($('tq_'+k+'_l').value),r=parseFloat($('tq_'+k+'_r').value),el=$('tq_'+k+'_g');if(isNaN(l)||isNaN(r)){el.textContent='—';el.className='';return}const g=+(r-l).toFixed(1);el.textContent=(g>0?'−':g<0?'+':'')+Math.abs(g)+' cm';el.className=gapCls(Math.max(0,g))})}
+$('tqLen').oninput=()=>tqPaint();
+$('tqSave').onclick=()=>{const o={at:Date.now(),day:dkey(new Date()),kind:'thigh',len:+$('tqLen').value||null};let n=0;TQP.forEach(([k])=>{const l=parseFloat($('tq_'+k+'_l').value),r=parseFloat($('tq_'+k+'_r').value);if(!isNaN(l)&&!isNaN(r)){o[k]={l,r};n++}});
+  if(!n){toast('Escribe al menos un punto en las dos piernas');return}const L=getTQ();L.push(o);store.set('snry6-thigh',L.slice(-60));medqSync(o);TQP.forEach(([k])=>['l','r'].forEach(sd=>$('tq_'+k+'_'+sd).value=''));tqPaint();todayPaint();toast('Medidas del muslo guardadas')};
+function tqHist(){const L=getTQ();if(!L.length){$('tqHist').innerHTML='<p class="sub" style="margin:10px 0 0">Primera medición: aquí verás cómo se cierra la diferencia.</p>';return}
+  const nx=new Date(L[L.length-1].at+14*864e5);
+  $('tqHist').innerHTML=`<p class="tqnext">Próxima medición: ${nx.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'short'})}</p><table class="tqt"><thead><tr><th>Fecha</th>${TQP.map(([,n])=>`<th>${n}</th>`).join('')}</tr></thead><tbody>`+L.slice(-6).reverse().map(o=>`<tr><td>${new Date(o.at).toLocaleDateString('es-MX',{day:'numeric',month:'short'})}</td>${TQP.map(([k])=>{const v=o[k];if(!v)return '<td>—</td>';const g=Math.max(0,+(v.r-v.l).toFixed(1));return `<td class="${gapCls(g)}">${g} cm</td>`}).join('')}</tr>`).join('')+'</tbody></table><p class="sub tqkey">Diferencia = derecha − izquierda. Verde: menos de 1 cm · ámbar: 1 a 2 cm · rojo: más de 2 cm, revisa que el cuádriceps se active bien (pruebas abajo). Al principio la hinchazón puede hacer que el muslo operado mida de más.</p>'}
+const TSQ=[['qs','Quad set','Pierna recta, aprieta el muslo fuerte. Pasa si la rótula sube y se siente tan fuerte como la otra pierna.'],['st','Rodilla recta','Talón sobre una toalla enrollada, pierna relajada. Pasa si la parte de atrás de la rodilla baja del todo.'],['slr','Elevación de pierna recta','Aprieta y sube la pierna recta. Pasa si la rodilla se queda bloqueada, sin doblarse.']];
+let TSA={};
+function tsPaint(){const L=getTS(),last=L[L.length-1];const pass=last?TSQ.filter(([k])=>last.r[k]).length:0;
+  $('tsBox').innerHTML=(last?`<p class="tsst">Última prueba: <b>${pass} de 3</b> · ${new Date(last.at).toLocaleDateString('es-MX',{day:'numeric',month:'short'})} · próxima: ${new Date(last.at+14*864e5).toLocaleDateString('es-MX',{day:'numeric',month:'short'})}</p>`:'<p class="tsst">Aún no las haces. Tarda 3 minutos.</p>')+
+  TSQ.map(([k,n,c])=>`<div class="tsq"><div><b>${n}</b><small>${c}</small></div><div class="tsb"><button data-ts="${k}" data-v="1" aria-pressed="${TSA[k]===true}">Pasa</button><button data-ts="${k}" data-v="0" aria-pressed="${TSA[k]===false}">Todavía no</button></div></div>`).join('')+
+  `<button class="cta sm" id="tsSave" ${TSQ.every(([k])=>k in TSA)?'':'disabled'}>Guardar pruebas</button>`;
+  $('tsSave').onclick=()=>{const o={at:Date.now(),day:dkey(new Date()),kind:'test',r:Object.assign({},TSA)};const L=getTS();L.push(o);store.set('snry6-tests',L.slice(-60));medqSync(o);TSA={};tsPaint();todayPaint();const p=TSQ.filter(([k])=>o.r[k]).length;toast(p===3?'3 de 3: coméntaselo a Jenny para la Fase 2':`${p} de 3 · sigue con la Fase 1`)}}
+$('tsBox').addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(!b)return;TSA[b.dataset.ts]=b.dataset.v==='1';tsPaint()});
 function romChart(){const r=getRom().slice(-14);if(!r.length){$('romChart').innerHTML='<p class="sub" style="margin:10px 0 0">Registra tu primera medición para ver la curva.</p>';return}
   const W=320,mk=(key,lo,hi,goals,col,lab)=>{const H=110,x=i=>r.length<2?W/2:14+i*(W-28)/(r.length-1),y=v=>8+(hi-v)/(hi-lo)*(H-20);
     const pts=r.map((e,i)=>`${x(i).toFixed(1)},${y(e[key]).toFixed(1)}`).join(' ');
@@ -1859,7 +1916,7 @@ function agendaFor(d,plan){const k=iso(d),dow=d.getDay(),S=(plan&&plan.sessions)
   if(k==='2026-12-18')add('09:00',AGC.chk,'Llamar a fisio deportivo','Valoración, paquetes, electroestimulación');
   if(dow===1&&k>='2026-12-21'&&k<='2027-01-25')add('08:00',AGC.chk,'Medición semanal','Foto de lado: flexión y extensión');
   if(!jm&&dow!==0&&k<='2027-01-03')add('10:00',AGC.fz,'Fuerza en casa','20 min','fuerza');
-  add('11:00',AGC.q,'Cuádriceps cada hora','11:00 a 20:00 · 3 min','quad');
+  add('11:00',AGC.q,'Cuádriceps · Fase 1','4 ejercicios · '+mins(QUAD.reduce((a,k)=>a+T[k].t,0)),'quad');add('15:30',AGC.q,'Cuádriceps · Fase 1','2ª vuelta','quad');add('18:00',AGC.q,'Cuádriceps · Fase 1','3ª vuelta','quad');
   add('13:00','#5b5a8a','Flexión con banda','Boca abajo · 6 × 10 s','flex');
   add('14:00',AGC.meds,'Medicamentos','Cipro + TMP-SMX + Fosfocil');
   if(ja)add(ja.h,AGC.jen,'Jenny','Fisio · tarde · 1 h',null,1);

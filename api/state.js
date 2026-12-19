@@ -1,7 +1,7 @@
 import { put, get, list } from '@vercel/blob';
 import { authed, deny, json } from './_lib.js';
 const PATH = 'data/state.json';
-const EMPTY = () => ({ photos: [], logs: {}, opinions: [], meds: {}, jenny: [], bio: [], quesa: [], rom: [], hecho: [] });
+const EMPTY = () => ({ photos: [], logs: {}, opinions: [], meds: {}, jenny: [], bio: [], quesa: [], rom: [], hecho: [], medq: [] });
 export async function readState() {
   const r = await get(PATH, { access: 'private', useCache: false }).catch(() => null);
   if (!r || !r.stream) return EMPTY();
@@ -74,6 +74,8 @@ export async function PUT(req) {
   for (const o of inc.rom || []) if (o && o.at) { if (o.deleted) rom.delete(o.at); else rom.set(o.at, o); }
   const hc = new Map((cur.hecho || []).map(o => [o.at, o]));
   for (const o of inc.hecho || []) if (o && o.at) { if (o.deleted) hc.delete(o.at); else hc.set(o.at, { at: o.at, day: String(o.day || '').slice(0, 10), kind: o.kind === 'r' ? 'r' : 'x', id: String(o.id ?? '').slice(0, 40), n: String(o.n || '').slice(0, 80), src: String(o.src || '').slice(0, 10) }); }
+  const mq = new Map((cur.medq || []).map(o => [o.at, o]));
+  for (const o of inc.medq || []) if (o && o.at && JSON.stringify(o).length < 2000) { if (o.deleted) mq.delete(o.at); else mq.set(o.at, o); }
   const out = {
     photos: [...map.values()].sort((a, b) => a.ts - b.ts),
     logs: { ...(cur.logs || {}), ...(inc.logs || {}) },
@@ -84,6 +86,7 @@ export async function PUT(req) {
     quesa: [...qz.values()].sort((a, b) => a.at - b.at).slice(-2000),
     bio: [...bio.values()].sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-500),
     rom: [...rom.values()].sort((a, b) => a.at - b.at).slice(-1000),
+    medq: [...mq.values()].sort((a, b) => a.at - b.at).slice(-500),
     hecho: [...hc.values()].sort((a, b) => a.at - b.at).slice(-3000),
     notif: (inc.notif && (inc.notif.at || 0) >= ((cur.notif && cur.notif.at) || 0)) ? inc.notif : (cur.notif || null),
     deleted: [...gone].slice(-500)
