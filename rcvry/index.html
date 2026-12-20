@@ -656,6 +656,7 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
 .accbar{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:70;max-width:560px;margin:0 auto;padding:12px 14px;border-radius:16px;background:#1a1608;color:#ffd23f;font-size:14px;line-height:1.35}.accbar[hidden]{display:none}
 .accdlg{border:2.5px solid #1a1608;border-radius:24px;background:#ffd23f;color:#1a1608;padding:20px;max-width:min(420px,calc(100vw - 32px));font-family:inherit}.accdlg::backdrop{background:rgba(26,22,8,.5)}.accdlg h3{margin:0 0 6px;font-size:22px;font-weight:900}.accdlg p{margin:0 0 14px;font-size:15px;line-height:1.4}
 .accbtns{display:flex;flex-direction:column;gap:8px}.accbtns button{min-height:48px;border-radius:24px;border:2.5px solid #1a1608;background:none;color:#1a1608;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.accbtns button:first-child{background:#1a1608;color:#ffd23f}.accbtns button[hidden]{display:none}
+.hnote{margin:0 0 10px;padding:10px 14px;border:2.5px solid #1a1608;border-radius:16px;font-size:15px;line-height:1.35;font-weight:600;white-space:pre-line}.hnote[hidden]{display:none}
 .gate[hidden]{display:none}@starting-style{.gate{opacity:0;transform:translateY(12px)}}
 .gate-t{margin:0;font-size:15px;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;min-height:22px}
 .gate-t.on::before{content:"";width:10px;height:10px;border-radius:50%;background:#c4161c;animation:gatePulse 1s ease-in-out infinite alternate}@keyframes gatePulse{to{opacity:.25}}
@@ -903,7 +904,7 @@ input[type=range]{accent-color:#1a1608}
       <button class="ic glass" id="openProg" aria-label="Progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20c-4-2-7-5-7-9 2 0 4 1 7 4 3-3 5-4 7-4 0 4-3 7-7 9zM12 15c-1.5-2-2-4-2-6 1 .5 1.6 1.2 2 2 .4-.8 1-1.5 2-2 0 2-.5 4-2 6z"/></svg><span class="lb" aria-hidden="true">Avance</span></button>
     </div></div>
     <div class="low">
-      <div class="body"><button class="fisio" id="hFisio" hidden></button><h1 class="ttl" id="hSay">Hoy</h1><button class="vzback" id="hVz">Te lo digo yo <span aria-hidden="true">↑</span></button>
+      <div class="body"><button class="fisio" id="hFisio" hidden></button><p class="hnote" id="hNote" hidden></p><h1 class="ttl" id="hSay">Hoy</h1><button class="vzback" id="hVz">Te lo digo yo <span aria-hidden="true">↑</span></button>
       <p class="hmeta" id="hKick"></p>
       <p class="why" id="hWhy"></p>
       <div class="objs" id="hObjs"></div>
@@ -1856,14 +1857,14 @@ function qShelf(){const el=$('qShelf');if(!el||!window.QUESA)return;const st=QUE
 /* plan que manda la fisio desde /jenny */
 let JP=null,FP=null,FPdone=new Set();
 const jpSave=patch=>{if(!JP)return;Object.assign(JP,patch);fetch('../api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},jenny:[JP]})}).catch(()=>{})};
-function renderFisio(){const b=$('hFisio');if(!b)return;const fresh=JP&&Date.now()-JP.at<3*864e5&&(JP.picks||[]).some(k=>T[k]);if(!fresh){b.hidden=true;return}
+function renderFisio(){{const n=$('hNote'),N=window.JN,ok=N&&Date.now()-N.at<3*864e5;if(n){n.hidden=!ok;if(ok)n.textContent='Jenny: '+N.note}}const b=$('hFisio');if(!b)return;const fresh=JP&&Date.now()-JP.at<3*864e5&&(JP.picks||[]).some(k=>T[k]);if(!fresh){b.hidden=true;return}
   const ks=JP.picks.filter(k=>T[k]),sec=ks.reduce((a,k)=>a+T[k].t,0),done=!!JP.doneAt,k0=ks.find(k=>!T[k].vis)??ks[0];
   b.hidden=false;b.classList.toggle('done',done);
   b.innerHTML=`<span class="th">${figSVG(k0,false,'28 236 334 150')}</span><span><b>${done?'Ejercicios de tu fisio, hechos':'Tus ejercicios de hoy'}</b><small>${done?'Puedes repetirlos cuando quieras':'Te los mandó tu fisio · '+ks.length+' ejercicios · '+mins(sec)}</small></span><span class="fp" aria-hidden="true">${done?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>':'<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg>'}</span>`;
   b.setAttribute('aria-label',done?'Repetir los ejercicios de tu fisio':'Empezar los ejercicios que te mandó tu fisio');
   if(!JP.seenAt)jpSave({seenAt:Date.now()})}
 $('hFisio').onclick=()=>{const ks=JP.picks.filter(k=>T[k]);FP=JP.at;FPdone=new Set(JP.doneIds||[]);if(!JP.startedAt)jpSave({startedAt:Date.now()});openPlayer(ks,0,'De tu fisio')};
-fetch('../api/state',{cache:'no-store'}).then(r=>r.json()).then(st=>{const j=st.jenny||[];JP=j[j.length-1]||null;QZ=st.quesa||[];renderFisio();qFlush()}).catch(()=>{});
+fetch('../api/state',{cache:'no-store'}).then(r=>r.json()).then(st=>{const j=st.jenny||[];JP=j.filter(x=>(x.picks||[]).length).pop()||null;window.JN=j.filter(x=>x.note).pop()||null;QZ=st.quesa||[];renderFisio();qFlush()}).catch(()=>{});
 
 const NIGHT=[0,1,20,29];
 $('hFz').onclick=()=>(FP=null,openPlayer)(FUERZA.slice(),0,'Fuerza en casa');

@@ -260,7 +260,7 @@ footer{opacity:.6}
 <section class="view" id="v3"><div class="band" aria-hidden="true"><div class="tint"></div></div><main>
 <div class="top"><small id="dateT"></small><button class="again" id="again">Ver el saludo</button></div>
 <h1 id="greet2" class="gr"></h1>
-<article class="tcard" id="liveC" style="margin-bottom:14px"><header>Hoy, lo mismo que ve Marcelo en su app</header><div id="liveB"><p class="tmut">Cargando…</p></div></article>
+<article class="tcard" id="liveC" style="margin-bottom:14px"><header>Marcelo hoy</header><div id="liveB"><p class="tmut">Cargando…</p></div></article>
 <div class="today">
 <article class="tcard" id="today"><header>Cómo va Marcelo</header>
 <div id="sumB"><p class="tmut" id="todayT">Cargando…</p></div>
@@ -270,7 +270,7 @@ footer{opacity:.6}
 </div>
 <article class="tcard" id="rehabC" style="margin-top:14px"><header>Plan de rehabilitación · enero</header><div id="rehabP"><p class="tmut">Cargando…</p></div></article>
 <div class="tabs" role="tablist"><button role="tab" id="tEx" aria-selected="true">Ejercicios</button><button role="tab" id="tBio" aria-selected="false">Bioenergética</button></div>
-<div class="pane on" id="pEx"><h2>¿Qué le mandas hoy?</h2>
+<div class="pane on" id="pEx"><h2>Lo que tú agregas</h2><p class="tmut" style="margin:-4px 0 10px">Elige ejercicios, escribe una nota, o las dos cosas. Le llega a su app.</p>
 <p class="sub">Toca los ejercicios en el orden en que quieres que los haga. Con la <b>i</b> ves cómo se hace cada uno.</p>
 <div class="cats" id="cats" role="toolbar" aria-label="Filtrar por tipo"></div>
 <div class="list" id="list"></div>
@@ -360,7 +360,7 @@ $('enter').onclick=()=>V('v2');
 $('cont').onclick=()=>{try{localStorage.setItem('jenny-saludo',dkey())}catch(e){}V('v3')};
 $('again').onclick=()=>V('v1');
 $('dateT').textContent=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});$('greet2').textContent={dia:'Buenos días, Jenny',tarde:'Buenas tardes, Jenny',noche:'Buenas noches, Jenny',madrugada:'Ya es muy tarde, Jenny'}[window.__mode]||'Hola, Jenny';
-V(seen===dkey()?'v3':'v1');
+V('v3');
 // ¿ya comiste?
 document.querySelector('.eat').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;document.querySelectorAll('.eat .pill').forEach(x=>x.classList.toggle('on',x===b));
   if(b.dataset.a==='si'){$('eatR').textContent='Bien. Pásale.';$('cont').classList.remove('on');setTimeout(()=>{try{localStorage.setItem('jenny-saludo',dkey())}catch(e){}V('v3')},900)}
@@ -443,24 +443,25 @@ function openSheet(id){const e=EX[id];$('shB').innerHTML=`<div class="shi" style
 function closeSheet(){$('sheet').classList.remove('on')}
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 draw();
-const upd=()=>{$('cnt').textContent=pick.size+(pick.size===1?' ejercicio':' ejercicios');$('bth').innerHTML=ord().slice(0,5).map(i=>`<i style="--cc:${CC[EX[i].cat]}">${ILL(i)}</i>`).join('');$('bar').classList.toggle('on',pick.size>0)};
+const upd=()=>{$('cnt').textContent=pick.size+(pick.size===1?' ejercicio':' ejercicios');$('bth').innerHTML=ord().slice(0,5).map(i=>`<i style="--cc:${CC[EX[i].cat]}">${ILL(i)}</i>`).join('');$('bar').classList.toggle('on',pick.size>0||!!$('note').value.trim());$('send').textContent=pick.size?'Mandar a Marcelo':'Mandar nota'};
+$('note').addEventListener('input',()=>upd());
 const tog=el=>{const i=+el.dataset.i;pick.has(i)?pick.delete(i):pick.add(i);draw();upd();const t=$('list').querySelector(`[data-i="${i}"]`);t&&t.focus({preventScroll:true})};
 $('list').addEventListener('click',e=>{const inf=e.target.closest('[data-info]');if(inf){e.stopPropagation();openSheet(+inf.dataset.info);return}const c=e.target.closest('.tile');if(c)tog(c)});
 $('list').addEventListener('keydown',e=>{if(e.target.closest('[data-info]'))return;const c=e.target.closest('.tile');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(c)}});
-$('send').onclick=async()=>{if(!pick.size)return;const btn=$('send');btn.disabled=true;btn.textContent='Mandando…';
+$('send').onclick=async()=>{if(!pick.size&&!$('note').value.trim())return;const btn=$('send');btn.disabled=true;btn.textContent='Mandando…';
   try{const st=await fetch('api/state',{cache:'no-store'}).then(r=>r.json());const entry={at:Date.now(),from:'Jenny',picks:[...pick],note:$('note').value.trim()};
     st.jenny=(st.jenny||[]).concat([entry]);const r=await fetch('api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(st)});if(!r.ok)throw 0;
-    $('done').textContent='Listo. Marcelo ya los ve en su bitácora: '+entry.picks.map(i=>EX[i].es).join(', ')+'.';$('done').classList.add('on');
+    $('done').textContent=entry.picks.length?'Listo. Marcelo ya los ve en su app: '+entry.picks.map(i=>EX[i].es).join(', ')+'.':'Listo. Marcelo ya ve tu nota en su app.';$('done').classList.add('on');
     ST=st;renderLast();pick.clear();draw();upd();$('note').value='';$('done').scrollIntoView({behavior:'smooth',block:'center'})}
   catch(e){$('done').textContent='No se pudo mandar. Revisa tu conexión e inténtalo de nuevo.';$('done').classList.add('on')}
-  btn.disabled=false;btn.textContent='Mandar a Marcelo'};
+  btn.disabled=false;upd()};
 function qRow(j){if(!window.QUESA||!ST)return '';const plans=(ST.jenny||[]).slice().sort((a,b)=>a.at-b.at);
   const got=x=>x.doneAt?x.picks.length:(x.doneIds||[]).length;const total=plans.reduce((a,x)=>a+got(x),0),mine=got(j);if(!total&&!mine)return `<div class="qrow"><span class="qs">${QUESA.svg(0,'queso')}</span><span><b>Tu quesadilla</b><small>Por cada ejercicio que Marcelo termine de tu plan, te ganas ¼.</small></span></div>`;
   const whole=Math.floor(total/4),n=total%4,base=plans[0].at,kind=q=>QUESA.kindOf(base+q*86400000);
   const F=['','¼','½','¾'],amt=k=>k>=4?`${Math.floor(k/4)} quesadilla${k>=8?'s':''}${k%4?' y '+F[k%4]:''}`:`${F[k]} de quesadilla`;
   const shelf=Array.from({length:Math.min(whole,6)},(_,q)=>`<span class="qmini" title="Quesadilla ${QUESA.NAME[kind(q)]}">${QUESA.svg(4,kind(q))}</span>`).join('');
   return `<div class="qrow"><span class="qs">${QUESA.svg(n||4,n?kind(whole):kind(whole-1),{fresh:mine>0&&n>0})}</span><span><b>${mine?`Con este plan te ganaste ${amt(mine)}`:'Todavía no te gana nada este plan'}</b><small>Un cuarto por cada ejercicio que termina. En total llevas ${amt(total)}${n?` · esta va ${QUESA.NAME[kind(whole)]}`:''}.</small>${shelf?`<span class="qsh">${shelf}</span>`:''}</span></div>`}
-function renderLast(){const el=$('last'),j=(ST&&ST.jenny||[]).slice(-1)[0];if(!j){el.innerHTML='<p class="tmut">Todavía no le has mandado ejercicios. Escógelos abajo.</p>';return}
+function renderLast(){const el=$('last'),j=(ST&&ST.jenny||[]).filter(x=>(x.picks||[]).length).pop();if(!j){el.innerHTML='<p class="tmut">Todavía no le has mandado ejercicios. Escógelos abajo.</p>';return}
   const f=t=>new Date(t).toLocaleString('es-MX',{weekday:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).replace(/\./g,'');
   const ids=new Set(j.doneIds||[]),n=j.picks.length,k=j.doneAt?n:ids.size,pc=n?k/n:0,C=2*Math.PI*26;
   const st=j.doneAt?`<b class="ok">Los hizo</b><small>${f(j.doneAt)}${j.painBefore!=null?` · dolor ${j.painBefore} → ${j.painAfter}/10`:''}${j.listen?' · bajó la carga por dolor':''}</small>`
