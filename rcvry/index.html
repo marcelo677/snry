@@ -2267,35 +2267,35 @@ function vzLen(r){const L=r==='cero'?ZERO:r==='quad'?QUAD:r==='flex'?FLEXB:FUERZ
 function vzView(){const P=vzPick(),e=P.e,now=new Date(),nm=now.getHours()*60+now.getMinutes();VZ.cur=P;
   const close=['Ver el día',()=>vzClose()],rest=['¿Qué falta?',()=>vzGo('rest')],va=['Va',()=>vzGo('ask')];
   if(VZ.step==='rest'){const n=P.pend.length,names=P.pend.slice(0,5).map(x=>x.t+' a las '+x.h);
-    return {said:n?'Te falta'+(n===1?' una cosa.':'n '+n+' cosas.'):'No te falta nada.',now:n?names.join(', ')+(n>5?' y '+(n-5)+' más.':'.'):'Por hoy ya está.',b:[va,close,['Agenda',()=>agOpen()]]}}
-  if(VZ.step==='later'){return {said:'Sale.',now:'Te lo vuelvo a decir a las '+VZ.back+', cuando abras la app.',b:[va,rest,close]}}
-  const pre=VZ.pre||('Son las '+vzHour(now)+'.');
-  if(!e)return {said:VZ.pre||'Por hoy ya está.',now:'Descansa con la pierna recta.',b:[close,['Agenda',()=>agOpen()],['Medir',()=>{vzClose();$('openProg').click()}]]};
-  if(!P.due)return {said:VZ.pre||'Vas al día.',now:'Sigue '+e.t+' a las '+e.h+'.',b:[close,['Adelantar',()=>{VZ.force=vzKey(e);vzGo('ask')}],rest]};
+    return {sp:[n?(n===1?'vz-falta1':n<=10?'vz-faltan-'+n:'vz-faltan-n'):'vz-nada'],said:n?'Te falta'+(n===1?' una cosa.':'n '+n+' cosas.'):'No te falta nada.',now:n?names.join(', ')+(n>5?' y '+(n-5)+' más.':'.'):'Por hoy ya está.',b:[va,close,['Agenda',()=>agOpen()]]}}
+  if(VZ.step==='later'){return {sp:['vz-sale'],said:'Sale.',now:'Te lo vuelvo a decir a las '+VZ.back+', cuando abras la app.',b:[va,rest,close]}}
+  const pre=VZ.pre||('Son las '+vzHour(now)+'.'),ano=VZ.pre==='Anotado.'?['vz-anotado']:[];
+  if(!e)return {sp:[...ano,'vz-fin'],said:VZ.pre||'Por hoy ya está.',now:'Descansa con la pierna recta.',b:[close,['Agenda',()=>agOpen()],['Medir',()=>{vzClose();$('openProg').click()}]]};
+  if(!P.due)return {sp:[...ano,'vz-aldia',e.m?'vz-nx-med':e.r?'vz-nx-'+e.r:'vz-act'].filter((x,i)=>!(x==='vz-act'&&i)),said:VZ.pre||'Vas al día.',now:'Sigue '+e.t+' a las '+e.h+'.',b:[close,['Adelantar',()=>{VZ.force=vzKey(e);vzGo('ask')}],rest]};
   const late=nm-vzMM(e.h)>45?' Quedó pendiente de las '+e.h+'.':'';
   const later=['En 20 min',()=>{VZ.snz[vzKey(e)]=Date.now()+20*60000;VZ.force=null;VZ.back=vzHour(new Date(Date.now()+20*60000));vzGo('later')}];
   if(e.m){const took=['Ya me los tomé',()=>{medTap(e.m,P.dk);vzDid()}];
-    if(nm-vzMM(e.h)>120)return {said:pre,now:'No marcaste los antibióticos de las '+e.h+'. Si no los tomaste, no juntes dos tomas sin preguntarle a tu médico.',b:[took,rest,close]};
-    return {said:pre,now:'Tocan los antibióticos de las '+e.h+'. Cipro, TMP-SMX y Fosfocil.',b:[took,later,rest]}}
-  if(e.r)return {said:pre,now:'Toca '+(RNAME[e.r]||e.t)+'. '+vzLen(e.r)+' minutos.'+late,b:[['Dale',()=>{const L=e.r==='cero'?ZERO:e.r==='quad'?QUAD:e.r==='flex'?FLEXB:FUERZA;VZ.force=null;vzQuiet();openPlayer(L.slice(),0,RNAME[e.r])}],['Ya lo hice',()=>{hAdd('r',e.r,RNAME[e.r]||e.t,'voz',P.dk,e.h);vzDid()}],later]};
-  return {said:pre,now:'Toca '+e.t+'. '+(e.s||'')+late,b:[['Ya lo hice',()=>{hAdd('a',vzKey(e),e.t,'voz',P.dk);vzDid()}],later,rest]}}
+    if(nm-vzMM(e.h)>120)return {sp:[...ano,'vz-late-'+e.m,'vz-nodouble'],said:pre,now:'No marcaste los antibióticos de las '+e.h+'. Si no los tomaste, no juntes dos tomas sin preguntarle a tu médico.',b:[took,rest,close]};
+    return {sp:[...ano,'vz-med-'+e.m],said:pre,now:'Tocan los antibióticos de las '+e.h+'. Cipro, TMP-SMX y Fosfocil.',b:[took,later,rest]}}
+  if(e.r)return {sp:[...ano,'vz-r-'+e.r,...(late?['vz-pend']:[])],said:pre,now:'Toca '+(RNAME[e.r]||e.t)+'. '+vzLen(e.r)+' minutos.'+late,b:[['Dale',()=>{const L=e.r==='cero'?ZERO:e.r==='quad'?QUAD:e.r==='flex'?FLEXB:FUERZA;VZ.force=null;vzQuiet();openPlayer(L.slice(),0,RNAME[e.r])}],['Ya lo hice',()=>{hAdd('r',e.r,RNAME[e.r]||e.t,'voz',P.dk,e.h);vzDid()}],later]};
+  return {sp:[...ano,'vz-act',...(late?['vz-pend']:[])],said:pre,now:'Toca '+e.t+'. '+(e.s||'')+late,b:[['Ya lo hice',()=>{hAdd('a',vzKey(e),e.t,'voz',P.dk);vzDid()}],later,rest]}}
 function vzDid(){VZ.force=null;VZ.pre='Anotado.';vzGo('ask')}
 function vzGo(step){VZ.step=step;vzPaint(true);VZ.pre=''}
-function vzQuiet(){try{SS&&SS.cancel()}catch(e){}$('vzBars').classList.remove('on')}
-function vzSpeak(t){vzQuiet();if(!VZ.sound||!SS||!t)return;try{const u=new SpeechSynthesisUtterance(t.replace(/TMP-SMX/g,'T M P S M X').replace(/0°/g,'cero grados'));u.lang=VG.voice?VG.voice.lang:'es-MX';if(VG.voice)u.voice=VG.voice;u.rate=.95;const off=()=>$('vzBars').classList.remove('on');u.onend=off;u.onerror=off;$('vzBars').classList.add('on');SS.speak(u);setTimeout(off,Math.max(4000,t.length*120))}catch(e){}}
+function vzQuiet(){VZ.stk=(VZ.stk||0)+1;try{VZ.au&&VZ.au.pause()}catch(e){}try{SS&&SS.cancel()}catch(e){}$('vzBars').classList.remove('on')}
+function vzSpeak(t,sp){vzQuiet();if(VZ.sound&&sp&&sp.length&&sp.every(x=>GCLIP.has(x))){const my=VZ.stk,bars=$('vzBars');bars.classList.add('on');(async()=>{for(const id of sp){if(VZ.stk!==my)return;await new Promise(r=>{try{const a=VZ.au=new Audio('audio/g/'+id+'.mp3');a.onended=r;a.onerror=r;const p=a.play();p&&p.catch&&p.catch(r)}catch(e){r()}})}if(VZ.stk===my)bars.classList.remove('on')})();return}if(!VZ.sound||!SS||!t)return;try{const u=new SpeechSynthesisUtterance(t.replace(/TMP-SMX/g,'T M P S M X').replace(/0°/g,'cero grados'));u.lang=VG.voice?VG.voice.lang:'es-MX';if(VG.voice)u.voice=VG.voice;u.rate=.95;const off=()=>$('vzBars').classList.remove('on');u.onend=off;u.onerror=off;$('vzBars').classList.add('on');SS.speak(u);setTimeout(off,Math.max(4000,t.length*120))}catch(e){}}
 function vzPaint(speak){const el=$('vz');if(!el||el.hidden)return;let v;try{v=vzView()}catch(e){console.warn(e);return}
   $('vzDate').textContent=new Date().toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'})+' · '+vzHour(new Date());
-  $('vzSaid').textContent=v.said;$('vzNow').textContent=v.now;VZ.text=v.said+' '+v.now;
+  $('vzSaid').textContent=v.said;$('vzNow').textContent=v.now;VZ.text=v.said+' '+v.now;VZ.sp=v.sp||null;
   [['vzB1',0],['vzB2',1],['vzB3',2]].forEach(([id,i])=>{$(id).textContent=v.b[i][0];$(id).onclick=v.b[i][1]});
   $('vzSnd').setAttribute('aria-pressed',VZ.sound);$('vzSnd').textContent=VZ.sound?'Voz activada':'Voz apagada';
   {const y=$('vzSay');y.style.fontSize='';let fs=parseFloat(getComputedStyle(y).fontSize),n=0;while(y.scrollHeight>y.clientHeight+1&&fs>19&&n++<20){fs-=2;y.style.fontSize=fs+'px'}}
-  if(speak)vzSpeak(VZ.text)}
+  if(speak)vzSpeak(VZ.text,VZ.sp)}
 function vzOpen(speak){$('vz').hidden=false;VZ.step='ask';vzPaint(!!speak)}
 function vzClose(){vzQuiet();$('vz').hidden=true}
 window.vzTick=()=>{if(VZ.step==='ask')vzPaint(false)};
 $('vzBars').innerHTML=[18,34,50,28,44,56,30,20,40,52,26,36,48,22].map((h,i)=>`<i style="height:${h}px;animation-delay:${(i%5)*.12}s"></i>`).join('');
 $('vzAll').onclick=vzClose;$('hVz').onclick=()=>vzOpen(true);
-$('vzSay').onclick=()=>vzSpeak(VZ.text);
+$('vzSay').onclick=()=>vzSpeak(VZ.text,VZ.sp);
 $('vzSnd').onclick=()=>{VZ.sound=!VZ.sound;store.set('snry6-vzs',VZ.sound);vzPaint(VZ.sound)};
 {const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){const mic=$('vzMic');mic.hidden=false;let rec=null;
   mic.onclick=()=>{if(rec){try{rec.stop()}catch(e){}return}vzQuiet();try{rec=new SR();rec.lang='es-MX';rec.maxAlternatives=1;
