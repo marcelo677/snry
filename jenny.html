@@ -226,6 +226,11 @@ footer{opacity:.6}
 .lvk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lvn,.lvt{border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}.lvn b{font-size:34px;line-height:1;font-weight:900}.lvn span,.lvt span{font-size:13px;color:var(--mute);line-height:1.3}.lvt b{font-size:18px;font-weight:900}.lvt.al{background:var(--ink);color:var(--paper)}.lvt.al span{color:var(--paper)}.lval{color:var(--red,#8a1c00);font-weight:700}
 .lvl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.lvl li{display:grid;grid-template-columns:88px 1fr;column-gap:10px;align-items:baseline;font-size:15px}.lvl li span{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}.lvl li small{grid-column:2;color:var(--mute);font-size:13px}
 .lv7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.lv7 div{border:2px solid var(--line);border-radius:12px;padding:6px 2px;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:0}.lv7 div.t{background:var(--ink);color:var(--paper)}.lv7 small{font-size:11px;font-weight:700}.lv7 b{font-size:22px;font-weight:900;line-height:1}.lv7 span{font-size:10px;line-height:1.15;overflow-wrap:anywhere}
+.lvk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.lvk4 .lvn{padding:8px 8px;border-radius:12px}.lvk4 .lvn b{font-size:26px}.lvk4 .lvn b.w{font-size:17px;line-height:26px}.lvk4 .lvn span{font-size:11px}.lvk4 .lvn.al{background:var(--ink);color:var(--paper)}.lvk4 .lvn.al span{color:var(--paper)}
+.lvs{margin:8px 0 0!important;font-size:14px;line-height:1.35}.lvh{margin:12px 0 6px;font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}.lvh small{font-size:12px;font-weight:600;color:var(--mute)}
+.lvcs{display:flex;flex-direction:column;gap:4px}.lvc{display:flex;align-items:baseline;gap:8px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;font-size:15px;align-items:center}.lvc span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;flex:none;width:68px}.lvc b{flex:1;min-width:0;font-weight:700}.lvc i{font-style:normal;font-size:11px;font-weight:700;border:1.5px solid var(--line);border-radius:8px;padding:1px 6px}.lvc em{font-style:normal;font-weight:900;font-size:18px}a.lvc:active{transform:scale(.98)}
+#liveB .lv7{margin-top:10px}#liveB .lv7 div{padding:4px 0;border-radius:10px}#liveB .lv7 b{font-size:17px}#liveB .lv7 span{font-size:11px}.lvf{margin:6px 0 0;font-size:12px;color:var(--mute)}
+#greet2.gr{font-size:28px!important;line-height:1.1!important;margin:4px 0 12px!important;letter-spacing:-.01em}
 /*TH-END*/
 </style><script src="quesa.js"></script>
 </head>
@@ -372,32 +377,23 @@ const L_LVL={alert:['Señal de alarma','La app le pidió avisar al Dr. Axotla y 
 function renderLive(){const el=$('liveB');if(!ST||ST.error){el.innerHTML='<p class="tmut">Este dispositivo no tiene acceso. Pídele a Marcelo su enlace para ti.</p>';return}
   const now=new Date(),dk=LD(now),hm=t=>new Date(t).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
   const CI=(ST.ci||[]).slice().sort((a,b)=>a.day<b.day?-1:1),c=CI.find(x=>x.day===dk),cp=CI.filter(x=>x.day<dk).pop();
-  let h='';
-  // 1 · cómo amaneció
-  if(c){const L=L_LVL[c.lvl]||['',''];const bits=[];
-    if(c.vs!=null)bits.push('Amaneció '+L_VS[c.vs]);if(c.sw!=null)bits.push('hinchazón '+L_SW[c.sw]);if(c.stf!=null)bits.push(L_STF[c.stf]);if(c.sleep!=null)bits.push(L_SLP[c.sleep]);
-    h+=`<section class="lv"><h4>Rodilla al despertar <small>check-in ${hm(c.at)}</small></h4>
-      <div class="lvk"><div class="lvn"><b>${c.pain??'–'}</b><span>dolor /10${cp&&cp.pain!=null?` · antes ${cp.pain}`:''}</span></div><div class="lvt${c.lvl==='alert'?' al':''}"><b>${esc(L[0])}</b><span>${esc(L[1])}</span></div></div>
-      <p>${esc(bits.join(', '))}${bits.length?'.':''}</p>
-      ${(c.where||[]).length?`<p><b>Dónde:</b> ${esc(c.where.join(', '))}${(c.ptype||[]).length?' · '+esc(c.ptype.join(', ').toLowerCase()):''}</p>`:''}
-      ${(c.alert||[]).length?`<p class="lval"><b>Marcó:</b> ${esc(c.alert.join(', '))}</p>`:''}</section>`}
-  else h+=`<section class="lv"><h4>Rodilla al despertar</h4><p class="tmut">Hoy no ha hecho el check-in.${cp?` El último fue el ${new Date(cp.day+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric'})}: dolor ${cp.pain??'–'}/10.`:''}</p></section>`;
-  // 2 · rango
-  const R=(ST.rom||[]).filter(x=>!x.deleted).sort((a,b)=>(a.ts||a.at)-(b.ts||b.at)),last=k=>R.filter(x=>x.kind===k).slice(-2);
-  const rr=(k,lab,sign)=>{const [a,b]=last(k).length===2?last(k):[null,last(k)[0]];if(!b)return `<div class="lvn"><b>–</b><span>${lab}</span></div>`;
-    const d=a?b.deg-a.deg:null,good=k==='ext'?d<0:d>0;return `<div class="lvn"><b>${sign&&b.deg>0?'−':''}${b.deg}°</b><span>${lab} · ${new Date(b.ts||b.at).toLocaleDateString('es-MX',{day:'numeric',month:'short'}).replace('.','')}${d?` · ${good?'ganó':'perdió'} ${Math.abs(d)}°`:d===0?' · sin cambio':''}</span></div>`};
-  const e=last('ext').pop();
-  h+=`<section class="lv"><h4>Rango de movimiento</h4><div class="lvk">${rr('ext','extensión',1)}${rr('flex','flexión',0)}</div>${e&&e.deg>0?`<p>Le faltan ${e.deg}° para la extensión completa.</p>`:R.length?'':'<p class="tmut">Todavía no hay medidas guardadas en la app.</p>'}</section>`;
-  // 3 · trabajo de hoy
+  const L={alert:'Alarma',rest:'Baja',soft:'Suave',go:'Completa'};
+  const R=(ST.rom||[]).filter(x=>!x.deleted).sort((a,b)=>(a.ts||a.at)-(b.ts||b.at));
+  const rt=(k,lab,sign)=>{const A=R.filter(x=>x.kind===k).slice(-2),b=A[A.length-1],a=A.length===2?A[0]:null;if(!b)return `<div class="lvn"><b>–</b><span>${lab}</span></div>`;
+    const d=a?b.deg-a.deg:null,good=k==='ext'?d<0:d>0;return `<div class="lvn"><b>${sign&&b.deg>0?'−':''}${b.deg}°</b><span>${lab}${d?` · ${good?'+':'−'}${Math.abs(d)}°`:''}</span></div>`};
+  let h=`<div class="lvk4"><div class="lvn"><b>${c&&c.pain!=null?c.pain:'–'}</b><span>${c?'dolor'+(cp&&cp.pain!=null?' · antes '+cp.pain:''):'sin check-in'}</span></div>
+    <div class="lvn${c&&c.lvl==='alert'?' al':''}"><b class="w">${c&&L[c.lvl]?L[c.lvl]:'–'}</b><span>carga hoy</span></div>${rt('ext','ext.',1)}${rt('flex','flex.',0)}</div>`;
+  if(c){const bits=[];if(c.vs!=null)bits.push('Amaneció '+L_VS[c.vs]);if(c.sw!=null)bits.push('hinchazón '+L_SW[c.sw]);if(c.stf!=null)bits.push(L_STF[c.stf]);if(c.sleep!=null)bits.push(L_SLP[c.sleep]);
+    if((c.where||[]).length)bits.push('duele en '+c.where.join(', ').toLowerCase()+((c.ptype||[]).length?' ('+c.ptype.join(', ').toLowerCase()+')':''));
+    h+=`<p class="lvs">${esc(bits.join(', '))}${bits.length?'.':''}</p>${(c.alert||[]).length?`<p class="lvs lval">Marcó: ${esc(c.alert.join(', ').toLowerCase())}.</p>`:''}`}
+  else if(cp)h+=`<p class="lvs">Último check-in: ${new Date(cp.day+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric'})}, dolor ${cp.pain??'–'}.</p>`;
   const H=(ST.hecho||[]).filter(x=>!x.deleted),td=H.filter(x=>x.day===dk).sort((a,b)=>a.at-b.at);
-  const row=x=>`<li><span>${hm(x.at)}</span><b>${esc(x.n||x.id)}</b><small>${x.kind==='r'?'rutina completa':x.kind==='a'?'actividad':'ejercicio'}${x.src==='player'?' · con la voz':x.src==='voz'?' · marcado por voz':' · marcado a mano'}</small></li>`;
-  h+=`<section class="lv"><h4>Trabajo de hoy <small>${td.length?td.length+(td.length===1?' cosa hecha':' cosas hechas'):''}</small></h4>${td.length?`<ul class="lvl">${td.map(row).join('')}</ul>`:'<p class="tmut">Todavía no marca nada hoy.</p>'}</section>`;
-  // 4 · últimos 7 días
-  const days=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);days.push(d)}
-  h+=`<section class="lv"><h4>Últimos 7 días</h4><div class="lv7">${days.map(d=>{const k=LD(d),n=H.filter(x=>x.day===k).length,ci=CI.find(x=>x.day===k);return `<div class="${k===dk?'t':''}"><small>${d.toLocaleDateString('es-MX',{weekday:'short'}).replace('.','')}</small><b>${n||'·'}</b><span>${ci&&ci.pain!=null?'dolor '+ci.pain:'sin dato'}</span></div>`}).join('')}</div><p class="tmut">Número grande: ejercicios y rutinas que marcó ese día.</p></section>`;
-  // 5 · antibióticos
   const M=(ST.meds&&ST.meds[dk])||{},tk=['am','md','pm'].filter(s=>M['cipro_'+s]||M['tmp_'+s]||M['fosfo_'+s]).length;
-  h+=`<section class="lv"><h4>Antibióticos hoy</h4><p>${tk} de 3 tomas marcadas.</p></section>`;
+  const href=x=>x.kind==='r'?'rcvry/?r='+encodeURIComponent(x.id):x.kind==='x'&&/^\d+$/.test(x.id)?'rcvry/?ex='+x.id:'';
+  const chip=x=>{const u=href(x),in_=`<span>${hm(x.at)}</span><b>${esc(x.n||x.id)}</b>${x.kind==='r'?'<i>rutina</i>':''}`;return u?`<a class="lvc" href="${u}" target="_blank" rel="noopener" aria-label="Abrir ${esc(x.n||x.id)} en la app">${in_}<em aria-hidden="true">›</em></a>`:`<span class="lvc">${in_}</span>`};
+  h+=`<h4 class="lvh">Hoy hizo ${td.length} <small>antibióticos ${tk}/3</small></h4>${td.length?`<div class="lvcs">${td.map(chip).join('')}</div>`:'<p class="lvs">Todavía no marca nada hoy.</p>'}`;
+  const days=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);days.push(d)}
+  h+=`<div class="lv7" aria-label="Últimos 7 días: cosas hechas y dolor">${days.map(d=>{const k=LD(d),n=H.filter(x=>x.day===k).length,ci=CI.find(x=>x.day===k);return `<div class="${k===dk?'t':''}"><small>${d.toLocaleDateString('es-MX',{weekday:'narrow'})}</small><b>${n||'·'}</b><span>${ci&&ci.pain!=null?'d'+ci.pain:'–'}</span></div>`}).join('')}</div><p class="lvf">7 días: arriba lo que hizo, abajo el dolor (d). Toca un ejercicio para ver cómo es.</p>`;
   el.innerHTML=h}
 async function liveLoad(){try{const r=await fetch('api/state',{cache:'no-store'});ST=await r.json();if(r.status===401)ST={error:'auth'};renderLive();if(!ST.error){renderSum();renderStrip();renderLast()}}catch(e){}}
 setInterval(()=>{if(document.visibilityState==='visible')liveLoad()},60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')liveLoad()});
