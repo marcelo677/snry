@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { sign, json } from './_lib.js';
+import { sign, json, magicKey, cookie, hasCookie } from './_lib.js';
 export async function POST(req) {
   let code = '';
   try { code = String((await req.json()).code || ''); } catch {}
@@ -8,4 +8,25 @@ export async function POST(req) {
   const ok = want && a.length === b.length && crypto.timingSafeEqual(a, b);
   if (!ok) { await new Promise(r => setTimeout(r, 600)); return json({ error: 'bad code' }, 401); }
   return json({ ok: true }, 200, { 'set-cookie': `rs=${sign()}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60 * 60 * 24 * 180}` });
+}
+
+const go = (to, h = {}) => new Response(null, { status: 302, headers: { location: to, 'cache-control': 'no-store', ...h } });
+// Enlace mágico: /api/login?k=CLAVE deja el dispositivo con acceso, sin teclear código.
+// /api/login?claim funciona solo durante la ventana CLAIM_UNTIL (para dar acceso a los primeros dispositivos).
+// /api/login?link devuelve el enlace a un dispositivo que ya tiene acceso.
+export async function GET(req) {
+  const u = new URL(req.url), q = u.searchParams;
+  if (q.has('link')) {
+    if (!hasCookie(req) || !magicKey()) return json({ error: 'auth' }, 401);
+    return json({ url: `${u.origin}/api/login?k=${magicKey()}` });
+  }
+  if (q.has('claim')) {
+    const open = Date.now() < +(process.env.CLAIM_UNTIL || 0);
+    return open ? go('/rcvry/?acceso=ok', { 'set-cookie': cookie() }) : go('/rcvry/?acceso=cerrado');
+  }
+  const k = String(q.get('k') || ''), want = magicKey();
+  const a = Buffer.from(k), b = Buffer.from(want);
+  const ok = want && a.length === b.length && crypto.timingSafeEqual(a, b);
+  if (!ok) { await new Promise(r => setTimeout(r, 600)); return go('/rcvry/?acceso=no'); }
+  return go(q.get('to') === 'jenny' ? '/jenny' : '/rcvry/?acceso=ok', { 'set-cookie': cookie() });
 }

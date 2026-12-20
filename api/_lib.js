@@ -1,7 +1,12 @@
 import crypto from 'node:crypto';
 export const sign = () => crypto.createHmac('sha256', process.env.SESSION_SECRET || 'x').update('rodilla-ok').digest('hex');
+export const magicKey = () => process.env.SESSION_SECRET ? crypto.createHmac('sha256', process.env.SESSION_SECRET).update('enlace-magico').digest('hex').slice(0, 32) : '';
+export const cookie = () => `rs=${sign()}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60 * 60 * 24 * 365}`;
 export function authed(req) {
   if (process.env.REQUIRE_CODE !== '1') return true; // acceso abierto (sin código)
+  return hasCookie(req);
+}
+export function hasCookie(req) {
   const c = req.headers.get('cookie') || '';
   const m = c.match(/(?:^|;\s*)rs=([a-f0-9]+)/);
   if (!m) return false;
