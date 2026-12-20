@@ -1490,7 +1490,7 @@ function locAuto(){const L=locGet();if(!L.home||!navigator.geolocation)return;na
 function locHome(){if(!navigator.geolocation){toast('Este teléfono no comparte ubicación con la app.');return}navigator.geolocation.getCurrentPosition(p=>{const L=locGet();L.home={lat:p.coords.latitude,lon:p.coords.longitude};L.mode='casa';store.set('snry6-loc',L);todayPaint();toast('Casa guardada. Al salir, la app cambia sola.')},()=>toast('No pude leer la ubicación. Revisa el permiso en Ajustes.'),{timeout:12000})}
 function locForget(){const L=locGet();L.home=null;store.set('snry6-loc',L);todayPaint();toast('Ubicación de casa borrada.')}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')locAuto()});setTimeout(locAuto,1500);
-function todayPaint(){const el=document.getElementById('hToday');if(!el)return;const now=new Date(),hm=now.getHours()*60+now.getMinutes(),day=now.toISOString().slice(0,10);
+function todayPaint(){const el=document.getElementById('hToday');if(!el)return;try{gdInit()}catch(e){}const now=new Date(),hm=now.getHours()*60+now.getMinutes(),day=now.toISOString().slice(0,10);
   const R0=day==='2026-12-17'?['09:00','15:00','17:30','20:00']:['07:00','15:00','21:00'];const nx=R0.find(t=>{const[a,b]=t.split(':').map(Number);return a*60+b>hm});
   const IC={ci:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>',m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M4 20L18 6"/><path d="M10 20a6 6 0 0 0-1.8-4.3"/></svg>',fx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h9l3-9"/><path d="M16 9c-3-1-7 0-10 3" stroke-dasharray="2 3"/></svg>',leg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/></svg>',q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6 9l6-6 6 6"/></svg>',f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>',j:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
   const go='<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
@@ -2015,11 +2015,60 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function say(t,rate=.9){return new Promise(r=>{if(!VG.on||!SS||!t){r();return}let done=false;const fin=()=>{if(!done){done=true;r()}};
   try{const u=new SpeechSynthesisUtterance(t);u.lang=VG.voice?VG.voice.lang:'es-MX';if(VG.voice)u.voice=VG.voice;u.rate=rate;u.pitch=1;u.onend=fin;u.onerror=fin;SS.speak(u)}catch(e){fin()}
   setTimeout(fin,Math.max(3500,t.length*110/rate))})}
-function hush(keep){VG.tok++;VG.guide=0;VG.speaking=false;try{SS&&SS.cancel()}catch(e){}try{if(AU){AU.pause();if(!keep)AU=null}}catch(e){}}
-let AU=null;
+function hush(keep){VG.tok++;VG.guide=0;VG.speaking=false;try{SS&&SS.cancel()}catch(e){}try{GA&&GA.pause()}catch(e){}try{if(AU){AU.pause();if(!keep)AU=null}}catch(e){}}
+let AU=null,GA=null;
+/* ---- voz guiada por piezas: introducción + conteo de repeticiones + avisos. Cada pieza es audio/g/<id>.mp3; si falta, la dice la voz del teléfono ---- */
+const GCLIP=new Set([]);
+const NUM=['uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte'];
+const GD={};
+function gdInit(){if(GD._ok||!window.QUAD||!window.ZERO)return;GD._ok=1;const Z=window.ZERO||[],Q=window.QUAD||[],id=n=>T.findIndex(x=>x.n===n);
+  const put=(k,o)=>{if(k>=0&&T[k]){GD[k]=o;T[k].t=gdDur(o)}};
+  put(Q[0],{id:'quad',kind:'reps',sets:2,reps:10,hold:5,gap:3,rest:25,go:'Aprieta el muslo.',rel:'Y suelta, despacio.',
+    intro:'Quad set con toalla. Acostado, con la toalla enrollada bajo la rodilla izquierda. Vamos a despertar el muslo con calma. Aprieta y empuja la toalla hacia el piso; siente cómo la rótula sube hacia la cadera. Dos series de diez, sosteniendo cinco segundos. Yo cuento contigo.'});
+  put(Q[1],{id:'slr',kind:'reps',sets:2,reps:10,hold:2,gap:4,rest:25,go:'Aprieta y sube.',rel:'Baja lento.',
+    intro:'Elevación de pierna recta. Acostado, con la rodilla derecha doblada. Primero aprieta el muslo, después sube la pierna recta hasta la altura de la otra rodilla, y baja despacio. Si la rodilla se dobla al subir, regresamos al quad set. Dos series de diez.'});
+  put(Q[2],{id:'tke',kind:'reps',sets:2,reps:10,hold:2,gap:2,rest:20,go:'Estira contra la banda.',rel:'Suelta un poco.',
+    intro:'Extensión terminal con banda. De pie, con la banda detrás de la rodilla izquierda y un apoyo cerca. Deja que la banda doble un poco la rodilla; luego estira por completo y aprieta el muslo dos segundos. Dos series de diez.'});
+  put(Q[3],{id:'iso',kind:'reps',sets:1,reps:5,hold:15,gap:10,rest:0,go:'Estira y sostén.',rel:'Baja y descansa.',
+    intro:'Isométrico a noventa grados. Sentado en una silla alta, con la rodilla doblada. Estira la pierna solo hasta donde puedas sostenerla, y quédate ahí quince segundos, respirando. Cinco veces.'});
+  put(Z[0],{id:'bomb',kind:'flow',sets:3,reps:20,pace:2.4,rest:10,
+    intro:'Bombeo de tobillo. Rodilla derecha doblada, pierna izquierda estirada sobre la almohada. Lleva la punta del pie hacia ti y aléjala, lento, como un pedal. Tu pantorrilla saca el líquido de la rodilla. Tres series de veinte.'});
+  put(id('Toalla en el Piso'),{id:'toa',kind:'alt',reps:15,wait:4,a:'Adelante, estira.',b:'Atrás, dobla.',
+    intro:'Toalla en el piso, la tarea de Jenny. Sentado, con el pie izquierdo sobre la toalla. Desliza hacia adelante hasta estirar la rodilla, y hacia atrás hasta doblarla, sin dolor fuerte. Quince veces, sin prisa.'});
+  put(id('Talón en el Banco'),{id:'tal',kind:'hold',dur:600,
+    intro:'Talón en el banco. Apoya el talón izquierdo, con nada debajo de la rodilla. Suelta el muslo por completo y deja que la gravedad haga el trabajo. Tensión suave está bien; dolor punzante, no. Diez minutos. Yo te aviso.'});
+  put(id('Extensión con Toalla'),{id:'ext',kind:'reps',sets:1,reps:10,hold:5,gap:3,rest:0,go:'Empuja hacia la toalla.',rel:'Y suelta.',
+    intro:'Extensión con toalla. Sentado en el suelo, con la pierna izquierda estirada y la toalla bajo la rodilla. Aprieta el muslo y empuja la rodilla hacia la toalla hasta estirar del todo. Diez veces, cinco segundos cada una.'});
+  put(id('Corva con Cinta'),{id:'cor',kind:'reps',sets:1,reps:3,hold:30,gap:6,rest:0,go:'Inclínate y sostén.',rel:'Regresa despacio.',
+    intro:'Corva con cinta. Sentado, con la pierna izquierda estirada y la cinta en la planta del pie. Espalda larga; inclínate desde la cadera hasta sentir la corva, sin doblar la rodilla. Si hormiguea, afloja. Tres veces, treinta segundos.'});
+  put(id('Hielo y Elevación'),{id:'hie',kind:'hold',dur:900,
+    intro:'Hielo y elevación. Pierna en alto, por encima del corazón, con el hielo envuelto en una tela sobre la rodilla. Quédate quieto y respira lento. Quince minutos. Yo te aviso.'})}
+function gdDur(o){const it=Math.round(o.intro.length/13)+2;
+  if(o.kind==='hold')return o.dur+it+6;
+  if(o.kind==='flow')return Math.round(it+o.sets*o.reps*o.pace+(o.sets-1)*(o.rest+4)+8);
+  if(o.kind==='alt')return Math.round(it+o.reps*(2*(o.wait+2)+1.2)+8);
+  return Math.round(it+o.sets*o.reps*(1.2+1.8+o.hold+1.8+o.gap)+(o.sets-1)*(o.rest+4)+8)}
+function gplay(id){return new Promise(r=>{try{GA=new Audio('audio/g/'+id+'.mp3');GA.onended=()=>r(true);GA.onerror=()=>r(false);const p=GA.play();if(p&&p.catch)p.catch(()=>r(false))}catch(e){r(false)}})}
+async function gsay(id,text,my){if(VG.tok!==my)return;if(GCLIP.has(id)){const ok=await gplay(id);if(ok||VG.tok!==my)return}await say(text,.88)}
+async function gwait(sec,my){const end=Date.now()+sec*1000;while(Date.now()<end){if(VG.tok!==my)return;await wait(Math.min(200,end-Date.now()))}}
+async function guide(x){hush();const my=VG.tok,o=GD[x.k];VG.speaking=true;
+  const P=VG.gp&&VG.gp.k===x.k?VG.gp:(VG.gp={k:x.k,s:0,r:0,intro:false,t:0});const live=()=>VG.tok===my;
+  if(VG.intro){const t=VG.intro;VG.intro='';await say(t)}
+  if(!P.intro){await gsay(o.id+'-intro',o.intro,my);if(!live())return;P.intro=true;await gwait(1.2,my)}
+  if(o.kind==='hold'){const marks=[[Math.round(o.dur/2),'half','Vas a la mitad. Sigue soltando.'],[o.dur-60,'min1','Un minuto más.'],[o.dur,'done','Listo. Sal despacio.']];
+    while(live()&&P.t<o.dur){await gwait(1,my);if(!live())return;P.t++;const m=marks.find(z=>z[0]===P.t);if(m)await gsay(m[1],m[2],my)}}
+  else if(o.kind==='alt'){for(;P.r<o.reps;P.r++){await gsay('n'+(P.r+1),NUM[P.r]+'.',my);await gsay(o.id+'-a',o.a,my);await gwait(o.wait,my);await gsay(o.id+'-b',o.b,my);await gwait(o.wait,my);if(!live())return}}
+  else{const S=o.sets||1;for(;P.s<S;P.s++,P.r=0){if(P.s>0&&P.r===0)await gsay('set'+(P.s+1),['','Segunda serie.','Tercera serie.'][P.s],my);
+      for(;P.r<o.reps;P.r++){if(!live())return;
+        if(o.kind==='flow'){await gsay('n'+(P.r+1),NUM[P.r]+'.',my);await gwait(o.pace-1,my)}
+        else{await gsay('n'+(P.r+1),NUM[P.r]+'.',my);await gsay(o.id+'-go',o.go,my);await gwait(o.hold,my);await gsay(o.id+'-rel',o.rel,my);await gwait(o.gap,my)}}
+      if(!live())return;if(P.s<S-1){await gsay('rest','Descansa.',my);await gwait(o.rest,my)}}}
+  if(!live())return;const nx=PL[qi+1]!=null?T[PL[qi+1]]:null;
+  if(nx)await gsay('next-'+exSlug(nx.k),'Sigue: '+dName(nx.k)+'.',my);else await gsay('fin','Terminaste. Bien hecho.',my);
+  if(live()){VG.speaking=false;VG.need=false;VG.guide=0;VG.lab='';VG.gp=null}}
 function playFile(x,my){return new Promise(r=>{try{if(!AU||AU.dataset.k!=x.k){if(AU)AU.pause();AU=new Audio('audio/'+x.k+'.mp3');AU.dataset.k=x.k}
   AU.onended=()=>r(true);AU.onerror=()=>r(false);const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>r(false))}catch(e){r(false)}})}
-async function narrate(x){hush();const my=VG.tok;VG.speaking=true;
+async function narrate(x){gdInit();if(GD[x.k]&&VG.on)return guide(x);hush();const my=VG.tok;VG.speaking=true;
   if(AUD.has(x.k)&&VG.on){if(VG.intro){const t=VG.intro;VG.intro='';await say(t)}if(VG.tok!==my)return;
     const ok=await playFile(x,my);if(VG.tok!==my)return;if(ok){VG.speaking=false;VG.need=false;VG.guide=x.gd*2;VG.lab='';AU=null;return}}
   const parts=((VG.intro?VG.intro+' [pausa 1] ':'')+x.vo).split(/\[pausa (\d+)\]/);VG.intro='';
@@ -2047,7 +2096,7 @@ function plSheetClose(go){$('plSheet').hidden=true;if(go)play()}
 
 const segs=()=>{$('psegs').innerHTML=PL.map(()=>'<i><b></b></i>').join('')};
 function closePlayer(){if($('mini'))$('mini').hidden=true;pause();musStop();hush();clearInterval(cdT);$('player').classList.remove('on');renderHome()}
-function load(){const x=cur();left=x.t;paint($('plArt'),x.g,x.k);$('plDeep').innerHTML=pl3dHTML(x.k)+'<div class="pldeep-in">'+fichaHTML(x.k,false,true)+'</div>';k3deep($('plDeep'));$('player').scrollTop=0;hush();VG.need=true;VG.rel=false;
+function load(){gdInit();const x=cur();left=x.t;paint($('plArt'),x.g,x.k);$('plDeep').innerHTML=pl3dHTML(x.k)+'<div class="pldeep-in">'+fichaHTML(x.k,false,true)+'</div>';k3deep($('plDeep'));$('player').scrollTop=0;hush();VG.gp=null;VG.need=true;VG.rel=false;
   {const d0=String(x.d||'').split(' · ')[0],coll=/^(Método T|Rutina a 0°|Tarea de Jenny|Fuerza en casa|Rutina|Cuádriceps)/i.test(d0)||!d0||d0===x.n;$('plName').textContent=coll?x.n:d0;$('plEye').textContent=coll?(x.dose||''):x.n+(x.dose?' · '+x.dose:'')}$('plCue').textContent=x.sc;delete $('plCue').dataset.si;$('plInt').textContent=x.it;
   $('plMeta').innerHTML=`<span class="ob" style="--c:${O[x.o].c}"><i></i>${x.mind?x.kind:O[x.o].n}</span><span>${esc(x.mind?(x.d.split(' · ')[1]||''):x.d)}</span><span class="dose">${esc(x.dose)}</span>${x.f?'<span class="fl">fisio</span>':''}`;
   $('plCount').textContent=(qi+1)+'/'+PL.length;navPaint();draw();if(run&&VG.on)narrate(x)}
