@@ -1,4 +1,4 @@
-import { put, get } from '@vercel/blob';
+import { put, get } from './_store.js';
 import { authed, deny, json, safeId } from './_lib.js';
 const OK = ['audio/webm', 'audio/mp4', 'audio/mpeg', 'audio/ogg', 'audio/aac', 'audio/x-m4a', 'audio/wav'];
 const path = id => `audio/${id}`;

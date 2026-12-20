@@ -1,4 +1,4 @@
-import { get } from '@vercel/blob';
+import { get } from './_store.js';
 import { getVercelOidcToken } from '@vercel/oidc';
 import { authed, deny, json, safeId } from './_lib.js';
 export const config = { maxDuration: 120 };

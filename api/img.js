@@ -1,4 +1,4 @@
-import { put, get, del } from '@vercel/blob';
+import { put, get, del } from './_store.js';
 import { authed, deny, json, safeId } from './_lib.js';
 import { readState, writeState } from './state.js';
 const path = (id, k) => `photos/${id}-${k === 'thumb' ? 'thumb' : 'full'}.jpg`;

@@ -1,4 +1,4 @@
-import { put, get } from '@vercel/blob';
+import { put, get } from './_store.js';
 import webpush from 'web-push';
 
 export async function readJ(path, def) {

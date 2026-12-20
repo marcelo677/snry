@@ -1,4 +1,4 @@
-import { put, get, list } from '@vercel/blob';
+import { put, get, list, usingR2 } from './_store.js';
 import { authed, deny, json } from './_lib.js';
 const PATH = 'data/state.json';
 const EMPTY = () => ({ photos: [], logs: {}, opinions: [], meds: {}, jenny: [], bio: [], quesa: [], rom: [], hecho: [], medq: [] });
@@ -30,6 +30,7 @@ async function recoverOrphans(st) {
   return added;
 }
 export async function GET(req) {
+  if (new URL(req.url).searchParams.has('store')) return json({ store: usingR2() ? 'r2' : 'blob' });
   if (!authed(req)) return deny();
   const st = await readState();
   // list() es una operación avanzada de Blob (cupo mensual pequeño): solo bajo pedido
