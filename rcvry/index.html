@@ -135,6 +135,7 @@ a{text-underline-offset:3px}
 .fig.sway .body{animation:sw 10s ease-in-out infinite}
 @keyframes sw{0%,100%{transform:translateX(0)}40%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
 .fig .ds{animation:dsh 2.4s linear infinite}
+.pn{stroke-width:1.5px}.pn.pd{opacity:.4}.figt .pn{stroke-width:5px}.figt .pd,.figt .ht{display:none}.thumb{border:2px solid #1a1608;box-sizing:border-box}
 @keyframes dsh{to{stroke-dashoffset:-14}}
 .paused .lay,.paused .fig *,.paused .mist,.paused .sunglow{animation-play-state:paused}
 
@@ -1075,12 +1076,25 @@ const LV=[[0,'Semilla'],[60,'Brote'],[180,'Raíz'],[360,'Tallo'],[600,'Hoja'],[9
 /* acuarela: cielo, sol, colina 1, colina 2 */
 const PAL={k:['#b6d0ec','#f3c66a','#1d4c8c','#6f9fd2'],h:['#c3d4ef','#f08a5d','#1f3d72','#86a8d6'],b:['#b9dbec','#f1c25f','#21698f','#2b4a80'],u:['#aecbec','#ec9f58','#2a5ca6','#7aa5d8'],r:['#c6cfee','#a7b5ec','#1a2c60','#6a83c6']};
 const F='#13233a',A='#e0603f',P='rgba(19,35,58,.26)';
-const L=(p,c=F)=>`<polyline${c===A?' class="lg"':''} points="${p}" fill="none" stroke="${c}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-const H=(x,y)=>`<circle cx="${x}" cy="${y}" r="7.5" fill="${F}"/>`;
-const R=(x,y,w,h,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${P}"/>`;
-const V=(x,y1,y2)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${P}" stroke-width="5" stroke-linecap="round"/>`;
-const Bl=(x,y,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(224,96,63,.3)" stroke="${A}" stroke-width="1.6"/>`;
-const Ds=d=>`<path class="ds" d="${d}" fill="none" stroke="${A}" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>`;
+/* trazo de bolígrafo: la hoja de la fisio. Azul el cuerpo; muslo rayado y rodilla encerrada en rojo */
+const BP='#1d2f9c',RP='#c4161c';
+const prng=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return()=>{h=(Math.imul(h,1664525)+1013904223)|0;return(h>>>0)/2147483648-1}};
+const wob=(pts,r,amp=.7,step=5)=>{const o=[];for(let i=0;i<pts.length-1;i++){const[x1,y1]=pts[i],[x2,y2]=pts[i+1],n=Math.max(2,Math.hypot(x2-x1,y2-y1)/step|0);for(let j=0;j<n;j++){const t=j/n;o.push([x1+(x2-x1)*t+r()*amp,y1+(y2-y1)*t+r()*amp])}}const e=pts[pts.length-1];o.push([e[0]+r()*amp*1.5,e[1]+r()*amp*1.5]);let d=`M${o[0][0].toFixed(1)} ${o[0][1].toFixed(1)}`;for(let i=1;i<o.length-1;i++)d+=` Q${o[i][0].toFixed(1)} ${o[i][1].toFixed(1)} ${((o[i][0]+o[i+1][0])/2).toFixed(1)} ${((o[i][1]+o[i+1][1])/2).toFixed(1)}`;return d+` L${o[o.length-1][0].toFixed(1)} ${o[o.length-1][1].toFixed(1)}`};
+const pen=(d,c=BP,cls='pn',x='')=>`<path class="${cls}" d="${d}" fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round"${x}/>`;
+const limb=(a,b,w,r)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,nx=-dy/n*w,ny=dx/n*w;let o='';for(const g of[1,-1]){const q=[[a[0]+nx*g,a[1]+ny*g],[b[0]+nx*g*.8,b[1]+ny*g*.8]];o+=pen(wob(q,r))+pen(wob(q,r),BP,'pn pd')}return o};
+const loop=(cx,cy,rad,r,c=BP,turns=1.25)=>{const p=[],a0=r()*3.14,n=Math.round(26*turns);for(let i=0;i<=n;i++){const a=a0+i/26*6.283,rr=rad*(1+r()*.05)+i*.03;p.push([cx+rr*Math.cos(a),cy+rr*.94*Math.sin(a)])}return pen(wob(p,r,.22,50),c)};
+const L=(p,c=F,m=0)=>{const r=prng(p),pts=p.trim().split(/\s+/).map(q=>q.split(',').map(Number)),acc=c===A;let o='';
+  for(let i=0;i<pts.length-1;i++)o+=limb(pts[i],pts[i+1],acc?3.6:3.3,r);
+  if(acc&&m!==1){let[x1,y1]=pts[0],[x2,y2]=pts[1];if(Math.hypot(x2-x1,y2-y1)>55){x2=x1+(x2-x1)*.47;y2=y1+(y2-y1)*.47}
+    const n=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/n,uy=(y2-y1)/n;let t=4,h='';
+    while(t<n-3){const bx=x1+ux*t,by=y1+uy*t,k=3+Math.abs(r())*.8;h+=`M${(bx+uy*k+ux*1.6).toFixed(1)} ${(by-ux*k+uy*1.6).toFixed(1)} L${(bx-uy*k-ux*1.6).toFixed(1)} ${(by+ux*k-uy*1.6).toFixed(1)}`;t+=2.8+Math.abs(r())*1.4}
+    o+=pen(h,RP,'pn ht')+loop(x2,y2,8.5,r,RP,1.5)}
+  return acc&&m!==2?`<g class="lg">${o}</g>`:o};
+const H=(x,y)=>loop(x,y,7.6,prng('h'+x+y));
+const R=(x,y,w,h,r)=>pen(wob([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y-.8]],prng('r'+x+y+w),.5));
+const V=(x,y1,y2)=>pen(wob([[x,y1],[x,y2]],prng('v'+x+y1),.5));
+const Bl=(x,y,r=6)=>loop(x,y,r,prng('b'+x+y),BP,1.1);
+const Ds=d=>`<path class="ds" d="${d}" fill="none" stroke="${RP}" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round"/>`;
 const S=(arm=1)=>H(28,90)+L('38,94 96,96')+(arm?L('46,95 82,100'):'');
 const RB=L('96,96 120,64 140,100');
 const BR=H(26,94)+L('36,98 96,70')+L('42,99 82,101')+L('96,70 124,58 134,100');
@@ -1465,7 +1479,7 @@ window.todayPaint=todayPaint;stLoad();
 
 
 {const k=T.length;MTK.pflx=k;T.push({k,n:'Flexión Boca Abajo con Banda',d:'Talón al glúteo · jalar y sostener',g:'k',t:150,l:0,f:0,c:'Boca abajo, con una banda alrededor del tobillo izquierdo y los extremos en las manos, sobre el hombro. Jala suave para llevar el talón hacia el glúteo hasta sentir estiramiento al frente del muslo. Sostén 10 segundos y suelta. 6 repeticiones.',w:'Gana flexión con la cadera extendida: el estiramiento va al cuádriceps y a la cápsula, sin cargar la rodilla.',o:'flx',o2:[],ct:'Estiramiento asistido',ch:'abierta',ld:0,dose:'6 × 10 s',it:'Jalo suave, sostengo, suelto.',mod:'physio',src:'clip',mt:'pflx',sc:'Talón al glúteo con la banda, 10 segundos.'});
- POSE[k]=H(26,90)+L('36,96 104,96')+L('40,94 30,82')+L('104,97 170,98')+`<polyline points="104,96 142,97" fill="none" stroke="${A}" stroke-width="6.5" stroke-linecap="round"/>`+L('142,97 124,62',A)+`<path d="M30 80 Q80 66 124 60" fill="none" stroke="#d29b3a" stroke-width="2.4" stroke-linecap="round"/>`;
+ POSE[k]=H(26,90)+L('36,96 104,96')+L('40,94 30,82')+L('104,97 170,98')+L('104,96 142,97',A,2)+L('142,97 124,62',A,1)+`<path d="M30 80 Q80 66 124 60" fill="none" stroke="${RP}" stroke-width="1.6" stroke-linecap="round"/>`;
  ANIM[k]=[142,97,-9];
  SK[k]={sa:'Prone knee flexion with strap',p:[['prone','boca abajo'],['strap','banda o cinta']],m:'Estiramiento clásico para recuperar flexión con la cadera en extensión. El estiramiento debe ser suave: tensión al frente del muslo, nunca dolor agudo en la rodilla.',mu:'Se estiran el cuádriceps (sobre todo el recto femoral) y la cápsula anterior de la rodilla.',m2:'Isquiotibiales relajados: la banda hace el trabajo.'};
  VO.push('Boca abajo, banda en el tobillo izquierdo, los extremos en tus manos. [pausa 2] Jala suave y lleva el talón hacia el glúteo. [pausa 2] Cuando sientas el estiramiento al frente del muslo, quédate ahí. Sostén diez segundos. [pausa 10] Suelta. [pausa 3] Otra vez. Jala suave, sostén. [pausa 10] Suelta. [pausa 3] Sin dolor agudo. Si arde o pica la rodilla, afloja. *Jalo suave, sostengo, suelto.*')}
@@ -1499,22 +1513,14 @@ const WX=()=>DESKQ.matches?{x0:-355,w:1100}:{x0:0,w:VW};
 let _FD='';const FD=()=>_FD||(_FD=document.querySelector('body>svg defs').innerHTML);
 const IMG=(cls,vb,inner,style='')=>{const [,, w,h]=vb.split(/\s+/).map(Number);return `<img class="${cls}" alt="" aria-hidden="true" decoding="async"${style?` style="${style}"`:''} src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice"><defs>${FD()}</defs>${inner}</svg>`)}">`};
 function washSVG(g,k,cls='art wash',vb=SQV){
-  const p=PAL[g],w='url(#w'+(k%3)+')',sx=90+(k*53)%210,sy=120+(k*29)%70,dx=(k*37)%50;
-  const dots=Array.from({length:6},(_,i)=>`<circle cx="${(k*71+i*83)%370+10}" cy="${(k*43+i*61)%170+50}" r="${2+(i*k)%4}" fill="${p[i%2?2:3]}" opacity=".55"/>`).join('');
-  const strokes=[600,672,748].map((y,i)=>`<path d="M${-20+i*30} ${y+dx/3} C120 ${y-10} 260 ${y+12} ${410-i*20} ${y-4}" stroke="${p[2]}" stroke-width="${10-i*2}" fill="none" opacity=".12" stroke-linecap="round"/>`).join('');
-  return IMG(cls,vb,`<rect width="${VW}" height="${VH}" fill="#e6eefa"/>
-  <g filter="${w}"><rect x="-30" y="-30" width="${VW+60}" height="${470+dx}" fill="${p[0]}" opacity=".9"/>
-  <circle cx="${sx}" cy="${sy}" r="${62+dx/2}" fill="${p[1]}" opacity=".8"/>
-  <path d="${ridge(k,336,110,58,1)}" fill="${p[2]}" opacity=".5"/>
-  <path d="${ridge(k,394,50,80,7)}" fill="${p[3]}" opacity=".45"/>
-  <rect x="-30" y="430" width="${VW+60}" height="${VH}" fill="${p[3]}" opacity=".16"/></g>
-  <g filter="url(#w1)">${dots}${strokes}</g><rect width="${VW}" height="${VH}" filter="url(#gr)" opacity=".3"/>`);
+  /* estilo Pluma: la figura va sobre la hoja amarilla, sin paisaje */
+  return IMG(cls,vb,`<rect x="-400" y="-200" width="1300" height="1300" fill="#ffd23f"/>`);
 }
 function figSVG(k,anim=true,vb=SQV){
   const a=ANIM[k],st=anim&&a&&a!=='sway'?`--ox:${a[0]}px;--oy:${a[1]}px;--deg:${a[2]}deg`:'';
-  return `<svg class="${anim?'fig'+(a==='sway'?' sway':''):''}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><svg x="28" y="196" width="334" height="187" viewBox="0 0 200 112" overflow="visible" style="${st}"><g${anim?'':' filter="url(#br)"'}><g class="body"><path d="M8 104 Q100 101 192 105" fill="none" stroke="${F}" stroke-opacity=".4" stroke-width="2.5" stroke-linecap="round"/>${POSE[k]}</g></g></svg></svg>`;
+  return `<svg class="${anim?'fig'+(a==='sway'?' sway':''):'figt'}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><svg x="28" y="196" width="334" height="187" viewBox="0 0 200 112" overflow="visible" style="${st}"><g${anim?'':' filter="url(#br)"'}><g class="body">${pen(wob([[2,104],[198,104.6]],prng('g'+k),.45,16))}${POSE[k]}</g></g></svg></svg>`;
 }
-const THUMB='30 170 330 230';
+const THUMB='20 120 350 350';
 const thumb=k=>washSVG(T[k].g,k,'',THUMB)+(T[k].vis?visThumb(k,THUMB):figSVG(k,false,THUMB));
 function lotus(lv,cls='lotus'){
   let s=`<svg viewBox="0 0 120 120" class="${cls}" aria-hidden="true"><g filter="url(#ws)"><ellipse cx="60" cy="98" rx="50" ry="10" fill="#9dbbe0" opacity=".8"/>`;
@@ -1581,6 +1587,8 @@ function topScene(k){const D=DESKQ.matches,{x0,w}=WX();return IMG('lay',D?`${x0}
    +`<div class="tdlab"><p class="vlab"></p></div>`}
 function scene(g,k,withFig=true){if(T[k]&&T[k].vis==='top')return topScene(k);if(T[k]&&T[k].vis)withFig=false;
   const D=DESKQ.matches,{x0,w:WW}=WX(),p=PAL[g],w='url(#w'+(k%3)+')',sx=D?300+(k*53)%260:90+(k*53)%210,sy=110+(k*29)%60,ox=((sx-x0)/WW*100).toFixed(1),oy=(sy/VH*100).toFixed(1);
+  /* estilo Pluma: los ejercicios con figura van sobre la hoja amarilla, sin paisaje */
+  if(withFig)return `<div class="lay sky" style="position:absolute;inset:0;background:#ffd23f"></div>`+figSVG(k,true,D?`${x0} 0 ${WW} ${VH}`:undefined);
   const S=(cls,inner,wide)=>IMG(`lay ${cls}${wide&&!D?' wide':''}`,D?`${x0} 0 ${WW} ${VH}`:`${wide?'-40 0 470':'0 0 390'} ${VH}`,inner,cls==='sun'?`transform-origin:${ox}% ${oy}%`:'');
   const cx=(k*67)%260+20,cy=80+(k*13)%60;
   const strokes=[600,672,748].map((y,i)=>D?`<path d="M${x0-20+i*30} ${y} C${x0+WW*.3} ${y-10} ${x0+WW*.65} ${y+12} ${x0+WW+20-i*20} ${y-4}" stroke="${p[2]}" stroke-width="${10-i*2}" fill="none" opacity=".12" stroke-linecap="round"/>`:`<path d="M${-20+i*30} ${y} C120 ${y-10} 260 ${y+12} ${410-i*20} ${y-4}" stroke="${p[2]}" stroke-width="${10-i*2}" fill="none" opacity=".12" stroke-linecap="round"/>`).join('');
