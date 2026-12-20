@@ -135,7 +135,7 @@ a{text-underline-offset:3px}
 .fig.sway .body{animation:sw 10s ease-in-out infinite}
 @keyframes sw{0%,100%{transform:translateX(0)}40%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
 .fig .ds{animation:dsh 2.4s linear infinite}
-.pn{stroke-width:1.5px}.pn.pd{opacity:.4}.figt .pn{stroke-width:5px}.figt .pd,.figt .ht{display:none}.thumb{border:2px solid #1a1608;box-sizing:border-box}
+.pn{stroke-width:1.5px}.pn.pd{opacity:.4}.figt .pn{stroke-width:5px}.figt .pd{display:none}.ht{display:none}.mk-th .h-th,.mk-ca .h-ca,.mk-gl .h-gl{display:inline}.figt .ht{display:none!important}.thumb{border:2px solid #1a1608;box-sizing:border-box}
 @keyframes dsh{to{stroke-dashoffset:-14}}
 .paused .lay,.paused .fig *,.paused .mist,.paused .sunglow{animation-play-state:paused}
 
@@ -1085,10 +1085,14 @@ const limb=(a,b,w,r)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,nx
 const loop=(cx,cy,rad,r,c=BP,turns=1.25)=>{const p=[],a0=r()*3.14,n=Math.round(26*turns);for(let i=0;i<=n;i++){const a=a0+i/26*6.283,rr=rad*(1+r()*.05)+i*.03;p.push([cx+rr*Math.cos(a),cy+rr*.94*Math.sin(a)])}return pen(wob(p,r,.22,50),c)};
 const L=(p,c=F,m=0)=>{const r=prng(p),pts=p.trim().split(/\s+/).map(q=>q.split(',').map(Number)),acc=c===A;let o='';
   for(let i=0;i<pts.length-1;i++)o+=limb(pts[i],pts[i+1],acc?3.6:3.3,r);
-  if(acc&&m!==1){let[x1,y1]=pts[0],[x2,y2]=pts[1];if(Math.hypot(x2-x1,y2-y1)>55){x2=x1+(x2-x1)*.47;y2=y1+(y2-y1)*.47}
-    const n=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/n,uy=(y2-y1)/n;let t=4,h='';
-    while(t<n-3){const bx=x1+ux*t,by=y1+uy*t,k=3+Math.abs(r())*.8;h+=`M${(bx+uy*k+ux*1.6).toFixed(1)} ${(by-ux*k+uy*1.6).toFixed(1)} L${(bx-uy*k-ux*1.6).toFixed(1)} ${(by+ux*k-uy*1.6).toFixed(1)}`;t+=2.8+Math.abs(r())*1.4}
-    o+=pen(h,RP,'pn ht')+loop(x2,y2,8.5,r,RP,1.5)}
+  if(acc&&m!==1){ /* el polilínea va de cadera a pie; el último tramo corto es el pie */
+    const q=pts.slice(),ln=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);if(q.length>2){const z=ln(q[q.length-2],q[q.length-1]);if(z<17||(z<27&&z<.45*ln(q[q.length-3],q[q.length-2])))q.pop()}
+    const hip=q[0],end=q[q.length-1],kn=q.length>2?q[1]:m===2?end:[hip[0]+(end[0]-hip[0])*.47,hip[1]+(end[1]-hip[1])*.47],an=q.length>2?q[2]:end;
+    const hat=(a,b,cls)=>{const n=ln(a,b)||1,ux=(b[0]-a[0])/n,uy=(b[1]-a[1])/n;let t=4,h='';
+      while(t<n-3){const bx=a[0]+ux*t,by=a[1]+uy*t,k=3+Math.abs(r())*.8;h+=`M${(bx+uy*k+ux*1.6).toFixed(1)} ${(by-ux*k+uy*1.6).toFixed(1)} L${(bx-uy*k-ux*1.6).toFixed(1)} ${(by+ux*k-uy*1.6).toFixed(1)}`;t+=2.8+Math.abs(r())*1.4}
+      return h?pen(h,RP,'pn ht '+cls):''};
+    let g='';for(let i=-3;i<=3;i++){const y=hip[1]+i*1.9,w=Math.sqrt(Math.max(0,36-i*i*3.4));g+=`M${(hip[0]-w).toFixed(1)} ${(y+1.5).toFixed(1)} L${(hip[0]+w).toFixed(1)} ${(y-1.5).toFixed(1)}`}
+    o+=hat(hip,kn,'h-th')+hat(kn,an,'h-ca')+pen(g,RP,'pn ht h-gl')+loop(kn[0],kn[1],8.5,r,RP,1.5)}
   return acc&&m!==2?`<g class="lg">${o}</g>`:o};
 const H=(x,y)=>loop(x,y,7.6,prng('h'+x+y));
 const R=(x,y,w,h,r)=>pen(wob([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y-.8]],prng('r'+x+y+w),.5));
@@ -1101,7 +1105,7 @@ const BR=H(26,94)+L('36,98 96,70')+L('42,99 82,101')+L('96,70 124,58 134,100');
 const SEAT=x=>H(x,34)+L(`${x},98 ${x},46`);
 const LEGS=x=>L(`${x},100 172,100`)+L(`${x},95 172,95`,A);
 const POSE=[
- S()+RB+`<path d="M112 100 L188 100 L188 82 Z" fill="${P}"/>`+L('96,96 140,91 176,86 180,74',A)+Ds('M188 64 a12 12 0 0 1 4 18'),
+ S()+RB+pen(wob([[112,101],[190,101],[190,84],[112,101]],prng('rampa'),.5))+L('96,96 140,91 176,86',A,2)+L('176,86 180,73',A,1)+Ds('M190 62 a13 13 0 0 1 5 20'),
  S()+RB+Bl(136,96)+L('96,96 136,88 178,88 182,77',A),
  S()+RB+R(122,88,26,14,7)+L('96,96 134,86 176,80 179,69',A)+Ds('M188 92 L188 72'),
  S()+RB+L('96,96 170,66 176,56',A)+Ds('M186 92 L186 66'),
@@ -1133,7 +1137,7 @@ const POSE=[
  S(0)+L('44,94 66,104')+R(112,81,28,21,10)+L('96,96 126,79 176,98')+L('96,95 128,74 180,93',A)
 ];
 
-const ANIM=[[96,96,-3],[96,96,-3],[96,96,-5],[96,96,-10],[96,95,7],[96,96,-6],null,[96,70,-6],null,'sway',[80,97,-3],null,null,null,null,[96,93,7],null,[100,93,-11],[98,93,-8],null,null,null,null,'sway',null,null,null,null,[96,93,-4],null];
+const ANIM=[[176,86,34],[96,96,-3],[96,96,-5],[96,96,-10],[96,95,7],[96,96,-6],null,[96,70,-6],null,'sway',[80,97,-3],null,null,null,null,[96,93,7],null,[100,93,-11],[98,93,-8],null,null,null,null,'sway',null,null,null,null,[96,93,-4],null];
 const AS='āsana';
 const SK=[
  {sa:'Constructive Rest',p:[],m:'No es un nombre sánscrito. Viene de la "posición de descanso constructivo" de la educación somática (Lulu Sweigard y la técnica Alexander): el cuerpo se apoya por completo para que la mente lo observe sin esfuerzo.',mu:'Tríceps sural (gastrocnemio y sóleo) y tibial anterior, que bombean al mover el tobillo.',m2:'Diafragma. El psoas se relaja con la rodilla derecha doblada.'},
@@ -1261,9 +1265,9 @@ const PHY_POSE=[
  H(28,82)+L('38,86 100,88')+L('42,86 70,94')+R(12,92,124,12,3)+L('100,88 132,90 180,92')+L('100,90 132,92 168,98',A)+Ds('M156 104 L156 110'),
  H(70,48)+L('72,58 92,90')+L('76,64 140,84')+L('92,90 150,92 172,90',A)+`<path d="M140 84 Q160 70 172 86" stroke="${P}" stroke-width="3" fill="none"/>`+L('92,92 118,74 134,100'),
  H(62,48)+L('64,58 90,92')+L('68,64 120,84')+L('90,94 150,96 168,90',A)+`<path d="M120 84 Q150 66 170 88" stroke="${P}" stroke-width="3" fill="none"/>`+L('90,94 116,74 132,100')+Ds('M128 104 L140 104'),
- R(54,56,52,7,2)+V(58,63,104)+V(102,63,104)+H(80,14)+L('80,25 78,58')+L('80,31 92,50')+L('78,58 106,62 104,100')+L('78,58 146,56',A)+Ds('M150 46 L150 54')
+ R(54,56,52,7,2)+V(58,63,104)+V(102,63,104)+H(80,14)+L('80,25 78,58')+L('80,31 92,50')+L('78,58 104,61 101,100')+L('78,58 110,57',A,2)+L('110,57 112,99',A,1)+Ds('M120 100 Q152 96 153 64')
 ];
-const PHY_ANIM=[[100,58,-4],'sway',[96,96,-8],[112,46,5],[96,76,-5],[96,96,-6],[100,58,6],'sway',null,null,'sway',[92,92,-3],[78,58,-14]];
+const PHY_ANIM=[[100,58,-4],'sway',[96,96,-8],[112,46,5],[96,76,-5],[96,96,-6],[100,58,6],'sway',null,null,'sway',[92,92,-3],[110,57,-72]];
 const PHY_SK=[
  {sa:'TKE · Terminal Knee Extension',p:[['terminal','los últimos grados del movimiento'],['knee extension','extensión de rodilla']],m:'Ejercicio clásico de la fisioterapia deportiva. Se usa desde los primeros días tras una artroscopia porque devuelve la extensión completa de pie, el rango que más se pierde.',mu:'Cuádriceps, sobre todo el vasto medial oblicuo (VMO).',m2:'Glúteo mayor y gastrocnemio estabilizan; los isquiotibiales se alargan.'},
  {sa:'Spanish Squat',p:[['spanish','creado por fisioterapeutas españoles'],['squat','sentadilla']],m:'Popularizado en el tratamiento de la tendinopatía rotuliana. La cinta permite cargar el cuádriceps con la tibia vertical, sin que la rodilla avance sobre los dedos.',mu:'Cuádriceps en isométrico intenso.',m2:'Glúteos, core y tibial anterior; la grasa de Hoffa queda con poca compresión.'},
@@ -1312,7 +1316,7 @@ const MT=[
 ];
 const MT_POSE=[
  H(62,34)+L('62,46 62,98')+L('62,56 48,82 50,98')+L('62,100 172,100')+R(110,86,24,13,6)+L('62,95 122,86 174,92',A)+Ds('M122 70 L122 80'),
- R(34,62,62,8,3)+V(40,70,104)+V(90,70,104)+H(68,16)+L('68,27 66,62')+L('67,34 86,56')+L('66,62 112,64 114,100')+L('66,60 108,66 82,100',A)+Ds('M112 104 L92 104'),
+ R(34,62,62,8,3)+V(40,70,104)+V(90,70,104)+H(68,16)+L('68,27 66,62')+L('67,34 86,56')+L('66,62 112,64 114,100')+L('66,60 108,66',A,2)+L('108,66 104,100',A,1)+Ds('M106 104 L82 104'),
  H(62,34)+L('62,46 62,98')+L('62,56 100,72')+L('62,100 172,100')+R(110,86,24,14,7)+`<path d="M100 72 L182 76" stroke="${P}" stroke-width="3" fill="none"/>`+L('62,95 122,86 176,88 182,76',A)+Ds('M122 72 L122 80'),
  H(56,34)+L('56,46 56,98')+L('56,56 80,66')+L('56,100 160,100')+`<path d="M80 66 Q104 100 88 100" stroke="${P}" stroke-width="3" fill="none"/>`+L('56,95 104,58 88,100',A)+Ds('M120 98 L100 98'),
  PHY_POSE[0],
@@ -1348,6 +1352,7 @@ VO.push(
 );
 const MTK={};
 MT.forEach(([id,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it],i)=>{const k=T.length;MTK[id]=k;T.push({k,n,d,g,t,l,f,c,w,o,o2,ct,ch,ld,dose,it,mod:'physio',src:'mt',mt:id,sc:c.split('. ')[0]+'.'});POSE[k]=MT_POSE[i];ANIM[k]=null;SK[k]=MT_SK[i]});
+ANIM[MTK.mt2]=[108,66,30]; /* flexión sentado: el pie se desliza hacia atrás, bajo el asiento */
 /* v4 · Método T: rutina de fuerza (10 ejercicios, de isométrico a unipodal + progresión del puente) */
 const MTF=[
  ['mtf1','Sentadilla en Pared','Método T fuerza · paso 1 isométrico','b',60,1,1,'Apoya la espalda en la pared y baja hasta un rango que no te genere molestia. Aguanta la posición sin moverte.','Aguantar sin moverte es la forma más sencilla de empezar a cargar el cuádriceps.','fza',[],'Isométrica','cerrada',1,'3 × 30–45 s','El rango lo marca mi rodilla.'],
@@ -1475,7 +1480,7 @@ function todayPaint(){const el=document.getElementById('hToday');if(!el)return;c
   el.onclick=e=>{const dn=e.target.closest('[data-dn]');if(dn){hAdd('r',dn.dataset.dn,RNAME[dn.dataset.dn],'manual');toast(RNAME[dn.dataset.dn]+' ✓');return}const mb=e.target.closest('[data-ms]');if(mb){medTap(mb.dataset.ms);return}const la=e.target.closest('li[data-a]');if(la){const a=la.dataset.a;if(a==='ci'){$('redo').click()}else if(a==='rom'||a==='thigh'){$('openProg').click();setTimeout(()=>{const r=a==='thigh'?$('thighH'):document.querySelector('#prog .romcard');r&&r.scrollIntoView({block:'start',behavior:'smooth'})},450)}return}const li=e.target.closest('li[data-r]');if(!li)return;const r=li.dataset.r;const L=r==='cero'?ZERO:r==='quad'?QUAD:r==='flex'?FLEXB:FUERZA;openPlayer(L.slice(),0,li.querySelector('b').textContent)};
   el.onkeydown=e=>{if(e.key==='Enter'){const li=e.target.closest('li[data-r]');li&&li.click()}}}
 window.todayPaint=todayPaint;stLoad();
-{const k=T.length,b=KN('Extensión Sentado');MTK.jtoa=k;T.push({k,n:'Toalla en el Piso',d:'Tarea de Jenny · deslizar adelante y atrás',g:'k',t:180,l:0,f:0,c:'Sentado en una silla con el pie izquierdo sobre una toalla en el piso. Desliza el pie hacia adelante hasta estirar la rodilla lo más que puedas y luego hacia atrás, doblando lo más que puedas. Lento, sin dolor fuerte.',w:'Mueve la rodilla en todo su rango sin carga: gana extensión al ir adelante y flexión al ir atrás.',o:'ext',o2:['flx'],ct:'Movilidad activa',ch:'cerrada',ld:0,dose:'3 min · adelante y atrás',it:'Adelante, me estiro. Atrás, me doblo.',mod:'physio',src:'jenny',mt:'jtoa',sc:'Desliza la toalla adelante y atrás.'});POSE[k]=b>=0?POSE[b]:Z0_POSE[0];ANIM[k]=b>=0?ANIM[b]:null;SK[k]=b>=0?SK[b]:Z0_SK[0];VO.push('Siéntate con el pie sobre la toalla. [pausa 2] Desliza hacia adelante, estira la rodilla. [pausa 3] Ahora hacia atrás, dobla. [pausa 3] Lento y sin dolor fuerte. *Adelante, me estiro. Atrás, me doblo.*');ZERO.splice(1,0,k)}
+{const k=T.length,b=KN('Extensión Sentado');MTK.jtoa=k;T.push({k,n:'Toalla en el Piso',d:'Tarea de Jenny · deslizar adelante y atrás',g:'k',t:180,l:0,f:0,c:'Sentado en una silla con el pie izquierdo sobre una toalla en el piso. Desliza el pie hacia adelante hasta estirar la rodilla lo más que puedas y luego hacia atrás, doblando lo más que puedas. Lento, sin dolor fuerte.',w:'Mueve la rodilla en todo su rango sin carga: gana extensión al ir adelante y flexión al ir atrás.',o:'ext',o2:['flx'],ct:'Movilidad activa',ch:'cerrada',ld:0,dose:'3 min · adelante y atrás',it:'Adelante, me estiro. Atrás, me doblo.',mod:'physio',src:'jenny',mt:'jtoa',sc:'Desliza la toalla adelante y atrás.'});POSE[k]=R(54,56,52,7,2)+V(58,63,104)+V(102,63,104)+H(80,14)+L('80,25 78,58')+L('80,31 92,50')+L('78,58 104,61 101,100')+L('78,58 110,57',A,2)+L('110,57 100,99',A,1)+R(84,101,66,3,1)+Ds('M92 108 L150 108');ANIM[k]=[110,57,-38];SK[k]=b>=0?SK[b]:Z0_SK[0];VO.push('Siéntate con el pie sobre la toalla. [pausa 2] Desliza hacia adelante, estira la rodilla. [pausa 3] Ahora hacia atrás, dobla. [pausa 3] Lento y sin dolor fuerte. *Adelante, me estiro. Atrás, me doblo.*');ZERO.splice(1,0,k)}
 
 
 {const k=T.length;MTK.pflx=k;T.push({k,n:'Flexión Boca Abajo con Banda',d:'Talón al glúteo · jalar y sostener',g:'k',t:150,l:0,f:0,c:'Boca abajo, con una banda alrededor del tobillo izquierdo y los extremos en las manos, sobre el hombro. Jala suave para llevar el talón hacia el glúteo hasta sentir estiramiento al frente del muslo. Sostén 10 segundos y suelta. 6 repeticiones.',w:'Gana flexión con la cadera extendida: el estiramiento va al cuádriceps y a la cápsula, sin cargar la rodilla.',o:'flx',o2:[],ct:'Estiramiento asistido',ch:'abierta',ld:0,dose:'6 × 10 s',it:'Jalo suave, sostengo, suelto.',mod:'physio',src:'clip',mt:'pflx',sc:'Talón al glúteo con la banda, 10 segundos.'});
@@ -1516,9 +1521,11 @@ function washSVG(g,k,cls='art wash',vb=SQV){
   /* estilo Pluma: la figura va sobre la hoja amarilla, sin paisaje */
   return IMG(cls,vb,`<rect x="-400" y="-200" width="1300" height="1300" fill="#ffd23f"/>`);
 }
+/* qué músculo se marca en rojo: el primero que nombra la ficha del ejercicio */
+const MK=k=>{const t=((SK[k]&&SK[k].mu)||'').toLowerCase();if(/^\s*ningun/.test(t)||/mindfulness|hielo/i.test((T[k].d||'')+(T[k].n||'')))return'no';const f=re=>{const i=t.search(re);return i<0?1e9:i},th=f(/cu[aá]driceps|vasto|recto femoral|isquio|corva/),ca=f(/sural|gastrocnemio|gemelo|s[oó]leo|pantorrilla|tibial/),gl=f(/gl[uú]teo/),m=Math.min(th,ca,gl);return m===1e9?'no':m===th?'th':m===ca?'ca':'gl'};
 function figSVG(k,anim=true,vb=SQV){
   const a=ANIM[k],st=anim&&a&&a!=='sway'?`--ox:${a[0]}px;--oy:${a[1]}px;--deg:${a[2]}deg`:'';
-  return `<svg class="${anim?'fig'+(a==='sway'?' sway':''):'figt'}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><svg x="28" y="196" width="334" height="187" viewBox="0 0 200 112" overflow="visible" style="${st}"><g${anim?'':' filter="url(#br)"'}><g class="body">${pen(wob([[2,104],[198,104.6]],prng('g'+k),.45,16))}${POSE[k]}</g></g></svg></svg>`;
+  return `<svg class="${anim?'fig'+(a==='sway'?' sway':''):'figt'} mk-${MK(k)}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><svg x="28" y="196" width="334" height="187" viewBox="0 0 200 112" overflow="visible" style="${st}"><g${anim?'':' filter="url(#br)"'}><g class="body">${pen(wob([[2,104],[198,104.6]],prng('g'+k),.45,16))}${POSE[k]}</g></g></svg></svg>`;
 }
 const THUMB='20 120 350 350';
 const thumb=k=>washSVG(T[k].g,k,'',THUMB)+(T[k].vis?visThumb(k,THUMB):figSVG(k,false,THUMB));
