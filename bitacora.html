@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<meta name="theme-color" content="#ffd23f">
 <script>
 /* La app abre siempre en RCVRY. Si el ícono de inicio quedó apuntando a Mi rodilla, o iOS la reanuda aquí tras un rato, vuelve a RCVRY.
    Se respeta: entrar desde RCVRY (misma sesión), enlaces con #sección o ?parámetros (avisos, "Subir fotos"). */
@@ -16,7 +17,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi rodilla · RCVRY</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Gabarito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#eef2f4;--card:#ffffff;--ink:#14212b;--mute:#5b6b76;--line:#d5dde2;
@@ -461,6 +462,39 @@ h1,h2,h3{font-weight:600;letter-spacing:-.015em}
 .hero h1 em{color:#ffb59f}
 .bnav{background:rgba(244,244,242,.96)}
 .bnav button[aria-current=true],.bnav [aria-current=page]{color:#c43c1c}
+/*TH-START*/
+/* ===== TEMA H en Mi rodilla ===== */
+:root{--bg:#ffd23f;--card:transparent;--ink:#1a1608;--mute:#5c4800;--line:rgba(26,22,8,.3);--acc:#1a1608;--r:20px}
+html,body{font-family:"Gabarito","Inter Tight",system-ui,sans-serif!important;font-weight:500;letter-spacing:0;background:#ffd23f;color:#1a1608}
+h1,h2,h3{font-weight:800!important;letter-spacing:-.015em}
+.card,.panel,.box,section.card{background:transparent;border:2px solid #1a1608;box-shadow:none}
+.btn{border:2px solid #1a1608!important;background:transparent;color:#1a1608;font-weight:800;border-radius:999px}
+.btn.pri{background:#1a1608!important;border-color:#1a1608!important;color:#ffd23f!important}
+.tab{border:2px solid #1a1608!important;background:transparent!important;color:#1a1608;font-weight:800}
+.tab[aria-selected=true]{background:#1a1608!important;color:#ffd23f!important}
+.hero{background:#1a1608!important;border-radius:28px;color:#ffd23f}
+.hero h1{color:#ffd23f}.hero h1 em{color:#fff!important;font-style:normal}
+.bnav{background:#1a1608!important;border-top:0!important}
+.bnav button,.bnav a{color:#e9cf73!important;font-family:"Gabarito",system-ui,sans-serif!important;font-weight:700!important}
+.bnav button[aria-current=true],.bnav [aria-current=page]{color:#fff!important}
+input,select,textarea{font-family:inherit}
+input[type=range]{accent-color:#1a1608}
+section,.slotc,.mdose,.doc,.cday,.rdoc,.rcb,.rk,.rtw,.rc,.jen,.tlnav,.nrow,.pick,dialog{background:#ffd23f!important;border-color:#1a1608!important}
+section,.slotc,.mdose,.doc,.cday,.rcb,.rk,.rc,.jen,.nrow{border-width:2px!important;border-style:solid;box-shadow:none!important}
+.rt thead th,.rt tbody th,.rt thead th:first-child,.rt tr.sec td{background:#ffe07a!important;color:#1a1608}
+.rmiss li,.rsrc li,.tlcard .pills span,.stp,#copyLink{background:transparent!important;border:2px solid #1a1608!important;color:#1a1608}
+.f input,.f select,.f textarea,.cform input,.cform select,.nfield input{background:#fff3c2!important;border:2px solid #1a1608!important;color:#1a1608;font-weight:700}
+.stories{background:#ffd23f!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:2px solid #1a1608!important}
+.st{color:#5c4800;font-weight:700}.st b{color:#1a1608;font-weight:800}.st.add .ring i{background:#ffd23f!important;border:2px solid #1a1608;color:#1a1608}
+.qa button{background:transparent!important;border:2px solid #1a1608!important;color:#1a1608;font-weight:800;font-size:17px;border-radius:18px}
+.qa button small{color:#5c4800!important;font-weight:600}
+.qa button.pri{background:#1a1608!important;color:#ffd23f!important}.qa button.pri small{color:#e9cf73!important}
+.mdose.on{background:#1a1608!important;color:#ffd23f!important}.mdose.late:not(.on){border-color:#8a1c00!important;color:#8a1c00}
+.sub,small,.mute{color:#5c4800}
+.hero .sub,.hero small,.hero .k,.hero span{color:#e9cf73}
+.fab{background:#1a1608!important;color:#ffd23f!important;box-shadow:none!important}
+h2{font-size:26px;line-height:1.08}
+/*TH-END*/
 </style>
 </head>
 <body class="on-inicio g-bit">
