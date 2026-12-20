@@ -10,7 +10,7 @@
 <title>RCVRY · Rehabilitación de rodilla</title>
 <meta name="apple-mobile-web-app-title" content="RCVRY"><meta name="application-name" content="RCVRY">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Gabarito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: un estudio de acuarela al amanecer; sereno, honesto con el dolor, pocas palabras.
    IDEA: cada pantalla es una lámina vertical pintada para el teléfono: arriba vive la figura, abajo respira el texto.
@@ -678,10 +678,48 @@ body:has(#mini:not([hidden])) .hdone{margin-bottom:96px}
 .ag-r{grid-template-columns:52px 30px 1fr auto}
 .ag-r.done .x b{text-decoration:line-through;text-decoration-thickness:1.5px;color:#6b665e}
 .ag-d.pastd{opacity:.7}
+
+/* ===== Te lo digo yo (inicio por voz) ===== */
+.vz{position:fixed;inset:0;z-index:20;background:#ffd23f;color:#1a1608;font-family:'Gabarito',var(--d),system-ui,sans-serif;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px calc(78px + env(safe-area-inset-bottom));box-sizing:border-box;animation:vzIn .32s cubic-bezier(.23,1,.32,1)}
+.vz[hidden]{display:none}
+@keyframes vzIn{from{transform:translateY(-14px);opacity:0}}
+body:has(#player.on) .vz,body:not(:has(#s-home.on)) .vz{display:none}
+.vz-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800}.vz-brand{letter-spacing:.12em}
+.vz-row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:18px;min-height:56px}
+.vz-bars{display:flex;align-items:flex-end;gap:5px;height:56px}
+.vz-bars i{display:block;width:8px;border-radius:4px;background:#1a1608;transform-origin:50% 100%;transform:scaleY(.3)}
+.vz-bars.on i{animation:vzBar .7s ease-in-out infinite alternate}
+@keyframes vzBar{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.vz-snd{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid #1a1608;background:none;color:#1a1608;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.vz-snd[aria-pressed=true]{background:#1a1608;color:#ffd23f}
+.vz-say{flex:1;min-height:0;margin:18px 0 0;padding:0;border:0;background:none;color:#1a1608;font:inherit;text-align:left;font-size:clamp(30px,10.4vw,43px);line-height:1.07;font-weight:800;letter-spacing:-.015em;display:block;overflow:hidden;cursor:pointer}
+.vz-said{color:#6b5400}
+.vz-btns{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.vz-b1{height:76px;border:0;border-radius:38px;background:#1a1608;color:#ffd23f;font:inherit;font-size:30px;font-weight:900;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.vz-b23{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vz-b2{height:58px;border:2.5px solid #1a1608;border-radius:29px;background:none;color:#1a1608;font:inherit;font-size:18px;font-weight:800;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.vz-b1:active,.vz-b2:active{transform:scale(.97)}
+.vz-mic,.vz-all{min-height:44px;border:0;background:none;color:#1a1608;font:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.vz-mic[hidden]{display:none}.vz-mic.on{text-decoration:underline}
+.vzback{display:block;margin:2px 0 8px;padding:0;min-height:44px;border:0;background:none;font:600 15px/1 var(--d);color:#111;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-height:700px){.vz-row{margin-top:8px;min-height:44px}.vz-bars{height:44px}.vz-say{margin-top:10px;font-size:clamp(26px,8.6vw,36px)}.vz-b1{height:64px;font-size:26px}.vz-b2{height:52px}}
+@media (min-width:701px){.vz{left:auto;width:430px;border-radius:0 0 0 34px;padding-bottom:24px;box-shadow:-30px 0 80px -40px rgba(0,0,0,.4)}}
+@media (prefers-reduced-motion:reduce){.vz{animation:none}.vz-bars.on i{animation:none;transform:scaleY(.8)}}
 </style>
 <script src="../quesa.js" defer></script>
 </head>
 <body>
+<div class="vz" id="vz" hidden aria-label="RCVRY te habla">
+  <div class="vz-top"><span class="vz-brand">RCVRY</span><span id="vzDate"></span></div>
+  <div class="vz-row"><div class="vz-bars" id="vzBars" aria-hidden="true"></div><button class="vz-snd" id="vzSnd" aria-pressed="true">Voz activada</button></div>
+  <button class="vz-say" id="vzSay" aria-label="Volver a escuchar"><span class="vz-said" id="vzSaid"></span> <span id="vzNow"></span></button>
+  <div class="vz-btns">
+    <button class="vz-b1" id="vzB1"></button>
+    <div class="vz-b23"><button class="vz-b2" id="vzB2"></button><button class="vz-b2" id="vzB3"></button></div>
+    <button class="vz-mic" id="vzMic" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="vzMicT">Contestar en voz alta</span></button>
+    <button class="vz-all" id="vzAll">Ver todo el día <span aria-hidden="true">↓</span></button>
+  </div>
+</div>
 <div class="mini" id="mini" hidden role="button" aria-label="Abrir reproductor"><span class="mi-tx"><b id="miniT"></b><small id="miniS"></small></span><button class="mi-b" id="miniP" aria-label="Pausa o seguir"></button><button class="mi-b x" id="miniX" aria-label="Terminar práctica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="ag" id="agView" hidden role="dialog" aria-label="Agenda"><div class="ag-top"><button class="ag-x" id="agClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Agenda</h2><span></span></div><div class="ag-days" id="agDays"></div><div class="ag-list" id="agList"></div></div>
 
@@ -729,7 +767,7 @@ body:has(#mini:not([hidden])) .hdone{margin-bottom:96px}
       <button class="ic glass" id="openProg" aria-label="Progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20c-4-2-7-5-7-9 2 0 4 1 7 4 3-3 5-4 7-4 0 4-3 7-7 9zM12 15c-1.5-2-2-4-2-6 1 .5 1.6 1.2 2 2 .4-.8 1-1.5 2-2 0 2-.5 4-2 6z"/></svg><span class="lb" aria-hidden="true">Avance</span></button>
     </div></div>
     <div class="low">
-      <div class="body"><button class="fisio" id="hFisio" hidden></button><h1 class="ttl">Hoy</h1>
+      <div class="body"><button class="fisio" id="hFisio" hidden></button><h1 class="ttl">Hoy</h1><button class="vzback" id="hVz">Te lo digo yo <span aria-hidden="true">↑</span></button>
       <p class="hmeta" id="hKick"></p>
       <p class="why" id="hWhy"></p>
       <div class="objs" id="hObjs"></div>
@@ -1307,7 +1345,7 @@ function todayPaint(){const el=document.getElementById('hToday');if(!el)return;c
    const g=tq&&tq.mid?Math.max(0,+(tq.mid.r-tq.mid.l).toFixed(1)):null;
    rows.push({a:'thigh',c:'#5b5a8a',i:IC.q,t:'Muslo y pruebas · Fase 1',s:(g!=null?`Diferencia media ${g} cm`:'Sin medir')+(ts?` · pruebas ${['qs','st','slr'].filter(k=>ts.r[k]).length}/3`:'')+(due(tq)||due(ts)?' · toca hoy':' · cada 2 semanas')})}
   rows.push({a:'rom',c:'#1f6f8b',i:IC.m,t:'Medir extensión y flexión',s:(lr.e||lr.f?`Última: ${lr.e?(lr.e.deg>0?'−'+lr.e.deg:'0')+'°':'—'} · ${lr.f?lr.f.deg+'°':'—'}`:'Aún sin medidas')+(todayM?' · hoy ✓':' · mide hoy')});
-  el.innerHTML=(ciDone?'':`<li role="button" tabindex="0" data-a="ci" class="ciq" style="--c:#111"><span class="ic2">${IC.ci}</span><span class="tx"><b>Check-in de hoy</b><small>1 min · cómo amaneció la rodilla</small></span>${go}</li>`)+medsHTML()+rows.map(x=>x.a?`<li role="button" tabindex="0" data-a="${x.a}" style="--c:${x.c}"><span class="ic2">${x.i}</span><span class="tx"><b>${x.t}</b><small>${esc(x.s)}</small></span>${go}</li>`:`<li role="button" tabindex="0" data-r="${x.r}" style="--c:${x.c}"><span class="ic2">${x.i}</span><span class="tx"><b>${x.t}</b><small>${esc(x.s)}${x.r&&RGOAL[x.r]?` · <em class="${hCount(x.r)>=RGOAL[x.r]?'ok':''}">hecho ${hCount(x.r)}/${RGOAL[x.r]}</em>`:''}</small></span>${x.r?`<button class="dn" data-dn="${x.r}" aria-label="Marcar ${esc(x.t)} como hecho">✓</button>`:''}${go}</li>`).join('');pushLine();doneHTML();
+  el.innerHTML=(ciDone?'':`<li role="button" tabindex="0" data-a="ci" class="ciq" style="--c:#111"><span class="ic2">${IC.ci}</span><span class="tx"><b>Check-in de hoy</b><small>1 min · cómo amaneció la rodilla</small></span>${go}</li>`)+medsHTML()+rows.map(x=>x.a?`<li role="button" tabindex="0" data-a="${x.a}" style="--c:${x.c}"><span class="ic2">${x.i}</span><span class="tx"><b>${x.t}</b><small>${esc(x.s)}</small></span>${go}</li>`:`<li role="button" tabindex="0" data-r="${x.r}" style="--c:${x.c}"><span class="ic2">${x.i}</span><span class="tx"><b>${x.t}</b><small>${esc(x.s)}${x.r&&RGOAL[x.r]?` · <em class="${hCount(x.r)>=RGOAL[x.r]?'ok':''}">hecho ${hCount(x.r)}/${RGOAL[x.r]}</em>`:''}</small></span>${x.r?`<button class="dn" data-dn="${x.r}" aria-label="Marcar ${esc(x.t)} como hecho">✓</button>`:''}${go}</li>`).join('');pushLine();doneHTML();window.vzTick&&window.vzTick();
   if(window.PLANVIEW)PLANVIEW.load().then(p=>{const s=p.sessions.find(z=>z.d===day);if(!s||document.getElementById('hJen'))return;const v=(s.t.split('·')[2]||'').trim();el.insertAdjacentHTML('beforeend',`<li class="static" id="hJen" style="--c:#3f6e8c"><span class="ic2">${IC.j}</span><span class="tx"><b>Jenny · ${s.h}</b><small>${esc((s.t.split('·')[1]||'').trim()+(v?' · '+v:''))}</small></span></li>`)}).catch(()=>{});
   el.onclick=e=>{const dn=e.target.closest('[data-dn]');if(dn){hAdd('r',dn.dataset.dn,RNAME[dn.dataset.dn],'manual');toast(RNAME[dn.dataset.dn]+' ✓');return}const mb=e.target.closest('[data-ms]');if(mb){medTap(mb.dataset.ms);return}const la=e.target.closest('li[data-a]');if(la){const a=la.dataset.a;if(a==='ci'){$('redo').click()}else if(a==='rom'||a==='thigh'){$('openProg').click();setTimeout(()=>{const r=a==='thigh'?$('thighH'):document.querySelector('#prog .romcard');r&&r.scrollIntoView({block:'start',behavior:'smooth'})},450)}return}const li=e.target.closest('li[data-r]');if(!li)return;const r=li.dataset.r;const L=r==='cero'?ZERO:r==='quad'?QUAD:r==='flex'?FLEXB:FUERZA;openPlayer(L.slice(),0,li.querySelector('b').textContent)};
   el.onkeydown=e=>{if(e.key==='Enter'){const li=e.target.closest('li[data-r]');li&&li.click()}}}
@@ -1963,6 +2001,67 @@ function agTick(i){const e=AGE[i];if(!e)return;const dk=AGDK;if(e.m){medTap(e.m,
   if(e.r)hAdd('r',e.r,RNAME[e.r]||e.t,'agenda',dk,e.h);else hAdd('a',e.h+'|'+e.t,e.t,'agenda',dk);toast(e.t+' ✓')}
 $('agList').onclick=e=>{const ck=e.target.closest('[data-ag]');if(ck){e.stopPropagation();agTick(+ck.dataset.ag);return}const r=e.target.closest('[data-r]');if(!r)return;const L=r.dataset.r==='cero'?ZERO:r.dataset.r==='quad'?QUAD:r.dataset.r==='flex'?FLEXB:FUERZA;$('agView').hidden=true;openPlayer(L.slice(),0,r.querySelector('b').textContent)};
 if(/[?&]r=agenda\b/.test(location.search))setTimeout(agOpen,200);
+/* ===== Te lo digo yo: el inicio habla ===== */
+const VZ={step:'ask',pre:'',snz:{},sound:store.get('snry6-vzs',true),cur:null,force:null};
+const vzMM=h=>{const[a,b]=h.split(':').map(Number);return a*60+b},vzKey=e=>e.h+'|'+e.t;
+const vzHour=d=>d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+function vzList(){const d=new Date(),dk=iso(d),E=agendaFor(d,AGP);E.forEach(e=>{if(e.c===AGC.meds)e.m=['am','md','pm'][['06','14','22'].indexOf(e.h.slice(0,2))]||null});
+  E.forEach(e=>{e.dn=!!agDone(dk,e,E)});return {E,dk}}
+function vzPick(){const {E,dk}=vzList(),now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  const lastMed=E.filter(e=>e.m&&vzMM(e.h)<=nm+10).pop();
+  const pend=E.filter(e=>!e.dn&&(e.m?(e===lastMed||vzMM(e.h)>nm):e.r?true:vzMM(e.h)>nm-180));
+  if(VZ.force){const f=pend.find(e=>vzKey(e)===VZ.force);if(f)return {e:f,due:true,pend,dk}}
+  const awake=e=>!(VZ.snz[vzKey(e)]>Date.now());
+  const due=pend.filter(e=>vzMM(e.h)<=nm+10&&awake(e));
+  const med=due.filter(e=>e.m).pop();if(med)return {e:med,due:true,pend,dk};
+  if(due.length)return {e:due[due.length-1],due:true,pend,dk};
+  const nx=pend.find(e=>vzMM(e.h)>nm);return {e:nx||null,due:false,pend,dk}}
+function vzLen(r){const L=r==='cero'?ZERO:r==='quad'?QUAD:r==='flex'?FLEXB:FUERZA;return Math.max(1,Math.round(L.reduce((a,k)=>a+T[k].t,0)/60))}
+function vzView(){const P=vzPick(),e=P.e,now=new Date(),nm=now.getHours()*60+now.getMinutes();VZ.cur=P;
+  const close=['Ver el día',()=>vzClose()],rest=['¿Qué falta?',()=>vzGo('rest')],va=['Va',()=>vzGo('ask')];
+  if(VZ.step==='rest'){const n=P.pend.length,names=P.pend.slice(0,5).map(x=>x.t+' a las '+x.h);
+    return {said:n?'Te falta'+(n===1?' una cosa.':'n '+n+' cosas.'):'No te falta nada.',now:n?names.join(', ')+(n>5?' y '+(n-5)+' más.':'.'):'Por hoy ya está.',b:[va,close,['Agenda',()=>agOpen()]]}}
+  if(VZ.step==='later'){return {said:'Sale.',now:'Te lo vuelvo a decir a las '+VZ.back+', cuando abras la app.',b:[va,rest,close]}}
+  const pre=VZ.pre||('Son las '+vzHour(now)+'.');
+  if(!e)return {said:VZ.pre||'Por hoy ya está.',now:'Descansa con la pierna recta.',b:[close,['Agenda',()=>agOpen()],['Medir',()=>{vzClose();$('openProg').click()}]]};
+  if(!P.due)return {said:VZ.pre||'Vas al día.',now:'Sigue '+e.t+' a las '+e.h+'.',b:[close,['Adelantar',()=>{VZ.force=vzKey(e);vzGo('ask')}],rest]};
+  const late=nm-vzMM(e.h)>45?' Quedó pendiente de las '+e.h+'.':'';
+  const later=['En 20 min',()=>{VZ.snz[vzKey(e)]=Date.now()+20*60000;VZ.force=null;VZ.back=vzHour(new Date(Date.now()+20*60000));vzGo('later')}];
+  if(e.m){const took=['Ya me los tomé',()=>{medTap(e.m,P.dk);vzDid()}];
+    if(nm-vzMM(e.h)>120)return {said:pre,now:'No marcaste los antibióticos de las '+e.h+'. Si no los tomaste, no juntes dos tomas sin preguntarle a tu médico.',b:[took,rest,close]};
+    return {said:pre,now:'Tocan los antibióticos de las '+e.h+'. Cipro, TMP-SMX y Fosfocil.',b:[took,later,rest]}}
+  if(e.r)return {said:pre,now:'Toca '+(RNAME[e.r]||e.t)+'. '+vzLen(e.r)+' minutos.'+late,b:[['Dale',()=>{const L=e.r==='cero'?ZERO:e.r==='quad'?QUAD:e.r==='flex'?FLEXB:FUERZA;VZ.force=null;vzQuiet();openPlayer(L.slice(),0,RNAME[e.r])}],['Ya lo hice',()=>{hAdd('r',e.r,RNAME[e.r]||e.t,'voz',P.dk,e.h);vzDid()}],later]};
+  return {said:pre,now:'Toca '+e.t+'. '+(e.s||'')+late,b:[['Ya lo hice',()=>{hAdd('a',vzKey(e),e.t,'voz',P.dk);vzDid()}],later,rest]}}
+function vzDid(){VZ.force=null;VZ.pre='Anotado.';vzGo('ask')}
+function vzGo(step){VZ.step=step;vzPaint(true);VZ.pre=''}
+function vzQuiet(){try{SS&&SS.cancel()}catch(e){}$('vzBars').classList.remove('on')}
+function vzSpeak(t){vzQuiet();if(!VZ.sound||!SS||!t)return;try{const u=new SpeechSynthesisUtterance(t.replace(/TMP-SMX/g,'T M P S M X').replace(/0°/g,'cero grados'));u.lang=VG.voice?VG.voice.lang:'es-MX';if(VG.voice)u.voice=VG.voice;u.rate=.95;const off=()=>$('vzBars').classList.remove('on');u.onend=off;u.onerror=off;$('vzBars').classList.add('on');SS.speak(u);setTimeout(off,Math.max(4000,t.length*120))}catch(e){}}
+function vzPaint(speak){const el=$('vz');if(!el||el.hidden)return;let v;try{v=vzView()}catch(e){console.warn(e);return}
+  $('vzDate').textContent=new Date().toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'})+' · '+vzHour(new Date());
+  $('vzSaid').textContent=v.said;$('vzNow').textContent=v.now;VZ.text=v.said+' '+v.now;
+  [['vzB1',0],['vzB2',1],['vzB3',2]].forEach(([id,i])=>{$(id).textContent=v.b[i][0];$(id).onclick=v.b[i][1]});
+  $('vzSnd').setAttribute('aria-pressed',VZ.sound);$('vzSnd').textContent=VZ.sound?'Voz activada':'Voz apagada';
+  {const y=$('vzSay');y.style.fontSize='';let fs=parseFloat(getComputedStyle(y).fontSize),n=0;while(y.scrollHeight>y.clientHeight+1&&fs>19&&n++<20){fs-=2;y.style.fontSize=fs+'px'}}
+  if(speak)vzSpeak(VZ.text)}
+function vzOpen(speak){$('vz').hidden=false;VZ.step='ask';vzPaint(!!speak)}
+function vzClose(){vzQuiet();$('vz').hidden=true}
+window.vzTick=()=>{if(VZ.step==='ask')vzPaint(false)};
+$('vzBars').innerHTML=[18,34,50,28,44,56,30,20,40,52,26,36,48,22].map((h,i)=>`<i style="height:${h}px;animation-delay:${(i%5)*.12}s"></i>`).join('');
+$('vzAll').onclick=vzClose;$('hVz').onclick=()=>vzOpen(true);
+$('vzSay').onclick=()=>vzSpeak(VZ.text);
+$('vzSnd').onclick=()=>{VZ.sound=!VZ.sound;store.set('snry6-vzs',VZ.sound);vzPaint(VZ.sound)};
+{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){const mic=$('vzMic');mic.hidden=false;let rec=null;
+  mic.onclick=()=>{if(rec){try{rec.stop()}catch(e){}return}vzQuiet();try{rec=new SR();rec.lang='es-MX';rec.maxAlternatives=1;
+    const end=()=>{rec=null;mic.classList.remove('on');$('vzMicT').textContent='Contestar en voz alta'};
+    rec.onresult=ev=>{const t=(ev.results[0][0].transcript||'').toLowerCase(),lb=[$('vzB1'),$('vzB2'),$('vzB3')];
+      const hit=lb.find(b=>t.includes(b.textContent.toLowerCase().replace(/[¿?]/g,'')))||
+        (/falta/.test(t)?lb.find(b=>/falta/i.test(b.textContent)):/luego|despu[eé]s|al rato|veinte|ahorita no/.test(t)?lb.find(b=>/20 min/.test(b.textContent)):/ya|hice|tom[eé]|listo/.test(t)?lb.find(b=>/^Ya /.test(b.textContent)):/dale|va|s[ií]|empez|ok/.test(t)?lb[0]:null);
+      if(hit)hit.click();else toast('No te entendí: "'+t+'"')};
+    rec.onerror=()=>{end();toast('No pude escucharte. Toca un botón.')};rec.onend=end;rec.start();mic.classList.add('on');$('vzMicT').textContent='Te escucho…'}catch(e){rec=null;toast('El micrófono no está disponible aquí.')}}}}
+setInterval(()=>{if(document.visibilityState==='visible')window.vzTick()},60000);
+if(window.PLANVIEW)PLANVIEW.load().then(p=>{AGP=AGP||p;window.vzTick()}).catch(()=>{});
+if(!/[?&](r|ex)=/.test(location.search))setTimeout(()=>vzOpen(true),350);
+
 $('plNav').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.d)};
 $('plCount').onclick=()=>{const w=run;pause();plSheet(false);SHS=w};$('plCount').onkeydown=e=>{if(e.key==='Enter')$('plCount').onclick()};
 $('plSheetGo').onclick=()=>plSheetClose(true);$('plSheet').onclick=e=>{if(e.target.id==='plSheet')plSheetClose(SHS)};
