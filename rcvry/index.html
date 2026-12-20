@@ -815,6 +815,13 @@ input[type=range]{accent-color:#1a1608}
   .vz{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
   .canvas::after{display:block!important;background:linear-gradient(90deg,var(--paper) 0%,rgba(255,210,63,.9) 42%,rgba(255,210,63,.25) 100%)!important}
 }
+
+/* escritorio: la lista del día ocupa toda la altura y se desplaza */
+@media(min-width:701px){
+  #s-home .low{top:104px!important;overflow-y:auto!important;overscroll-behavior:contain;display:block!important;width:min(680px,52vw);max-width:none;padding-bottom:28px!important;scrollbar-width:thin}
+  #s-home .low>.body{width:100%!important;max-width:none}
+  #s-home .low>.end.hrow{margin-top:18px;min-width:0!important;width:100%;box-sizing:border-box}
+}
 /*TH-END*/
 </style>
 <script src="../quesa.js" defer></script>
