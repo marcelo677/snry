@@ -1,7 +1,7 @@
 import { put, get, list, usingR2 } from './_store.js';
 import { authed, deny, json } from './_lib.js';
 const PATH = 'data/state.json';
-const EMPTY = () => ({ photos: [], logs: {}, opinions: [], meds: {}, jenny: [], bio: [], quesa: [], rom: [], hecho: [], medq: [] });
+const EMPTY = () => ({ photos: [], logs: {}, opinions: [], meds: {}, jenny: [], bio: [], quesa: [], rom: [], hecho: [], medq: [], ci: [] });
 export async function readState() {
   const r = await get(PATH, { access: 'private', useCache: false }).catch(() => null);
   if (!r || !r.stream) return EMPTY();
@@ -77,6 +77,11 @@ export async function PUT(req) {
   for (const o of inc.hecho || []) if (o && o.at) { if (o.deleted) hc.delete(o.at); else hc.set(o.at, { at: o.at, day: String(o.day || '').slice(0, 10), kind: ['r', 'a'].includes(o.kind) ? o.kind : 'x', id: String(o.id ?? '').slice(0, 80), n: String(o.n || '').slice(0, 80), src: String(o.src || '').slice(0, 10), slot: String(o.slot || '').slice(0, 5) }); }
   const mq = new Map((cur.medq || []).map(o => [o.at, o]));
   for (const o of inc.medq || []) if (o && o.at && JSON.stringify(o).length < 2000) { if (o.deleted) mq.delete(o.at); else mq.set(o.at, o); }
+  const num = (v, lo, hi) => (Number.isFinite(+v) && v !== null && v !== '') ? Math.max(lo, Math.min(hi, Math.round(+v))) : null;
+  const strs = (v, n) => (Array.isArray(v) ? v : []).slice(0, n).map(x => String(x).slice(0, 60));
+  const ci = new Map((cur.ci || []).map(o => [o.day, o]));
+  for (const o of inc.ci || []) if (o && /^\d{4}-\d{2}-\d{2}$/.test(o.day || '') && (!ci.get(o.day) || (o.at || 0) >= (ci.get(o.day).at || 0)))
+    ci.set(o.day, { day: o.day, at: +o.at || Date.now(), vs: num(o.vs, 0, 2), pain: num(o.pain, 0, 10), sw: num(o.sw, 0, 2), stf: num(o.stf, 0, 2), sleep: num(o.sleep, 0, 2), mood: num(o.mood, 0, 4), alert: strs(o.alert, 6), where: strs(o.where, 12), ptype: strs(o.ptype, 4), lvl: ['alert', 'rest', 'soft', 'go'].includes(o.lvl) ? o.lvl : null });
   const out = {
     photos: [...map.values()].sort((a, b) => a.ts - b.ts),
     logs: { ...(cur.logs || {}), ...(inc.logs || {}) },
@@ -88,6 +93,7 @@ export async function PUT(req) {
     bio: [...bio.values()].sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-500),
     rom: [...rom.values()].sort((a, b) => a.at - b.at).slice(-1000),
     medq: [...mq.values()].sort((a, b) => a.at - b.at).slice(-500),
+    ci: [...ci.values()].sort((a, b) => a.day < b.day ? -1 : 1).slice(-120),
     hecho: [...hc.values()].sort((a, b) => a.at - b.at).slice(-3000),
     notif: (inc.notif && (inc.notif.at || 0) >= ((cur.notif && cur.notif.at) || 0)) ? inc.notif : (cur.notif || null),
     deleted: [...gone].slice(-500)

@@ -1458,7 +1458,7 @@ window.FUERZA=FUERZA;
 /* ===== estado del servidor: medicamentos y medidas ===== */
 let SST=null;const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const hmT=ts=>{const d=new Date(ts);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
-function stLoad(){return fetch('/api/state',{cache:'no-store'}).then(r=>{if(r.status===401)accNo();const b=document.getElementById('hPush');if(b&&!r.ok){b.dataset.srv='down';pushLine()}return r.ok?r.json():null}).then(j=>{if(j){SST=j;window.todayPaint&&todayPaint()}}).catch(()=>{})}
+function stLoad(){return fetch('/api/state',{cache:'no-store'}).then(r=>{if(r.status===401)accNo();const b=document.getElementById('hPush');if(b&&!r.ok){b.dataset.srv='down';pushLine()}return r.ok?r.json():null}).then(j=>{if(j){try{typeof ciBackfill==='function'&&ciBackfill(j)}catch(e){}SST=j;window.todayPaint&&todayPaint()}}).catch(()=>{})}
 function lastRom(){const L=((SST&&SST.rom)||[]).concat(store.get('snry6-romloc',[])).concat([{at:1,ts:Date.parse('2026-12-19T21:40:00Z'),day:'2026-12-19',kind:'ext',deg:15},{at:2,ts:Date.parse('2026-12-19T21:40:00Z')+1,day:'2026-12-19',kind:'flex',deg:110}]).filter(x=>!x.deleted).sort((a,b)=>a.ts-b.ts);const f=L.filter(x=>x.kind==='flex').pop(),e=L.filter(x=>x.kind==='ext').pop();return {f,e}}
 function medSlots(){const q=((SST&&SST.meds&&SST.meds.cfg)||{}).q8||'06:00';const[h,m]=q.split(':').map(Number);const f=x=>String((h+x)%24).padStart(2,'0')+':'+String(m).padStart(2,'0');return [['am',f(0)],['md',f(8)],['pm',f(16)]]}
 function medsHTML(){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),tk=Object.assign({},(SST&&SST.meds&&SST.meds[dkey(now)])||{},(store.get('snry6-mloc',{})[dkey(now)])||{});
@@ -1723,6 +1723,8 @@ const VS=['Mejor que ayer','Igual','Peor que ayer'],SW=['Menos','Igual','Más'],
 const PTY=['Pellizco agudo','Sordo','Descargas'];
 const ALERTS=['Fiebre o escalofríos','Rodilla caliente o roja','Dolor que sube rápido','Sale líquido de la herida','No puedo apoyar la pierna'];
 const ciLog=()=>store.get('snry6-cilog',[]);
+function ciSync(list){if(!list||!list.length)return;fetch('/api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},ci:list})}).catch(()=>{})}
+function ciBackfill(j){try{const have=new Set((j.ci||[]).map(x=>x.day)),miss=ciLog().slice(-21).filter(x=>!have.has(x.day));if(miss.length)ciSync(miss)}catch(e){}}
 function ciVerdict(a){const al=a.alert||[],p=a.pain||0,y=ciLog().filter(x=>x.day!==dkey(new Date())).slice(-1)[0];
   const tr=y?` Dolor ${p}, la vez anterior ${y.pain}.`:'';
   if(al.length)return{lvl:'alert',say:'Avísale hoy al Dr. Axotla.',sub:'Marcaste: '+al.join(', ').toLowerCase()+'. No hagas fuerza hasta hablar con él. Con fiebre alta o si no puedes apoyar la pierna, ve a urgencias.'};
@@ -1759,7 +1761,7 @@ function renderStep(){
 $('ciBack').onclick=()=>{if(step>0){step=step===4&&ans.pain===0?2:step-1;renderStep()}};
 function finishCi(){ans.type=[...(ans.ptype||[]),...(ans.sw===2?['Hinchazón']:[]),...(ans.stf===2?['Rigidez']:[])];if(ans.time==null)ans.time=3;
   store.set('snry6-ci',{day:today,ans});
-  {const dk=dkey(new Date()),l=ciLog().filter(x=>x.day!==dk);l.push({day:dk,at:Date.now(),vs:ans.vs,pain:ans.pain,sw:ans.sw,stf:ans.stf,alert:ans.alert,sleep:ans.sleep,mood:ans.mood,where:ans.where});store.set('snry6-cilog',l.slice(-90))}
+  {const dk=dkey(new Date()),l=ciLog().filter(x=>x.day!==dk);l.push({day:dk,at:Date.now(),vs:ans.vs,pain:ans.pain,sw:ans.sw,stf:ans.stf,alert:ans.alert,sleep:ans.sleep,mood:ans.mood,where:ans.where,ptype:ans.ptype,lvl:ciVerdict(ans).lvl});store.set('snry6-cilog',l.slice(-90));ciSync(l.slice(-1))}
   build();if(ciVerdict(ans).lvl==='alert'||ciVerdict(ans).lvl==='rest')mode='rest';
   step=7;renderStep();show('s-ci')}
 $('redo').onclick=()=>{step=0;ans=Object.assign({},CI0,{pain:ans.pain,discipline:ans.discipline||'hybrid'});renderStep();show('s-ci')};
