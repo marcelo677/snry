@@ -2018,10 +2018,10 @@ function say(t,rate=.9){return new Promise(r=>{if(!VG.on||!SS||!t){r();return}le
 function hush(keep){VG.tok++;VG.guide=0;VG.speaking=false;try{SS&&SS.cancel()}catch(e){}try{GA&&GA.pause()}catch(e){}try{if(AU){AU.pause();if(!keep)AU=null}}catch(e){}}
 let AU=null,GA=null;
 /* ---- voz guiada por piezas: introducción + conteo de repeticiones + avisos. Cada pieza es audio/g/<id>.mp3; si falta, la dice la voz del teléfono ---- */
-const GCLIP=new Set(['bomb-intro','cor-go','cor-intro','cor-rel','done','ext-go','ext-intro','ext-rel','fin','half','hie-intro','iso-go','iso-intro','iso-rel','min1','n1','n10','n11','n12','n13','n14','n15','n16','n17','n18','n19','n2','n20','n3','n4','n5','n6','n7','n8','n9','next-corva-con-cinta','next-eka-pada-urdhva-prasarita-2','next-extension-con-toalla','next-hielo-y-elevacion','next-isometrico-a-90','next-quad-set-con-toalla','next-talon-en-el-banco','next-tke-con-banda-2','next-toalla-en-el-piso','quad-go','quad-intro','quad-rel','rest','set2','set3','slr-go','slr-intro','slr-rel','tal-intro','tke-go','tke-intro','tke-rel','toa-a','toa-b','toa-intro']); /* piezas grabadas con la voz de Diana (ElevenLabs) */
+const GCLIP=new Set(['abd-go','abd-intro','bas-a','bas-b','bomb-intro','cor-go','cor-intro','cor-rel','done','ext-go','ext-intro','ext-rel','fin','flx-go','flx-intro','flx-rel','gar-go','gom-go','half','hie-intro','iso-go','iso-intro','iso-rel','min1','n1','n10','n11','n12','n13','n14','n15','n16','n17','n18','n19','n2','n20','n3','n4','n5','n6','n7','n8','n9','next-anantasana','next-corva-con-cinta','next-eka-pada-urdhva-prasarita-2','next-extension-con-toalla','next-garudasana-brazos','next-gomukhasana-brazos','next-hielo-y-elevacion','next-hielo','next-isometrico-a-90','next-marjaryasana-bitilasana','next-puente-de-gluteo','next-quad-set-con-toalla','next-talon-en-el-banco','next-tke-con-banda-2','next-toalla-en-el-piso','pel-intro','pue-go','pue-intro','pue-rel','quad-go','quad-intro','quad-rel','rest','set2','set3','slr-go','slr-intro','slr-rel','slr3-intro','suelta','tal-intro','tke-go','tke-intro','tke-rel','toa-a','toa-b','toa-intro']); /* piezas grabadas con la voz de Diana (ElevenLabs) */
 const NUM=['uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte'];
 const GD={};
-function gdInit(){if(GD._ok||!window.QUAD||!window.ZERO)return;GD._ok=1;const Z=window.ZERO||[],Q=window.QUAD||[],id=n=>T.findIndex(x=>x.n===n);
+function gdInit(){if(GD._ok||!window.QUAD||!window.ZERO||!window.FLEXB||!window.FUERZA)return;GD._ok=1;const Z=window.ZERO||[],Q=window.QUAD||[],id=n=>T.findIndex(x=>x.n===n);
   const put=(k,o)=>{if(k>=0&&T[k]){GD[k]=o;T[k].t=gdDur(o)}};
   put(Q[0],{id:'quad',kind:'reps',sets:2,reps:10,hold:5,gap:3,rest:25,go:'Aprieta el muslo.',rel:'Y suelta, despacio.',
     intro:'Quad set con toalla. Acostado, con la toalla enrollada bajo la rodilla izquierda. Vamos a despertar el muslo con calma. Aprieta y empuja la toalla hacia el piso; siente cómo la rótula sube hacia la cadera. Dos series de diez, sosteniendo cinco segundos. Yo cuento contigo.'});
@@ -2041,6 +2041,26 @@ function gdInit(){if(GD._ok||!window.QUAD||!window.ZERO)return;GD._ok=1;const Z=
     intro:'Extensión con toalla. Sentado en el suelo, con la pierna izquierda estirada y la toalla bajo la rodilla. Aprieta el muslo y empuja la rodilla hacia la toalla hasta estirar del todo. Diez veces, cinco segundos cada una.'});
   put(id('Corva con Cinta'),{id:'cor',kind:'reps',sets:1,reps:3,hold:30,gap:6,rest:0,go:'Inclínate y sostén.',rel:'Regresa despacio.',
     intro:'Corva con cinta. Sentado, con la pierna izquierda estirada y la cinta en la planta del pie. Espalda larga; inclínate desde la cadera hasta sentir la corva, sin doblar la rodilla. Si hormiguea, afloja. Tres veces, treinta segundos.'});
+  /* Flexión con banda y Fuerza en casa */
+  const F=window.FUERZA||[],fx=(window.FLEXB||[])[0];
+  put(fx,{id:'flx',kind:'reps',sets:1,reps:6,hold:10,gap:5,rest:0,go:'Jala suave y sostén.',rel:'Suelta despacio.',
+    intro:'Talón al glúteo con banda. Boca abajo, con la banda en el tobillo izquierdo y los extremos en las manos, sobre el hombro. Jala suave hasta sentir el estiramiento al frente del muslo; nunca dolor agudo en la rodilla. Seis veces, diez segundos.'});
+  put(F[0],{id:'pel',kind:'reps',sets:3,reps:10,hold:5,gap:3,rest:25,go:'Aprieta el muslo.',rel:'Y suelta, despacio.',goc:'quad-go',relc:'quad-rel',
+    intro:'Quad set con pelota. Rodilla derecha doblada, y la pelota suave bajo el hueco de la rodilla izquierda. Presiona la rodilla contra la pelota y siente cómo se enciende el muslo. Tres series de diez, sosteniendo cinco segundos.'});
+  put(F[1],{id:'slr3',kind:'reps',sets:3,reps:8,hold:1,gap:5,rest:25,go:'Aprieta y sube.',rel:'Baja lento.',goc:'slr-go',relc:'slr-rel',
+    intro:'Elevación de pierna recta. Pie derecho apoyado. Aprieta el muslo izquierdo, puntas hacia ti, y sube la pierna recta unos treinta centímetros. Baja en cuatro tiempos. Tres series de ocho.'});
+  put(F[2],{id:'pue',kind:'reps',sets:3,reps:12,hold:2,gap:3,rest:25,go:'Sube la cadera.',rel:'Baja despacio.',
+    intro:'Puente de glúteo. Boca arriba, rodillas dobladas y pies apoyados. Sube la cadera con las dos piernas, aprieta arriba, y baja despacio. Tres series de doce.'});
+  put(F[3],{id:'abd',kind:'reps',sets:3,reps:10,hold:1,gap:3,rest:20,go:'Sube la pierna.',rel:'Baja lento.',relc:'slr-rel',
+    intro:'Abducción lateral de cadera. Acostado sobre el lado derecho, con la cabeza en la mano. Sube la pierna de arriba, recta, unos treinta centímetros, y baja lento. Tres series de diez.'});
+  put(F[4],{id:'bas',kind:'alt',reps:10,wait:3,a:'Exhala, aplana la espalda.',b:'Inhala, arquea suave.',
+    intro:'Báscula pélvica. Boca arriba, con las rodillas dobladas. Al exhalar, aplana la espalda baja contra el piso; al inhalar, deja que se arquee suave. Diez ciclos, al ritmo de tu respiración.'});
+  put(F[5],{id:'gom',kind:'reps',sets:1,reps:2,hold:30,gap:5,rest:0,go:'Une las manos y sostén.',rel:'Suelta.',relc:'suelta',
+    intro:'Descarga de muletas. Sentado, con la espalda larga. Lleva la mano derecha por la espalda hacia abajo y la izquierda hacia arriba; únelas, o usa una cinta. Treinta segundos, y al soltar cambias de lado.'});
+  put(F[6],{id:'gar',kind:'reps',sets:1,reps:2,hold:30,gap:5,rest:0,go:'Sube los codos y sostén.',rel:'Suelta.',relc:'suelta',
+    intro:'Descompresión escapular. Sentado, con la espalda larga. Cruza el codo derecho bajo el izquierdo, entrelaza los antebrazos y sube los codos a la altura de los hombros. Treinta segundos, y al soltar cambias el cruce.'});
+  put(F[7],{id:'hi2',kind:'hold',dur:600,
+    intro:'Hielo. Pierna en alto, con el hielo envuelto sobre la rodilla. Quédate quieto y respira lento. Diez minutos. Yo te aviso.'});
   put(id('Hielo y Elevación'),{id:'hie',kind:'hold',dur:900,
     intro:'Hielo y elevación. Pierna en alto, por encima del corazón, con el hielo envuelto en una tela sobre la rodilla. Quédate quieto y respira lento. Quince minutos. Yo te aviso.'})}
 function gdDur(o){const it=Math.round(o.intro.length/13)+2;
@@ -2061,10 +2081,10 @@ async function guide(x){hush();const my=VG.tok,o=GD[x.k];VG.speaking=true;
   else{const S=o.sets||1;for(;P.s<S;P.s++,P.r=0){if(P.s>0&&P.r===0)await gsay('set'+(P.s+1),['','Segunda serie.','Tercera serie.'][P.s],my);
       for(;P.r<o.reps;P.r++){if(!live())return;
         if(o.kind==='flow'){await gsay('n'+(P.r+1),NUM[P.r]+'.',my);await gwait(o.pace-1,my)}
-        else{await gsay('n'+(P.r+1),NUM[P.r]+'.',my);await gsay(o.id+'-go',o.go,my);await gwait(o.hold,my);await gsay(o.id+'-rel',o.rel,my);await gwait(o.gap,my)}}
+        else{await gsay('n'+(P.r+1),NUM[P.r]+'.',my);await gsay(o.goc||o.id+'-go',o.go,my);await gwait(o.hold,my);await gsay(o.relc||o.id+'-rel',o.rel,my);await gwait(o.gap,my)}}
       if(!live())return;if(P.s<S-1){await gsay('rest','Descansa.',my);await gwait(o.rest,my)}}}
   if(!live())return;const nx=PL[qi+1]!=null?T[PL[qi+1]]:null;
-  if(nx)await gsay('next-'+exSlug(nx.k),'Sigue: '+dName(nx.k)+'.',my);else await gsay('fin','Terminaste. Bien hecho.',my);
+  if(nx){const sl=exSlug(nx.k),al={'eka-pada-urdhva-prasarita':'eka-pada-urdhva-prasarita-2'};await gsay('next-'+(al[sl]||sl),'Sigue: '+dName(nx.k)+'.',my)}else await gsay('fin','Terminaste. Bien hecho.',my);
   if(live()){VG.speaking=false;VG.need=false;VG.guide=0;VG.lab='';VG.gp=null}}
 function playFile(x,my){return new Promise(r=>{try{if(!AU||AU.dataset.k!=x.k){if(AU)AU.pause();AU=new Audio('audio/'+x.k+'.mp3');AU.dataset.k=x.k}
   AU.onended=()=>r(true);AU.onerror=()=>r(false);const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>r(false))}catch(e){r(false)}})}
