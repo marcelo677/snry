@@ -1,8 +1,11 @@
 import crypto from 'node:crypto';
 import { sign, json, magicKey, cookie, hasCookie } from './_lib.js';
 export async function POST(req) {
-  let code = '';
-  try { code = String((await req.json()).code || ''); } catch {}
+  let code = '', body = {};
+  try { body = (await req.json()) || {}; code = String(body.code || ''); } catch {}
+  // desde la app instalada en la pantalla de inicio (guarda sus cookies aparte de Safari)
+  if (body.claim) return Date.now() < +(process.env.CLAIM_UNTIL || 0) ? json({ ok: true }, 200, { 'set-cookie': cookie() }) : json({ error: 'closed' }, 403);
+  if (body.k) { const k = Buffer.from(String(body.k)), w = Buffer.from(magicKey()); if (w.length && k.length === w.length && crypto.timingSafeEqual(k, w)) return json({ ok: true }, 200, { 'set-cookie': cookie() }); await new Promise(r => setTimeout(r, 600)); return json({ error: 'bad key' }, 401); }
   const want = process.env.APP_PASSCODE || '';
   const a = Buffer.from(code), b = Buffer.from(want);
   const ok = want && a.length === b.length && crypto.timingSafeEqual(a, b);
