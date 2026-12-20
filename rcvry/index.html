@@ -651,7 +651,14 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
 .plsheet li .xd{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(17,17,17,.2);background:#fff;color:#111;font:700 14px/1 inherit;margin-left:8px;flex:none;cursor:pointer}
 .plsheet li .xd.on{background:#111;color:#fff;border-color:#111}
 .mini{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:18px;background:#111;color:#fff;box-shadow:0 16px 40px -18px rgba(0,0,0,.6);cursor:pointer;animation:miIn .24s cubic-bezier(.23,1,.32,1)}
-.mini[hidden]{display:none}@keyframes miIn{from{opacity:0;transform:translateY(10px)}}
+.mini[hidden]{display:none}
+.gate{position:fixed;left:12px;right:12px;bottom:calc(214px + env(safe-area-inset-bottom));z-index:60;max-width:520px;margin:0 auto;padding:14px 14px 10px;border-radius:26px;background:#ffd23f;color:#1a1608;box-shadow:0 18px 44px -16px rgba(26,22,8,.55);border:2.5px solid #1a1608;display:flex;flex-direction:column;gap:8px;font-family:inherit;transition:opacity 200ms cubic-bezier(.23,1,.32,1),transform 200ms cubic-bezier(.23,1,.32,1)}
+.gate[hidden]{display:none}@starting-style{.gate{opacity:0;transform:translateY(12px)}}
+.gate-t{margin:0;font-size:15px;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;min-height:22px}
+.gate-t.on::before{content:"";width:10px;height:10px;border-radius:50%;background:#c4161c;animation:gatePulse 1s ease-in-out infinite alternate}@keyframes gatePulse{to{opacity:.25}}
+.gate-go{height:72px;border:0;border-radius:36px;background:#1a1608;color:#ffd23f;font:inherit;font-size:30px;font-weight:900;cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1)}.gate-go:active{transform:scale(.97)}
+.gate-re{min-height:44px;border:0;background:none;color:#1a1608;font:inherit;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.gate{transition:none}.gate-t.on::before{animation:none}}@keyframes miIn{from{opacity:0;transform:translateY(10px)}}
 .mi-tx{flex:1;min-width:0}.mi-tx b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi-tx small{display:block;font-size:12.5px;color:rgba(255,255,255,.7)}
 .mi-b{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;display:grid;place-items:center;cursor:pointer;flex:none}.mi-b svg{width:18px;height:18px}.mi-b.x{background:rgba(255,255,255,.14);color:#fff}
 body:has(#player.on) .mini{display:none}
@@ -843,6 +850,7 @@ input[type=range]{accent-color:#1a1608}
     <button class="vz-all" id="vzAll">Ver todo el día <span aria-hidden="true">↓</span></button>
   </div>
 </div>
+<div class="gate" id="gate" hidden><p class="gate-t" id="gateT">Di «dale» o toca</p><button class="gate-go" id="gateGo">Dale</button><button class="gate-re" id="gateRe">Repíteme cómo es</button></div>
 <div class="mini" id="mini" hidden role="button" aria-label="Abrir reproductor"><span class="mi-tx"><b id="miniT"></b><small id="miniS"></small></span><button class="mi-b" id="miniP" aria-label="Pausa o seguir"></button><button class="mi-b x" id="miniX" aria-label="Terminar práctica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="ag" id="agView" hidden role="dialog" aria-label="Agenda"><div class="ag-top"><button class="ag-x" id="agClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Agenda</h2><span></span></div><div class="ag-days" id="agDays"></div><div class="ag-list" id="agList"></div></div>
 
@@ -2018,7 +2026,7 @@ function say(t,rate=.9){return new Promise(r=>{if(!VG.on||!SS||!t){r();return}le
 function hush(keep){VG.tok++;VG.guide=0;VG.speaking=false;try{SS&&SS.cancel()}catch(e){}try{GA&&GA.pause()}catch(e){}try{if(AU){AU.pause();if(!keep)AU=null}}catch(e){}}
 let AU=null,GA=null;
 /* ---- voz guiada por piezas: introducción + conteo de repeticiones + avisos. Cada pieza es audio/g/<id>.mp3; si falta, la dice la voz del teléfono ---- */
-const GCLIP=new Set(['abd-go','abd-intro','bas-a','bas-b','bas-intro','bomb-intro','cor-go','cor-intro','cor-rel','done','ext-go','ext-intro','ext-rel','fin','flx-go','flx-intro','flx-rel','gar-go','gar-intro','gom-go','gom-intro','half','hi2-intro','hie-intro','iso-go','iso-intro','iso-rel','min1','n1','n10','n11','n12','n13','n14','n15','n16','n17','n18','n19','n2','n20','n3','n4','n5','n6','n7','n8','n9','next-anantasana','next-corva-con-cinta','next-eka-pada-urdhva-prasarita-2','next-extension-con-toalla','next-garudasana-brazos','next-gomukhasana-brazos','next-hielo','next-hielo-y-elevacion','next-isometrico-a-90','next-marjaryasana-bitilasana','next-puente-de-gluteo','next-quad-set-con-toalla','next-talon-en-el-banco','next-tke-con-banda-2','next-toalla-en-el-piso','pel-intro','pue-go','pue-intro','pue-rel','quad-go','quad-intro','quad-rel','rest','set2','set3','slr-go','slr-intro','slr-rel','slr3-intro','suelta','tal-intro','tke-go','tke-intro','tke-rel','toa-a','toa-b','toa-intro','vz-act','vz-aldia','vz-anotado','vz-falta1','vz-faltan-10','vz-faltan-2','vz-faltan-3','vz-faltan-4','vz-faltan-5','vz-faltan-6','vz-faltan-7','vz-faltan-8','vz-faltan-9','vz-faltan-n','vz-fin','vz-late-am','vz-late-md','vz-late-pm','vz-med-am','vz-med-md','vz-med-pm','vz-nada','vz-nodouble','vz-nx-cero','vz-nx-flex','vz-nx-fuerza','vz-nx-med','vz-nx-quad','vz-pend','vz-r-cero','vz-r-flex','vz-r-fuerza','vz-r-quad','vz-sale']); /* piezas grabadas con la voz de Diana (ElevenLabs) */
+const GCLIP=new Set(['abd-go','abd-intro','bas-a','bas-b','bas-intro','bomb-intro','cor-go','cor-intro','cor-rel','done','ext-go','ext-intro','ext-rel','fin','flx-go','flx-intro','flx-rel','gar-go','gar-intro','gom-go','gom-intro','half','hi2-intro','hie-intro','iso-go','iso-intro','iso-rel','listo-1','listo-2','min1','n1','n10','n11','n12','n13','n14','n15','n16','n17','n18','n19','n2','n20','n3','n4','n5','n6','n7','n8','n9','next-anantasana','next-corva-con-cinta','next-eka-pada-urdhva-prasarita-2','next-extension-con-toalla','next-garudasana-brazos','next-gomukhasana-brazos','next-hielo','next-hielo-y-elevacion','next-isometrico-a-90','next-marjaryasana-bitilasana','next-puente-de-gluteo','next-quad-set-con-toalla','next-talon-en-el-banco','next-tke-con-banda-2','next-toalla-en-el-piso','pel-intro','pue-go','pue-intro','pue-rel','quad-go','quad-intro','quad-rel','repito','rest','set2','set3','slr-go','slr-intro','slr-rel','slr3-intro','suelta','tal-intro','tke-go','tke-intro','tke-rel','toa-a','toa-b','toa-intro','va','vz-act','vz-aldia','vz-anotado','vz-falta1','vz-faltan-10','vz-faltan-2','vz-faltan-3','vz-faltan-4','vz-faltan-5','vz-faltan-6','vz-faltan-7','vz-faltan-8','vz-faltan-9','vz-faltan-n','vz-fin','vz-late-am','vz-late-md','vz-late-pm','vz-med-am','vz-med-md','vz-med-pm','vz-nada','vz-nodouble','vz-nx-cero','vz-nx-flex','vz-nx-fuerza','vz-nx-med','vz-nx-quad','vz-pend','vz-r-cero','vz-r-flex','vz-r-fuerza','vz-r-quad','vz-sale']); /* piezas grabadas con la voz de Diana (ElevenLabs) */
 const NUM=['uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte'];
 const GD={};
 function gdInit(){if(GD._ok||!window.QUAD||!window.ZERO||!window.FLEXB||!window.FUERZA)return;GD._ok=1;const Z=window.ZERO||[],Q=window.QUAD||[],id=n=>T.findIndex(x=>x.n===n);
@@ -2071,10 +2079,28 @@ function gdDur(o){const it=Math.round(o.intro.length/13)+2;
 function gplay(id){return new Promise(r=>{try{GA=new Audio('audio/g/'+id+'.mp3');GA.onended=()=>r(true);GA.onerror=()=>r(false);const p=GA.play();if(p&&p.catch)p.catch(()=>r(false))}catch(e){r(false)}})}
 async function gsay(id,text,my){if(VG.tok!==my)return;if(GCLIP.has(id)){const ok=await gplay(id);if(ok||VG.tok!==my)return}await say(text,.88)}
 async function gwait(sec,my){const end=Date.now()+sec*1000;while(Date.now()<end){if(VG.tok!==my)return;await wait(Math.min(200,end-Date.now()))}}
+const GSR=window.SpeechRecognition||window.webkitSpeechRecognition;let grec=null;
+function gateHear(on){const t=$('gateT');if(!on){const r=grec;grec=null;try{r&&r.abort()}catch(e){}t.classList.remove('on');return}
+  if(!GSR){t.textContent='Toca cuando estés listo';return}
+  let tries=0;const start=()=>{if(!VG.gate)return;try{const r=grec=new GSR();r.lang='es-MX';r.interimResults=true;r.continuous=true;r.maxAlternatives=3;
+      r.onstart=()=>{t.classList.add('on');t.textContent='Te escucho: di «dale»'};
+      r.onresult=ev=>{let h='';for(let i=ev.resultIndex;i<ev.results.length;i++)for(let j=0;j<ev.results[i].length;j++)h+=' '+(ev.results[i][j].transcript||'');h=h.toLowerCase();
+        if(/otra vez|rep[ií]te|de nuevo|again|c[oó]mo es/.test(h))gateDone('again');
+        else if(/dale|d[aá]le|vamos|v[aá]monos|\bva\b|\bgo\b|gou|let.?s|start|empe[zc]|empie[zc]|comien[zc]|arranca|\blisto|\bya\b|\bs[ií]\b|\bok\b|okey|[óo]rale|sale/.test(h))gateDone('go')};
+      r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){tries=9;t.classList.remove('on');t.textContent='Sin micrófono: toca cuando estés listo'}};
+      r.onend=()=>{if(grec===r)grec=null;t.classList.remove('on');if(VG.gate&&tries++<40)setTimeout(start,250);else if(VG.gate&&tries<9)t.textContent='Toca cuando estés listo'};
+      r.start()}catch(e){t.textContent='Toca cuando estés listo'}};start()}
+function gateDone(a){const g=VG.gate;if(!g)return;VG.gate=null;clearInterval(g.iv);gateHear(false);$('gate').hidden=true;last=Date.now();g.res(a)}
+function gateWait(my){return new Promise(res=>{if(VG.gate)gateDone('x');$('gateT').textContent='Di «dale» o toca';$('gate').hidden=false;
+  VG.gate={res,iv:setInterval(()=>{if(VG.tok!==my)gateDone('x')},200)};gateHear(true)})}
 async function guide(x){hush();const my=VG.tok,o=GD[x.k];VG.speaking=true;
   const P=VG.gp&&VG.gp.k===x.k?VG.gp:(VG.gp={k:x.k,s:0,r:0,intro:false,t:0});const live=()=>VG.tok===my;
   if(VG.intro){const t=VG.intro;VG.intro='';await say(t)}
-  if(!P.intro){await gsay(o.id+'-intro',o.intro,my);if(!live())return;P.intro=true;await gwait(1.2,my)}
+  while(!P.go){if(!P.intro){await gsay(o.id+'-intro',o.intro,my);if(!live())return;P.intro=true;await gwait(.5,my)}
+    if(VG.gsaid)await gsay('listo-2','¿Listo? Di dale.',my);else{VG.gsaid=true;await gsay('listo-1','Cuando estés listo, di dale.',my)}
+    if(!live())return;const a=await gateWait(my);if(!live())return;
+    if(a==='again'){P.intro=false;await gsay('repito','Te lo repito.',my);continue}
+    P.go=true;await gsay('va','Va, empezamos.',my);await gwait(.6,my)}
   if(o.kind==='hold'){const marks=[[Math.round(o.dur/2),'half','Vas a la mitad. Sigue soltando.'],[o.dur-60,'min1','Un minuto más.'],[o.dur,'done','Listo. Sal despacio.']];
     while(live()&&P.t<o.dur){await gwait(1,my);if(!live())return;P.t++;const m=marks.find(z=>z[0]===P.t);if(m)await gsay(m[1],m[2],my)}}
   else if(o.kind==='alt'){for(;P.r<o.reps;P.r++){await gsay('n'+(P.r+1),NUM[P.r]+'.',my);await gsay(o.id+'-a',o.a,my);await gwait(o.wait,my);await gsay(o.id+'-b',o.b,my);await gwait(o.wait,my);if(!live())return}}
@@ -2147,7 +2173,7 @@ function draw(){const x=cur(),el=x.t-left,f=Math.min(1,el/x.t);
     if(v==='mantra'){const m=x.mantra,mt=lay.querySelector('.mt');let txt=m.m==='fixed'?m.text:m.m==='breath'?(br==='in'?m.in:m.out):m.list[n%m.list.length];
       if(mt&&mt.dataset.t!==txt){mt.dataset.t=txt;if(mt.textContent){mt.style.opacity=0;setTimeout(()=>{mt.textContent=txt;mt.style.opacity=1},300)}else mt.textContent=txt}}}
 }
-function stepT(){const n=Date.now(),dt=n-last;last=n;left-=dt/1000;bt+=dt;spent+=dt/1000;if(!VG.rel&&left<=10&&cur().t>=45&&!cur().mind&&VG.on){VG.rel=true;hush();say('Suelta despacio. Regresa a la quietud.',.85)}if(left<=0){left=0;draw();trackEnd(true);return}draw()}
+function stepT(){const n=Date.now(),dt=n-last;last=n;if(VG.gate){draw();return}left-=dt/1000;bt+=dt;spent+=dt/1000;if(!VG.rel&&left<=10&&cur().t>=45&&!cur().mind&&VG.on){VG.rel=true;hush();say('Suelta despacio. Regresa a la quietud.',.85)}if(left<=0){left=0;draw();trackEnd(true);return}draw()}
 async function wake(on){try{if(on&&!lock&&navigator.wakeLock)lock=await navigator.wakeLock.request('screen');if(!on&&lock){lock.release();lock=null}}catch(e){}}
 function play(){if(run)return;musStart();{const v=document.querySelector('#plArt video');v&&v.play().catch(()=>{})}$('upnext').hidden=true;clearInterval(cdT);run=true;last=Date.now();tick=setInterval(stepT,200);audio();wake(true);if(VG.need&&VG.on)narrate(cur());draw()}
 function pause(){run=false;{const v=document.querySelector('#plArt video');v&&v.pause()}clearInterval(tick);wake(false);if(VG.speaking)VG.need=true;hush(true);draw()}
@@ -2171,6 +2197,7 @@ $('plPlay').onclick=()=>{if(run){pause();musStop()}else play()};
 $('plNext').onclick=()=>go(1);
 $('plPrev').onclick=()=>{if(cur().t-left>3||qi===0){left=cur().t;draw()}else go(-1)};
 $('plShare').onclick=()=>{const k=cur().k;shareLink(exURL(k),dName(k)+' · RCVRY')};
+$('gateGo').onclick=()=>gateDone('go');$('gateRe').onclick=()=>gateDone('again');
 $('plClose').onclick=()=>{if(!$('finish').hidden){closePlayer();return}minimize()};
 function minimize(){$('player').classList.remove('on');$('mini').hidden=false;miniPaint();renderHome()}
 function miniPaint(){if($('mini').hidden)return;const x=cur();$('miniT').textContent=dName(x.k);$('miniS').textContent=(PLF?PLF+' · ':'')+(qi+1)+'/'+PL.length+' · '+(run?Math.max(0,Math.ceil(left))+' s':'en pausa');$('miniP').innerHTML=run?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'}
