@@ -657,6 +657,15 @@ body:has(#s-home.on) #s-home .low{bottom:calc(62px + env(safe-area-inset-bottom)
 .accdlg{border:2.5px solid #1a1608;border-radius:24px;background:#ffd23f;color:#1a1608;padding:20px;max-width:min(420px,calc(100vw - 32px));font-family:inherit}.accdlg::backdrop{background:rgba(26,22,8,.5)}.accdlg h3{margin:0 0 6px;font-size:22px;font-weight:900}.accdlg p{margin:0 0 14px;font-size:15px;line-height:1.4}
 .accbtns{display:flex;flex-direction:column;gap:8px}.accbtns button{min-height:48px;border-radius:24px;border:2.5px solid #1a1608;background:none;color:#1a1608;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.accbtns button:first-child{background:#1a1608;color:#ffd23f}.accbtns button[hidden]{display:none}
 .hnote{margin:0 0 10px;padding:10px 14px;border:2.5px solid #1a1608;border-radius:16px;font-size:15px;line-height:1.35;font-weight:600;white-space:pre-line}.hnote[hidden]{display:none}
+.sal{margin:0 0 12px;padding:12px 14px;border:2.5px solid var(--ink);border-radius:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.35}.sal[hidden]{display:none}.sal b{font-size:22px;font-weight:900;line-height:1.1}.sal.dim{border-style:dashed;border-width:2px;font-weight:600}
+.sal .salr{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.sal button,.salx button{min-height:44px;padding:0 18px;border-radius:22px;border:2.5px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-size:16px;font-weight:800;cursor:pointer}.sal button.g,.salx button.g{background:none;color:var(--ink)}
+.sal.out{background:var(--ink);color:var(--paper)}.sal.out button{background:var(--paper);color:var(--ink);border-color:var(--paper)}.sal.out button.g{background:none;color:var(--paper)}
+.salx{display:flex;flex-direction:column;gap:10px}.salx h3{margin:0;font-size:24px;font-weight:900;line-height:1.1}.salx p{margin:0;font-size:15px;line-height:1.4}.salx .salp{display:flex;flex-wrap:wrap;gap:8px}.salx .salp button{background:none;color:var(--ink)}.salx .salp button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.salx input[type=text]{min-height:44px;border:2.5px solid var(--ink);border-radius:14px;background:none;color:inherit;font:inherit;font-size:16px;padding:0 12px}.salx input[type=range]{width:100%}.salx .salv{font-size:44px;font-weight:900;line-height:1}
+html.salida{--paper:#ffffff;--ink:#0d5a3a;--mute:#3f7a62;--acc-t:#0d5a3a;--line:rgba(13,90,58,.3);--line2:rgba(13,90,58,.18);--acc:#0d5a3a;--pr:#0d5a3a;--win:#eef7f2;--soft:#d9eee2}
+html.salida .vz,html.salida .gate,html.salida .accdlg{background:#fff!important;color:#0d5a3a!important;border-color:#0d5a3a!important}html.salida .accdlg{--ink:#0d5a3a;--paper:#fff}
+html.salida .appnav a{color:#cfe9dc!important}html.salida input[type=range]{accent-color:#0d5a3a}
+.accdlg{--ink:#1a1608;--paper:#ffd23f}
 .gate[hidden]{display:none}@starting-style{.gate{opacity:0;transform:translateY(12px)}}
 .gate-t{margin:0;font-size:15px;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;min-height:22px}
 .gate-t.on::before{content:"";width:10px;height:10px;border-radius:50%;background:#c4161c;animation:gatePulse 1s ease-in-out infinite alternate}@keyframes gatePulse{to{opacity:.25}}
@@ -856,6 +865,7 @@ input[type=range]{accent-color:#1a1608}
 </div>
 <div class="accbar" id="accBar" hidden role="status"><b>Este dispositivo no tiene acceso.</b> Ábrelo con tu enlace privado para ver y guardar tus datos. Las rutinas sí funcionan.</div>
 <dialog class="accdlg" id="accDlg"><h3 id="accT"></h3><p id="accP"></p><div class="accbtns"><button id="accCopy">Copiar mi enlace de acceso</button><button id="accJen">Enviar enlace a Jenny</button><button id="accX">Cerrar</button></div></dialog>
+<dialog class="accdlg" id="salDlg"><div id="salB"></div></dialog>
 <div class="gate" id="gate" hidden><p class="gate-t" id="gateT">Di «dale» o toca</p><button class="gate-go" id="gateGo">Dale</button><button class="gate-re" id="gateRe">Repíteme cómo es</button></div>
 <div class="mini" id="mini" hidden role="button" aria-label="Abrir reproductor"><span class="mi-tx"><b id="miniT"></b><small id="miniS"></small></span><button class="mi-b" id="miniP" aria-label="Pausa o seguir"></button><button class="mi-b x" id="miniX" aria-label="Terminar práctica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="ag" id="agView" hidden role="dialog" aria-label="Agenda"><div class="ag-top"><button class="ag-x" id="agClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Agenda</h2><span></span></div><div class="ag-days" id="agDays"></div><div class="ag-list" id="agList"></div></div>
@@ -904,7 +914,7 @@ input[type=range]{accent-color:#1a1608}
       <button class="ic glass" id="openProg" aria-label="Progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20c-4-2-7-5-7-9 2 0 4 1 7 4 3-3 5-4 7-4 0 4-3 7-7 9zM12 15c-1.5-2-2-4-2-6 1 .5 1.6 1.2 2 2 .4-.8 1-1.5 2-2 0 2-.5 4-2 6z"/></svg><span class="lb" aria-hidden="true">Avance</span></button>
     </div></div>
     <div class="low">
-      <div class="body"><button class="fisio" id="hFisio" hidden></button><p class="hnote" id="hNote" hidden></p><h1 class="ttl" id="hSay">Hoy</h1><button class="vzback" id="hVz">Te lo digo yo <span aria-hidden="true">↑</span></button>
+      <div class="body"><button class="fisio" id="hFisio" hidden></button><p class="hnote" id="hNote" hidden></p><div class="sal" id="hSal" hidden></div><h1 class="ttl" id="hSay">Hoy</h1><button class="vzback" id="hVz">Te lo digo yo <span aria-hidden="true">↑</span></button>
       <p class="hmeta" id="hKick"></p>
       <p class="why" id="hWhy"></p>
       <div class="objs" id="hObjs"></div>
@@ -1504,7 +1514,7 @@ function locAuto(){const L=locGet();if(!L.home||!navigator.geolocation)return;na
 function locHome(){if(!navigator.geolocation){toast('Este teléfono no comparte ubicación con la app.');return}navigator.geolocation.getCurrentPosition(p=>{const L=locGet();L.home={lat:p.coords.latitude,lon:p.coords.longitude};L.mode='casa';store.set('snry6-loc',L);todayPaint();toast('Casa guardada. Al salir, la app cambia sola.')},()=>toast('No pude leer la ubicación. Revisa el permiso en Ajustes.'),{timeout:12000})}
 function locForget(){const L=locGet();L.home=null;store.set('snry6-loc',L);todayPaint();toast('Ubicación de casa borrada.')}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')locAuto()});setTimeout(locAuto,1500);
-function todayPaint(){const el=document.getElementById('hToday');if(!el)return;try{gdInit()}catch(e){}const now=new Date(),hm=now.getHours()*60+now.getMinutes(),day=now.toISOString().slice(0,10);
+function todayPaint(){try{window.salPaint&&window.salPaint()}catch(e){console.warn(e)}const el=document.getElementById('hToday');if(!el)return;try{gdInit()}catch(e){}const now=new Date(),hm=now.getHours()*60+now.getMinutes(),day=now.toISOString().slice(0,10);
   const R0=day==='2026-12-17'?['09:00','15:00','17:30','20:00']:['07:00','15:00','21:00'];const nx=R0.find(t=>{const[a,b]=t.split(':').map(Number);return a*60+b>hm});
   const IC={ci:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>',m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M4 20L18 6"/><path d="M10 20a6 6 0 0 0-1.8-4.3"/></svg>',fx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h9l3-9"/><path d="M16 9c-3-1-7 0-10 3" stroke-dasharray="2 3"/></svg>',leg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17h18M5 17l6-1 8-5"/></svg>',q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6 9l6-6 6 6"/></svg>',f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>',j:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
   const go='<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
@@ -1726,6 +1736,47 @@ const ALERTS=['Fiebre o escalofríos','Rodilla caliente o roja','Dolor que sube 
 const ciLog=()=>store.get('snry6-cilog',[]);
 function ciSync(list){if(!list||!list.length)return;fetch('/api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},ci:list})}).catch(()=>{})}
 function ciBackfill(j){try{const have=new Set((j.ci||[]).map(x=>x.day)),miss=ciLog().slice(-21).filter(x=>!have.has(x.day));if(miss.length)ciSync(miss)}catch(e){}}
+/* La salida: el premio es salir por algo rico; mientras dura, la app se pone verde y blanca */
+const SALT=['Affogato','Matcha','Café','Algo dulce'];
+const salGet=()=>{const s=store.get('snry6-salida',null),dk=dkey(new Date());return s&&s.day===dk?s:{day:dk,st:'no'}};
+const salSet=s=>{store.set('snry6-salida',s);salPaint()};
+function salNeed(){const need=[],dk=dkey(new Date()),c=ciLog().find(x=>x.day===dk),lvl=c?(c.lvl||ciVerdict(c).lvl):null,home=lvl==='alert'||lvl==='rest';
+  if(!c)need.push('el check-in');
+  if(c&&!home&&!hToday().some(o=>o.kind==='r'))need.push('una rutina completa');
+  try{const now=new Date(),nm=now.getHours()*60+now.getMinutes(),tk=Object.assign({},(SST&&SST.meds&&SST.meds[dk])||{},(store.get('snry6-mloc',{})[dk])||{});
+    medSlots().forEach(([q,t])=>{const[a,b]=t.split(':').map(Number);if(a*60+b+30<=nm&&!(tk['cipro_'+q]||tk['tmp_'+q]||tk['fosfo_'+q]))need.push('marcar los antibióticos de las '+t)})}catch(e){}
+  return {need,home}}
+function salNextMed(){try{const now=new Date(),nm=now.getHours()*60+now.getMinutes();const n=medSlots().map(([q,t])=>{const[a,b]=t.split(':').map(Number);return [a*60+b,t]}).find(x=>x[0]>nm&&x[0]-nm<=240);return n?n[1]:null}catch(e){return null}}
+function salPaint(){const el=$('hSal');if(!el)return;const s=salGet(),N=salNeed(),what=(s.treat||'')+(s.place?' en '+s.place:'');
+  document.documentElement.classList.toggle('salida',s.st==='out');{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=s.st==='out'?'#ffffff':'#ffd23f'}
+  el.hidden=false;el.className='sal';
+  if(s.st==='out'){el.classList.add('out');const mn=Math.max(0,Math.round((Date.now()-s.outAt)/60000)),nx=salNextMed();
+    el.innerHTML=`<b>${s.home?'Es tu rato.':'Estás afuera.'}</b><span>${esc(what)} · ${mn} min${nx?' · antibióticos a las '+nx:''}</span><span>No te voy a pedir nada. Disfrútalo.</span><div class="salr">${s.home?'':'<button class="g" data-sal="sit">Ejercicios sentado</button>'}<button data-sal="back">Ya volví</button></div>`}
+  else if(s.st==='back'){el.classList.add('dim');el.innerHTML=`<span>Salida de hoy: ${esc(what)} · ${s.min} min · dolor después ${s.pain}.</span>`}
+  else if(N.need.length){el.classList.add('dim');el.innerHTML=`<span>Para la salida de hoy falta ${esc(N.need.join(', '))}.</span>`}
+  else el.innerHTML=`<b>Te ganaste la salida.</b><span>${N.home?'Hoy la rodilla pide quedarse: pídelo o prepáralo, y siéntate donde te dé el aire.':'Algo rico por la colonia. Bañarte y arreglarte también cuenta.'}</span><div class="salr"><button data-sal="pick">Elegir</button></div>`}
+function salPick(){const N=salNeed(),places=store.get('snry6-lugares',[]),S={treat:null,place:''},B=$('salB');
+  const p1=()=>{B.innerHTML=`<div class="salx"><h3>¿Qué se te antoja?</h3><div class="salp">${SALT.map(t=>`<button data-t="${t}" aria-pressed="${S.treat===t}">${t}</button>`).join('')}</div>
+    ${N.home?'':`<p>¿Dónde? Si quieres.</p><input type="text" id="salPl" maxlength="30" placeholder="El lugar de siempre" value="${esc(S.place)}">${places.length?`<div class="salp">${places.slice(-5).map(x=>`<button data-pl="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}`}
+    <div class="salr" style="display:flex;gap:8px"><button class="g" data-x="close">Luego</button><button data-x="prep" ${S.treat?'':'disabled'}>${N.home?'Seguir':'Arreglarme'}</button></div></div>`};
+  const p2=()=>{const nx=salNextMed(),items=N.home?['Lavarme la cara','Ponerme cómodo']:['Bañarme','Vestirme y arreglarme','Llevo lo que la rodilla necesita'];if(nx)items.push((N.home?'Tengo a la mano':'Llevo')+' la toma de las '+nx);
+    B.innerHTML=`<div class="salx"><h3>${N.home?'Antes de sentarte':'Antes de salir'}</h3><p>Marca lo que vayas haciendo. No hay prisa.</p><div class="salp" style="flex-direction:column">${items.map(t=>`<button data-c aria-pressed="false" style="text-align:left">${t}</button>`).join('')}</div>
+    <div class="salr" style="display:flex;gap:8px"><button class="g" data-x="back1">Atrás</button><button data-x="go">${N.home?'Ya estoy en mi rato':'Ya salí'}</button></div></div>`};
+  B.onclick=e=>{const b=e.target.closest('button');if(!b)return;const pl=$('salPl');if(pl)S.place=pl.value.trim();
+    if(b.dataset.t){S.treat=b.dataset.t;p1()}else if(b.dataset.pl){S.place=b.dataset.pl;p1()}else if(b.dataset.c!=null)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')
+    else if(b.dataset.x==='close')$('salDlg').close();else if(b.dataset.x==='prep')p2();else if(b.dataset.x==='back1')p1();
+    else if(b.dataset.x==='go'){if(S.place){const L=places.filter(x=>x!==S.place);L.push(S.place);store.set('snry6-lugares',L.slice(-8))}
+      $('salDlg').close();salSet({day:dkey(new Date()),st:'out',treat:S.treat,place:S.place,home:N.home,outAt:Date.now()});try{if(!N.home)locSet('silla',true)}catch(_){}try{vzClose()}catch(_){}window.scrollTo(0,0)}};
+  p1();$('salDlg').showModal()}
+function salBack(){const s=salGet(),B=$('salB');B.innerHTML=`<div class="salx"><h3>¿Cómo tomó la rodilla ${s.home?'el rato':'la salida'}?</h3><p>Dolor ahora, de 0 a 10.</p><div class="salv" id="salV">2</div><input type="range" id="salR" min="0" max="10" step="1" value="2" aria-label="Dolor de 0 a 10"><div class="salr" style="display:flex;gap:8px"><button class="g" data-x="close">Todavía no vuelvo</button><button data-x="save">Guardar</button></div></div>`;
+  B.oninput=e=>{if(e.target.id==='salR')$('salV').textContent=e.target.value};
+  B.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x==='close'){$('salDlg').close();return}
+    const p=+$('salR').value,min=Math.max(1,Math.round((Date.now()-s.outAt)/60000));$('salDlg').close();salSet(Object.assign({},s,{st:'back',backAt:Date.now(),pain:p,min}));
+    try{hAdd('a','salida',((s.home?'Rato en casa: ':'Salida: ')+(s.treat||'')+' · '+min+' min · dolor después '+p).slice(0,80),'salida')}catch(_){}try{locSet('casa',true)}catch(_){}toast(p>=6?'Anotado. Hielo y pierna en alto; cuéntaselo a Jenny.':'Anotado. Qué bueno que saliste.')};
+  $('salDlg').showModal()}
+$('hSal').addEventListener('click',e=>{const b=e.target.closest('[data-sal]');if(!b)return;const a=b.dataset.sal;if(a==='pick')salPick();else if(a==='back')salBack();else if(a==='sit'){try{locSet('silla')}catch(_){}const l=$('hToday');l&&l.scrollIntoView({behavior:'smooth',block:'start'})}});
+window.salPaint=salPaint;setInterval(()=>{if(document.visibilityState==='visible')salPaint()},60000);
+
 function ciVerdict(a){const al=a.alert||[],p=a.pain||0,y=ciLog().filter(x=>x.day!==dkey(new Date())).slice(-1)[0];
   const tr=y?` Dolor ${p}, la vez anterior ${y.pain}.`:'';
   if(al.length)return{lvl:'alert',say:'Avísale hoy al Dr. Axotla.',sub:'Marcaste: '+al.join(', ').toLowerCase()+'. No hagas fuerza hasta hablar con él. Con fiebre alta o si no puedes apoyar la pierna, ve a urgencias.'};
@@ -2352,7 +2403,7 @@ $('vzSnd').onclick=()=>{VZ.sound=!VZ.sound;store.set('snry6-vzs',VZ.sound);vzPai
     rec.onerror=()=>{end();toast('No pude escucharte. Toca un botón.')};rec.onend=end;rec.start();mic.classList.add('on');$('vzMicT').textContent='Te escucho…'}catch(e){rec=null;toast('El micrófono no está disponible aquí.')}}}}
 setInterval(()=>{if(document.visibilityState==='visible')window.vzTick()},60000);
 if(window.PLANVIEW)PLANVIEW.load().then(p=>{AGP=AGP||p;window.vzTick()}).catch(()=>{});
-if(!/[?&](r|ex)=/.test(location.search))setTimeout(()=>vzOpen(true),350);
+if(!/[?&](r|ex)=/.test(location.search)&&!(typeof salGet==='function'&&salGet().st==='out'))setTimeout(()=>vzOpen(true),350);
 try{todayPaint()}catch(_){}
 
 $('plNav').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.d)};
