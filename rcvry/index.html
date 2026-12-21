@@ -2340,9 +2340,9 @@ function agendaFor(d,plan){const k=iso(d),dow=d.getDay(),S=(plan&&plan.sessions)
   add('06:00',AGC.meds,'Medicamentos','Cipro + TMP-SMX + Fosfocil');
   add('07:00',AGC.rut,'Rutina a 0°','En casa, solo · 37 min','cero');
   if(!jm)add('07:45',AGC.food,'Desayuno','Burrito');
-  if(jm)add('08:00',AGC.jen,'Jenny','Fisio · '+((jm.t.split('·')[1]||'').trim()||'mañana')+' · 1 h',null,1);
+  if(jm)add(jm.h,AGC.jen,'Jenny','Fisio · '+(jm.t.split('·').slice(1).map(x=>x.trim()).join(' · ')||'mañana')+' · 1 h',null,1);
   add('09:00',AGC.sun,'Sol en Bin Bin','1 h · caminar talón primero');
-  if(jm)add('09:30',AGC.food,'Desayuno','Burrito, después de Jenny');
+  if(jm)add('10:00',AGC.food,'Desayuno','Burrito, después de Jenny');
   if(k==='2026-12-18')add('09:00',AGC.chk,'Llamar a fisio deportivo','Valoración, paquetes, electroestimulación');
   if(dow===1&&k>='2026-12-21'&&k<='2027-01-25')add('08:00',AGC.chk,'Medición semanal','Foto de lado: flexión y extensión');
   if(!jm&&dow!==0&&k<='2027-01-03')add('10:00',AGC.fz,'Fuerza en casa','20 min','fuerza');
@@ -2354,7 +2354,7 @@ function agendaFor(d,plan){const k=iso(d),dow=d.getDay(),S=(plan&&plan.sessions)
   add('17:30',AGC.walk,'Caminar en el parque','20 min · talón primero');
   add('19:00','#5b5a8a','Flexión con banda','Boca abajo · 6 × 10 s','flex');
   if(!jn)add('21:00',AGC.rut,'Rutina a 0°','Luego a dormir con la pierna recta','cero');
-  if(jn)add('21:30',AGC.jen,'Jenny','Fisio en casa · 1 h',null,1);
+  if(jn)add(jn.h,AGC.jen,'Jenny','Fisio · '+(jn.t.split('·').slice(1).map(x=>x.trim()).join(' · ')||'en casa')+' · 1 h',null,1);
   add('22:00',AGC.meds,'Medicamentos','Cipro + TMP-SMX + Fosfocil');
   return E.sort((a,b)=>a.h<b.h?-1:a.h>b.h?1:0)}
 let AGP=null,AGSEL=0;

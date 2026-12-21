@@ -7,7 +7,7 @@
    "name": "Fase 1 · Desbloquear",
    "from": "2026-12-17",
    "to": "2026-12-23",
-   "with": "Jenny · noches 21:30, en casa",
+   "with": "Jenny · noche 21:30, en casa (mar 22 dic)",
    "focus": "Rótula, extensión (talón en el banco, prone hang), cuádriceps, hielo. Rutina a 0° a las 7:00, 15:00 y 21:00 por tu cuenta."
   },
   {
@@ -15,7 +15,7 @@
    "name": "Fase 2 · Intensivo",
    "from": "2026-12-24",
    "to": "2027-01-17",
-   "with": "Jenny · mañanas 8:00, cada tercer día (sáb 9 ene 14:30)",
+   "with": "Jenny · mañanas 9:00, cada tercer día, hasta el sáb 9 ene (10 sesiones)",
    "focus": "Sesiones de 1 a 1.5 h. Días sin Jenny: Rutina a 0°, Fuerza en casa y gym de Fitpass (tren superior, core, pierna derecha) con visto bueno de Axotla."
   },
   {
@@ -23,7 +23,7 @@
    "name": "Fase 3 · Fuerza y marcha",
    "from": "2027-01-18",
    "to": "2027-01-31",
-   "with": "Jenny · mañanas 8:00, cada tercer día (sáb 23 ene 14:30)",
+   "with": "Jenny · por agendar al terminar las 10 sesiones",
    "focus": "Con extensión ≤ −5° y flexión ≥ 115°: fuerza y marcha sin muletas, con luz verde de Axotla para máquinas."
   }
  ],
@@ -41,136 +41,64 @@
    "t": "Sesión con Jenny · Desbloquear · en casa"
   },
   {
-   "d": "2026-12-21",
+   "d": "2026-12-22",
    "h": "21:30",
    "phase": "p1",
-   "t": "Sesión con Jenny · Desbloquear · en casa"
-  },
-  {
-   "d": "2026-12-23",
-   "h": "21:30",
-   "phase": "p1",
-   "t": "Sesión con Jenny · Desbloquear · en casa"
+   "t": "Sesión con Jenny · 1 de 10 · en casa"
   },
   {
    "d": "2026-12-24",
-   "h": "08:00",
+   "h": "09:00",
    "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · mañana"
+   "t": "Sesión con Jenny · 2 de 10 · parque"
   },
   {
    "d": "2026-12-26",
-   "h": "08:00",
+   "h": "09:00",
    "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · mañana"
+   "t": "Sesión con Jenny · 3 de 10 · mañana"
   },
   {
    "d": "2026-12-28",
-   "h": "08:00",
+   "h": "09:00",
    "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · mañana"
+   "t": "Sesión con Jenny · 4 de 10 · mañana"
   },
   {
    "d": "2026-12-30",
-   "h": "08:00",
+   "h": "09:00",
    "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · mañana"
+   "t": "Sesión con Jenny · 5 de 10 · mañana"
   },
   {
    "d": "2027-01-01",
-   "h": "08:00",
+   "h": "09:00",
    "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · mañana"
+   "t": "Sesión con Jenny · 6 de 10 · mañana"
   },
   {
    "d": "2027-01-03",
-   "h": "08:00",
+   "h": "09:00",
    "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · mañana"
+   "t": "Sesión con Jenny · 7 de 10 · mañana"
   },
   {
    "d": "2027-01-05",
-   "h": "08:00",
+   "h": "09:00",
    "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · mañana"
+   "t": "Sesión con Jenny · 8 de 10 · mañana"
   },
   {
    "d": "2027-01-07",
-   "h": "08:00",
+   "h": "09:00",
    "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · mañana"
+   "t": "Sesión con Jenny · 9 de 10 · mañana"
   },
   {
    "d": "2027-01-09",
-   "h": "14:30",
+   "h": "09:00",
    "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · tarde"
-  },
-  {
-   "d": "2027-01-11",
-   "h": "08:00",
-   "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · mañana"
-  },
-  {
-   "d": "2027-01-13",
-   "h": "08:00",
-   "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · mañana"
-  },
-  {
-   "d": "2027-01-15",
-   "h": "08:00",
-   "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · mañana"
-  },
-  {
-   "d": "2027-01-17",
-   "h": "08:00",
-   "phase": "p2",
-   "t": "Sesión con Jenny · Intensivo · mañana"
-  },
-  {
-   "d": "2027-01-19",
-   "h": "08:00",
-   "phase": "p3",
-   "t": "Sesión con Jenny · Fuerza y marcha · mañana"
-  },
-  {
-   "d": "2027-01-21",
-   "h": "08:00",
-   "phase": "p3",
-   "t": "Sesión con Jenny · Fuerza y marcha · mañana"
-  },
-  {
-   "d": "2027-01-23",
-   "h": "14:30",
-   "phase": "p3",
-   "t": "Sesión con Jenny · Fuerza y marcha · tarde"
-  },
-  {
-   "d": "2027-01-25",
-   "h": "08:00",
-   "phase": "p3",
-   "t": "Sesión con Jenny · Fuerza y marcha · mañana"
-  },
-  {
-   "d": "2027-01-27",
-   "h": "08:00",
-   "phase": "p3",
-   "t": "Sesión con Jenny · Fuerza y marcha · mañana"
-  },
-  {
-   "d": "2027-01-29",
-   "h": "08:00",
-   "phase": "p3",
-   "t": "Sesión con Jenny · Fuerza y marcha · mañana"
-  },
-  {
-   "d": "2027-01-31",
-   "h": "08:00",
-   "phase": "p3",
-   "t": "Sesión con Jenny · Fuerza y marcha · mañana"
+   "t": "Sesión con Jenny · 10 de 10 · mañana"
   }
  ],
  "checks": [
