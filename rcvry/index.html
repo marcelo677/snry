@@ -1476,7 +1476,14 @@ window.FUERZA=FUERZA;
 /* ===== estado del servidor: medicamentos y medidas ===== */
 let SST=null;const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const hmT=ts=>{const d=new Date(ts);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
-function stLoad(){return fetch('/api/state',{cache:'no-store'}).then(r=>{if(r.status===401)accNo();const b=document.getElementById('hPush');if(b&&!r.ok){b.dataset.srv='down';pushLine()}return r.ok?r.json():null}).then(j=>{if(j){try{typeof ciBackfill==='function'&&ciBackfill(j)}catch(e){}SST=j;window.todayPaint&&todayPaint()}}).catch(()=>{})}
+let stBF=0;
+/* lo que se marcó sin conexión o sin acceso se quedaba solo en el teléfono: al cargar, se manda lo que el servidor no tiene */
+function stBackfill(j){try{if(Date.now()-stBF<60000)return;const cut=Date.now()-21*864e5,body={photos:[],logs:{}};let n=0;
+  const hs=new Set((j.hecho||[]).map(o=>o.at)),hd=new Set(store.get('snry6-hdel',[])),hm=store.get('snry6-hecho',[]).filter(o=>o.at>cut&&!hs.has(o.at)&&!hd.has(o.at)).slice(-200);if(hm.length){body.hecho=hm;n+=hm.length}
+  const rs=new Set((j.rom||[]).map(o=>o.at)),rm=store.get('snry6-romloc',[]).filter(o=>o.at>cut&&!rs.has(o.at));if(rm.length){body.rom=rm;n+=rm.length}
+  const ML=store.get('snry6-mloc',{}),SM=j.meds||{},mm={};Object.keys(ML).forEach(dk=>{if(new Date(dk+'T12:00').getTime()<cut)return;const d=ML[dk]||{},sv=SM[dk]||{};Object.keys(d).forEach(k=>{if(d[k]&&!sv[k]){(mm[dk]=mm[dk]||{})[k]=d[k];n++}})});if(Object.keys(mm).length)body.meds=mm;
+  if(!n)return;stBF=Date.now();fetch('/api/state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(r.ok){if(body.hecho)j.hecho=(j.hecho||[]).concat(body.hecho);if(n>3)toast('Se subieron '+n+' cosas que estaban solo en este teléfono.')}else stBF=0}).catch(()=>{stBF=0})}catch(e){}}
+function stLoad(){return fetch('/api/state',{cache:'no-store'}).then(r=>{if(r.status===401)accNo();const b=document.getElementById('hPush');if(b&&!r.ok){b.dataset.srv='down';pushLine()}return r.ok?r.json():null}).then(j=>{if(j){try{typeof ciBackfill==='function'&&ciBackfill(j)}catch(e){}stBackfill(j);SST=j;window.todayPaint&&todayPaint()}}).catch(()=>{})}
 function lastRom(){const L=((SST&&SST.rom)||[]).concat(store.get('snry6-romloc',[])).concat([{at:1,ts:Date.parse('2026-12-19T21:40:00Z'),day:'2026-12-19',kind:'ext',deg:15},{at:2,ts:Date.parse('2026-12-19T21:40:00Z')+1,day:'2026-12-19',kind:'flex',deg:110}]).filter(x=>!x.deleted).sort((a,b)=>a.ts-b.ts);const f=L.filter(x=>x.kind==='flex').pop(),e=L.filter(x=>x.kind==='ext').pop();return {f,e}}
 function medSlots(){const q=((SST&&SST.meds&&SST.meds.cfg)||{}).q8||'06:00';const[h,m]=q.split(':').map(Number);const f=x=>String((h+x)%24).padStart(2,'0')+':'+String(m).padStart(2,'0');return [['am',f(0)],['md',f(8)],['pm',f(16)]]}
 function medsHTML(){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),tk=Object.assign({},(SST&&SST.meds&&SST.meds[dkey(now)])||{},(store.get('snry6-mloc',{})[dkey(now)])||{});
@@ -2252,7 +2259,7 @@ function stepT(){const n=Date.now(),dt=n-last;last=n;if(VG.gate){draw();return}l
 async function wake(on){try{if(on&&!lock&&navigator.wakeLock)lock=await navigator.wakeLock.request('screen');if(!on&&lock){lock.release();lock=null}}catch(e){}}
 function play(){if(run)return;musStart();{const v=document.querySelector('#plArt video');v&&v.play().catch(()=>{})}$('upnext').hidden=true;clearInterval(cdT);run=true;last=Date.now();tick=setInterval(stepT,200);audio();wake(true);if(VG.need&&VG.on)narrate(cur());draw()}
 function pause(){run=false;{const v=document.querySelector('#plArt video');v&&v.pause()}clearInterval(tick);wake(false);if(VG.speaking)VG.need=true;hush(true);draw()}
-function trackEnd(full){pause();hush();VG.need=false;if(full){if(!PLR)hAdd('x',cur().k,dName(cur().k),'player');const d=getDone();d[cur().k]=(d[cur().k]||0)+1;store.set('snry6-done',d);if(FP&&JP&&JP.at===FP){FPdone.add(cur().k);jpSave({doneIds:[...FPdone],lastAt:Date.now()})}}
+function trackEnd(full){pause();hush();VG.need=false;if(full){hAdd('x',cur().k,dName(cur().k),'player');const d=getDone();d[cur().k]=(d[cur().k]||0)+1;store.set('snry6-done',d);if(FP&&JP&&JP.at===FP){FPdone.add(cur().k);jpSave({doneIds:[...FPdone],lastAt:Date.now()})}}
   if(qi>=PL.length-1){gong(73,10);setTimeout(finishCard,900);return}gong();showNext()}
 function finishCard(){if(PLR)hAdd('r',PLR,RNAME[PLR],'player');setTimeout(musStop,4000);dsay('m-completa','Práctica completa. Eleva la pierna veinte minutos y, si sientes calor en la rodilla, pon hielo envuelto en una toalla.');$('after').value=ans.pain;$('afterv').textContent=ans.pain;
   const n=getLog().filter(e=>new Date(e.d)>=weekStart()).length;$('fGoal').textContent=`${Math.round(spent/60)} min de práctica.`;$('finish').hidden=false;qFinishPreview()}

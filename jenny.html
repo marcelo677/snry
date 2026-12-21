@@ -236,6 +236,7 @@ footer{opacity:.6}
 .bar{bottom:calc(58px + env(safe-area-inset-bottom))!important}body{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 .ra-fig .ra-wrap{border:2.5px solid var(--ink)}.jdown{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:8px;padding:0 16px;border-radius:22px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:800;text-decoration:none;text-align:center}.jdown span{font-size:18px;animation:jdn 1.6s ease-in-out infinite}@keyframes jdn{50%{transform:translateY(4px)}}@media (prefers-reduced-motion:reduce){.jdown span{animation:none}}
 #liveC{scroll-margin-top:12px}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.lvd{margin-top:6px}.lvd summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:800;cursor:pointer;text-decoration:underline}.lvd .lvcs{margin-top:4px}
 /*TH-END*/
 </style><script src="quesa.js"></script>
 </head>
@@ -505,7 +506,9 @@ function renderLive(){const el=$('liveB');if(!ST||ST.error){el.innerHTML='<p cla
   const M=(ST.meds&&ST.meds[dk])||{},tk=['am','md','pm'].filter(s=>M['cipro_'+s]||M['tmp_'+s]||M['fosfo_'+s]).length;
   const href=x=>x.kind==='r'?'rcvry/?r='+encodeURIComponent(x.id):x.kind==='x'&&/^\d+$/.test(x.id)?'rcvry/?ex='+x.id:'';
   const chip=x=>{const u=href(x),in_=`<span>${hm(x.at)}</span><b>${esc(x.n||x.id)}</b>${x.kind==='r'?'<i>rutina</i>':''}`;return u?`<a class="lvc" href="${u}" target="_blank" rel="noopener" aria-label="Abrir ${esc(x.n||x.id)} en la app">${in_}<em aria-hidden="true">›</em></a>`:`<span class="lvc">${in_}</span>`};
-  h+=`<h4 class="lvh">Hoy hizo ${td.length} <small>antibióticos ${tk}/3</small></h4>${td.length?`<div class="lvcs">${td.map(chip).join('')}</div>`:'<p class="lvs">Todavía no marca nada hoy.</p>'}`;
+  const tr=td.filter(x=>x.kind!=='x'),tx=td.filter(x=>x.kind==='x');
+  h+=`<h4 class="lvh">Hoy hizo ${tr.length?tr.length+(tr.length===1?' rutina':' rutinas')+(tx.length?' y ':''):''}${tx.length?tx.length+(tx.length===1?' ejercicio':' ejercicios'):''}${td.length?'':'0'} <small>antibióticos ${tk}/3</small></h4>${td.length?`<div class="lvcs">${tr.map(chip).join('')}${tx.length>6?`<details class="lvd"><summary>${tx.length} ejercicios, uno por uno</summary><div class="lvcs">${tx.map(chip).join('')}</div></details>`:tx.map(chip).join('')}</div>`:'<p class="lvs">Todavía no marca nada hoy.</p>'}`;
+  {const y=new Date(now);y.setDate(y.getDate()-1);const yk=LD(y),yd=H.filter(x=>x.day===yk).sort((a,b)=>a.at-b.at);if(yd.length)h+=`<details class="lvd"><summary>Ayer hizo ${yd.length}</summary><div class="lvcs">${yd.map(chip).join('')}</div></details>`}
   const days=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);days.push(d)}
   h+=`<div class="lv7" aria-label="Últimos 7 días: cosas hechas y dolor">${days.map(d=>{const k=LD(d),n=H.filter(x=>x.day===k).length,ci=CI.find(x=>x.day===k);return `<div class="${k===dk?'t':''}"><small>${d.toLocaleDateString('es-MX',{weekday:'narrow'})}</small><b>${n||'·'}</b><span>${ci&&ci.pain!=null?'d'+ci.pain:'–'}</span></div>`}).join('')}</div><p class="lvf">7 días: arriba lo que hizo, abajo el dolor (d). Toca un ejercicio para ver cómo es.</p>`;
   el.innerHTML=h}
