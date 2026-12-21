@@ -666,6 +666,12 @@ html.salida{--paper:#ffffff;--ink:#0d5a3a;--mute:#3f7a62;--acc-t:#0d5a3a;--line:
 html.salida .vz,html.salida .gate,html.salida .accdlg{background:#fff!important;color:#0d5a3a!important;border-color:#0d5a3a!important}html.salida .accdlg{--ink:#0d5a3a;--paper:#fff}
 html.salida .appnav a{color:#cfe9dc!important}html.salida input[type=range]{accent-color:#0d5a3a}
 .accdlg{--ink:#1a1608;--paper:#ffd23f}
+.plx{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.plx button{min-height:44px;padding:0 18px;border-radius:22px;border:2.5px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform 140ms cubic-bezier(.23,1,.32,1)}.plx button:active{transform:scale(.97)}.plx button[hidden]{display:none}
+.plx #plEar[aria-pressed=true]{background:var(--ink);color:var(--paper)}.plx #plEar[aria-pressed=true]::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff5a4d;animation:gatePulse 1s ease-in-out infinite alternate}
+.burst{position:fixed;left:0;top:0;width:0;height:0;z-index:90;pointer-events:none}.burst i{position:absolute;left:-2px;top:-9px;width:4px;height:18px;border-radius:2px;transform-origin:50% 100%;animation:brst 520ms cubic-bezier(.23,1,.32,1) forwards}
+@keyframes brst{from{transform:rotate(var(--a)) translateY(-10px) scaleY(.3);opacity:1}60%{opacity:1}to{transform:rotate(var(--a)) translateY(-34px) scaleY(1);opacity:0}}
+.xd.pop,.pop{animation:xdpop 440ms cubic-bezier(.23,1,.32,1)}@keyframes xdpop{0%{transform:scale(.8)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.burst{display:none}.xd.pop,.pop{animation:none}.plx #plEar[aria-pressed=true]::before{animation:none}}
 .gate[hidden]{display:none}@starting-style{.gate{opacity:0;transform:translateY(12px)}}
 .gate-t{margin:0;font-size:15px;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;min-height:22px}
 .gate-t.on::before{content:"";width:10px;height:10px;border-radius:50%;background:#c4161c;animation:gatePulse 1s ease-in-out infinite alternate}@keyframes gatePulse{to{opacity:.25}}
@@ -963,6 +969,7 @@ input[type=range]{accent-color:#1a1608}
           <button class="bigplay" id="plPlay" aria-label="Reproducir"></button>
           <button class="ic" id="plNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM4 6v12l9.5-6z"/></svg></button>
           <span class="left" id="plLeft"></span></div>
+        <div class="plx"><button id="plDone">Hecho <span aria-hidden="true">✓</span></button><button id="plEar" aria-pressed="false" hidden>Di «para»</button></div>
       </div>
     </div>
   </div>
@@ -2193,7 +2200,7 @@ async function narrate(x){gdInit();if(GD[x.k]&&VG.on)return guide(x);hush();cons
 function voiceUI(){const b=$('plVoice'),on=AMODE==='musica'?MUS.on:VG.on;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',AMODE==='musica'?(on?'Silenciar música':'Activar música'):(on?'Silenciar voz guía':'Activar voz guía'));
   b.innerHTML=on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'}
 function openPlayer(list,i,from){if(clinAlert()){toast('Temperatura ≥ 38 °C: hoy no entrenes. Contacta a tu médico.');renderHome();return}VG.intro=mode==='gentle'?'Hoy vamos con suavidad. Escuchar también es parte del tratamiento.':mode==='rest'?'Hoy el cuerpo pide pausa. Moverte poco también es avanzar.':'';voiceUI();PL=list;qi=i;spent=0;PLR=Object.keys(RNAME).find(r=>from&&String(from).startsWith(RNAME[r]))||null;PLF=from;audio();$('plFrom').textContent=from;segs();
-  $('mini').hidden=true;$('player').classList.add('on');$('finish').hidden=true;$('upnext').hidden=true;load();if(i===0&&list.length>2){pause();plSheet(true)}else play()}
+  $('mini').hidden=true;$('player').classList.add('on');$('finish').hidden=true;$('upnext').hidden=true;load();if(i===0&&(list.length>1||PLR)){pause();plSheet(true)}else play()}
 function dName(k){const x=T[k],d0=String(x.d||'').split(' · ')[0];return /^(Método T|Rutina a 0°|Tarea de Jenny|Fuerza en casa|Rutina|Cuádriceps)/i.test(d0)||!d0?x.n:d0}
 function navPaint(){const p=PL[qi-1],n=PL[qi+1],N=k=>esc(dName(k));$('plNav').innerHTML=(p!=null?`<button data-d="-1">‹ Antes: ${N(p)}</button>`:'<span>Primer ejercicio</span>')+(n!=null?`<button data-d="1">Sigue: ${N(n)} ›</button>`:'<span style="margin-left:auto">Último ejercicio</span>')}
 let SHS=false,PLR=null,PLF='';
@@ -2204,7 +2211,7 @@ const BASE=location.origin+'/rcvry/';const exURL=k=>BASE+'?ex='+exSlug(k),rtURL=
 window.EXLIST=()=>T.map((x,k)=>[exSlug(k),x.n,x.d,x.src||'']);
 async function shareLink(url,title){try{if(navigator.share){await navigator.share({title,text:title,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);toast('Enlace copiado')}catch(e){prompt('Copia el enlace:',url)}}function plSheet(start){SHS=start;const tot=PL.reduce((a,k)=>a+T[k].t,0),left=PL.slice(qi).reduce((a,k)=>a+T[k].t,0);$('plSheetT').textContent=$('plFrom').textContent;$('plSheetH').textContent=PL.length+' ejercicios · '+mins(tot)+(qi?' · faltan '+mins(left):'');$('plSheetL').innerHTML=PL.map((k,i)=>`<li class="${i<qi?'done':i===qi?'now':''}" data-i="${i}"><span class="n">${i<qi?'✓':i+1}</span><span class="t">${esc(dName(k))}<small>${esc(dName(k)===T[k].n?(T[k].dose||''):T[k].n)}</small></span><span class="m">${mins(T[k].t)}</span><button class="xd${hToday().some(o=>o.kind==='x'&&o.id===String(k))?' on':''}" data-xd="${k}" aria-label="Marcar hecho">✓</button></li>`).join('');$('plSheetGo').textContent=start?'Empezar':'Seguir';$('plSheetSh').textContent=PLR?'Compartir rutina':'Compartir enlace';$('plSheet').hidden=false}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-xd]');if(!b)return;e.stopPropagation();const k=b.dataset.xd,ex=hToday().find(o=>o.kind==='x'&&o.id===k);if(ex)hDel(ex.at);else hAdd('x',k,dName(+k),'manual');b.classList.toggle('on',!ex)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-xd]');if(!b)return;e.stopPropagation();const k=b.dataset.xd,ex=hToday().find(o=>o.kind==='x'&&o.id===k);if(ex)hDel(ex.at);else hAdd('x',k,dName(+k),'manual');b.classList.toggle('on',!ex);if(!ex)burstAt(b)},true);
 document.getElementById('plSheetSh').onclick=e=>{e.stopPropagation();if(PLR)shareLink(rtURL(PLR),RNAME[PLR]+' · RCVRY');else{const k=PL[qi];shareLink(exURL(k),dName(k)+' · RCVRY')}};
 function plSheetClose(go){$('plSheet').hidden=true;if(go)play()}
 
@@ -2271,6 +2278,26 @@ $('accGive').onclick=accGive;$('accCopy').onclick=()=>accLink();$('accJen').oncl
     $('accP').textContent=ok?'No hay código que teclear. Para otro dispositivo o para Jenny, usa el enlace privado: quien lo tenga puede ver y cambiar tus datos.':'Pide el enlace privado desde un dispositivo que ya tenga acceso.';
     $('accCopy').hidden=$('accJen').hidden=!ok;try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{try{$('accDlg').showModal()}catch(e){}},500)}}
 $('accOpen').onclick=()=>{$('accT').textContent='Acceso';$('accP').textContent='Tu enlace privado da acceso a un dispositivo sin teclear código. Quien lo tenga puede ver y cambiar tus datos.';$('accCopy').hidden=$('accJen').hidden=false;$('accDlg').showModal()};
+
+/* marcar algo como hecho: chispa de pluma y rebote */
+function burstAt(el){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect(),d=document.createElement('div'),g=document.documentElement.classList.contains('salida');d.className='burst';d.style.transform=`translate(${r.left+r.width/2}px,${r.top+r.height/2}px)`;
+  d.innerHTML=Array.from({length:9},(_,i)=>`<i style="--a:${i*40+(i%2?8:-6)}deg;background:${g?'#0d5a3a':i%3===0?'#c4161c':'#1d2f9c'};height:${i%2?14:20}px;animation-delay:${i%3*24}ms"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),700);
+  el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ag],[data-ms],[data-dn],#plDone');if(b)burstAt(b)},true);
+/* en el player: «Hecho» da el ejercicio por terminado; y con el oído encendido entiende «para», «sigue» y «hecho» */
+$('plDone').onclick=()=>{if(VG.gate)gateDone('x');trackEnd(true)};
+let prec=null,earOn=!!store.get('snry6-ear',false),earAt=0;
+function earUI(){const b=$('plEar');b.hidden=!GSR;b.setAttribute('aria-pressed',earOn);b.textContent=earOn?'Te escucho: «para»':'Di «para»'}
+function earStop(){const r=prec;prec=null;try{r&&r.abort()}catch(e){}}
+function earStart(){if(!earOn||!GSR||prec)return;try{const r=prec=new GSR();r.lang='es-MX';r.continuous=true;r.interimResults=true;
+  r.onresult=ev=>{if(GA&&!GA.paused&&!GA.ended)return;try{if(speechSynthesis.speaking)return}catch(e){}if(Date.now()-earAt<1500)return;let h='';for(let i=ev.resultIndex;i<ev.results.length;i++)h+=' '+(ev.results[i][0].transcript||'');h=h.toLowerCase();
+    if(/(^|\s)(para|párate|parar|pausa|espera|espérame|alto|stop|detente)(\s|$|[.,!])/.test(h)){earAt=Date.now();if(run){pause();try{musStop()}catch(e){}toast('Pausado. Di «sigue» o toca play.')}}
+    else if(/(^|\s)(sigue|síguele|continúa|continua|dale|play|vamos)(\s|$|[.,!])/.test(h)){earAt=Date.now();if(!run&&$('plSheet').hidden&&$('finish').hidden)play()}
+    else if(/(^|\s)(hecho|listo|terminé|siguiente)(\s|$|[.,!])|ya lo hice/.test(h)){earAt=Date.now();if($('finish').hidden){burstAt($('plDone'));trackEnd(true)}}};
+  r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){earOn=false;store.set('snry6-ear',false);earUI();toast('Sin permiso de micrófono: usa los botones.')}};
+  r.onend=()=>{if(prec===r)prec=null};r.start()}catch(e){prec=null}}
+$('plEar').onclick=()=>{earOn=!earOn;store.set('snry6-ear',earOn);earUI();if(earOn){earStart();toast('Di «para», «sigue» o «hecho».')}else earStop()};
+setInterval(()=>{const on=earOn&&$('player').classList.contains('on')&&!VG.gate&&document.visibilityState==='visible';if(on&&!prec)earStart();else if(!on&&prec)earStop()},900);earUI();
 $('gateGo').onclick=()=>gateDone('go');$('gateRe').onclick=()=>gateDone('again');
 $('plClose').onclick=()=>{if(!$('finish').hidden){closePlayer();return}minimize()};
 function minimize(){$('player').classList.remove('on');$('mini').hidden=false;miniPaint();renderHome()}
