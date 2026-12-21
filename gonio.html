@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4f4f2">
+<title>Goniómetro · RCVRY</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/rcvry-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Gabarito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f4f4f2;--ink:#111;--mute:#5f6062;--acc:#ff5a36;--acc-t:#c43c1c;--line:rgba(17,17,17,.14);--ease-out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Inter Tight","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),background-color 200ms ease}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:10px}
+main{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 0}
+h1{font:900 34px/1 "Gabarito",system-ui,sans-serif;letter-spacing:-.02em;margin:6px 0 4px}
+.sub{margin:0 0 14px;color:var(--mute);font-size:15px;line-height:1.4}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:3px}
+.seg button{border-radius:999px;padding:10px 8px;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.stage{position:relative;margin-top:12px;border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff;display:grid;place-items:center}
+.stage.ph{background:#111}
+canvas{display:block;max-width:100%;max-height:62vh;touch-action:none;cursor:grab}
+.read{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px}
+.read b{font:900 64px/1 "Gabarito",system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.read span{color:var(--mute);font-size:15px}
+.nud{display:flex;gap:8px;margin-left:auto}
+.nud button{width:52px;height:52px;border:2px solid var(--ink);border-radius:50%;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:2px solid var(--ink);border-radius:999px;padding:12px 18px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--paper);flex:1 1 100%;font-size:17px;padding:15px 18px}
+.btn[hidden]{display:none}
+.btn:disabled{opacity:.5}
+.msg{min-height:1.5em;margin:10px 0 0;color:var(--mute);font-size:14.5px;line-height:1.4}
+.how{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:#fff;font-size:14.5px;line-height:1.45}
+.how summary{font-weight:600;cursor:pointer}
+.how ol{margin:10px 0 0;padding-left:20px}.how li+li{margin-top:6px}
+h2{font:900 22px/1.1 "Gabarito",system-ui,sans-serif;margin:26px 0 8px}
+.li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.li img{width:54px;height:54px;object-fit:cover;border-radius:10px;flex:none}
+.li div{flex:1;min-width:0}.li b{font-variant-numeric:tabular-nums}.li small{display:block;color:var(--mute);font-size:13.5px}
+.li button{color:var(--mute);font-size:13.5px;text-decoration:underline;padding:10px 4px}
+.empty{color:var(--mute);font-size:15px}
+.pop{animation:pop 260ms var(--ease-out)}
+@keyframes pop{0%{transform:scale(.96)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a class="back" id="back" href="/rcvry/">‹ RCVRY</a></div>
+  <h1>Goniómetro</h1>
+  <p class="sub">Mueve los tres puntos: cadera, rodilla y tobillo. Solo o encima de una foto de lado.</p>
+
+  <div class="seg" role="group" aria-label="Qué mides">
+    <button id="kFlex" aria-pressed="true">Flexión</button>
+    <button id="kExt" aria-pressed="false">Extensión</button>
+  </div>
+
+  <div class="stage" id="stage"><canvas id="cv" width="900" height="900" aria-label="Goniómetro. Arrastra cadera, rodilla y tobillo."></canvas></div>
+
+  <div class="read">
+    <b id="val">0°</b><span id="vsub"></span>
+    <div class="nud"><button id="minus" aria-label="Un grado menos">−1°</button><button id="plus" aria-label="Un grado más">+1°</button></div>
+  </div>
+
+  <div class="row">
+    <label class="btn" id="phBtn">Poner una foto<input type="file" accept="image/*" id="file" hidden></label>
+    <button class="btn" id="side" hidden>Usar la otra pierna</button>
+    <button class="btn" id="noPh" hidden>Quitar foto</button>
+    <button class="btn pri" id="save">Guardar medida</button>
+  </div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+
+  <details class="how"><summary>Cómo medir bien</summary>
+    <ol>
+      <li>Foto de lado, a la altura de la rodilla, con la pierna completa a la vista: de la cadera al tobillo.</li>
+      <li>Punto naranja en el centro de la rodilla, por fuera. Los blancos van en el hueso de la cadera y en el hueso del tobillo.</li>
+      <li>Flexión: dobla al máximo. Extensión: estira al máximo; el número son los grados que faltan para quedar recta.</li>
+      <li>Una foto torcida o desde arriba cambia varios grados. La medida de Jenny con goniómetro manda.</li>
+    </ol>
+  </details>
+
+  <h2>Últimas medidas</h2>
+  <div id="list"><p class="empty">Cargando…</p></div>
+</main>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+try{if(localStorage.getItem('rcvry-fisio')==='1'){$('back').href='/jenny';$('back').textContent='‹ Vista fisio'}}catch(e){}
+
+let K='flex',IMG=null,BLOB=null,LM=null,SIDE=null,P=null,DRAG=-1,ROM=[],AUTH=true,W=900,H=900;
+const cv=$('cv'),g=cv.getContext('2d');
+
+/* ---- geometría ---- */
+function angOf(p){const [h,k,a]=p;const v1=[h.x-k.x,h.y-k.y],v2=[a.x-k.x,a.y-k.y];const c=(v1[0]*v2[0]+v1[1]*v2[1])/((Math.hypot(...v1)*Math.hypot(...v2))||1);return Math.round(180-Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI)}
+function ptsFor(deg){/* pierna de lado: cadera a la izquierda, tobillo según el ángulo */
+  const k={x:W*.5,y:H*.42},L=Math.min(W,H)*.36,h={x:k.x-L,y:k.y+L*.06};
+  const base=Math.atan2(k.y-h.y,k.x-h.x),t=base+deg*Math.PI/180;
+  return [h,k,{x:k.x+Math.cos(t)*L,y:k.y+Math.sin(t)*L}]}
+function nudge(d){const k=P[1],a=P[2];const rot=s=>{const c=Math.cos(s),n=Math.sin(s),x=a.x-k.x,y=a.y-k.y;return {x:k.x+x*c-y*n,y:k.y+x*n+y*c}};
+  const cur=angOf(P),step=Math.PI/180;const A=rot(step),B=rot(-step);const up=angOf([P[0],k,A])>=angOf([P[0],k,B])?A:B,dn=up===A?B:A;
+  if(d>0&&cur>=179)return;if(d<0&&cur<=0)return;P[2]=d>0?up:dn;
+  /* el redondeo puede dejar el mismo grado: empuja hasta que cambie */
+  let n=0;while(angOf(P)===cur&&n++<3){const k2=P[1],a2=P[2],s=(d>0?(up===A?1:-1):(up===A?-1:1))*step*.5,c=Math.cos(s),m=Math.sin(s),x=a2.x-k2.x,y=a2.y-k2.y;P[2]={x:k2.x+x*c-y*m,y:k2.y+x*m+y*c}}
+  draw()}
+function txt(a){return K==='flex'?{v:a+'°',s:'de flexión · meta 135° o más'}:{v:(a<=0?'0°':'−'+a+'°'),s:a<=0?'extensión completa':'le faltan '+a+'° para quedar recta'}}
+
+/* ---- dibujo ---- */
+function draw(){
+  const s=Math.max(W,H)/900;
+  g.clearRect(0,0,W,H);
+  if(IMG){g.drawImage(IMG,0,0,W,H)}else{g.fillStyle='#fff';g.fillRect(0,0,W,H);
+    /* pierna a pluma, debajo de los brazos */
+    g.lineCap='round';g.strokeStyle='rgba(17,17,17,.09)';g.lineWidth=92*s;g.beginPath();g.moveTo(P[0].x,P[0].y);g.lineTo(P[1].x,P[1].y);g.stroke();
+    g.lineWidth=66*s;g.beginPath();g.moveTo(P[1].x,P[1].y);g.lineTo(P[2].x,P[2].y);g.stroke()}
+  const [h,k,a]=P,a1=Math.atan2(h.y-k.y,h.x-k.x),a2=Math.atan2(a.y-k.y,a.x-k.x);
+  const ink=IMG?'#ffd23f':'#111',soft=IMG?'rgba(255,210,63,.55)':'rgba(17,17,17,.28)';
+  /* transportador: marcas cada 10° desde la línea recta */
+  const R=150*s,st=a1+Math.PI;let d=a2-st;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const sg=d<0?-1:1;
+  g.strokeStyle=soft;g.lineWidth=2*s;g.setLineDash([6*s,8*s]);g.beginPath();g.moveTo(k.x,k.y);g.lineTo(k.x+Math.cos(st)*R*1.5,k.y+Math.sin(st)*R*1.5);g.stroke();g.setLineDash([]);
+  for(let i=0;i<=180;i+=10){const t=st+sg*i*Math.PI/180,r0=R,r1=R+(i%30?10:20)*s;g.lineWidth=(i%30?1.5:2.5)*s;g.beginPath();g.moveTo(k.x+Math.cos(t)*r0,k.y+Math.sin(t)*r0);g.lineTo(k.x+Math.cos(t)*r1,k.y+Math.sin(t)*r1);g.stroke()}
+  g.strokeStyle='#ff5a36';g.lineWidth=7*s;g.beginPath();g.arc(k.x,k.y,R,st,st+d,d<0);g.stroke();
+  /* brazos */
+  g.strokeStyle=ink;g.lineWidth=6*s;g.lineCap='round';g.beginPath();g.moveTo(h.x,h.y);g.lineTo(k.x,k.y);g.lineTo(a.x,a.y);g.stroke();
+  /* puntos */
+  P.forEach((p,i)=>{g.fillStyle=i===1?'#ff5a36':'#fff';g.strokeStyle='#111';g.lineWidth=4*s;g.beginPath();g.arc(p.x,p.y,(i===DRAG?26:20)*s,0,7);g.fill();g.stroke()});
+  g.font=`600 ${22*s}px "Inter Tight",system-ui,sans-serif`;g.textAlign='center';
+  [['cadera',h],['rodilla',k],['tobillo',a]].forEach(([n,p])=>{const y=p.y-34*s<24*s?p.y+52*s:p.y-34*s;if(IMG){g.lineWidth=5*s;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(n,p.x,y)}g.fillStyle=IMG?'#fff':'#5f6062';g.fillText(n,p.x,y)});
+  const t=txt(angOf(P));$('val').textContent=t.v;$('vsub').textContent=t.s}
+
+/* ---- arrastre ---- */
+function cvPt(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,k:W/r.width}}
+cv.onpointerdown=e=>{const p=cvPt(e);let b=-1,bd=1e9;P.forEach((q,i)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;b=i}});if(bd<70*p.k){DRAG=b;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';e.preventDefault();draw()}};
+cv.onpointermove=e=>{if(DRAG<0)return;const p=cvPt(e);P[DRAG].x=Math.max(0,Math.min(W,p.x));P[DRAG].y=Math.max(0,Math.min(H,p.y));draw()};
+cv.onpointerup=cv.onpointercancel=()=>{DRAG=-1;cv.style.cursor='grab';draw()};
+$('plus').onclick=()=>nudge(1);$('minus').onclick=()=>nudge(-1);
+
+/* ---- flexión / extensión ---- */
+function lastOf(k){return ROM.filter(x=>x.kind===k&&!x.deleted).sort((a,b)=>a.ts-b.ts).pop()}
+function setK(k,keep){K=k;$('kFlex').setAttribute('aria-pressed',k==='flex');$('kExt').setAttribute('aria-pressed',k==='ext');
+  if(!IMG&&!keep){const l=lastOf(k);P=ptsFor(l?Math.max(0,l.deg):(k==='flex'?110:15))}draw()}
+$('kFlex').onclick=()=>setK('flex');$('kExt').onclick=()=>setK('ext');
+
+/* ---- foto ---- */
+const MPV='0.10.14',MPB='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MPV;let plP=null;
+function poseLM(){if(!plP)plP=(async()=>{const v=await import(MPB+'/vision_bundle.mjs');const fs=await v.FilesetResolver.forVisionTasks(MPB+'/wasm');return v.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task'},runningMode:'IMAGE',numPoses:1})})();plP.catch(()=>{plP=null});return plP}
+async function poseOnImg(I){const pl=await poseLM();const w=I.naturalWidth||I.width,h=I.naturalHeight||I.height;for(const rot of [0,90,270,180]){const c=document.createElement('canvas');const sw=rot%180?h:w,sh=rot%180?w:h;c.width=sw;c.height=sh;const x=c.getContext('2d');x.translate(sw/2,sh/2);x.rotate(rot*Math.PI/180);x.drawImage(I,-w/2,-h/2,w,h);const r=pl.detect(c);const lm=r.landmarks&&r.landmarks[0];if(lm)return lm.map(p=>{const X=p.x*sw-sw/2,Y=p.y*sh-sh/2,a=-rot*Math.PI/180;return {x:(X*Math.cos(a)-Y*Math.sin(a)+w/2)/w,y:(X*Math.sin(a)+Y*Math.cos(a)+h/2)/h,visibility:p.visibility}})}return null}
+const legPts=(lm,sd)=>(sd==='left'?[23,25,27]:[24,26,28]).map(i=>({x:lm[i].x*W,y:lm[i].y*H,v:lm[i].visibility??1}));
+async function toJpeg(blob,max,q){const bmp=await createImageBitmap(blob,{imageOrientation:'from-image'});const sc=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',q))}
+function size(w,h){W=w;H=h;cv.width=w;cv.height=h}
+async function loadFile(f){if(!f)return;const m=$('msg');m.textContent='Abriendo la foto…';
+  try{BLOB=await toJpeg(f,1600,.85);const url=URL.createObjectURL(BLOB);IMG=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url})}catch(e){m.textContent='No pude abrir esa foto. Prueba con otra.';IMG=null;BLOB=null;return}
+  const keep=angOf(P);size(IMG.naturalWidth,IMG.naturalHeight);P=ptsFor(keep);LM=null;SIDE=null;
+  $('stage').classList.add('ph');$('noPh').hidden=false;$('phBtn').firstChild.textContent='Cambiar foto';draw();
+  m.textContent='Buscando cadera, rodilla y tobillo…';
+  try{LM=await poseOnImg(IMG);if(!IMG)return;
+    if(!LM){m.textContent='No encontré la pierna. Arrastra los tres puntos a su lugar.'}
+    else{const vis=s=>legPts(LM,s).reduce((a,p)=>a+p.v,0);SIDE=vis('left')>=vis('right')-.3?'left':'right';P=legPts(LM,SIDE);$('side').hidden=false;
+      m.textContent=P.some(p=>p.v<.5)?'Encontré la pierna con poca seguridad. Revisa los tres puntos.':'Listo. Revisa que los puntos estén en cadera, centro de la rodilla y tobillo.'}
+  }catch(e){m.textContent='No se pudo cargar el detector. Arrastra los tres puntos a mano.'}
+  draw()}
+$('file').onchange=e=>loadFile(e.target.files[0]).finally(()=>{e.target.value=''});
+$('side').onclick=()=>{if(!LM)return;SIDE=SIDE==='left'?'right':'left';P=legPts(LM,SIDE);draw()};
+$('noPh').onclick=()=>{const keep=angOf(P);IMG=null;BLOB=null;LM=null;size(900,900);P=ptsFor(keep);$('stage').classList.remove('ph');$('noPh').hidden=true;$('side').hidden=true;$('phBtn').firstChild.textContent='Poner una foto';$('msg').textContent='';draw()};
+
+/* ---- guardar ---- */
+async function api(path,opt={}){const r=await fetch('/api/'+path,{credentials:'same-origin',...opt});if(r.status===401){AUTH=false;throw new Error('auth')}if(!r.ok)throw new Error('http '+r.status);return r}
+const put=body=>api('state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},...body})});
+$('save').onclick=async()=>{const b=$('save'),m=$('msg');b.disabled=true;m.textContent='Guardando…';
+  const at=Date.now(),deg=angOf(P);let img=null,photoLost=false;
+  if(BLOB){const id='r'+at+'-'+Math.random().toString(36).slice(2,7);try{await api('img?k=full&id='+id,{method:'POST',headers:{'content-type':'image/jpeg'},body:BLOB});const th=await toJpeg(BLOB,420,.8);await api('img?k=thumb&id='+id,{method:'POST',headers:{'content-type':'image/jpeg'},body:th});img=id}catch(e){photoLost=true}}
+  const e={at,ts:at,day:dayKey(new Date(at)),kind:K,deg,img,pts:P.map(p=>[+(p.x/W).toFixed(4),+(p.y/H).toFixed(4)]),by:IMG?'foto':'goniómetro digital'};
+  let ok=true;try{await put({rom:[e]})}catch(err){ok=false;LS.set('snry6-romloc',LS.get('snry6-romloc',[]).concat([e]).slice(-60))}
+  ROM.push(e);list();const t=txt(deg).v;
+  m.textContent=ok?('Guardado: '+(K==='flex'?'flexión ':'extensión ')+t+'.'+(photoLost?' La foto no se pudo subir; quedó solo el número.':''))
+    :(AUTH?'Sin conexión. Quedó guardado en este teléfono y se sube al abrir RCVRY.':'Este teléfono no tiene acceso. Quedó guardado aquí; ábrelo en RCVRY y toca «Dar acceso a este teléfono».');
+  $('val').classList.remove('pop');void $('val').offsetWidth;$('val').classList.add('pop');b.disabled=false};
+
+/* ---- lista ---- */
+function when(ts){const d=new Date(ts);return d.toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'})}
+function list(){const L=ROM.filter(x=>!x.deleted&&x.kind).sort((a,b)=>b.ts-a.ts).slice(0,10),box=$('list');
+  if(!L.length){box.innerHTML='<p class="empty">Aún no hay medidas guardadas.</p>';return}
+  box.innerHTML=L.map(x=>`<div class="li">${x.img&&AUTH?`<img src="/api/img?k=thumb&id=${encodeURIComponent(x.img)}" alt="" loading="lazy">`:''}<div><b>${x.kind==='flex'?'Flexión '+x.deg+'°':'Extensión '+(x.deg<=0?'0°':'−'+x.deg+'°')}</b><small>${when(x.ts||x.at)}${x.by?' · '+String(x.by).replace(/[<>&]/g,''):''}</small></div><button data-del="${x.at}">Borrar</button></div>`).join('');
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const at=+b.dataset.del;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='¿Seguro?';return}ROM=ROM.filter(x=>x.at!==at);LS.set('snry6-romloc',LS.get('snry6-romloc',[]).filter(x=>x.at!==at));list();try{await put({rom:[{at,deleted:true}]})}catch(e){}})}
+
+/* ---- arranque ---- */
+const q=new URLSearchParams(location.search);if(q.get('k')==='ext')K='ext';
+ROM=LS.get('snry6-romloc',[]);P=ptsFor(K==='flex'?110:15);setK(K);
+api('state').then(r=>r.json()).then(j=>{const seen=new Set((j.rom||[]).map(o=>o.at));ROM=(j.rom||[]).concat(ROM.filter(o=>!seen.has(o.at)));if(!IMG&&DRAG<0)setK(K);list()})
+  .catch(()=>{list();if(!AUTH)$('msg').textContent='Este teléfono no tiene acceso todavía: puedes medir, y la medida se queda aquí hasta que le des acceso en RCVRY.'});
+})();
+</script>
+</body>
+</html>
