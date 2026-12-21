@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f4f4f2">
+<meta name="theme-color" content="#ffd23f">
 <title>Goniómetro · RCVRY</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/rcvry-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Gabarito:wght@700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#f4f4f2;--ink:#111;--mute:#5f6062;--acc:#ff5a36;--acc-t:#c43c1c;--line:rgba(17,17,17,.14);--ease-out:cubic-bezier(.23,1,.32,1)}
+:root{color-scheme:light;--paper:#ffd23f;--ink:#1a1608;--mute:#6b5406;--acc:#ff5a36;--acc-t:#c43c1c;--line:rgba(26,22,8,.28);--ease-out:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Inter Tight","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -26,8 +26,8 @@ h1{font:900 34px/1 "Gabarito",system-ui,sans-serif;letter-spacing:-.02em;margin:
 .seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:3px}
 .seg button{border-radius:999px;padding:10px 8px;font-weight:600;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.stage{position:relative;margin-top:12px;border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff;display:grid;place-items:center}
-.stage.ph{background:#111}
+.stage{position:relative;margin-top:12px;border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff6cf;display:grid;place-items:center}
+.stage.ph{background:#1a1608}
 canvas{display:block;max-width:100%;max-height:62vh;touch-action:none;cursor:grab}
 .read{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px}
 .read b{font:900 64px/1 "Gabarito",system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -40,7 +40,7 @@ canvas{display:block;max-width:100%;max-height:62vh;touch-action:none;cursor:gra
 .btn[hidden]{display:none}
 .btn:disabled{opacity:.5}
 .msg{min-height:1.5em;margin:10px 0 0;color:var(--mute);font-size:14.5px;line-height:1.4}
-.how{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:#fff;font-size:14.5px;line-height:1.45}
+.how{margin:18px 0 0;padding:14px 16px;border:2px solid var(--ink);border-radius:18px;background:none;font-size:14.5px;line-height:1.45}
 .how summary{font-weight:600;cursor:pointer}
 .how ol{margin:10px 0 0;padding-left:20px}.how li+li{margin-top:6px}
 h2{font:900 22px/1.1 "Gabarito",system-ui,sans-serif;margin:26px 0 8px}
@@ -76,6 +76,7 @@ h2{font:900 22px/1.1 "Gabarito",system-ui,sans-serif;margin:26px 0 8px}
     <label class="btn" id="phBtn">Poner una foto<input type="file" accept="image/*" id="file" hidden></label>
     <button class="btn" id="side" hidden>Usar la otra pierna</button>
     <button class="btn" id="noPh" hidden>Quitar foto</button>
+    <button class="btn" id="duo" hidden>Ver foto original</button>
     <button class="btn pri" id="save">Guardar medida</button>
   </div>
   <p class="msg" id="msg" aria-live="polite"></p>
@@ -101,7 +102,7 @@ const dayKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 try{if(localStorage.getItem('rcvry-fisio')==='1'){$('back').href='/jenny';$('back').textContent='‹ Vista fisio'}}catch(e){}
 
-let K='flex',IMG=null,BLOB=null,LM=null,SIDE=null,P=null,DRAG=-1,ROM=[],AUTH=true,W=900,H=900;
+let DUO=true,TINT=null,EDIT=null,K='flex',IMG=null,BLOB=null,LM=null,SIDE=null,P=null,DRAG=-1,ROM=[],AUTH=true,W=900,H=900;
 const cv=$('cv'),g=cv.getContext('2d');
 
 /* ---- geometría ---- */
@@ -122,23 +123,23 @@ function txt(a){return K==='flex'?{v:a+'°',s:'de flexión · meta 135° o más'
 function draw(){
   const s=Math.max(W,H)/900;
   g.clearRect(0,0,W,H);
-  if(IMG){g.drawImage(IMG,0,0,W,H)}else{g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  if(IMG){g.drawImage(DUO&&TINT?TINT:IMG,0,0,W,H)}else{g.fillStyle='#fff6cf';g.fillRect(0,0,W,H);
     /* pierna a pluma, debajo de los brazos */
-    g.lineCap='round';g.strokeStyle='rgba(17,17,17,.09)';g.lineWidth=92*s;g.beginPath();g.moveTo(P[0].x,P[0].y);g.lineTo(P[1].x,P[1].y);g.stroke();
+    g.lineCap='round';g.strokeStyle='rgba(26,22,8,.1)';g.lineWidth=92*s;g.beginPath();g.moveTo(P[0].x,P[0].y);g.lineTo(P[1].x,P[1].y);g.stroke();
     g.lineWidth=66*s;g.beginPath();g.moveTo(P[1].x,P[1].y);g.lineTo(P[2].x,P[2].y);g.stroke()}
   const [h,k,a]=P,a1=Math.atan2(h.y-k.y,h.x-k.x),a2=Math.atan2(a.y-k.y,a.x-k.x);
-  const ink=IMG?'#ffd23f':'#111',soft=IMG?'rgba(255,210,63,.55)':'rgba(17,17,17,.28)';
+  const ink=IMG?'#fff':'#1a1608',soft=IMG?'rgba(255,255,255,.7)':'rgba(26,22,8,.32)';
   /* transportador: marcas cada 10° desde la línea recta */
   const R=150*s,st=a1+Math.PI;let d=a2-st;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const sg=d<0?-1:1;
   g.strokeStyle=soft;g.lineWidth=2*s;g.setLineDash([6*s,8*s]);g.beginPath();g.moveTo(k.x,k.y);g.lineTo(k.x+Math.cos(st)*R*1.5,k.y+Math.sin(st)*R*1.5);g.stroke();g.setLineDash([]);
   for(let i=0;i<=180;i+=10){const t=st+sg*i*Math.PI/180,r0=R,r1=R+(i%30?10:20)*s;g.lineWidth=(i%30?1.5:2.5)*s;g.beginPath();g.moveTo(k.x+Math.cos(t)*r0,k.y+Math.sin(t)*r0);g.lineTo(k.x+Math.cos(t)*r1,k.y+Math.sin(t)*r1);g.stroke()}
-  g.strokeStyle='#ff5a36';g.lineWidth=7*s;g.beginPath();g.arc(k.x,k.y,R,st,st+d,d<0);g.stroke();
+  if(IMG){g.strokeStyle='#1a1608';g.lineWidth=13*s;g.beginPath();g.arc(k.x,k.y,R,st,st+d,d<0);g.stroke()}g.strokeStyle='#ff5a36';g.lineWidth=7*s;g.beginPath();g.arc(k.x,k.y,R,st,st+d,d<0);g.stroke();
   /* brazos */
-  g.strokeStyle=ink;g.lineWidth=6*s;g.lineCap='round';g.beginPath();g.moveTo(h.x,h.y);g.lineTo(k.x,k.y);g.lineTo(a.x,a.y);g.stroke();
+  g.lineCap='round';g.lineJoin='round';if(IMG){g.strokeStyle='#1a1608';g.lineWidth=12*s;g.beginPath();g.moveTo(h.x,h.y);g.lineTo(k.x,k.y);g.lineTo(a.x,a.y);g.stroke()}g.strokeStyle=ink;g.lineWidth=6*s;g.beginPath();g.moveTo(h.x,h.y);g.lineTo(k.x,k.y);g.lineTo(a.x,a.y);g.stroke();
   /* puntos */
-  P.forEach((p,i)=>{g.fillStyle=i===1?'#ff5a36':'#fff';g.strokeStyle='#111';g.lineWidth=4*s;g.beginPath();g.arc(p.x,p.y,(i===DRAG?26:20)*s,0,7);g.fill();g.stroke()});
+  P.forEach((p,i)=>{g.fillStyle=i===1?'#ff5a36':'#fff';g.strokeStyle='#1a1608';g.lineWidth=4*s;g.beginPath();g.arc(p.x,p.y,(i===DRAG?26:20)*s,0,7);g.fill();g.stroke()});
   g.font=`600 ${22*s}px "Inter Tight",system-ui,sans-serif`;g.textAlign='center';
-  [['cadera',h],['rodilla',k],['tobillo',a]].forEach(([n,p])=>{const y=p.y-34*s<24*s?p.y+52*s:p.y-34*s;if(IMG){g.lineWidth=5*s;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(n,p.x,y)}g.fillStyle=IMG?'#fff':'#5f6062';g.fillText(n,p.x,y)});
+  [['cadera',h],['rodilla',k],['tobillo',a]].forEach(([n,p])=>{const y=p.y-34*s<24*s?p.y+52*s:p.y-34*s;if(IMG){g.lineWidth=5*s;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(n,p.x,y)}g.fillStyle=IMG?'#fff':'#6b5406';g.fillText(n,p.x,y)});
   const t=txt(angOf(P));$('val').textContent=t.v;$('vsub').textContent=t.s}
 
 /* ---- arrastre ---- */
@@ -161,9 +162,13 @@ async function poseOnImg(I){const pl=await poseLM();const w=I.naturalWidth||I.wi
 const legPts=(lm,sd)=>(sd==='left'?[23,25,27]:[24,26,28]).map(i=>({x:lm[i].x*W,y:lm[i].y*H,v:lm[i].visibility??1}));
 async function toJpeg(blob,max,q){const bmp=await createImageBitmap(blob,{imageOrientation:'from-image'});const sc=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',q))}
 function size(w,h){W=w;H=h;cv.width=w;cv.height=h}
-async function loadFile(f){if(!f)return;const m=$('msg');m.textContent='Abriendo la foto…';
+/* la foto en los colores de la app: sombras tinta, luces amarillo */
+function tint(im){try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data;
+  for(let i=0;i<a.length;i+=4){let l=(a[i]*.299+a[i+1]*.587+a[i+2]*.114)/255;l=l<.5?2*l*l:1-2*(1-l)*(1-l);a[i]=26+229*l;a[i+1]=22+188*l;a[i+2]=8+55*l}x.putImageData(d,0,0);return c}catch(e){return null}}
+function duoUI(){$('duo').hidden=!IMG||!TINT;$('duo').textContent=DUO?'Ver foto original':'Ver en colores de la app'}
+async function loadFile(f){if(!f)return;EDIT=null;$('save').textContent='Guardar medida';const m=$('msg');m.textContent='Abriendo la foto…';
   try{BLOB=await toJpeg(f,1600,.85);const url=URL.createObjectURL(BLOB);IMG=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url})}catch(e){m.textContent='No pude abrir esa foto. Prueba con otra.';IMG=null;BLOB=null;return}
-  const keep=angOf(P);size(IMG.naturalWidth,IMG.naturalHeight);P=ptsFor(keep);LM=null;SIDE=null;
+  const keep=angOf(P);size(IMG.naturalWidth,IMG.naturalHeight);P=ptsFor(keep);LM=null;SIDE=null;TINT=tint(IMG);duoUI();
   $('stage').classList.add('ph');$('noPh').hidden=false;$('phBtn').firstChild.textContent='Cambiar foto';draw();
   m.textContent='Buscando cadera, rodilla y tobillo…';
   try{LM=await poseOnImg(IMG);if(!IMG)return;
@@ -173,19 +178,20 @@ async function loadFile(f){if(!f)return;const m=$('msg');m.textContent='Abriendo
   }catch(e){m.textContent='No se pudo cargar el detector. Arrastra los tres puntos a mano.'}
   draw()}
 $('file').onchange=e=>loadFile(e.target.files[0]).finally(()=>{e.target.value=''});
+$('duo').onclick=()=>{DUO=!DUO;duoUI();draw()};
 $('side').onclick=()=>{if(!LM)return;SIDE=SIDE==='left'?'right':'left';P=legPts(LM,SIDE);draw()};
-$('noPh').onclick=()=>{const keep=angOf(P);IMG=null;BLOB=null;LM=null;size(900,900);P=ptsFor(keep);$('stage').classList.remove('ph');$('noPh').hidden=true;$('side').hidden=true;$('phBtn').firstChild.textContent='Poner una foto';$('msg').textContent='';draw()};
+$('noPh').onclick=()=>{EDIT=null;$('save').textContent='Guardar medida';const keep=angOf(P);IMG=null;TINT=null;BLOB=null;LM=null;$('duo').hidden=true;size(900,900);P=ptsFor(keep);$('stage').classList.remove('ph');$('noPh').hidden=true;$('side').hidden=true;$('phBtn').firstChild.textContent='Poner una foto';$('msg').textContent='';draw()};
 
 /* ---- guardar ---- */
 async function api(path,opt={}){const r=await fetch('/api/'+path,{credentials:'same-origin',...opt});if(r.status===401){AUTH=false;throw new Error('auth')}if(!r.ok)throw new Error('http '+r.status);return r}
 const put=body=>api('state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({photos:[],logs:{},...body})});
 $('save').onclick=async()=>{const b=$('save'),m=$('msg');b.disabled=true;m.textContent='Guardando…';
-  const at=Date.now(),deg=angOf(P);let img=null,photoLost=false;
-  if(BLOB){const id='r'+at+'-'+Math.random().toString(36).slice(2,7);try{await api('img?k=full&id='+id,{method:'POST',headers:{'content-type':'image/jpeg'},body:BLOB});const th=await toJpeg(BLOB,420,.8);await api('img?k=thumb&id='+id,{method:'POST',headers:{'content-type':'image/jpeg'},body:th});img=id}catch(e){photoLost=true}}
-  const e={at,ts:at,day:dayKey(new Date(at)),kind:K,deg,img,pts:P.map(p=>[+(p.x/W).toFixed(4),+(p.y/H).toFixed(4)]),by:IMG?'foto':'goniómetro digital'};
+  const at=EDIT?EDIT.at:Date.now(),deg=angOf(P);let img=EDIT?EDIT.img:null,photoLost=false;
+  if(BLOB&&!EDIT){const id='r'+at+'-'+Math.random().toString(36).slice(2,7);try{await api('img?k=full&id='+id,{method:'POST',headers:{'content-type':'image/jpeg'},body:BLOB});const th=await toJpeg(BLOB,420,.8);await api('img?k=thumb&id='+id,{method:'POST',headers:{'content-type':'image/jpeg'},body:th});img=id}catch(e){photoLost=true}}
+  const e={at,ts:EDIT?(EDIT.ts||at):at,day:EDIT?EDIT.day:dayKey(new Date(at)),kind:K,deg,img,pts:P.map(p=>[+(p.x/W).toFixed(4),+(p.y/H).toFixed(4)]),by:IMG?'foto':'goniómetro digital'};
   let ok=true;try{await put({rom:[e]})}catch(err){ok=false;LS.set('snry6-romloc',LS.get('snry6-romloc',[]).concat([e]).slice(-60))}
-  ROM.push(e);list();const t=txt(deg).v;
-  m.textContent=ok?('Guardado: '+(K==='flex'?'flexión ':'extensión ')+t+'.'+(photoLost?' La foto no se pudo subir; quedó solo el número.':''))
+  ROM=ROM.filter(x=>x.at!==at);ROM.push(e);if(EDIT)EDIT=e;list();const t=txt(deg).v;
+  m.textContent=ok?((EDIT?'Corregido: ':'Guardado: ')+(K==='flex'?'flexión ':'extensión ')+t+'.'+(photoLost?' La foto no se pudo subir; quedó solo el número.':''))
     :(AUTH?'Sin conexión. Quedó guardado en este teléfono y se sube al abrir RCVRY.':'Este teléfono no tiene acceso. Quedó guardado aquí; ábrelo en RCVRY y toca «Dar acceso a este teléfono».');
   $('val').classList.remove('pop');void $('val').offsetWidth;$('val').classList.add('pop');b.disabled=false};
 
@@ -196,10 +202,17 @@ function list(){const L=ROM.filter(x=>!x.deleted&&x.kind).sort((a,b)=>b.ts-a.ts)
   box.innerHTML=L.map(x=>`<div class="li">${x.img&&AUTH?`<img src="/api/img?k=thumb&id=${encodeURIComponent(x.img)}" alt="" loading="lazy">`:''}<div><b>${x.kind==='flex'?'Flexión '+x.deg+'°':'Extensión '+(x.deg<=0?'0°':'−'+x.deg+'°')}</b><small>${when(x.ts||x.at)}${x.by?' · '+String(x.by).replace(/[<>&]/g,''):''}</small></div><button data-del="${x.at}">Borrar</button></div>`).join('');
   box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const at=+b.dataset.del;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='¿Seguro?';return}ROM=ROM.filter(x=>x.at!==at);LS.set('snry6-romloc',LS.get('snry6-romloc',[]).filter(x=>x.at!==at));list();try{await put({rom:[{at,deleted:true}]})}catch(e){}})}
 
+/* ---- última foto arriba ---- */
+async function openLast(){const x=ROM.filter(o=>!o.deleted&&o.img&&Array.isArray(o.pts)&&o.pts.length===3).sort((a,b)=>(a.ts||a.at)-(b.ts||b.at)).pop();if(!x||IMG||DRAG>=0)return;
+  try{const r=await api('img?k=full&id='+encodeURIComponent(x.img));const bl=await r.blob();const url=URL.createObjectURL(bl);const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});if(IMG||DRAG>=0)return;
+    IMG=im;BLOB=bl;EDIT=x;LM=null;SIDE=null;TINT=tint(im);duoUI();size(im.naturalWidth,im.naturalHeight);P=x.pts.map(q=>({x:q[0]*W,y:q[1]*H}));
+    $('stage').classList.add('ph');$('noPh').hidden=false;$('side').hidden=true;$('phBtn').firstChild.textContent='Foto nueva';$('save').textContent='Guardar corrección';
+    setK(x.kind==='ext'?'ext':'flex',true);$('msg').textContent='Tu última foto: '+when(x.ts||x.at)+'; mueve los puntos si quedaron mal y guarda la corrección.'}catch(e){}}
+
 /* ---- arranque ---- */
 const q=new URLSearchParams(location.search);if(q.get('k')==='ext')K='ext';
 ROM=LS.get('snry6-romloc',[]);P=ptsFor(K==='flex'?110:15);setK(K);
-api('state').then(r=>r.json()).then(j=>{const seen=new Set((j.rom||[]).map(o=>o.at));ROM=(j.rom||[]).concat(ROM.filter(o=>!seen.has(o.at)));if(!IMG&&DRAG<0)setK(K);list()})
+api('state').then(r=>r.json()).then(j=>{const seen=new Set((j.rom||[]).map(o=>o.at));ROM=(j.rom||[]).concat(ROM.filter(o=>!seen.has(o.at)));if(!IMG&&DRAG<0)setK(K);list();if(!q.get('k'))openLast()})
   .catch(()=>{list();if(!AUTH)$('msg').textContent='Este teléfono no tiene acceso todavía: puedes medir, y la medida se queda aquí hasta que le des acceso en RCVRY.'});
 })();
 </script>
