@@ -1881,7 +1881,7 @@ function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate(
 let goal=Math.min(7,Math.max(1,+store.get('snry6-goal',5)||5));
 function renderHome(){try{todayPaint()}catch(e){console.warn(e)}
   const s=stats(),sec=Q.reduce((a,k)=>a+T[k].t,0),k0=Q.find(k=>!T[k].vis)??0;
-  {const h=$('hArt');h._p=null;if(!h.querySelector('.hv'))h.innerHTML='<div class="vid hv"><img src="video/1.jpg" alt="Quad set con pelota: acostado boca arriba, pelota bajo la rodilla"></div>'}
+  {const h=$('hArt');let k=0;try{const q=QUAD&&QUAD[0];k=typeof q==='number'?q:(q&&typeof q.k==='number'?q.k:0);if(!T[k])k=0}catch(e){}if(!h._p||h._p[1]!==k||!h.querySelector('svg')){h._p=[0,k,true];h.innerHTML=scene(0,k,true);h.setAttribute('role','img');h.setAttribute('aria-label','Dibujo a pluma: '+dName(k))}}
   $('hDate').textContent=new Date().toLocaleDateString('es-MX',matchMedia('(max-width:700px)').matches?{day:'numeric',month:'short'}:{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'').replace(/^./,c=>c.toUpperCase());
   $('hKick').textContent=`${mins(sec)} · ${Q.length} prácticas · sesión ${MODE[mode]}`;{const f=$('hFree');if(f)f.textContent='Práctica libre · '+mins(sec)}
   $('hWhy').textContent=why;
