@@ -2,8 +2,8 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', e => {
   let d = {};
-  try { d = e.data.json(); } catch { d = { title: 'Rodilla', body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Rodilla', { body: d.body || '', icon: '/icon-192.png', badge: '/icon-192.png', data: { url: d.url || '/bitacora' } }));
+  try { d = e.data.json(); } catch { d = { title: 'RCVRY', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'RCVRY', { body: d.body || '', icon: '/rcvry-192.png', badge: '/rcvry-192.png', data: { url: d.url || '/bitacora' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
