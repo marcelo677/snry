@@ -864,7 +864,7 @@ input[type=range]{accent-color:#1a1608}
   </div>
 </div>
 <div class="accbar" id="accBar" hidden role="status"><b>Este dispositivo no tiene acceso.</b> Las rutinas sí funcionan; para ver y guardar tus datos, dale acceso.<button id="accGive">Dar acceso a este teléfono</button></div>
-<dialog class="accdlg" id="accDlg"><h3 id="accT"></h3><p id="accP"></p><div class="accbtns"><button id="accCopy">Copiar mi enlace de acceso</button><button id="accJen">Enviar enlace a Jenny</button><button id="accX">Cerrar</button></div></dialog>
+<dialog class="accdlg" id="accDlg"><h3 id="accT"></h3><p id="accP"></p><div class="accbtns"><button id="accCopy">Enlace a mi app (copiar)</button><button id="accJen">Enlace a la vista de Jenny (enviar)</button><button id="accX">Cerrar</button></div></dialog>
 <dialog class="accdlg" id="salDlg"><div id="salB"></div></dialog>
 <div class="gate" id="gate" hidden><p class="gate-t" id="gateT">Di «dale» o toca</p><button class="gate-go" id="gateGo">Dale</button><button class="gate-re" id="gateRe">Repíteme cómo es</button></div>
 <div class="mini" id="mini" hidden role="button" aria-label="Abrir reproductor"><span class="mi-tx"><b id="miniT"></b><small id="miniS"></small></span><button class="mi-b" id="miniP" aria-label="Pausa o seguir"></button><button class="mi-b x" id="miniX" aria-label="Terminar práctica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -937,7 +937,7 @@ input[type=range]{accent-color:#1a1608}
 <nav class="appnav" aria-label="Secciones">
   <a href="/rcvry/" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M7 10l5 3 5-3M9 21l3-8 3 8"/></svg>Práctica</a>
   <a href="/bitacora"><svg viewBox="0 0 24 24"><path d="M9 3v7l3 3-2 8M15 3v6l-2 4 3 8"/></svg>Mi rodilla</a>
-  <a href="/bitacora#medicinas"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="3.5"/><path d="M12 9v7"/></svg>Medicamentos</a>
+  <a href="/bitacora#medicinas" id="navMed"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="3.5"/><path d="M12 9v7"/></svg>Medicamentos</a>
   <a href="/bitacora#otros"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Más</a>
 </nav>
 
@@ -1712,7 +1712,7 @@ async function accGive(){const post=b=>fetch('/api/login',{method:'POST',headers
     if(r.ok){toast('Listo: este teléfono ya tiene acceso.');setTimeout(()=>location.reload(),700)}else toast('No se pudo dar acceso con ese enlace.')}catch(e){toast('Sin conexión. Inténtalo de nuevo.')}}
 async function accLink(to){try{const r=await fetch('/api/login?link',{cache:'no-store'});if(!r.ok)throw 0;let u=(await r.json()).url;if(to)u+='&to='+to;
   if(navigator.share&&to){try{await navigator.share({title:'RCVRY',url:u});return}catch(e){}}
-  try{await navigator.clipboard.writeText(u);toast(to?'Enlace para Jenny copiado':'Enlace de acceso copiado')}catch(e){prompt('Copia el enlace:',u)}}catch(e){toast('Este dispositivo no tiene acceso todavía.')}}
+  try{await navigator.clipboard.writeText(u);toast(to?'Enlace a la vista de Jenny copiado':'Enlace a tu app copiado')}catch(e){prompt('Copia el enlace:',u)}}catch(e){toast('Este dispositivo no tiene acceso todavía.')}}
 let toastT=null;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
 function show(id){document.querySelectorAll('.scr:not(.player)').forEach(s=>s.classList.toggle('on',s.id===id))}
 
@@ -2265,7 +2265,8 @@ $('plPlay').onclick=()=>{if(run){pause();musStop()}else play()};
 $('plNext').onclick=()=>go(1);
 $('plPrev').onclick=()=>{if(cur().t-left>3||qi===0){left=cur().t;draw()}else go(-1)};
 $('plShare').onclick=()=>{const k=cur().k;shareLink(exURL(k),dName(k)+' · RCVRY')};
-{const m=location.search.match(/[?&]acceso(?:=(\w+))?/);$('accGive').onclick=accGive;$('accCopy').onclick=()=>accLink();$('accJen').onclick=()=>accLink('jenny');$('accX').onclick=()=>$('accDlg').close();
+{const m=location.search.match(/[?&]acceso(?:=(\w+))?/);try{if(localStorage.getItem('rcvry-fisio')==='1'){const a=$('navMed');a.href='/jenny';a.innerHTML='<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>Vista fisio'}}catch(e){}
+$('accGive').onclick=accGive;$('accCopy').onclick=()=>accLink();$('accJen').onclick=()=>accLink('jenny');$('accX').onclick=()=>$('accDlg').close();
   if(m){const v=m[1]||'',ok=v==='ok'||v==='';$('accT').textContent=v==='no'?'Ese enlace no es válido':v==='cerrado'?'La ventana para dar acceso ya cerró':'Este dispositivo ya tiene acceso';
     $('accP').textContent=ok?'No hay código que teclear. Para otro dispositivo o para Jenny, usa el enlace privado: quien lo tenga puede ver y cambiar tus datos.':'Pide el enlace privado desde un dispositivo que ya tenga acceso.';
     $('accCopy').hidden=$('accJen').hidden=!ok;try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{try{$('accDlg').showModal()}catch(e){}},500)}}

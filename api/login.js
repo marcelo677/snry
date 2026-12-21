@@ -31,5 +31,5 @@ export async function GET(req) {
   const a = Buffer.from(k), b = Buffer.from(want);
   const ok = want && a.length === b.length && crypto.timingSafeEqual(a, b);
   if (!ok) { await new Promise(r => setTimeout(r, 600)); return go('/rcvry/?acceso=no'); }
-  return go(q.get('to') === 'jenny' ? '/jenny' : '/rcvry/?acceso=ok', { 'set-cookie': cookie() });
+  return go(q.get('to') === 'jenny' ? '/jenny?fisio=1' : '/rcvry/?acceso=ok', { 'set-cookie': cookie() });
 }
