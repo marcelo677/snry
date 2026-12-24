@@ -51,6 +51,14 @@ h2{font:900 22px/1.1 "Gabarito",system-ui,sans-serif;margin:26px 0 8px}
 .empty{color:var(--mute);font-size:15px}
 .pop{animation:pop 260ms var(--ease-out)}
 @keyframes pop{0%{transform:scale(.96)}100%{transform:scale(1)}}
+@media(min-width:1024px) and (min-height:560px){
+  main{max-width:1500px;padding:28px 48px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,480px);column-gap:56px;align-items:start;align-content:start;grid-template-rows:repeat(9,auto) 1fr}
+  main>*{grid-column:2}
+  .top{grid-column:1/-1;grid-row:1}
+  .stage{grid-column:1;grid-row:2/11;margin-top:0;position:sticky;top:24px}
+  canvas{max-height:calc(100vh - 110px)}
+  h1{font-size:52px}.sub{font-size:17px}.read b{font-size:96px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
