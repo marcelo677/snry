@@ -27,6 +27,14 @@ export async function GET(req) {
     const open = Date.now() < +(process.env.CLAIM_UNTIL || 0);
     return open ? go('/rcvry/?acceso=ok', { 'set-cookie': cookie() }) : go('/rcvry/?acceso=cerrado');
   }
+  // enlace temporal: PASE = "<clave aleatoria>.<vence en ms>" (solo en variables de entorno)
+  if (q.has('pase')) {
+    const [t = '', exp = '0'] = String(process.env.PASE || '').split('.');
+    const x = Buffer.from(String(q.get('pase'))), y = Buffer.from(t);
+    const good = y.length >= 32 && x.length === y.length && crypto.timingSafeEqual(x, y) && Date.now() < +exp;
+    if (!good) { await new Promise(r => setTimeout(r, 600)); return go('/rcvry/?acceso=no'); }
+    return go('/rcvry/?acceso=ok', { 'set-cookie': cookie() });
+  }
   const k = String(q.get('k') || ''), want = magicKey();
   const a = Buffer.from(k), b = Buffer.from(want);
   const ok = want && a.length === b.length && crypto.timingSafeEqual(a, b);
