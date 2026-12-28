@@ -3,7 +3,7 @@
 <title>RCVRY</title>
 <link rel="icon" href="/rcvry-192.png"><link rel="apple-touch-icon" href="/rcvry-180.png"><link rel="preload" href="/rcvry/vendor/gab-900.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="RCVRY"><meta property="og:description" content="Make my knee great again. Knee rehab that waits for you."><meta property="og:image" content="https://rodilla-bitacora.vercel.app/rcvry-512.png">
-<meta name="description" content="Knee rehab that waits for you. RCVRY explains each exercise out loud, goes quiet, and counts with you when you say go.">
+<meta name="description" content="Knee rehab that adapts to you.">
 <meta name="theme-color" content="#ffd23f">
 <style>
 @font-face{font-family:Gab;font-weight:500;font-display:swap;src:url(/rcvry/vendor/gab-500.woff2)}
@@ -28,23 +28,7 @@ header{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-con
 .lang{display:flex}
 .lang button{font:700 16px Gab,sans-serif;min-width:44px;min-height:44px;border:0;background:none;color:var(--ink);cursor:pointer}
 .lang button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
-svg.st{display:block;width:100%;height:100%}
 .p{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4.8}
-svg.st text{font-family:Gab,sans-serif;fill:var(--ink);font-weight:900;font-size:344px;letter-spacing:-.008em}
-main{display:grid;grid-template-columns:min(50vw,calc(100svh*.66)) minmax(0,1fr);gap:clamp(28px,6vw,130px);padding-left:clamp(0px,2vw,48px)}
-.pin{position:sticky;top:0;height:100svh;overflow:hidden}
-.col{padding-right:var(--pad);min-width:0}
-.b{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
-.b h1{font-size:clamp(46px,6vw,122px)}
-.b h2{font-size:clamp(40px,5.2vw,104px)}
-.day{margin:14px 0 0;width:100%;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}
-.day div{border-top:3px solid var(--ink);padding-top:10px}
-.day dt{font-size:17px}.day dd{margin:0;font-weight:900;font-size:clamp(44px,4.6vw,84px);line-height:1.02}
-.day small{font-size:16px}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);gap:clamp(24px,3vw,56px);align-items:center;align-content:center}
-.duo .t{display:grid;gap:22px;justify-items:start}.duo h2{font-size:clamp(40px,4vw,80px)}
-.phone{margin:0;width:100%;max-width:300px;border:9px solid var(--ink);border-radius:46px;overflow:hidden;background:var(--y)}.phone img{display:block;width:100%;height:auto}
-.hear{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 24px 0 18px;border:3px solid var(--ink);border-radius:28px;background:none;color:var(--ink);font:900 19px Gab,sans-serif;cursor:pointer}
 .ln{text-underline-offset:3px;font-weight:700}
 .join form{display:grid;gap:10px;width:100%;max-width:680px;margin-top:20px}.join #jbox,.join #jok{width:100%;outline:0}
 .join label{font-weight:700}.row{display:flex;gap:12px}.row input{flex:1;min-width:0;min-height:64px;font:700 20px Gab,sans-serif;padding:0 20px;border:3px solid var(--ink);border-radius:20px;background:#fff6d6;color:var(--ink)}
@@ -53,86 +37,45 @@ main{display:grid;grid-template-columns:min(50vw,calc(100svh*.66)) minmax(0,1fr)
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 button,a,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(26,22,8,.15)}
 .skip{position:absolute;left:-9999px;z-index:9;background:var(--ink);color:var(--y);padding:14px 20px;border-radius:12px;font-weight:700}.skip:focus{left:16px;top:12px}
-@media(max-width:1240px){.duo{display:flex}.phone{max-width:264px}.duo.b{padding-top:9svh;padding-bottom:9svh}}
-@media(max-width:1240px){.row{flex-direction:column}.row .btn{width:100%}}
-footer{padding:26px 0 32px;display:flex;justify-content:space-between;gap:16px;border-top:3px solid var(--ink)}
-@media(max-width:820px){
- header{padding:8px 20px}
- main{display:block;padding:0}
- .pin{height:57svh;padding-left:20px;z-index:2;background:var(--y);border-bottom:4px solid var(--ink)}
- .pin .p{stroke-width:6.4}
- .col{padding:0 20px}
- body{font-size:18px}
- .b{min-height:62svh;justify-content:flex-start;padding:26px 0 56px;gap:14px;scroll-margin-top:57svh}
- .b h1,.b h2,.duo h2{font-size:clamp(32px,9.2vw,44px)}
- .btn{width:100%}.duo .t{gap:14px}
- .duo.b{padding:26px 0 56px}.phone{align-self:stretch;max-width:320px;margin-top:6px;border-width:5px;border-radius:28px}.phone img{aspect-ratio:390/346;object-fit:cover;object-position:0 56%}
- body:has(.row input:focus) .pin{position:relative}
-}
-
-#world{display:none;position:relative;overflow:hidden}.worldly #world{display:block}.worldly main{display:none}
+#world{position:relative;overflow:hidden;touch-action:pan-y}
 .w{position:relative;height:100svh;pointer-events:none}.fit{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--k,1))}
 .fit{pointer-events:none}.fit>*{position:absolute;pointer-events:auto}.fit>svg{pointer-events:none}.guy{pointer-events:auto}.fit>svg{inset:0;width:1920px;height:1080px;overflow:visible;user-select:none;-webkit-user-select:none}.fit>svg text{font-family:Gab,sans-serif;letter-spacing:-.008em}
 .guy{cursor:pointer}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #ball{position:absolute;left:0;top:0;border-radius:50%;background:var(--ink);cursor:pointer;transform-origin:50% 100%;will-change:transform}
-.t{display:grid;gap:22px;justify-items:start;font-size:35px;line-height:1.36}.t h2{font-size:78px}.t h2.m{font-size:56px}.t p.s{font-size:25px}.fit .btn{font-size:32px;min-height:88px;padding:0 48px;border-radius:44px}
-.go{display:flex;align-items:center;gap:26px;font-weight:900;font-size:46px;line-height:1.05;text-decoration:none}.go path{fill:none;stroke:var(--blue);stroke-width:5.500;stroke-linecap:round;stroke-linejoin:round}.go svg{transition:transform .2s cubic-bezier(.23,1,.32,1)}.go:hover svg{transform:translateY(8px)}
-#wDale{width:466px;height:196px;border:0;border-radius:98px;background:var(--ink);color:var(--y);font:900 104px Gab,sans-serif;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}#wDale:active,#wDale.on{transform:scale(.95)}
+
+.t{display:grid;gap:30px;justify-items:start;font-size:35px;line-height:1.36}.t h2{font-size:78px;max-width:15em}.fit .btn{font-size:32px;min-height:88px;padding:0 48px;border-radius:44px}
+.act{display:flex;align-items:center;gap:30px}.go{display:block;padding:8px}.go path{fill:none;stroke:var(--blue);stroke-width:5.500;stroke-linecap:round;stroke-linejoin:round}.go svg{display:block;width:54px;height:72px;transition:transform .2s cubic-bezier(.23,1,.32,1)}.go:hover svg{transform:translateY(8px)}
+.fit .s{font-size:23px;line-height:1.4;max-width:none}
+#c1{left:60px;top:752px;width:660px;gap:22px}#c1 h2{font-size:52px}#c2{left:84px;top:760px}#c3{left:300px;top:800px}#c4{left:300px;top:730px}#c5{left:70px;top:790px}
+#lista{left:84px;top:548px;width:960px}#c6{left:1200px;top:562px;width:620px}
+#lista form,#lista #jbox{max-width:none;width:100%}#lista h2{font-size:64px}#lista p,#lista label{font-size:28px;margin-top:14px;max-width:none}#lista .row input,#lista .row .btn{min-height:88px;font-size:29px}#lista .small{font-size:23px}#lista .err{min-height:0;margin:0}
 #wPop{all:unset;cursor:pointer}#wPop:focus-visible{outline:4px solid var(--blue);outline-offset:6px}
-#wForm .b{min-height:0;display:block}#wForm h2{font-size:56px}#wForm p,#wForm label{font-size:26px;margin-top:14px;max-width:none}#wForm .row input,#wForm .row .btn{min-height:84px;font-size:28px}#wForm .row{flex-direction:row}#wForm .row .btn{width:auto}#wForm .small{font-size:22px}#wForm .err{min-height:0;margin:0}#wForm form{max-width:none}
-.worldly header{padding:16px 40px}
+header{padding:16px 40px}
+@media(max-width:820px){header{padding:8px 18px}}
+/* phone: the same screens, drawn upright */
+.v{scroll-snap-type:y mandatory}.v .w{scroll-snap-align:start;scroll-snap-stop:always}
+.v .fit,.v .fit>svg{width:1080px;height:1920px}
+.v .t{gap:36px}.v .t h2{font-size:92px;line-height:1;max-width:none}.v .fit .btn{font-size:50px;min-height:132px;padding:0 64px;border-radius:66px}.v .fit .s{font-size:37px}
+.v .go svg{width:78px;height:104px}.v #c1,.v #c2,.v #c3,.v #c4,.v #c5,.v #c6{left:52px;width:984px}
+.v #c1{top:1630px;gap:24px}.v #c1 h2{font-size:61px}.v #c1 .btn{min-height:122px}.v #c2{top:1420px}.v #c3{top:1080px}.v #c4{top:1090px}.v #c5{top:1420px}
+.v #lista{left:52px;top:760px;width:976px}.v #lista h2{font-size:84px}.v #lista p,.v #lista label{font-size:45px;line-height:1.32}.v #lista .row{flex-direction:column;gap:18px}.v #lista .row input,.v #lista .row .btn{min-height:132px;font-size:48px;border-radius:44px;flex:none;border-width:6px}.v #lista .row .btn{border:0;border-radius:66px;width:100%}.v #lista .small{font-size:36px}
+.v #c6{top:1600px;gap:24px}.v #c6 .btn{border-width:6px}
 </style></head><body>
 <script>document.documentElement.dataset.l=/^es/i.test(navigator.language||'')?'es':'en'</script>
-<a class="skip" href="#c"><span lang="en">Skip to content</span><span lang="es">Ir al contenido</span></a>
+<a class="skip" href="#w2"><span lang="en">Skip to content</span><span lang="es">Ir al contenido</span></a>
 <header><span class="mark">RCVRY</span><a class="in" href="/rcvry/"><span lang="en">Log in</span><span lang="es">Entrar</span></a><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-set="en">EN</button><button type="button" data-set="es">ES</button></div></header>
 <div id="world"><div id="ball" aria-hidden="true"></div>
-<section class="w" aria-label="Make my knee great again."><h1 class="vh">Make my knee great again.</h1><div class="fit"><a class="go" href="#w2" style="left:60px;top:842px"><span lang="en">Touch anything.<br>Then go down.</span><span lang="es">Toca todo.<br>Luego baja.</span><svg viewBox="0 0 48 64" width="62" height="82" aria-hidden="true"><path d="M24 5c-2 16 2 32 0 52M7 40c6 5 12 11 17 18 4-8 10-14 17-19"/></svg></a></div></section>
-<section class="w" id="w2"><div class="fit"><div class="t" style="left:84px;top:680px;width:1080px"><h2><span lang="en">Knee rehab that waits for you.</span><span lang="es">Rehabilitación de rodilla que te espera.</span></h2><p><span lang="en">It explains each exercise out loud, goes quiet, and starts when you say «dale». That’s Spanish for “go”.</span><span lang="es">Te explica cada ejercicio con voz, se calla, y empieza cuando dices «dale».</span></p><a class="btn" href="/rcvry/prueba?r=quad"><span lang="en">Try a routine</span><span lang="es">Probar una rutina</span></a></div>
-<button type="button" id="wDale" style="left:1370px;top:760px">Dale</button></div></section>
-<section class="w"><div class="fit"><div class="t" style="left:300px;top:792px;width:1200px"><h2><span lang="en">Missing the jump is fine.</span><span lang="es">Fallar el salto está bien.</span></h2><p><span lang="en">No points, no streaks to break, no alerts designed to drag you back. Every day starts from zero, and a rest day counts too.</span><span lang="es">Aquí no hay puntos, ni rachas que se rompen, ni avisos pensados para que vuelvas. Cada día empieza de cero y un día de descanso también cuenta.</span></p></div></div></section>
-<section class="w"><div class="fit"><div class="t" style="left:84px;top:750px;width:1240px"><h2><span lang="en">Your physio sees your day on one screen.</span><span lang="es">Tu fisio ve tu día en una pantalla.</span></h2><p><span lang="en">Pain, degrees, what you did and when. The knee’s angle is measured on your own photo. Move the cursor and he’ll bend his.</span><span lang="es">Dolor, grados, qué hiciste y a qué hora. Los grados se miden sobre tu propia foto. Mueve el cursor y él dobla la suya.</span></p></div></div></section>
-<section class="w"><div class="fit"><div class="t" style="left:300px;top:720px;width:1200px"><h2><span lang="en">The prize is going out.</span><span lang="es">El premio es salir.</span></h2><p><span lang="en">Finish the day’s work and you’ve earned an affogato, a matcha, a coffee. While you’re out, the app asks nothing of you.</span><span lang="es">Cuando terminas lo del día te ganas un affogato, un matcha, un café. Mientras estás afuera, la app no te pide nada.</span></p></div></div></section>
-<section class="w"><div class="fit"><div class="t" style="left:70px;top:770px;width:1240px"><h2><button type="button" id="wPop"><span lang="en">One day, the circle goes away.</span><span lang="es">Un día, el círculo se va.</span></button></h2><p><span lang="en">We won’t promise you the date. We’ll keep you company until then.</span><span lang="es">No te prometemos la fecha. Te acompañamos hasta entonces.</span></p></div></div></section>
-<section class="w"><div class="fit"><div id="wForm" style="left:84px;top:548px;width:900px"></div><div class="t" style="left:1140px;top:548px;width:700px"><h2 class="m"><span lang="en">Made by a patient, halfway through his own rehab.</span><span lang="es">Hecha por un paciente, a mitad de su rehabilitación.</span></h2><a class="btn" href="/rcvry/prueba?r=quad"><span lang="en">Try a routine</span><span lang="es">Probar una rutina</span></a><p class="s"><span lang="en">RCVRY doesn’t replace your doctor or your physio. If you’ve just had surgery, ask them before you start, and stop if an exercise hurts.</span><span lang="es">RCVRY no sustituye a tu médico ni a tu fisio. Si te acaban de operar, pregúntales antes de empezar, y detente si un ejercicio te duele.</span></p></div></div></section>
-</div>
-<main>
-<div class="pin" id="pin"></div>
-<div class="col" id="c">
-<section class="b"><h1><span lang="en">Knee rehab that waits for you.</span><span lang="es">Rehabilitación de rodilla que te espera.</span></h1>
-  <p><span lang="en">RCVRY explains each exercise out loud, goes quiet, and counts with you when you’re ready. No rush, and no screen to stare at.</span><span lang="es">RCVRY te explica cada ejercicio con voz, se calla, y cuenta contigo cuando estás listo. Sin prisa y sin pantallas que mirar.</span></p>
-  <a class="btn" href="/rcvry/prueba?r=quad"><span lang="en">Try a routine</span><span lang="es">Probar una rutina</span></a>
-  <p class="small"><span lang="en">17 minutes, no sign-up. The app speaks Spanish for now.</span><span lang="es">17 minutos, sin registro.</span> <a class="ln" href="#lista"><span lang="en">Want it for your knee?</span><span lang="es">¿La quieres para tu rodilla?</span></a></p></section>
-<section class="b"><h2><span lang="en">It asks before it pushes.</span><span lang="es">Pregunta antes de exigir.</span></h2><p><span lang="en">Every morning: how the knee woke up, pain, swelling, stiffness. That sets today’s load. Full, light or low.</span><span lang="es">Cada mañana: cómo amaneció la rodilla, dolor, hinchazón, rigidez. Con eso decide la carga de hoy. Completa, suave o baja.</span></p></section>
-<section class="b duo"><div class="t"><h2><span lang="en">Nothing starts until you say «dale».</span><span lang="es">No empieza hasta que digas «dale».</span></h2><p><span lang="en">That’s Spanish for “go”. It explains the exercise, goes quiet and waits. Then it counts with you, wobbles included.</span><span lang="es">Te explica el ejercicio, se calla y te espera. Luego cuenta contigo, aunque te tambalees.</span></p>
-<button type="button" class="hear" id="hear" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path id="hearI" d="M7 4.500v15l12-7.500z"/></svg><span id="hearT"><span lang="en">Hear the voice</span><span lang="es">Escuchar la voz</span></span></button><p class="small" id="cap" aria-live="polite"></p></div>
-<figure class="phone"><img src="/rcvry/vendor/dale.webp" width="390" height="712" loading="lazy" decoding="async" alt="RCVRY app screen in Spanish: a drawing of a person lying down with a towel under the knee, and a large button that says Dale. / Pantalla de RCVRY: una persona acostada con una toalla bajo la rodilla y un botón grande que dice Dale."></figure></section>
-<section class="b"><h2><span lang="en">Missing the jump is fine.</span><span lang="es">Fallar el salto está bien.</span></h2><p><span lang="en">No points, no streaks to break, no alerts designed to drag you back. Every day starts from zero, and a rest day counts too.</span><span lang="es">Aquí no hay puntos, ni rachas que se rompen, ni avisos pensados para que vuelvas. Cada día empieza de cero y un día de descanso también cuenta.</span></p></section>
-<section class="b"><h2><span lang="en">It works with where you are.</span><span lang="es">Se adapta a dónde estás.</span></h2><p><span lang="en">At home, everything. In a café or a car, only what you can do sitting or standing.</span><span lang="es">En casa, todo. En un café o en el coche, solo lo que se puede hacer sentado o de pie.</span></p></section>
-<section class="b"><h2><span lang="en">The prize is going out.</span><span lang="es">El premio es salir.</span></h2><p><span lang="en">Finish the day’s work and you’ve earned an affogato, a matcha, a coffee. While you’re out, the app asks nothing of you.</span><span lang="es">Cuando terminas lo del día te ganas un affogato, un matcha, un café. Mientras estás afuera, la app no te pide nada.</span></p></section>
-<section class="b"><h2><span lang="en">You hang on. It remembers the rest.</span><span lang="es">Tú aguanta. Ella se acuerda de lo demás.</span></h2><p><span lang="en">Your medicines at their hour, with a nudge if one isn’t marked. And your knee’s angle, measured on your own photo.</span><span lang="es">Tus medicamentos a su hora, y un aviso si dejaste uno sin marcar. Y los grados de tu rodilla, medidos sobre tu propia foto.</span></p></section>
-<section class="b"><h2><span lang="en">Your physio sees your day on one screen.</span><span lang="es">Tu fisio ve tu día en una pantalla.</span></h2>
- <p><span lang="en">Pain, degrees, what you did and at what time. From there they can send you an exercise or a note, and it lands in your app.</span><span lang="es">Dolor, grados, qué hiciste y a qué hora. Desde ahí te manda un ejercicio o una nota, y te llega a la app.</span></p><dl class="day">
-  <div><dt><span lang="en">Pain today</span><span lang="es">Dolor hoy</span></dt><dd>2</dd><small><span lang="en">3 yesterday</span><span lang="es">ayer 3</span></small></div>
-  <div><dt><span lang="en">Load today</span><span lang="es">Carga hoy</span></dt><dd><span lang="en">Light</span><span lang="es">Suave</span></dd></div>
-  <div><dt><span lang="en">Extension</span><span lang="es">Extensión</span></dt><dd>−6°</dd><small><span lang="en">2° better</span><span lang="es">2° mejor</span></small></div>
-  <div><dt><span lang="en">Flexion</span><span lang="es">Flexión</span></dt><dd>118°</dd><small><span lang="en">4° better</span><span lang="es">4° mejor</span></small></div>
- </dl><p class="small"><span lang="en">Example with sample data.</span><span lang="es">Ejemplo con datos de muestra.</span></p></section>
-<section class="b"><h2><span lang="en">One day, the circle goes away.</span><span lang="es">Un día, el círculo se va.</span></h2><p><span lang="en">We won’t promise you the date. We’ll keep you company until then.</span><span lang="es">No te prometemos la fecha. Te acompañamos hasta entonces.</span></p></section>
-<section class="b" id="made"><h2><span lang="en">Made by a patient, halfway through his own rehab.</span><span lang="es">Hecha por un paciente, a mitad de su rehabilitación.</span></h2>
- <p><span lang="en">RCVRY started as an app for a single knee. Today you can try a full routine with the voice.</span><span lang="es">RCVRY empezó como una app para una sola rodilla. Hoy puedes probar una rutina completa con la voz.</span></p>
- <a class="btn" href="/rcvry/prueba?r=quad"><span lang="en">Try a routine</span><span lang="es">Probar una rutina</span></a>
- <p class="small"><span lang="en">RCVRY doesn’t replace your doctor or your physio. If you’ve just had surgery, ask them before you start, and stop if an exercise hurts.</span><span lang="es">RCVRY no sustituye a tu médico ni a tu fisio. Si te acaban de operar, pregúntales antes de empezar, y detente si un ejercicio te duele.</span></p></section>
-<section class="b join" id="lista"><h2><span lang="en">Want it for your own knee?</span><span lang="es">¿La quieres para tu rodilla?</span></h2>
-<div id="jbox"><p><span lang="en">Personal profiles aren’t open yet. Leave your email and we’ll tell you when they are. Nothing else.</span><span lang="es">Los perfiles personales todavía no abren. Déjanos tu correo y te avisamos cuando abran. Nada más.</span></p>
-<form id="jf" novalidate><label for="je"><span lang="en">Email</span><span lang="es">Correo</span></label>
+<section class="w"><h1 class="vh">Make my knee great again.</h1><div class="fit"><div class="t" id="c1"><h2><span lang="en">Knee rehab that adapts to you.</span><span lang="es">Rehabilitación de rodilla que se adapta a ti.</span></h2><div class="act"><a class="btn" href="/rcvry/prueba?r=quad"><span lang="en">Try a routine</span><span lang="es">Probar una rutina</span></a><a class="go" href="#w2" aria-label="Next / Siguiente"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M24 5c-2 16 2 32 0 52M7 40c6 5 12 11 17 18 4-8 10-14 17-19"/></svg></a></div></div></div></section>
+<section class="w" id="w2"><div class="fit"><div class="t" id="c2"><h2><span lang="en">It adapts to the knee you woke up with.</span><span lang="es">Se adapta a la rodilla con la que amaneciste.</span></h2></div></div></section>
+<section class="w"><div class="fit"><div class="t" id="c3"><h2><span lang="en">Missing the jump is fine.</span><span lang="es">Fallar el salto está bien.</span></h2></div></div></section>
+<section class="w"><div class="fit"><div class="t" id="c4"><h2><span lang="en">The prize is going out.</span><span lang="es">El premio es salir.</span></h2></div></div></section>
+<section class="w"><div class="fit"><div class="t" id="c5"><h2><button type="button" id="wPop"><span lang="en">One day, the circle goes away.</span><span lang="es">Un día, el círculo se va.</span></button></h2></div></div></section>
+<section class="w"><div class="fit"><div class="join" id="lista"><h2><span lang="en">Want it for your knee?</span><span lang="es">¿La quieres para tu rodilla?</span></h2><div id="jbox"><p><span lang="en">It isn’t open yet. We’ll email you when it is.</span><span lang="es">Todavía no abre. Te escribimos cuando abra.</span></p><form id="jf" novalidate><label for="je"><span lang="en">Email</span><span lang="es">Correo</span></label>
 <div class="row"><input id="je" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-describedby="jm" required><button class="btn" id="jb"><span lang="en">Tell me when it opens</span><span lang="es">Avísame cuando abra</span></button></div>
 <div class="hp" aria-hidden="true"><label for="js">Sitio web</label><input id="js" name="sitio" tabindex="-1" autocomplete="off"></div>
 <p id="jm" class="err" role="alert"></p>
-<p class="small"><span lang="en">We keep your email and your language. You can delete them whenever you want. <a class="ln" href="/privacidad#en">Privacy</a></span><span lang="es">Guardamos tu correo y tu idioma. Los borras cuando quieras. <a class="ln" href="/privacidad">Privacidad</a></span></p></form></div>
-<div id="jok" tabindex="-1" hidden><p class="ok"><span lang="en">You’re on the list.</span><span lang="es">Ya estás en la lista.</span></p><p><span lang="en">He’ll hold the pose until then. In the meantime, you can try the routine.</span><span lang="es">Él aguanta la pose mientras. Tú puedes ir probando la rutina.</span></p><a class="btn alt" href="/rcvry/prueba?r=quad"><span lang="en">Try a routine</span><span lang="es">Probar una rutina</span></a></div></section>
-<footer><span class="mark">RCVRY</span><span><span lang="en">Mexico City</span><span lang="es">Ciudad de México</span></span></footer>
+<p class="small"><span lang="en">We keep your email and your language. You can delete them whenever you want. <a class="ln" href="/privacidad#en">Privacy</a></span><span lang="es">Guardamos tu correo y tu idioma. Los borras cuando quieras. <a class="ln" href="/privacidad">Privacidad</a></span></p></form></div><div id="jok" tabindex="-1" hidden><p class="ok"><span lang="en">You’re on the list.</span><span lang="es">Ya estás en la lista.</span></p></div></div><div class="t" id="c6"><a class="btn alt" href="/rcvry/prueba?r=quad"><span lang="en">Try a routine</span><span lang="es">Probar una rutina</span></a><p class="s"><span lang="en">The routine is in Spanish for now. RCVRY doesn’t replace your doctor or physio. Just had surgery? Ask them first, and stop if an exercise hurts.</span><span lang="es">RCVRY no sustituye a tu médico ni a tu fisio. ¿Te acaban de operar? Pregúntales antes, y detente si un ejercicio te duele.</span></p></div></div></section>
 </div>
-</main>
 <script>
 // RCVRY climber. Poster coordinates (1080 wide); OY shifts everything down inside the 1080x1920 frame.
 const OY=215,INK='#1a1608',BLUE='#1d2f9c',RED='#c4161c';
@@ -360,40 +303,12 @@ function draw(t){const P=pose(cl(t,0,END)),B=bends(t),w=(v,s)=>Object.assign([..
   if(f.type==='swoosh'){extra+=''}}
  return{pop,L:[A1,G1,TO,G2,A2,HE],red,blue,extra,dot:P.dot}}
 const SPEED=1.2;
-// ---------- stages: the same character can live in several places on the page
-function stage(host,label){const lay=i=>`<path data-y="${i}" class="p" stroke="#ffd23f" style="stroke-width:15"/><path data-b="${i}" class="p" stroke="#1d2f9c"${i===5?' style="fill:#ffd23f"':''}/>`;
- host.innerHTML=`<svg class="st" viewBox="0 40 1080 1700" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}><g transform="translate(0 215)"><text x="72" y="318">Make</text><text x="72" y="593">my</text><text x="72" y="868">knee</text><text x="72" y="1143">great</text><text x="72" y="1418">again</text><circle data-k="dot" r="41" fill="#1a1608"/>${lay(0)+lay(1)+lay(2)+lay(3)}<path data-k="r" class="p" stroke="#c4161c"/>${lay(4)+lay(5)}<path data-k="w" class="p" stroke="#1d2f9c"/><path data-k="x" class="p" stroke="#c4161c" style="stroke-width:5.5"/></g></svg>`;
- const svg=host.firstChild,q=s=>svg.querySelector(s),Y=[0,1,2,3,4,5].map(i=>q(`[data-y="${i}"]`)),B=[0,1,2,3,4,5].map(i=>q(`[data-b="${i}"]`)),k=n=>q(`[data-k="${n}"]`),R=k('r'),Wt=k('w'),X=k('x'),D=k('dot');
- return{svg,draw(t){const o=draw(t);o.L.forEach((d,i)=>{Y[i].setAttribute('d',d);B[i].setAttribute('d',d)});R.setAttribute('d',o.red);R.setAttribute('opacity',(1-o.pop).toFixed(2));Wt.setAttribute('d',o.blue);X.setAttribute('d',o.extra);
-  const[dx,dy,s]=o.dot;D.setAttribute('transform',`translate(${947.5+dx} 1424) scale(${(1+(1-s)*.7).toFixed(3)} ${s.toFixed(3)}) translate(0 -41)`)}}}
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)');
-// one poster, one character: he climbs as the page scrolls
-const pin=stage($('pin'),'Make my knee great again. A pen-drawn character with a circled knee climbs the letters as you scroll.'),blocks=[...document.querySelectorAll('.b')];
-const HANG=M[10]+2,SEG=[null,[M[2],M[4]],[M[4],M[5]],[M[5],M[6]],[M[6],M[8]],[M[8],M[10]],[M[10],HANG],[HANG,M[11]],[M[11],TADA+1.1],[TADA+1.1,TADA+1.1],[TADA+1.1,TADA+1.1]];
-let W_ON=false,cur=0,tgt=0,run=false,pl=0,idle=0;
-const small=()=>innerWidth<=820;
-const show=t=>pin.draw(t);
-const frameUp=()=>{const m=small();pin.svg.setAttribute('viewBox',m?'72 78 1012 1648':'0 30 1080 1720');pin.svg.setAttribute('preserveAspectRatio',m?'xMinYMid meet':'xMidYMid meet')};
-function where(){const line=innerHeight*(small()?.95:.8);let t=null;for(let i=1;i<blocks.length;i++){const r=blocks[i].getBoundingClientRect(),p=cl((line-r.top)/r.height);if(p>0)t=calm.matches?(p>.35?SEG[i][1]:(t??0)):lerp(SEG[i][0],SEG[i][1],p)}return t}
-function aim(){if(W_ON)return;const w=where();if(scrollY>8)idle=99;tgt=w??(idle===99?M[2]:tgt);if(calm.matches){cur=w??0;show(cur);return}wake()}
-function wake(){if(!run){run=true;pl=performance.now();requestAnimationFrame(frame)}}
-function frame(n){if(W_ON){run=false;return}const dt=Math.min(.05,(n-pl)/1000);pl=n;
- // before the first scroll he tries the bad leg by himself, twice
- if(where()===null&&idle<2){cur+=dt*SPEED*.9;if(cur>=M[2]){cur=0;idle++}show(cur);if(idle<2){requestAnimationFrame(frame);return}tgt=cur=0}
- const gap=tgt-cur;cur+=gap*(1-Math.exp(-dt*7));if(Math.abs(gap)<.004)cur=tgt;show(cur);
- if(cur!==tgt)requestAnimationFrame(frame);else run=false}
-addEventListener('scroll',aim,{passive:true});addEventListener('resize',()=>{frameUp();aim();show(cur)});frameUp();show(0);aim();
 // language
-function lang(l){document.documentElement.dataset.l=l;document.documentElement.lang=l;document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));try{localStorage.setItem('rcvry-lang',l)}catch(e){}aim()}
+function lang(l){document.documentElement.dataset.l=l;document.documentElement.lang=l;document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));try{localStorage.setItem('rcvry-lang',l)}catch(e){}}
 let L0=document.documentElement.dataset.l;try{L0=localStorage.getItem('rcvry-lang')||L0}catch(e){}
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>lang(b.dataset.set));lang(L0);
 
-// the real voice of the app
-const CLIPS=[['/rcvry/audio/g/quad-intro.mp3',{es:'«Quad set con toalla… Vamos a despertar el muslo con calma… Yo cuento contigo.»',en:'“Quad set with a towel… Let’s wake up the thigh, gently… I’ll count with you.” (in Spanish)'}],['/rcvry/audio/g/listo-1.mp3',{es:'«Cuando estés listo, di dale.»',en:'“When you’re ready, say dale.” (in Spanish)'}]];
-let au=null;const hear=v=>{$('hear').setAttribute('aria-pressed',v);$('hearI').setAttribute('d',v?'M6 5h4v14H6zM14 5h4v14h-4z':'M7 4.500v15l12-7.500z');$('hearT').innerHTML=v?'<span lang="en">Stop</span><span lang="es">Parar</span>':'<span lang="en">Hear the voice</span><span lang="es">Escuchar la voz</span>'};
-const stopA=()=>{if(au){au.pause();au=null}hear(false);$('cap').textContent=''};
-const playA=i=>{if(i>=CLIPS.length){stopA();return}const c=CLIPS[i];au=new Audio(c[0]);$('cap').innerHTML='<span lang="es">'+c[1].es+'</span><span lang="en">'+c[1].en+'</span>';au.onended=()=>playA(i+1);hear(true);au.play().catch(()=>{stopA();$('cap').innerHTML='<span lang="en">The sound didn’t load. Try the routine to hear it.</span><span lang="es">El sonido no cargó. Prueba la rutina para oírla.</span>'})};
-$('hear').onclick=()=>au?stopA():playA(0);
 // the waiting list
 const T2=(en,es)=>`<span lang="en">${en}</span><span lang="es">${es}</span>`,je=$('je'),jm=$('jm'),jb=$('jb');
 const bad=(en,es,f)=>{jm.innerHTML=T2(en,es);if(f){je.setAttribute('aria-invalid','true');je.focus()}};
@@ -404,7 +319,7 @@ $('jf').onsubmit=async e=>{e.preventDefault();if(jb.getAttribute('aria-busy')===
  if(false)return bad('This is a preview, so nothing was saved. The live site is at rodilla-bitacora.vercel.app.','Esta es una vista previa y no guarda nada. El sitio en vivo está en rodilla-bitacora.vercel.app.');
  jb.setAttribute('aria-busy','true');jm.textContent='';
  try{const r=await fetch('/api/lista',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:v,lang:document.documentElement.lang,sitio:$('js').value})});
-  if(r.ok){$('jbox').hidden=true;$('jok').hidden=false;$('jok').focus({preventScroll:true});aim()}
+  if(r.ok){$('jbox').hidden=true;$('jok').hidden=false;$('jok').focus({preventScroll:true})}
   else if(r.status===422)bad('That email looks incomplete. Check the @ and the ending, like .com.','Ese correo parece incompleto. Revisa la @ y el final, como .com.',1);
   else if(r.status===429)bad('Too many tries. Wait a few minutes and try again.','Demasiados intentos. Espera unos minutos y vuelve a intentar.');
   else bad('It didn’t save. Try again in a moment.','No se guardó. Intenta otra vez en un momento.')}
@@ -464,7 +379,7 @@ function draw(t){const P=pose(cl(t,0,END)),B=bends(t),w=(v,s)=>Object.assign([..
   if(f.type==='swoosh'){extra+=''}}
  return{pop,L:[A1,G1,TO,G2,A2,HE],red,blue,extra,dot:P.dot}}
 ;return{draw,proc:f=>{PX=f}}};
-const WD=$('world'),wide=()=>innerWidth>=1024&&innerHeight>=560;
+const WD=$('world'),up=()=>innerHeight>innerWidth;let V=up(),VW=1920,VH=1080,scenes=[],BALL=[];
 const c01=x=>cl(x),ss=u=>u*u*(3-2*u),rr=(x,y)=>({r:[x,y]});
 const mkP=(hip,ang,hl,hr,fl,fr,o={})=>{const n=[hip[0]+TORSO*Math.sin(rad(ang)),hip[1]-TORSO*Math.cos(rad(ang))],q=p=>p.r?[n[0]+p.r[0],n[1]+p.r[1]]:p;return{hip,n,hl:q(hl),hr:q(hr),fl,fr,face:1,kn:o.kn||[1,-.25],el:o.el||[-1,.7],dot:[0,0,1],look:o.look||0}};
 const PZ={stand:mkP([0,-92],0,rr(-18,62),rr(20,62),[-12,0],[14,0]),crouch:mkP([-16,-52],34,rr(-34,34),rr(-20,48),[-12,0],[14,0]),air:mkP([0,-104],-4,rr(-44,-46),rr(40,-54),[-22,-22],[26,-30]),
@@ -505,7 +420,6 @@ const squatP=u=>mixP(PZ.stand,mkP([-34,-48],36,rr(64,2),rr(64,8),[-12,0],[14,0])
 const ADV={M:.845,a:.516,k:.544,e:.516,m:.827,y:.55,n:.543,g:.533,r:.374,t:.418,i:.262,w:.777,o:.549,p:.559,s:.457,u:.543,d:.56,' ':.252};
 const ASC={M:.69,k:.69,t:.625,i:.75,d:.69};
 const NS='http://www.w3.org/2000/svg',el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
-const scenes=[...WD.querySelectorAll('.w')].map(s=>{const svg=el('svg',{viewBox:'0 0 1920 1080','aria-hidden':'true'});s.querySelector('.fit').prepend(svg);return{s,svg,L:[],G:[],top:0,on:false,mx:-1,my:-1,t:0}});
 function word(S,str,x,base,size){const a=[];for(const c of str){const w=(ADV[c]??.54)*size;if(c!==' '){const g=el('g',{transform:`translate(${x} ${base})`},S.svg),t=el('text',{x:0,y:0,'font-size':size,'font-weight':900,fill:INK},g);t.textContent=c;const l={g,x,w,base,h:(ASC[c]||.516)*size,size,off:0,v:0,drag:0};S.L.push(l);a.push(l)}x+=w}a.end=x;return a}
 // a person: at() gives where they stand, pose(t) what they do
 function guy(S,o){const g=el('g',{class:'guy'},S.svg),R=RIG(),G={g,R,S,hy:0,hv:0,sp:0,s:1,flip:false,...o};R.proc(t=>G.P);g.addEventListener('pointerdown',e=>{e.stopPropagation();poke(G)});S.G.push(G);return G}
@@ -517,15 +431,16 @@ const topOf=(l,f=.5)=>[l.x+l.w*f,l.base-l.h+l.off];
 const lay=(a,x)=>{for(const l of a)if(x>=l.x&&x<l.x+l.w)return l;return x<a[0].x?a[0]:a[a.length-1]};
 // follows the pointer along a stretch of ground
 const follow=(G,S,x0,x1,dt,idle)=>{const to=S.mx<0?idle:cl(S.mx,x0,x1),d=to-G.x,v=Math.abs(d)<14?0:Math.sign(d)*Math.min(G.sp0,Math.abs(d)*2.2);G.v=lerp(G.v||0,v,1-Math.exp(-dt*7));G.x+=G.v*dt;if(Math.abs(G.v)>8)G.flip=G.v<0;G.P=rodi(G,dt,S.t)};
-const BALL=[];
+function make(){V=up();[VW,VH]=V?[1080,1920]:[1920,1080];document.documentElement.classList.toggle('v',V);BALL=[];
+scenes=[...WD.querySelectorAll('.w')].map(s=>{s.querySelector('.fit>svg')?.remove();const svg=el('svg',{viewBox:`0 0 ${VW} ${VH}`,'aria-hidden':'true'});s.querySelector('.fit').prepend(svg);return{s,svg,L:[],G:[],top:0,h:0,mx:-1,my:-1,t:0}});
 
 {// 1 — the phrase
- const S=scenes[0],F=380,A=word(S,'Make my',54,362,F),B=word(S,'knee great',54,676,F),C=word(S,'again',1920-54-1114,990,F);BALL[0]=[C.end+.141*F,990-.125*F,.125*F];
+ const S=scenes[0],F=V?344:380,LN=V?[[48,424,'Make'],[48,702,'my'],[48,980,'knee'],[48,1258,'great'],[48,1536,'again']].map(([x,b,t])=>word(S,t,x,b,F)):[word(S,'Make my',54,362,F),word(S,'knee great',54,676,F),word(S,'again',1920-54-1114,990,F)],Z=LN[LN.length-1],N1=LN.length-1;BALL[0]=[Z.end+.141*F,Z[0].base-.125*F,.125*F];
  // one person, the whole phrase: walks after the pointer, jumps from line to line, sits on the top one
- const LN=[A,B,C],LIM=[[790,1345],[95,1840],[850,1790]],near=(a,x)=>a.reduce((m,l)=>{const d=x<l.x?l.x-x:x>l.x+l.w?x-l.x-l.w:0;return d<m[0]?[d,l]:m},[1e9,null])[1];
- const H=guy(S,{s:1.32,x:1000}),TOUR=[[2,1000],[2,1500],[1,1250],[0,1230],[1,900],[1,330],[1,1000]];H.red=1;let li=2,y=topOf(near(C,1000))[1],J=null,sat=0,ti=0,tw=4,hi=-9,seen=0;
+ const LIM=LN.map((a,i)=>i?[a[0].x+40,a[a.length-1].x+a[a.length-1].w-34]:V?[350,470]:[790,1345]),near=(a,x)=>a.reduce((m,l)=>{const d=x<l.x?l.x-x:x>l.x+l.w?x-l.x-l.w:0;return d<m[0]?[d,l]:m},[1e9,null])[1];
+ const X0=V?400:1000,H=guy(S,{s:V?1.42:1.32,x:X0}),TOUR=V?[[4,400],[4,860],[3,600],[2,420],[1,300],[0,400],[1,480],[2,700],[3,300]]:[[2,1000],[2,1500],[1,1250],[0,1230],[1,900],[1,330],[1,1000]];H.red=1;let li=N1,y=topOf(near(Z,X0))[1],J=null,sat=0,ti=0,tw=4,hi=-9,seen=0;
  S.step=dt=>{const t=S.t;H.rot=0;let tl,tx;
-  if(S.mx>=0){if(!seen){seen=1;if(li&&!J&&Math.abs(H.v||0)<20){hi=t;H.flip=S.mx<H.x}}tl=S.my<300?0:S.my<640?1:2;tx=S.mx;tw=t+3.5}else{seen=0;if(t>tw){ti=(ti+1)%TOUR.length;tw=t+7.5}[tl,tx]=TOUR[ti]}
+  if(S.mx>=0){if(!seen){seen=1;if(li&&!J&&Math.abs(H.v||0)<20){hi=t;H.flip=S.mx<H.x}}tl=LN.findIndex(a=>S.my<a[0].base-.14*F);if(tl<0)tl=N1;tx=S.mx;tw=t+3.5}else{seen=0;if(t>tw){ti=(ti+1)%TOUR.length;tw=t+7.5}[tl,tx]=TOUR[ti]}tl=li+Math.sign(tl-li);
   const jump=(l,x,o={})=>{const q=topOf(near(LN[l],x))[1];J={u:0,T:l===li?.72:1,l,x0:H.x,x1:x,y0:y,y1:q,h:q<y-60?70:l===li?90:120,roll:l>li,from:H.P,...o};H.flip=x<H.x};
   if(J){J.u+=dt/J.T;const u=Math.min(1,J.u),a=J.hop?.16:.22,b=J.hop?.8:.76;
    if(u<a){H.P=mixP(J.from,PZ.crouch,ss(u/a)*(J.hop?.6:1))}
@@ -533,75 +448,69 @@ const BALL=[];
    else{const q=near(LN[J.l],J.x1),w=(u-b)/(1-b);if(!J.hit){J.hit=1;q.v+=J.hop?420:900}H.x=J.x1;y=topOf(q)[1];H.P=J.l?mixP(mixP(PZ.crouch,LAND,J.hop?.3:1),idleP(t),ss(w)):mixP(LAND,sitR(t),ss(w))}
    if(J.u>=1){li=J.l;sat=0;H.v=J.hop?J.hop*110:0;H.m=0;H.idle=0;H.act=0;J=null}}
   else{const x1=cl(tx,...LIM[tl]);
-   if(li===0){sat+=dt;H.P=sitR(t);y=topOf(near(A,H.x))[1];if(sat>.7&&(tl!==0||Math.abs(x1-H.x)>150))jump(tl,tl?cl(H.x+cl(x1-H.x,-240,240),...LIM[tl]):x1)}
+   if(li===0){sat+=dt;H.P=sitR(t);y=topOf(near(LN[0],H.x))[1];if(sat>.7&&(tl!==0||Math.abs(x1-H.x)>150))jump(tl,cl(H.x+cl(x1-H.x,-240,240),...LIM[tl]))}
    else if(t-hi<.95){H.v=0;H.P=hiP((t-hi)/.95,t);y=topOf(near(LN[li],H.x))[1]}
-   else{const gx=tl===li?x1:cl(x1,...LIM[li]),d=gx-H.x;if(tl!==li&&Math.abs(d)<230)jump(tl,x1);
+   else{const gx=tl===li?x1:cl(x1,...LIM[li]),d=gx-H.x;if(tl!==li&&Math.abs(d)<(V?90:230))jump(tl,cl(H.x+cl(x1-H.x,-240,240),...LIM[tl]));
     else{const D=Math.abs(d),top=D>430?430:215,v=D<16?0:Math.sign(d)*Math.min(top,D*2.6);H.v=lerp(H.v||0,v,1-Math.exp(-dt*5));H.x+=H.v*dt;if(Math.abs(H.v)>10)H.flip=H.v<0;
      const L0=near(LN[li],H.x),dir=Math.sign(d),L1=near(LN[li],H.x+dir*Math.min(D,36)),n=L1.h-L0.h;
      H.P=rodi(H,dt,t);if(H.step)L0.v+=(H.step===2?300:130)*(1+.5*H.hh);y=lerp(y,topOf(L0)[1],1-Math.exp(-dt*22));
      if(L1!==L0&&Math.abs(n)>30&&Math.abs(H.v)>30)jump(li,cl(H.x+dir*78,L1.x+34,L1.x+L1.w-34),{T:.5,h:n>0?46:26,hop:dir})}}}
   paint(H,H.x,y)}}
 
-{// 2 — wait
- const S=scenes[1],W2=word(S,'wait',84,560,700);BALL[1]=[W2.end+.141*700,560-.125*700,.125*700];
- const G=guy(S,{s:2.1,red:1,flip:true}),tx=el('text',{x:1712,y:330,'font-size':250,'font-weight':900,fill:INK,'text-anchor':'middle'},S.svg);let go=-9,k0=0;
- el('circle',{},S.svg);const btn=$('wDale');btn.onclick=()=>{if(S.t-go<5.6)return;go=S.t;k0=0;poke(G);btn.classList.add('on')};
- S.step=dt=>{const u=S.t-go;let l=0;const at=[1.5,2.75,4];for(const c of at){const q=u-c;if(q>-.55&&q<.7)l=q<0?ss((q+.55)/.55):q<.2?1:1-ss((q-.2)/.5)}
-  const n=u<5.4?at.filter(c=>u>=c).length:0;if(n>k0){k0=n;const a=new Audio(NUM[n-1]);a.play().catch(()=>{})}if(u>5.5)btn.classList.remove('on');
-  tx.textContent=n||'';if(n){const q=u-at[n-1],z=1+.35*Math.exp(-q*9);tx.setAttribute('transform',`translate(1712 330) scale(${z.toFixed(3)}) translate(-1712 -330)`)}
-  G.P=lieP(l);if(u>5.6||go<0){const w=S.t%5;if(w>3.4&&w<4.6)G.P=mixP(lieP(0),mkP([0,-8],52,rr(30,46),rr(18,52),[-62,-1],[-88,-3],{kn:[0,-1],el:[1,.2]}),Math.sin(Math.PI*(w-3.4)/1.2))}
-  const p=topOf(W2[1],.1);G.add=()=>`<circle cx="-47" cy="-10.5" r="13" class="p" style="stroke:${BLUE};stroke-width:4.8;fill:#ffd23f"/>`;paint(G,p[0]+40,Math.min(p[1],topOf(W2[0])[1])+4)}}
-
 {// 3 — oops
- const S=scenes[2],F=620,W3=word(S,'oops',300,624,F),by3=624-.25*F+8;BALL[2]=[W3.end+.141*F,624-.125*F,.125*F];const bx3=BALL[2][0];
- const G=guy(S,{s:1.3,red:1});const N=6,T=[.0];
- S.step=dt=>{const c=S.t%9.2,pt=i=>i===0?[180,624]:i<=4?topOf(W3[i-1]):[1880,624];let i=Math.min(5,Math.floor(c/1.15)),u=c/1.15-i,x,y;G.rot=0;const a=pt(Math.min(i,4)),b=pt(Math.min(i+1,5));
-  if(c<5.75&&i<4){if(u<.4){[x,y]=a;G.P=i===0&&u<.4?walkP(c*9,1-u*2,1,S.t):mixP(PZ.stand,PZ.crouch,ss(c01((u-.15)/.25)));if(i===0)x=lerp(-60,a[0],u/.4)}else{const w=(u-.4)/.6;x=lerp(a[0],b[0],w);y=lerp(a[1],b[1],w)-85*4*w*(1-w);G.P=w<.75?mixP(PZ.crouch,PZ.air,c01(w*3)):mixP(PZ.air,PZ.crouch,(w-.75)*4);if(w>.96)W3[i].v+=dt*2600}}
+ const S=scenes[2],F=V?405:620,B3=V?900:624,W3=word(S,'oops',V?48:300,B3,F),by3=B3-.25*F+8;BALL[2]=[W3.end+.141*F,B3-.125*F,.125*F];const bx3=BALL[2][0];
+ const G=guy(S,{s:1.3,red:1});
+ S.step=dt=>{const c=S.t%9.2,pt=i=>i===0?[V?-50:180,B3]:i<=4?topOf(W3[i-1]):[1880,B3];let i=Math.min(5,Math.floor(c/1.15)),u=c/1.15-i,x,y;G.rot=0;const a=pt(Math.min(i,4)),b=pt(Math.min(i+1,5));
+  if(c<5.75&&i<4){if(u<.4){[x,y]=a;G.P=i===0&&u<.4?walkP(c*9,1-u*2,1,S.t):mixP(PZ.stand,PZ.crouch,ss(c01((u-.15)/.25)));if(i===0)x=lerp(a[0]-240,a[0],u/.4)}else{const w=(u-.4)/.6;x=lerp(a[0],b[0],w);y=lerp(a[1],b[1],w)-85*4*w*(1-w);G.P=w<.75?mixP(PZ.crouch,PZ.air,c01(w*3)):mixP(PZ.air,PZ.crouch,(w-.75)*4);if(w>.96)W3[i].v+=dt*2600}}
   else if(i===4&&c<5.75){if(u<.4){[x,y]=a;G.P=mixP(PZ.stand,PZ.crouch,ss(c01((u-.1)/.3)))}else{const w=(u-.4)/.6;x=lerp(a[0],bx3,w);y=lerp(a[1],by3,w)-110*4*w*(1-w);G.rot=360*w;G.P=PZ.air;}}
   else{x=bx3;y=by3;const q=c-5.75;G.P=q<2.4?mixP(PZ.crouch,PZ.flop,c01(q*7)):mixP(PZ.flop,PZ.stand,ss(c01((q-2.4)/.6)));if(q>2.95){const w=(q-2.95)/.5;x=bx3+w*520;y=by3-240*4*w*(1-w)+w*760;G.P=PZ.air}}
   paint(G,x,y)}}
 
 {// 4 — degrees
- const S=scenes[3],tx=el('text',{x:84,y:640,'font-size':720,'font-weight':900,fill:INK},S.svg),dg=el('text',{x:0,y:640,'font-size':720,'font-weight':900,fill:RED},S.svg);dg.textContent='°';
- const bx=1475,by=640,br=130,z=2.7;BALL[3]=[bx,by-br,br];const G=guy(S,{s:z,red:1});let f=60;
+ const S=scenes[1],FS=V?540:720,Y0=V?640:640,X4=V?44:84,tx=el('text',{x:X4,y:Y0,'font-size':FS,'font-weight':900,fill:INK},S.svg),dg=el('text',{x:0,y:Y0,'font-size':FS,'font-weight':900,fill:RED},S.svg);dg.textContent='°';
+ const bx=V?430:1475,by=V?1300:640,br=V?150:130,z=V?3:2.7;BALL[1]=[bx,by-br,br];const G=guy(S,{s:z,red:1});let f=60;
  S.step=dt=>{const hx=bx,hy=by-2*br+6*z,kx=hx+47*z,ky=hy-8*z;let to=62+52*Math.sin(S.t*.9);if(S.mx>=0){to=Math.atan2(S.my-ky,S.mx-kx)*180/Math.PI;to=to<-100?125:cl(to,0,125)}f+=(to-f)*(1-Math.exp(-dt*6));
-  const a=rad(f);G.P=mkP([0,-8],-6,rr(-30,56),rr(-10,62),[47+46*Math.cos(rad(96)),-8+46*Math.sin(rad(96))],[47+45*Math.cos(a),-8+45*Math.sin(a)],{kn:[0,-1],el:[-1,.4]});paint(G,hx,hy);const n=Math.round(f)+'';if(tx.textContent!==n){tx.textContent=n;const D={1:.37,4:.6,7:.5};let w=0;try{w=tx.getComputedTextLength()}catch(e){}dg.setAttribute('x',84+w)}}}
+  const a=rad(f);G.P=mkP([0,-8],-6,rr(-30,56),rr(-10,62),[47+46*Math.cos(rad(96)),-8+46*Math.sin(rad(96))],[47+45*Math.cos(a),-8+45*Math.sin(a)],{kn:[0,-1],el:[-1,.4]});paint(G,hx,hy);const n=Math.round(f)+'';if(tx.textContent!==n){tx.textContent=n;const D={1:.37,4:.6,7:.5};let w=0;try{w=tx.getComputedTextLength()}catch(e){}dg.setAttribute('x',X4+w)}}}
 
 {// 5 — out
- const S=scenes[4],F=700,W5=word(S,'out',300,600,F);BALL[4]=[W5.end+.141*F,600-.125*F,.125*F];el('path',{d:'M-2400 640H4400',stroke:INK,'stroke-width':9,fill:'none'},S.svg);
- const G=guy(S,{s:1.75,x:1500,sp0:330,limp:1,red:1});G.add=()=>{const[h,k]=G.P.hr,w=t=>Math.sin(S.t*3+t)*3;return `<path d="M${h-11} ${k-22}h23l-3 26h-17z" class="p" style="stroke:${INK};stroke-width:4;fill:#fff6d6"/><path d="M${h-4} ${k-28}q${w(0)-3} -7 0 -13M${h+5} ${k-28}q${w(1)+3} -7 0 -13" class="p" style="stroke:${INK};stroke-width:3"/>`};
- S.step=dt=>{follow(G,S,-40,1960,dt,960+620*Math.sin(S.t*.32));const P=G.P;P.hr=[P.n[0]+34,P.n[1]+30];paint(G,G.x,636)}}
+ const S=scenes[3],F=V?540:700,B5=V?890:600,W5=word(S,'out',V?52:300,B5,F);BALL[3]=[W5.end+.141*F,B5-.125*F,.125*F];el('path',{d:`M-2400 ${B5+40}H4400`,stroke:INK,'stroke-width':9,fill:'none'},S.svg);
+ const G=guy(S,{s:1.75,x:V?300:1500,sp0:330,red:1});G.add=()=>{const[h,k]=G.P.hr,w=t=>Math.sin(S.t*3+t)*3;return `<path d="M${h-11} ${k-22}h23l-3 26h-17z" class="p" style="stroke:${INK};stroke-width:4;fill:#fff6d6"/><path d="M${h-4} ${k-28}q${w(0)-3} -7 0 -13M${h+5} ${k-28}q${w(1)+3} -7 0 -13" class="p" style="stroke:${INK};stroke-width:3"/>`};
+ S.step=dt=>{follow(G,S,-40,VW+40,dt,V?540+380*Math.sin(S.t*.4):960+620*Math.sin(S.t*.32));const P=G.P;P.hr=[P.n[0]+34,P.n[1]+30];paint(G,G.x,B5+36)}}
 
 {// 6 — one day
- const S=scenes[5],F=470,W6=word(S,'one day',70,640,F);BALL[5]=[W6.end+.141*F,640-.125*F,.125*F];
+ const S=scenes[4],F=V?500:470,B6=V?1270:640,W6=word(S,V?'one':'one day',V?48:70,V?870:640,F),E6=V?word(S,'day',48,B6,F):W6;BALL[4]=[E6.end+.141*F,B6-.125*F,.125*F];
  const R=el('path',{class:'p',stroke:RED,'stroke-width':20,style:'cursor:pointer;pointer-events:all'},S.svg),G=guy(S,{s:1.7,red:1});let off=-99;const pop=()=>{if(S.t-off>5.5){off=S.t;G.hv=-600}};R.addEventListener('pointerdown',pop);$('wPop').onclick=pop;
  S.step=dt=>{const u=S.t-off,p=topOf(W6[2],.5),free=u<5?ss(c01(u*2.2)):1-ss(c01((u-5)*1.6));G.heal=free;G.P=mixP(walkP(0,0,0,S.t),PZ.offer,free);if(free>.9)G.P.hl[1]+=Math.sin(S.t*4)*3;
   G.add=()=>u>.3&&u<1.1?`<path d="${[-155,-132,-109,-90,-71,-48,-25].map(a=>{const w=(u-.3)/.8,x=Math.cos(rad(a)),y=Math.sin(rad(a)),q=lerp(70,96,w),e=lerp(74,122,EZ.out(w));return`M${x*q} ${y*q-168}L${x*e} ${y*e-168}`}).join('')}" class="p" style="stroke:${BLUE};stroke-width:5"/>`:'';
   const g=u<.6?1+u*3:u<5?0:ss(c01((u-5)*1.2)),c=[p[0],p[1]-150];R.setAttribute('opacity',u<.6?1-u/.6:u<5?0:1);R.setAttribute('d',g?ring('big',c,(212+8*Math.sin(S.t*2.4))*g,S.t*.25,1.6):'M0 0');paint(G,...p)}}
 
 {// 7 — soon
- const S=scenes[6],F=430,W7=word(S,'soon',84,452,F);BALL[6]=[W7.end+.141*F,452-.125*F,.125*F];const G=guy(S,{s:.98,red:1}),H=guy(S,{s:1.1});
- S.step=dt=>{G.P=mixP(PZ.offer,PZ.offer,1);G.P.hl[1]+=Math.sin(S.t*2)*4;G.P.hip[0]+=Math.sin(S.t*3)*1.5;paint(G,...topOf(W7[1]));H.P=sitP(S.t,.8);paint(H,BALL[6][0]-6,452-2*BALL[6][2]+6)}}
+ const S=scenes[5],F=V?405:430,B7=V?620:452,W7=word(S,'soon',V?48:84,B7,F);BALL[5]=[W7.end+.141*F,B7-.125*F,.125*F];const G=guy(S,{s:.98,red:1}),H=guy(S,{s:1.1});
+ S.step=dt=>{G.P=mixP(PZ.offer,PZ.offer,1);G.P.hl[1]+=Math.sin(S.t*2)*4;G.P.hip[0]+=Math.sin(S.t*3)*1.5;paint(G,...topOf(W7[1]));H.P=sitP(S.t,.8);paint(H,BALL[5][0]-6,B7-2*BALL[5][2]+6)}}
+}
 
 // ---------- the machine
-const ball=$('ball');let K=1,wOn=false,wl=0,by=0,bv=0,bs=1;const NUM=['/rcvry/audio/g/n1.mp3','/rcvry/audio/g/n2.mp3','/rcvry/audio/g/n3.mp3'];
-function fit(){K=Math.min(innerWidth/1920,innerHeight/1080);WD.style.setProperty('--k',K);let y=0;scenes.forEach(S=>{S.top=S.s.offsetTop;S.h=S.s.offsetHeight})}
-const pg=(i)=>{const S=scenes[i],b=BALL[i];return[(innerWidth-1920*K)/2+b[0]*K,S.top+(S.h-1080*K)/2+b[1]*K,b[2]*K]};
+const ball=$('ball');let K=1,wl=0,by=0,bv=0;
+function fit(){K=Math.min(innerWidth/VW,WD.querySelector('.w').offsetHeight/VH);WD.style.setProperty('--k',K);scenes.forEach(S=>{S.top=S.s.offsetTop;S.h=S.s.offsetHeight})}
+const pg=(i)=>{const S=scenes[i],b=BALL[i];return[(innerWidth-VW*K)/2+b[0]*K,S.top+(S.h-VH*K)/2+b[1]*K,b[2]*K]};
 function putBall(dt){let i=0;while(i<scenes.length-1&&scrollY>=scenes[i+1].top-1)i++;const a=pg(i),S=scenes[i];let[x,y,r]=a,q=1;if(i<scenes.length-1){const b=pg(i+1),p=(scrollY-S.top)/S.h,u=c01((p-.06)/.8);if(u>0){const f=u<.74?(u/.74)**2:1-.05*Math.sin(Math.PI*(u-.74)/.26)*(1-(u-.74)/.26);x=lerp(a[0],b[0],ss(u));y=lerp(a[1],b[1],f)-Math.sin(Math.PI*c01(u*3))*30*K;r=lerp(a[2],b[2],ss(u));q=1-.16*Math.exp(-Math.abs(u-.75)*40)}}
  bv+=3200*dt;by+=bv*dt;if(by>0){by=0;bv=bv>260?-bv*.55:0}ball.style.width=ball.style.height=2*r+'px';ball.style.transform=`translate(${(x-r).toFixed(1)}px,${(y-r+by*K).toFixed(1)}px) scale(${(2-q).toFixed(3)},${q.toFixed(3)})`}
 ball.onpointerdown=()=>{if(by>-20)bv=-1500};
-function tick(n){if(!wOn)return;const dt=cl((n-wl)/1000,0,.04);wl=n;const y0=scrollY,vh=innerHeight;
+function tick(n){const dt=cl((n-wl)/1000,0,.04);wl=n;const y0=scrollY,vh=innerHeight;
  for(const S of scenes){if(S.top+S.h<y0-60||S.top>y0+vh+60)continue;S.t+=calm.matches?0:dt;
-  for(const l of S.L){const over=S.mx>=l.x&&S.mx<l.x+l.w&&S.my>l.base-l.h-l.size*.12&&S.my<l.base+l.size*.1,to=over?l.size*.085:0;l.v+=((to-l.off)*260-l.v*15)*dt;l.off+=l.v*dt;const k=(1-l.off/l.h);if(k!==l.k){l.k=k;l.g.setAttribute('transform',`translate(${l.x.toFixed(1)} ${l.base}) scale(${(1+(1-k)*.28).toFixed(4)} ${k.toFixed(4)})`)}}
+  for(const l of S.L){const over=!S.tc&&S.mx>=l.x&&S.mx<l.x+l.w&&S.my>l.base-l.h-l.size*.12&&S.my<l.base+l.size*.1,to=over?l.size*.085:0;l.v+=((to-l.off)*260-l.v*15)*dt;l.off+=l.v*dt;const k=(1-l.off/l.h);if(k!==l.k){l.k=k;l.g.setAttribute('transform',`translate(${l.x.toFixed(1)} ${l.base}) scale(${(1+(1-k)*.28).toFixed(4)} ${k.toFixed(4)})`)}}
   for(const G of S.G){if(G.hv||G.hy<0){G.hv+=2600*dt;G.hy+=G.hv*dt;if(G.hy>=0){G.hy=0;G.hv=0}}}
   S.step(calm.matches?0:dt)}
  putBall(dt);requestAnimationFrame(tick)}
-WD.addEventListener('pointermove',e=>{for(const S of scenes){const r=S.svg.getBoundingClientRect(),y=(e.clientY-r.top)/K,x=(e.clientX-r.left)/K,inn=e.clientY>=S.s.getBoundingClientRect().top&&e.clientY<S.s.getBoundingClientRect().bottom;S.mx=inn?cl(x,0,1920):-1;S.my=inn?y:-1}});
-document.documentElement.addEventListener('pointerleave',()=>scenes.forEach(S=>{S.mx=S.my=-1}));
+// mouse: he follows the cursor. Finger: he goes where you touch and stays with you a few seconds after you let go
+let off=0;const aimAt=e=>{clearTimeout(off);for(const S of scenes){const r=S.svg.getBoundingClientRect(),q=S.s.getBoundingClientRect(),inn=e.clientY>=q.top&&e.clientY<q.bottom;S.tc=e.pointerType!=='mouse';S.mx=inn?cl((e.clientX-r.left)/K,0,VW):-1;S.my=inn?(e.clientY-r.top)/K:-1}},drop=()=>scenes.forEach(S=>{S.mx=S.my=-1}),letGo=e=>{if(e.pointerType!=='mouse'){clearTimeout(off);off=setTimeout(drop,4500)}};
+WD.addEventListener('pointermove',aimAt);WD.addEventListener('pointerdown',aimAt);WD.addEventListener('pointerup',letGo);WD.addEventListener('pointercancel',letGo);
+document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')drop()});
 WD.addEventListener('pointerdown',e=>{for(const S of scenes)if(S.mx>=0)for(const l of S.L)if(S.mx>=l.x&&S.mx<l.x+l.w&&S.my>l.base-l.h&&S.my<l.base+l.size*.05){l.v+=l.size*2.2;setTimeout(()=>{for(const G of S.G){const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(G.g.innerHTML);if(m&&+m[1]>l.x-20&&+m[1]<l.x+l.w+20&&Math.abs(+m[2]-(l.base-l.h))<l.size*.2)poke(G)}},90)}});
-function mode(){const w=wide();if(w!==wOn){wOn=W_ON=w;document.documentElement.classList.toggle('worldly',w);const f=$('lista');w?$('wForm').append(f):$('made').after(f);if(w){fit();wl=performance.now();requestAnimationFrame(tick)}else{frameUp();aim()}}else if(w)fit()}
-addEventListener('resize',mode);mode();
-if(location.hash==='#lista')setTimeout(()=>$('lista').scrollIntoView(),60);
+make();fit();wl=performance.now();requestAnimationFrame(tick);
+addEventListener('resize',()=>{if(up()!==V&&document.activeElement!==$('je')){const i=Math.max(0,scenes.findIndex(S=>S.top+S.h/2>scrollY));make();fit();scrollTo(0,scenes[i].top)}else fit()});
+document.fonts?.ready.then(fit);
+if(location.hash==='#lista')setTimeout(()=>$('lista').scrollIntoView({block:'center'}),60);
 })();
 
 </script></body></html>
