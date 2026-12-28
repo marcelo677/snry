@@ -11,7 +11,7 @@ stub='''<script>window.PRUEBA=1;if(!/[?&](r|ex)=/.test(location.search))history.
 s=re.sub(r'<script[^>]*src="/?(?:\.\./)?quesa\.js"[^>]*></script>','',s)
 h=s.index('<head>')+6 if '<head>' in s else s.index('<meta')
 s=s[:h]+stub+s[h:]
-s=re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+'<div id="fin"><b>Listo por ahora.</b><p>RCVRY no sustituye a tu médico ni a tu fisio. Si un ejercicio te duele, detente.</p><a class="k" id="finR" href="/rcvry/prueba?r=quad">Abrir la rutina</a><a href="/landing">Volver a RCVRY</a></div>',s,count=1)
+s=re.sub(r'(<body[^>]*>)',lambda m:m.group(1)+'<div id="fin"><b>Listo por ahora.</b><p>RCVRY no sustituye a tu médico ni a tu fisio. Si un ejercicio te duele, detente.</p><a class="k" id="finR" href="/rcvry/prueba?r=quad">Abrir la rutina</a><a href="/landing#lista">Avísame cuando abra</a><a href="/landing" style="border:0;text-decoration:underline;min-height:44px">Volver a RCVRY</a></div>',s,count=1)
 open('rcvry/prueba.html','w',encoding='utf-8').write(s)
 bad=re.findall(r'(?i).{25}(?:marcelo|planchart|jenny|axotla|cipro|fosfo|enterobacter|séptica|tabasco).{25}',s)
 print(len(s),'restos:',bad)

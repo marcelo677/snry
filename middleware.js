@@ -1,6 +1,6 @@
 // Puerta de entrada: lo personal solo se abre con acceso; los visitantes ven el sitio y la rutina de prueba.
 export const config = { matcher: '/((?!api/|_vercel/).*)' };
-const OPEN = [/^\/landing$/, /^\/entrar$/, /^\/rcvry\/prueba$/, /^\/(rcvry-(180|192|512)|icon-(192|512))\.png$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/, /^\/rcvry\/(audio|vendor|video)\//, /^\/favicon\.ico$/, /^\/robots\.txt$/];
+const OPEN = [/^\/landing$/, /^\/entrar$/, /^\/privacidad$/, /^\/rcvry\/prueba$/, /^\/(rcvry-(180|192|512)|icon-(192|512))\.png$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/, /^\/rcvry\/(audio|vendor|video)\//, /^\/favicon\.ico$/, /^\/robots\.txt$/];
 async function authed(req) {
   const secret = process.env.SESSION_SECRET, m = (req.headers.get('cookie') || '').match(/(?:^|;\s*)rs=([a-f0-9]{64})/);
   if (!secret || !m) return false;
