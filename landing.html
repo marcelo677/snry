@@ -496,18 +496,22 @@ const BALL=[];
 
 {// 1 — the phrase
  const S=scenes[0],F=380,A=word(S,'Make my',54,362,F),B=word(S,'knee great',54,676,F),C=word(S,'again',1920-54-1114,990,F);BALL[0]=[C.end+.141*F,990-.125*F,.125*F];
- const hero=guy(S,{s:1.05,x:900,sp0:190,limp:1,red:1}),sit=guy(S,{s:.82}),hang=guy(S,{s:.8}),sq=guy(S,{s:.78}),jp=guy(S,{s:.8,n:0,t0:0}),nap=guy(S,{s:.8});
- const JL=[5,6,7,8].map(i=>B[i]).filter(Boolean);
- S.step=dt=>{const t=S.t;
-  follow(hero,S,C[0].x+50,C[2].x+C[2].w-10,dt,1040+190*Math.sin(t*.35));paint(hero,hero.x,topOf(lay(C,hero.x))[1]);
-  sit.P=sitP(t);const y=A[5];paint(sit,y.x+y.w*.93,topOf(y)[1]);
-  hang.P=swingP(t);const h=C[4];paint(hang,B[8].x+B[8].w*.55,B[8].base-4);
-  sq.P=squatP(.5-.5*Math.cos(t*3.1));{const q=topOf(B[2],.45);paint(sq,...q)}
-  nap.P=lieP(0);{const q=topOf(A[1],.7);nap.flip=true;nap.add=()=>[0,1,2].map(i=>{const u=(t*.35+i/3)%1;return `<text x="${106+u*26}" y="${-34-u*58}" font-size="${14+u*14}" font-weight="900" style="fill:${BLUE};opacity:${Math.sin(Math.PI*u).toFixed(2)}" transform="scale(-1 1) translate(${-2*(106+u*26)-10} 0)">z</text>`}).join('');paint(nap,q[0]+40,q[1])}
-  // the show-off: letter to letter, somersault included
-  {const J=[B[5],B[6],B[7]],T=1.9,k=Math.floor(t/T),u=(t/T)%1,seq=[0,1,2,1],a=J[seq[k%4]],b=J[seq[(k+1)%4]],p=topOf(a),q=topOf(b);jp.flip=q[0]<p[0];let x=p[0],yy=p[1];jp.rot=0;
-   if(u<.45)jp.P=walkP(0,0,0,t);else if(u<.58)jp.P=mixP(PZ.stand,PZ.crouch,ss((u-.45)/.13));else if(u<.9){const w=(u-.58)/.32;x=lerp(p[0],q[0],w);yy=lerp(p[1],q[1],w)-150*4*w*(1-w);jp.rot=360*ss(c01((w-.08)/.84));jp.P=w<.5?mixP(PZ.air,PZ.tuck,c01(w*4)):mixP(PZ.tuck,PZ.crouch,c01((w-.6)/.4))}else{x=q[0];yy=q[1];jp.P=mixP(PZ.crouch,PZ.stand,ss((u-.9)/.1));if(u<.92)b.v+=60*dt*60}
-   paint(jp,x,yy)}}}
+ // one person, the whole phrase: walks after the pointer, jumps from line to line, sits on the top one
+ const LN=[A,B,C],LIM=[[790,1345],[95,1840],[850,1790]],near=(a,x)=>a.reduce((m,l)=>{const d=x<l.x?l.x-x:x>l.x+l.w?x-l.x-l.w:0;return d<m[0]?[d,l]:m},[1e9,null])[1];
+ const H=guy(S,{s:1.12,x:1000,sp0:300,limp:1,red:1}),TOUR=[[2,1500],[2,1000],[1,1250],[0,1230],[1,900],[1,330],[1,1000]];let li=2,y=topOf(near(C,1000))[1],J=null,sat=0,ti=0,tw=0,last=-1;
+ S.step=dt=>{const t=S.t;H.rot=0;let tl,tx;
+  if(S.mx>=0){tl=S.my<300?0:S.my<640?1:2;tx=S.mx;tw=t+2.5}else{if(t>tw){ti=(ti+1)%TOUR.length;tw=t+4.6}[tl,tx]=TOUR[ti]}
+  if(J){J.u+=dt/J.T;const u=Math.min(1,J.u),a=.2,b=.86;
+   if(u<a){H.P=mixP(J.from,PZ.crouch,ss(u/a))}
+   else if(u<b){const w=(u-a)/(b-a);H.x=lerp(J.x0,J.x1,w);y=lerp(J.y0,J.y1,w)-J.h*4*w*(1-w);if(J.roll)H.rot=360*ss(c01((w-.12)/.76));H.P=J.roll?(w<.5?mixP(PZ.crouch,PZ.tuck,c01(w*4)):mixP(PZ.tuck,PZ.crouch,c01((w-.6)/.4))):mixP(PZ.crouch,PZ.air,Math.sin(Math.PI*w))}
+   else{if(!J.hit){J.hit=1;near(LN[J.l],J.x1).v+=900}H.x=J.x1;y=topOf(near(LN[J.l],H.x))[1];H.P=mixP(PZ.crouch,J.l?PZ.stand:sitP(t),ss((u-b)/(1-b)))}
+   if(J.u>=1){li=J.l;sat=0;H.v=0;J=null}}
+  else{const x1=cl(tx,...LIM[tl]),jump=x=>{const q=topOf(near(LN[tl],x))[1];J={u:0,T:tl===li?.8:1,l:tl,x0:H.x,x1:x,y0:y,y1:q,h:q<y-60?70:tl===li?90:120,roll:tl>li,from:H.P};H.flip=x<H.x};
+   if(li===0){sat+=dt;H.P=sitP(t);y=topOf(near(A,H.x))[1];if(sat>.5&&(tl!==0||Math.abs(x1-H.x)>150))jump(tl?cl(H.x+cl(x1-H.x,-240,240),...LIM[tl]):x1)}
+   else{const gx=tl===li?x1:cl(x1,LIM[li][0],LIM[li][1]),d=gx-H.x;if(tl!==li&&Math.abs(d)<230){H.P=H.P||PZ.stand;jump(x1)}
+    else{const v=Math.abs(d)<14?0:Math.sign(d)*Math.min(H.sp0,Math.abs(d)*2.2);H.v=lerp(H.v||0,v,1-Math.exp(-dt*7));H.x+=H.v*dt;if(Math.abs(H.v)>8)H.flip=H.v<0;H.ph=(H.ph||0)+Math.abs(H.v)*dt/(H.s*19);H.P=walkP(H.ph,c01(Math.abs(H.v)/(H.sp0*.6)),1,t);
+     const q=topOf(near(LN[li],H.x))[1];y=lerp(y,q,1-Math.exp(-dt*16))}}}
+  paint(H,H.x,y)}}
 
 {// 2 — wait
  const S=scenes[1],W2=word(S,'wait',84,560,700);BALL[1]=[W2.end+.141*700,560-.125*700,.125*700];
