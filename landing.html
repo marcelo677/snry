@@ -69,10 +69,32 @@ footer{padding:26px 0 32px;display:flex;justify-content:space-between;gap:16px;b
  .duo.b{padding:26px 0 56px}.phone{align-self:stretch;max-width:320px;margin-top:6px;border-width:5px;border-radius:28px}.phone img{aspect-ratio:390/346;object-fit:cover;object-position:0 56%}
  body:has(.row input:focus) .pin{position:relative}
 }
+
+#world{display:none;position:relative;overflow:hidden}.worldly #world{display:block}.worldly main{display:none}
+.w{position:relative;height:100svh;pointer-events:none}.fit{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--k,1))}
+.fit{pointer-events:none}.fit>*{position:absolute;pointer-events:auto}.fit>svg{pointer-events:none}.guy{pointer-events:auto}.fit>svg{inset:0;width:1920px;height:1080px;overflow:visible;user-select:none;-webkit-user-select:none}.fit>svg text{font-family:Gab,sans-serif;letter-spacing:-.008em}
+.guy{cursor:pointer}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#ball{position:absolute;left:0;top:0;border-radius:50%;background:var(--ink);cursor:pointer;transform-origin:50% 100%;will-change:transform}
+.t{display:grid;gap:22px;justify-items:start;font-size:35px;line-height:1.36}.t h2{font-size:78px}.t h2.m{font-size:56px}.t p.s{font-size:25px}.fit .btn{font-size:32px;min-height:88px;padding:0 48px;border-radius:44px}
+.go{display:flex;align-items:center;gap:26px;font-weight:900;font-size:46px;line-height:1.05;text-decoration:none}.go path{fill:none;stroke:var(--blue);stroke-width:5.500;stroke-linecap:round;stroke-linejoin:round}.go svg{transition:transform .2s cubic-bezier(.23,1,.32,1)}.go:hover svg{transform:translateY(8px)}
+#wDale{width:466px;height:196px;border:0;border-radius:98px;background:var(--ink);color:var(--y);font:900 104px Gab,sans-serif;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}#wDale:active,#wDale.on{transform:scale(.95)}
+#wPop{all:unset;cursor:pointer}#wPop:focus-visible{outline:4px solid var(--blue);outline-offset:6px}
+#wForm .b{min-height:0;display:block}#wForm h2{font-size:56px}#wForm p,#wForm label{font-size:26px;margin-top:14px;max-width:none}#wForm .row input,#wForm .row .btn{min-height:84px;font-size:28px}#wForm .row{flex-direction:row}#wForm .row .btn{width:auto}#wForm .small{font-size:22px}#wForm .err{min-height:0;margin:0}#wForm form{max-width:none}
+.worldly header{padding:16px 40px}
 </style></head><body>
 <script>document.documentElement.dataset.l=/^es/i.test(navigator.language||'')?'es':'en'</script>
 <a class="skip" href="#c"><span lang="en">Skip to content</span><span lang="es">Ir al contenido</span></a>
 <header><span class="mark">RCVRY</span><a class="in" href="/rcvry/"><span lang="en">Log in</span><span lang="es">Entrar</span></a><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-set="en">EN</button><button type="button" data-set="es">ES</button></div></header>
+<div id="world"><div id="ball" aria-hidden="true"></div>
+<section class="w" aria-label="Make my knee great again."><h1 class="vh">Make my knee great again.</h1><div class="fit"><a class="go" href="#w2" style="left:60px;top:842px"><span lang="en">Touch anything.<br>Then go down.</span><span lang="es">Toca todo.<br>Luego baja.</span><svg viewBox="0 0 48 64" width="62" height="82" aria-hidden="true"><path d="M24 5c-2 16 2 32 0 52M7 40c6 5 12 11 17 18 4-8 10-14 17-19"/></svg></a></div></section>
+<section class="w" id="w2"><div class="fit"><div class="t" style="left:84px;top:680px;width:1080px"><h2><span lang="en">Knee rehab that waits for you.</span><span lang="es">Rehabilitación de rodilla que te espera.</span></h2><p><span lang="en">It explains each exercise out loud, goes quiet, and starts when you say «dale». That’s Spanish for “go”.</span><span lang="es">Te explica cada ejercicio con voz, se calla, y empieza cuando dices «dale».</span></p><a class="btn" href="/rcvry/prueba?r=quad"><span lang="en">Try a routine</span><span lang="es">Probar una rutina</span></a></div>
+<button type="button" id="wDale" style="left:1370px;top:760px">Dale</button></div></section>
+<section class="w"><div class="fit"><div class="t" style="left:300px;top:792px;width:1200px"><h2><span lang="en">Missing the jump is fine.</span><span lang="es">Fallar el salto está bien.</span></h2><p><span lang="en">No points, no streaks to break, no alerts designed to drag you back. Every day starts from zero, and a rest day counts too.</span><span lang="es">Aquí no hay puntos, ni rachas que se rompen, ni avisos pensados para que vuelvas. Cada día empieza de cero y un día de descanso también cuenta.</span></p></div></div></section>
+<section class="w"><div class="fit"><div class="t" style="left:84px;top:750px;width:1240px"><h2><span lang="en">Your physio sees your day on one screen.</span><span lang="es">Tu fisio ve tu día en una pantalla.</span></h2><p><span lang="en">Pain, degrees, what you did and when. The knee’s angle is measured on your own photo. Move the cursor and he’ll bend his.</span><span lang="es">Dolor, grados, qué hiciste y a qué hora. Los grados se miden sobre tu propia foto. Mueve el cursor y él dobla la suya.</span></p></div></div></section>
+<section class="w"><div class="fit"><div class="t" style="left:300px;top:720px;width:1200px"><h2><span lang="en">The prize is going out.</span><span lang="es">El premio es salir.</span></h2><p><span lang="en">Finish the day’s work and you’ve earned an affogato, a matcha, a coffee. While you’re out, the app asks nothing of you.</span><span lang="es">Cuando terminas lo del día te ganas un affogato, un matcha, un café. Mientras estás afuera, la app no te pide nada.</span></p></div></div></section>
+<section class="w"><div class="fit"><div class="t" style="left:70px;top:770px;width:1240px"><h2><button type="button" id="wPop"><span lang="en">One day, the circle goes away.</span><span lang="es">Un día, el círculo se va.</span></button></h2><p><span lang="en">We won’t promise you the date. We’ll keep you company until then.</span><span lang="es">No te prometemos la fecha. Te acompañamos hasta entonces.</span></p></div></div></section>
+<section class="w"><div class="fit"><div id="wForm" style="left:84px;top:548px;width:900px"></div><div class="t" style="left:1140px;top:548px;width:700px"><h2 class="m"><span lang="en">Made by a patient, halfway through his own rehab.</span><span lang="es">Hecha por un paciente, a mitad de su rehabilitación.</span></h2><a class="btn" href="/rcvry/prueba?r=quad"><span lang="en">Try a routine</span><span lang="es">Probar una rutina</span></a><p class="s"><span lang="en">RCVRY doesn’t replace your doctor or your physio. If you’ve just had surgery, ask them before you start, and stop if an exercise hurts.</span><span lang="es">RCVRY no sustituye a tu médico ni a tu fisio. Si te acaban de operar, pregúntales antes de empezar, y detente si un ejercicio te duele.</span></p></div></div></section>
+</div>
 <main>
 <div class="pin" id="pin"></div>
 <div class="col" id="c">
@@ -96,7 +118,7 @@ footer{padding:26px 0 32px;display:flex;justify-content:space-between;gap:16px;b
   <div><dt><span lang="en">Flexion</span><span lang="es">Flexión</span></dt><dd>118°</dd><small><span lang="en">4° better</span><span lang="es">4° mejor</span></small></div>
  </dl><p class="small"><span lang="en">Example with sample data.</span><span lang="es">Ejemplo con datos de muestra.</span></p></section>
 <section class="b"><h2><span lang="en">One day, the circle goes away.</span><span lang="es">Un día, el círculo se va.</span></h2><p><span lang="en">We won’t promise you the date. We’ll keep you company until then.</span><span lang="es">No te prometemos la fecha. Te acompañamos hasta entonces.</span></p></section>
-<section class="b"><h2><span lang="en">Made by a patient, halfway through his own rehab.</span><span lang="es">Hecha por un paciente, a mitad de su rehabilitación.</span></h2>
+<section class="b" id="made"><h2><span lang="en">Made by a patient, halfway through his own rehab.</span><span lang="es">Hecha por un paciente, a mitad de su rehabilitación.</span></h2>
  <p><span lang="en">RCVRY started as an app for a single knee. Today you can try a full routine with the voice.</span><span lang="es">RCVRY empezó como una app para una sola rodilla. Hoy puedes probar una rutina completa con la voz.</span></p>
  <a class="btn" href="/rcvry/prueba?r=quad"><span lang="en">Try a routine</span><span lang="es">Probar una rutina</span></a>
  <p class="small"><span lang="en">RCVRY doesn’t replace your doctor or your physio. If you’ve just had surgery, ask them before you start, and stop if an exercise hurts.</span><span lang="es">RCVRY no sustituye a tu médico ni a tu fisio. Si te acaban de operar, pregúntales antes de empezar, y detente si un ejercicio te duele.</span></p></section>
@@ -348,14 +370,14 @@ const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: 
 // one poster, one character: he climbs as the page scrolls
 const pin=stage($('pin'),'Make my knee great again. A pen-drawn character with a circled knee climbs the letters as you scroll.'),blocks=[...document.querySelectorAll('.b')];
 const HANG=M[10]+2,SEG=[null,[M[2],M[4]],[M[4],M[5]],[M[5],M[6]],[M[6],M[8]],[M[8],M[10]],[M[10],HANG],[HANG,M[11]],[M[11],TADA+1.1],[TADA+1.1,TADA+1.1],[TADA+1.1,TADA+1.1]];
-let cur=0,tgt=0,run=false,pl=0,idle=0;
+let W_ON=false,cur=0,tgt=0,run=false,pl=0,idle=0;
 const small=()=>innerWidth<=820;
 const show=t=>pin.draw(t);
 const frameUp=()=>{const m=small();pin.svg.setAttribute('viewBox',m?'72 78 1012 1648':'0 30 1080 1720');pin.svg.setAttribute('preserveAspectRatio',m?'xMinYMid meet':'xMidYMid meet')};
 function where(){const line=innerHeight*(small()?.95:.8);let t=null;for(let i=1;i<blocks.length;i++){const r=blocks[i].getBoundingClientRect(),p=cl((line-r.top)/r.height);if(p>0)t=calm.matches?(p>.35?SEG[i][1]:(t??0)):lerp(SEG[i][0],SEG[i][1],p)}return t}
-function aim(){const w=where();if(scrollY>8)idle=99;tgt=w??(idle===99?M[2]:tgt);if(calm.matches){cur=w??0;show(cur);return}wake()}
+function aim(){if(W_ON)return;const w=where();if(scrollY>8)idle=99;tgt=w??(idle===99?M[2]:tgt);if(calm.matches){cur=w??0;show(cur);return}wake()}
 function wake(){if(!run){run=true;pl=performance.now();requestAnimationFrame(frame)}}
-function frame(n){const dt=Math.min(.05,(n-pl)/1000);pl=n;
+function frame(n){if(W_ON){run=false;return}const dt=Math.min(.05,(n-pl)/1000);pl=n;
  // before the first scroll he tries the bad leg by himself, twice
  if(where()===null&&idle<2){cur+=dt*SPEED*.9;if(cur>=M[2]){cur=0;idle++}show(cur);if(idle<2){requestAnimationFrame(frame);return}tgt=cur=0}
  const gap=tgt-cur;cur+=gap*(1-Math.exp(-dt*7));if(Math.abs(gap)<.004)cur=tgt;show(cur);
@@ -388,5 +410,165 @@ $('jf').onsubmit=async e=>{e.preventDefault();if(jb.getAttribute('aria-busy')===
   else bad('It didn’t save. Try again in a moment.','No se guardó. Intenta otra vez en un momento.')}
  catch(x){bad('It didn’t save. Check your connection and try again.','No se guardó. Revisa tu conexión y vuelve a intentar.')}
  jb.removeAttribute('aria-busy')};
+(()=>{
+// ---------- the world (desktop): letters are the ground, pen people live on them, the full stop falls from screen to screen
+const RIG=function(){const keys=[],fx=[];let T=0;
+// pose: hip, angle of the spine (0 = up, + = leaning right), hands and feet. Points: [x,y] on the page, or {r:[dx,dy]} from neck (hands) / hip (feet)
+function K(d,hip,ang,hl,hr,fl,fr,o={}){T+=d;const n=[hip[0]+TORSO*Math.sin(rad(ang)),hip[1]-TORSO*Math.cos(rad(ang))];
+ const h=p=>p.r?[n[0]+p.r[0],n[1]+p.r[1]]:p,f=p=>p.r?[hip[0]+p.r[0],hip[1]+p.r[1]]:p;
+ const prev=keys[keys.length-1]||{face:1};
+ keys.push({t:T,hip,n,hl:h(hl),hr:h(hr),fl:f(fl),fr:f(fr),e:o.e||'io',face:o.f??prev.face,kn:o.kn,el:o.el,lift:o.lift||0,look:o.look??0,dot:o.dot||[0,0,1]});return T}
+const hold=(d,o={})=>{const p=keys[keys.length-1];T+=d;keys.push({...p,...o,t:T,lift:0})};
+const FX=(type,at,dur,o={})=>fx.push({type,t:at,d:dur,...o});
+const r=(x,y)=>({r:[x,y]});
+
+const H0=1e9,HEAL=1e9+1,HURT=1e9+2,END=1e9;
+const rng=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=(Math.imul(h,1664525)+1013904223)|0;return(h>>>0)/2147483648-1}};
+const WOB={};const W=(k,n,a)=>WOB[k]||(WOB[k]=(g=>Array.from({length:n},()=>[g()*a,g()*a]))(rng(k)));
+const smooth=p=>{let d=`M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;for(let i=1;i<p.length-1;i++)d+=` Q${p[i][0].toFixed(1)} ${p[i][1].toFixed(1)} ${((p[i][0]+p[i+1][0])/2).toFixed(1)} ${((p[i][1]+p[i+1][1])/2).toFixed(1)}`;const e=p[p.length-1];return d+` L${e[0].toFixed(1)} ${e[1].toFixed(1)}`};
+// two wobbly pen lines per limb; the wobble belongs to the limb, so nothing flickers
+function limb(k,a,b,w0=6.4,w1=5.2){const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,u=[dx/n,dy/n];let d='';
+ for(const g of[1,-1]){const w=W(k+g,6,1.5),p=[];for(let i=0;i<6;i++){const t=i/5*1.04-.02,s=lerp(w0,w1,i/5)*g+w[i][0];p.push([a[0]+dx*t-u[1]*s,a[1]+dy*t+u[0]*s])}d+=smooth(p)}return d}
+function ring(k,c,R0,rot,turns=1.25){const N=Math.round(18*turns),w=W(k,N+1,1),p=[];for(let i=0;i<=N;i++){const a=rot+i/18*6.283,q=R0*(1+w[i][0]*.05)+i*.05;p.push([c[0]+q*Math.cos(a),c[1]+q*Math.sin(a)])}return smooth(p)}
+function hatch(k,a,b,keep=1){const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n,w=W(k,12,1);let d='';for(let i=0,t=7;t<(n-9)*keep;i++,t+=5.6){const q=6.4+w[i%12][0],x=a[0]+ux*t,y=a[1]+uy*t;d+=`M${(x+uy*q+ux*3).toFixed(1)} ${(y-ux*q+uy*3).toFixed(1)}L${(x-uy*q-ux*3).toFixed(1)} ${(y+ux*q-uy*3).toFixed(1)}`}return d}
+function ik(a,b,l1,l2,pref){let dx=b[0]-a[0],dy=b[1]-a[1],D=Math.hypot(dx,dy)||1;const mx=(l1+l2)*.995;let end=b;if(D>mx){const s=Math.min(D/mx,1.1);l1*=s;l2*=s;if(D>(l1+l2)*.995){const q=(l1+l2)*.995/D;end=[a[0]+dx*q,a[1]+dy*q];dx*=q;dy*=q;D*=q}}
+ const c=cl((l1*l1+D*D-l2*l2)/(2*l1*D),-1,1),h=l1*Math.sqrt(1-c*c),m=[a[0]+dx/D*l1*c,a[1]+dy/D*l1*c],p=[-dy/D,dx/D],s0=p[0]*pref[0]+p[1]*pref[1]>=0?1:-1,s=pref.s??s0;return[[m[0]+p[0]*h*s,m[1]+p[1]*h*s],end,s0]}
+let PX=null;function pose(t){if(PX)return PX(t);let i=1;while(i<keys.length-1&&keys[i].t<t)i++;const a=keys[i-1],b=keys[i],u=cl((t-a.t)/Math.max(1e-6,b.t-a.t)),e=EZ[b.e](u),P={};
+ for(const k of['hip','n','hl','hr','fl','fr']){P[k]=[lerp(a[k][0],b[k][0],e),lerp(a[k][1],b[k][1],e)];if(b.lift&&/^[hf]/.test(k)&&k!=='hip'&&Math.hypot(a[k][0]-b[k][0],a[k][1]-b[k][1])>18)P[k][1]-=b.lift*Math.sin(Math.PI*e)}
+ // keep the spine its true length while it turns
+ const dx=P.n[0]-P.hip[0],dy=P.n[1]-P.hip[1],D=Math.hypot(dx,dy)||1;P.n=[P.hip[0]+dx/D*TORSO,P.hip[1]+dy/D*TORSO];
+ P.face=u>.5?b.face:a.face;P.kn=b.kn||[P.face,-.25];P.el=b.el||[-P.face,.7];P.dot=[0,1,2].map(j=>lerp(a.dot[j],b.dot[j],e));P.look=lerp(a.look,b.look,e);
+ for(const f of fx)if(f.type==='shake'&&t>=f.t&&t<f.t+f.d){const s=f.a*Math.sin(t*78)*(1-(t-f.t)/f.d*.6),c=f.a*Math.cos(t*63)*.5;P.hip[0]+=s;P.n[0]-=s*.7;P.hip[1]+=c;P.fr[0]+=0}
+ return P}
+const LIMBS=[['fl','kn',TH,SH],['fr','kn',TH,SH],['hl','el',UA,FA],['hr','el',UA,FA]];
+// a joint that changes sides swings through instead of snapping
+function bends(t){return LIMBS.map(([k,b,l1,l2])=>{let q=0,n=0;for(let d=-.1;d<=.101;d+=.025){const P=pose(cl(t+d,0,END)),up=[(P.n[0]-P.hip[0])/TORSO,(P.n[1]-P.hip[1])/TORSO],a=k[0]==='f'?P.hip:[P.n[0]-up[0]*7,P.n[1]-up[1]*7];q+=ik(a,P[k],l1,l2,P[b])[2];n++}return q/n})}
+function draw(t){const P=pose(cl(t,0,END)),B=bends(t),w=(v,s)=>Object.assign([...v],{s});const up=[(P.n[0]-P.hip[0])/TORSO,(P.n[1]-P.hip[1])/TORSO];
+ const sh=[P.n[0]-up[0]*7,P.n[1]-up[1]*7];
+ const [k1,f1]=ik(P.hip,P.fl,TH,SH,w(P.kn,B[0])),[k2,f2]=ik(P.hip,P.fr,TH,SH,w(P.kn,B[1])),[e1,h1]=ik(sh,P.hl,UA,FA,w(P.el,B[2])),[e2,h2]=ik(sh,P.hr,UA,FA,w(P.el,B[3]));
+ const hd=[P.n[0]+up[0]*HO+P.look*7*P.face*-1,P.n[1]+up[1]*HO+Math.abs(P.look)*2];
+ const foot=(k,kn,f)=>{const dx=f[0]-kn[0],dy=f[1]-kn[1],D=Math.hypot(dx,dy)||1,s=(P.kn[0]*-dy+P.kn[1]*dx)>=0?1:-1;const q=[-dy/D*s,dx/D*s];return smooth([[f[0]-q[0]*3,f[1]-q[1]*3],[f[0]+q[0]*7,f[1]+q[1]*7+W(k,1,1)[0][0]],[f[0]+q[0]*15,f[1]+q[1]*15]])};
+ const A1=limb('ua1',sh,e1,5.4,4.8)+limb('fa1',e1,h1,4.8,4),A2=limb('ua2',sh,e2,5.4,4.8)+limb('fa2',e2,h2,4.8,4),
+  G1=limb('th1',P.hip,k1)+limb('sh1',k1,f1,5.6,4.4)+foot('ft1',k1,f1),G2=limb('th2',P.hip,k2,6.8,6)+limb('sh2',k2,f2,5.6,4.4)+foot('ft2',k2,f2),
+  TO=limb('torso',P.n,P.hip,6.2,6),HE=ring('head',hd,HR,Math.atan2(up[1],up[0]));
+ const pulse=fx.some(f=>f.type==='pain'&&t>=f.t&&t<f.t+f.d)?1+.16*Math.abs(Math.sin(t*16)):1;
+ const hu=t<HURT?cl((t-H0)/(HEAL-H0)):1-cl((t-HURT)/1.2),pop=t<HURT?cl((t-HEAL)/.38):1-cl((t-HURT)/.3);
+ let red=(hu<1?hatch('hat',P.hip,k2,1-hu):'')+(pop<1?ring('knee',k2,16*pulse+46*EZ.out(pop),.6,1.5):''),extra='',blue='';
+ for(const f of fx){const u=(t-f.t)/f.d;if(u<0||u>=1)continue;const g=EZ.out(u),ray=(c,as,r0,r1)=>as.map(a=>{const x=Math.cos(rad(a)),y=Math.sin(rad(a));return`M${(c[0]+x*lerp(r0,r1-4,u)).toFixed(1)} ${(c[1]+y*lerp(r0,r1-4,u)).toFixed(1)}L${(c[0]+x*lerp(r0,r1,g)).toFixed(1)} ${(c[1]+y*lerp(r0,r1,g)).toFixed(1)}`}).join('');
+  if(f.type==='pain'){const a0=Math.atan2(k2[1]-P.hip[1],k2[0]-P.hip[0])*180/Math.PI;extra+=ray(k2,[a0-62,a0-22,a0+22,a0+62],24,46)}
+  if(f.type==='snap')extra+=ray([f.x,f.y],[-150,-110,-70,-30],12,34);
+  if(f.type==='miss')extra+=ray([f.x,f.y],[-120,-90,-60],8,24);
+  if(f.type==='tada')blue+=ray([801,-20],[-155,-132,-109,-90,-71,-48,-25],74,112);
+  if(f.type==='puff')extra+=ray([f.x,f.y],[20,60,100],6,26);
+  if(f.type==='sweat')for(const [a,o] of[[-150,0],[-100,.12],[-40,.05]]){const v=cl((u-o)/.8);if(v<=0||v>=1)continue;const x=hd[0]+Math.cos(rad(a))*(22+22*v),y=hd[1]+Math.sin(rad(a))*(22+14*v)+34*v*v;blue+=`M${x.toFixed(1)} ${y.toFixed(1)}q-4 7 0 10q5 -3 0 -10`}
+  if(f.type==='swoosh'){extra+=''}}
+ return{pop,L:[A1,G1,TO,G2,A2,HE],red,blue,extra,dot:P.dot}}
+;return{draw,proc:f=>{PX=f}}};
+const WD=$('world'),wide=()=>innerWidth>=1024&&innerHeight>=560;
+const c01=x=>cl(x),ss=u=>u*u*(3-2*u),rr=(x,y)=>({r:[x,y]});
+const mkP=(hip,ang,hl,hr,fl,fr,o={})=>{const n=[hip[0]+TORSO*Math.sin(rad(ang)),hip[1]-TORSO*Math.cos(rad(ang))],q=p=>p.r?[n[0]+p.r[0],n[1]+p.r[1]]:p;return{hip,n,hl:q(hl),hr:q(hr),fl,fr,face:1,kn:o.kn||[1,-.25],el:o.el||[-1,.7],dot:[0,0,1],look:o.look||0}};
+const PZ={stand:mkP([0,-92],0,rr(-18,62),rr(20,62),[-12,0],[14,0]),crouch:mkP([-16,-52],34,rr(-34,34),rr(-20,48),[-12,0],[14,0]),air:mkP([0,-104],-4,rr(-44,-46),rr(40,-54),[-22,-22],[26,-30]),
+ tuck:mkP([0,-96],28,rr(30,44),rr(34,36),[20,-72],[26,-64]),offer:mkP([-4,-91],-8,rr(-34,-56),rr(30,-60),[-2,0],[84,-84]),flop:mkP([0,-7],8,rr(-30,60),rr(36,58),[70,0],[84,-3],{kn:[0,-1],el:[0,1]})};
+const mixP=(a,b,u)=>{const P={...b};for(const k of['hip','n','hl','hr','fl','fr'])P[k]=[lerp(a[k][0],b[k][0],u),lerp(a[k][1],b[k][1],u)];for(const k of['kn','el'])P[k]=[lerp(a[k][0],b[k][0],u),lerp(a[k][1],b[k][1],u)];const dx=P.n[0]-P.hip[0],dy=P.n[1]-P.hip[1],D=Math.hypot(dx,dy)||1;P.n=[P.hip[0]+dx/D*TORSO,P.hip[1]+dy/D*TORSO];return P};
+// walking: ph = phase, a = how much he is moving, limp on the bad leg
+const walkP=(ph,a,limp,t)=>{const leg=(o,s)=>{const u=((ph/6.283+o)%1+1)%1,st=limp&&s?.42:.58;return u<st?[lerp(30,-30,u/st)*a+(s?12:-12)*(1-a),0]:[lerp(-30,30,ss((u-st)/(1-st)))*a+(s?12:-12)*(1-a),-24*Math.sin(Math.PI*(u-st)/(1-st))*a]},w=Math.sin(ph)*a,dip=limp?7*Math.max(0,Math.sin(ph+3.4))*a:0,br=Math.sin(t*2.2)*1.4*(1-a);
+ return mkP([0,-91+dip+Math.abs(w)*3+br*.5],4+7*a+dip*.8,rr(-6+30*w-12*(1-a),60+br),rr(10-30*w+10*(1-a),60+br),leg(0,0),leg(.5,1))};
+const swingP=t=>{const a=.34*Math.sin(t*2.3),b=.5*Math.sin(t*2.3-.45),c=.75*Math.sin(t*2.3-.85),d=(p,q,l)=>[p[0]+Math.sin(q)*l,p[1]+Math.cos(q)*l],sh=d([0,0],a,64),n=sh,hip=d(n,b,TORSO),f=d(hip,c,86);return{hip,n,hl:[-15,0],hr:[15,0],fl:[f[0]-8,f[1]-3],fr:[f[0]+9,f[1]],face:1,kn:[1,.1],el:[1,0],dot:[0,0,1],look:0}};
+const sitP=(t,k=1)=>{const f=a=>[46+Math.sin(a)*44,-6+Math.cos(a)*44];return mkP([0,-8],-7+3*Math.sin(t*1.1),rr(-26,60),rr(24,56),f(.4*Math.sin(t*2.6)*k),f(.4*Math.sin(t*2.6+2)*k),{kn:[0,-1],el:[-1,.4]})};
+const lieP=u=>mkP([0,-8],89,rr(-44,10),rr(-60,4),[-62,-1],[-88,lerp(-3,-44,u)],{kn:[0,-1],el:[0,-1]});
+const squatP=u=>mixP(PZ.stand,mkP([-34,-48],36,rr(64,2),rr(64,8),[-12,0],[14,0]),ss(u));
+const ADV={M:.845,a:.516,k:.544,e:.516,m:.827,y:.55,n:.543,g:.533,r:.374,t:.418,i:.262,w:.777,o:.549,p:.559,s:.457,u:.543,d:.56,' ':.252};
+const ASC={M:.69,k:.69,t:.625,i:.75,d:.69};
+const NS='http://www.w3.org/2000/svg',el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+const scenes=[...WD.querySelectorAll('.w')].map(s=>{const svg=el('svg',{viewBox:'0 0 1920 1080','aria-hidden':'true'});s.querySelector('.fit').prepend(svg);return{s,svg,L:[],G:[],top:0,on:false,mx:-1,my:-1,t:0}});
+function word(S,str,x,base,size){const a=[];for(const c of str){const w=(ADV[c]??.54)*size;if(c!==' '){const g=el('g',{transform:`translate(${x} ${base})`},S.svg),t=el('text',{x:0,y:0,'font-size':size,'font-weight':900,fill:INK},g);t.textContent=c;const l={g,x,w,base,h:(ASC[c]||.516)*size,size,off:0,v:0,drag:0};S.L.push(l);a.push(l)}x+=w}a.end=x;return a}
+// a person: at() gives where they stand, pose(t) what they do
+function guy(S,o){const g=el('g',{class:'guy'},S.svg),R=RIG(),G={g,R,S,hy:0,hv:0,sp:0,s:1,flip:false,...o};R.proc(t=>G.P);g.addEventListener('pointerdown',e=>{e.stopPropagation();poke(G)});S.G.push(G);return G}
+const poke=G=>{if(G.hy>=0)G.hv=-820;G.hit&&G.hit()};
+const path=(d,c,w,f)=>`<path d="${d}" class="p" style="stroke:${c};stroke-width:${w}${f?';fill:'+f:''}"/>`;
+function paint(G,x,y){const d=G.R.draw(.5),h=q=>path(q,'#ffd23f',G.s>1.3?9.5:15),b=(q,f)=>path(q,BLUE,4.8,f&&'#ffd23f');let g='';d.L.forEach((q,i)=>{g+=h(q)+b(q,i===5);if(i===3&&G.red)g+=`<g opacity="${1-(G.heal||0)}">${path(d.red,RED,4.8)}</g>`});if(G.add)g+=G.add();
+ G.g.innerHTML=`<g transform="translate(${x.toFixed(1)} ${(y+G.hy).toFixed(1)}) scale(${G.flip?-G.s:G.s} ${G.s}) rotate(${(G.rot||0).toFixed(1)} 0 -100)"><rect x="-60" y="-190" width="120" height="200" fill="transparent"/>${g}</g>`}
+const topOf=(l,f=.5)=>[l.x+l.w*f,l.base-l.h+l.off];
+const lay=(a,x)=>{for(const l of a)if(x>=l.x&&x<l.x+l.w)return l;return x<a[0].x?a[0]:a[a.length-1]};
+// follows the pointer along a stretch of ground
+const follow=(G,S,x0,x1,dt,idle)=>{const to=S.mx<0?idle:cl(S.mx,x0,x1),d=to-G.x,v=Math.abs(d)<14?0:Math.sign(d)*Math.min(G.sp0,Math.abs(d)*2.2);G.v=lerp(G.v||0,v,1-Math.exp(-dt*7));G.x+=G.v*dt;if(Math.abs(G.v)>8)G.flip=G.v<0;const a=c01(Math.abs(G.v)/(G.sp0*.6));G.ph=(G.ph||0)+Math.abs(G.v)*dt/(G.s*19);G.P=walkP(G.ph,a,G.limp,S.t)};
+const BALL=[];
+
+{// 1 — the phrase
+ const S=scenes[0],F=380,A=word(S,'Make my',54,362,F),B=word(S,'knee great',54,676,F),C=word(S,'again',1920-54-1114,990,F);BALL[0]=[C.end+.141*F,990-.125*F,.125*F];
+ const hero=guy(S,{s:1.05,x:900,sp0:190,limp:1,red:1}),sit=guy(S,{s:.82}),hang=guy(S,{s:.8}),sq=guy(S,{s:.78}),jp=guy(S,{s:.8,n:0,t0:0}),nap=guy(S,{s:.8});
+ const JL=[5,6,7,8].map(i=>B[i]).filter(Boolean);
+ S.step=dt=>{const t=S.t;
+  follow(hero,S,C[0].x+50,C[2].x+C[2].w-10,dt,1040+190*Math.sin(t*.35));paint(hero,hero.x,topOf(lay(C,hero.x))[1]);
+  sit.P=sitP(t);const y=A[5];paint(sit,y.x+y.w*.93,topOf(y)[1]);
+  hang.P=swingP(t);const h=C[4];paint(hang,B[8].x+B[8].w*.55,B[8].base-4);
+  sq.P=squatP(.5-.5*Math.cos(t*3.1));{const q=topOf(B[2],.45);paint(sq,...q)}
+  nap.P=lieP(0);{const q=topOf(A[1],.7);nap.flip=true;nap.add=()=>[0,1,2].map(i=>{const u=(t*.35+i/3)%1;return `<text x="${106+u*26}" y="${-34-u*58}" font-size="${14+u*14}" font-weight="900" style="fill:${BLUE};opacity:${Math.sin(Math.PI*u).toFixed(2)}" transform="scale(-1 1) translate(${-2*(106+u*26)-10} 0)">z</text>`}).join('');paint(nap,q[0]+40,q[1])}
+  // the show-off: letter to letter, somersault included
+  {const J=[B[5],B[6],B[7]],T=1.9,k=Math.floor(t/T),u=(t/T)%1,seq=[0,1,2,1],a=J[seq[k%4]],b=J[seq[(k+1)%4]],p=topOf(a),q=topOf(b);jp.flip=q[0]<p[0];let x=p[0],yy=p[1];jp.rot=0;
+   if(u<.45)jp.P=walkP(0,0,0,t);else if(u<.58)jp.P=mixP(PZ.stand,PZ.crouch,ss((u-.45)/.13));else if(u<.9){const w=(u-.58)/.32;x=lerp(p[0],q[0],w);yy=lerp(p[1],q[1],w)-150*4*w*(1-w);jp.rot=360*ss(c01((w-.08)/.84));jp.P=w<.5?mixP(PZ.air,PZ.tuck,c01(w*4)):mixP(PZ.tuck,PZ.crouch,c01((w-.6)/.4))}else{x=q[0];yy=q[1];jp.P=mixP(PZ.crouch,PZ.stand,ss((u-.9)/.1));if(u<.92)b.v+=60*dt*60}
+   paint(jp,x,yy)}}}
+
+{// 2 — wait
+ const S=scenes[1],W2=word(S,'wait',84,560,700);BALL[1]=[W2.end+.141*700,560-.125*700,.125*700];
+ const G=guy(S,{s:2.1,red:1,flip:true}),tx=el('text',{x:1712,y:330,'font-size':250,'font-weight':900,fill:INK,'text-anchor':'middle'},S.svg);let go=-9,k0=0;
+ el('circle',{},S.svg);const btn=$('wDale');btn.onclick=()=>{if(S.t-go<5.6)return;go=S.t;k0=0;poke(G);btn.classList.add('on')};
+ S.step=dt=>{const u=S.t-go;let l=0;const at=[1.5,2.75,4];for(const c of at){const q=u-c;if(q>-.55&&q<.7)l=q<0?ss((q+.55)/.55):q<.2?1:1-ss((q-.2)/.5)}
+  const n=u<5.4?at.filter(c=>u>=c).length:0;if(n>k0){k0=n;const a=new Audio(NUM[n-1]);a.play().catch(()=>{})}if(u>5.5)btn.classList.remove('on');
+  tx.textContent=n||'';if(n){const q=u-at[n-1],z=1+.35*Math.exp(-q*9);tx.setAttribute('transform',`translate(1712 330) scale(${z.toFixed(3)}) translate(-1712 -330)`)}
+  G.P=lieP(l);if(u>5.6||go<0){const w=S.t%5;if(w>3.4&&w<4.6)G.P=mixP(lieP(0),mkP([0,-8],52,rr(30,46),rr(18,52),[-62,-1],[-88,-3],{kn:[0,-1],el:[1,.2]}),Math.sin(Math.PI*(w-3.4)/1.2))}
+  const p=topOf(W2[1],.1);G.add=()=>`<circle cx="-47" cy="-10.5" r="13" class="p" style="stroke:${BLUE};stroke-width:4.8;fill:#ffd23f"/>`;paint(G,p[0]+40,Math.min(p[1],topOf(W2[0])[1])+4)}}
+
+{// 3 — oops
+ const S=scenes[2],F=620,W3=word(S,'oops',300,624,F),by3=624-.25*F+8;BALL[2]=[W3.end+.141*F,624-.125*F,.125*F];const bx3=BALL[2][0];
+ const G=guy(S,{s:1.3,red:1});const N=6,T=[.0];
+ S.step=dt=>{const c=S.t%9.2,pt=i=>i===0?[180,624]:i<=4?topOf(W3[i-1]):[1880,624];let i=Math.min(5,Math.floor(c/1.15)),u=c/1.15-i,x,y;G.rot=0;const a=pt(Math.min(i,4)),b=pt(Math.min(i+1,5));
+  if(c<5.75&&i<4){if(u<.4){[x,y]=a;G.P=i===0&&u<.4?walkP(c*9,1-u*2,1,S.t):mixP(PZ.stand,PZ.crouch,ss(c01((u-.15)/.25)));if(i===0)x=lerp(-60,a[0],u/.4)}else{const w=(u-.4)/.6;x=lerp(a[0],b[0],w);y=lerp(a[1],b[1],w)-85*4*w*(1-w);G.P=w<.75?mixP(PZ.crouch,PZ.air,c01(w*3)):mixP(PZ.air,PZ.crouch,(w-.75)*4);if(w>.96)W3[i].v+=dt*2600}}
+  else if(i===4&&c<5.75){if(u<.4){[x,y]=a;G.P=mixP(PZ.stand,PZ.crouch,ss(c01((u-.1)/.3)))}else{const w=(u-.4)/.6;x=lerp(a[0],bx3,w);y=lerp(a[1],by3,w)-110*4*w*(1-w);G.rot=360*w;G.P=PZ.air;}}
+  else{x=bx3;y=by3;const q=c-5.75;G.P=q<2.4?mixP(PZ.crouch,PZ.flop,c01(q*7)):mixP(PZ.flop,PZ.stand,ss(c01((q-2.4)/.6)));if(q>2.95){const w=(q-2.95)/.5;x=bx3+w*520;y=by3-240*4*w*(1-w)+w*760;G.P=PZ.air}}
+  paint(G,x,y)}}
+
+{// 4 — degrees
+ const S=scenes[3],tx=el('text',{x:84,y:640,'font-size':720,'font-weight':900,fill:INK},S.svg),dg=el('text',{x:0,y:640,'font-size':720,'font-weight':900,fill:RED},S.svg);dg.textContent='°';
+ const bx=1475,by=640,br=130,z=2.7;BALL[3]=[bx,by-br,br];const G=guy(S,{s:z,red:1});let f=60;
+ S.step=dt=>{const hx=bx,hy=by-2*br+6*z,kx=hx+47*z,ky=hy-8*z;let to=62+52*Math.sin(S.t*.9);if(S.mx>=0){to=Math.atan2(S.my-ky,S.mx-kx)*180/Math.PI;to=to<-100?125:cl(to,0,125)}f+=(to-f)*(1-Math.exp(-dt*6));
+  const a=rad(f);G.P=mkP([0,-8],-6,rr(-30,56),rr(-10,62),[47+46*Math.cos(rad(96)),-8+46*Math.sin(rad(96))],[47+45*Math.cos(a),-8+45*Math.sin(a)],{kn:[0,-1],el:[-1,.4]});paint(G,hx,hy);const n=Math.round(f)+'';if(tx.textContent!==n){tx.textContent=n;const D={1:.37,4:.6,7:.5};let w=0;try{w=tx.getComputedTextLength()}catch(e){}dg.setAttribute('x',84+w)}}}
+
+{// 5 — out
+ const S=scenes[4],F=700,W5=word(S,'out',300,600,F);BALL[4]=[W5.end+.141*F,600-.125*F,.125*F];el('path',{d:'M-2400 640H4400',stroke:INK,'stroke-width':9,fill:'none'},S.svg);
+ const G=guy(S,{s:1.75,x:1500,sp0:330,limp:1,red:1});G.add=()=>{const[h,k]=G.P.hr,w=t=>Math.sin(S.t*3+t)*3;return `<path d="M${h-11} ${k-22}h23l-3 26h-17z" class="p" style="stroke:${INK};stroke-width:4;fill:#fff6d6"/><path d="M${h-4} ${k-28}q${w(0)-3} -7 0 -13M${h+5} ${k-28}q${w(1)+3} -7 0 -13" class="p" style="stroke:${INK};stroke-width:3"/>`};
+ S.step=dt=>{follow(G,S,-40,1960,dt,960+620*Math.sin(S.t*.32));const P=G.P;P.hr=[P.n[0]+34,P.n[1]+30];paint(G,G.x,636)}}
+
+{// 6 — one day
+ const S=scenes[5],F=470,W6=word(S,'one day',70,640,F);BALL[5]=[W6.end+.141*F,640-.125*F,.125*F];
+ const R=el('path',{class:'p',stroke:RED,'stroke-width':20,style:'cursor:pointer;pointer-events:all'},S.svg),G=guy(S,{s:1.7,red:1});let off=-99;const pop=()=>{if(S.t-off>5.5){off=S.t;G.hv=-600}};R.addEventListener('pointerdown',pop);$('wPop').onclick=pop;
+ S.step=dt=>{const u=S.t-off,p=topOf(W6[2],.5),free=u<5?ss(c01(u*2.2)):1-ss(c01((u-5)*1.6));G.heal=free;G.P=mixP(walkP(0,0,0,S.t),PZ.offer,free);if(free>.9)G.P.hl[1]+=Math.sin(S.t*4)*3;
+  G.add=()=>u>.3&&u<1.1?`<path d="${[-155,-132,-109,-90,-71,-48,-25].map(a=>{const w=(u-.3)/.8,x=Math.cos(rad(a)),y=Math.sin(rad(a)),q=lerp(70,96,w),e=lerp(74,122,EZ.out(w));return`M${x*q} ${y*q-168}L${x*e} ${y*e-168}`}).join('')}" class="p" style="stroke:${BLUE};stroke-width:5"/>`:'';
+  const g=u<.6?1+u*3:u<5?0:ss(c01((u-5)*1.2)),c=[p[0],p[1]-150];R.setAttribute('opacity',u<.6?1-u/.6:u<5?0:1);R.setAttribute('d',g?ring('big',c,(212+8*Math.sin(S.t*2.4))*g,S.t*.25,1.6):'M0 0');paint(G,...p)}}
+
+{// 7 — soon
+ const S=scenes[6],F=430,W7=word(S,'soon',84,452,F);BALL[6]=[W7.end+.141*F,452-.125*F,.125*F];const G=guy(S,{s:.98,red:1}),H=guy(S,{s:1.1});
+ S.step=dt=>{G.P=mixP(PZ.offer,PZ.offer,1);G.P.hl[1]+=Math.sin(S.t*2)*4;G.P.hip[0]+=Math.sin(S.t*3)*1.5;paint(G,...topOf(W7[1]));H.P=sitP(S.t,.8);paint(H,BALL[6][0]-6,452-2*BALL[6][2]+6)}}
+
+// ---------- the machine
+const ball=$('ball');let K=1,wOn=false,wl=0,by=0,bv=0,bs=1;const NUM=['/rcvry/audio/g/n1.mp3','/rcvry/audio/g/n2.mp3','/rcvry/audio/g/n3.mp3'];
+function fit(){K=Math.min(innerWidth/1920,innerHeight/1080);WD.style.setProperty('--k',K);let y=0;scenes.forEach(S=>{S.top=S.s.offsetTop;S.h=S.s.offsetHeight})}
+const pg=(i)=>{const S=scenes[i],b=BALL[i];return[(innerWidth-1920*K)/2+b[0]*K,S.top+(S.h-1080*K)/2+b[1]*K,b[2]*K]};
+function putBall(dt){let i=0;while(i<scenes.length-1&&scrollY>=scenes[i+1].top-1)i++;const a=pg(i),S=scenes[i];let[x,y,r]=a,q=1;if(i<scenes.length-1){const b=pg(i+1),p=(scrollY-S.top)/S.h,u=c01((p-.06)/.8);if(u>0){const f=u<.74?(u/.74)**2:1-.05*Math.sin(Math.PI*(u-.74)/.26)*(1-(u-.74)/.26);x=lerp(a[0],b[0],ss(u));y=lerp(a[1],b[1],f)-Math.sin(Math.PI*c01(u*3))*30*K;r=lerp(a[2],b[2],ss(u));q=1-.16*Math.exp(-Math.abs(u-.75)*40)}}
+ bv+=3200*dt;by+=bv*dt;if(by>0){by=0;bv=bv>260?-bv*.55:0}ball.style.width=ball.style.height=2*r+'px';ball.style.transform=`translate(${(x-r).toFixed(1)}px,${(y-r+by*K).toFixed(1)}px) scale(${(2-q).toFixed(3)},${q.toFixed(3)})`}
+ball.onpointerdown=()=>{if(by>-20)bv=-1500};
+function tick(n){if(!wOn)return;const dt=cl((n-wl)/1000,0,.04);wl=n;const y0=scrollY,vh=innerHeight;
+ for(const S of scenes){if(S.top+S.h<y0-60||S.top>y0+vh+60)continue;S.t+=calm.matches?0:dt;
+  for(const l of S.L){const over=S.mx>=l.x&&S.mx<l.x+l.w&&S.my>l.base-l.h-l.size*.12&&S.my<l.base+l.size*.1,to=over?l.size*.085:0;l.v+=((to-l.off)*260-l.v*15)*dt;l.off+=l.v*dt;const k=(1-l.off/l.h);if(k!==l.k){l.k=k;l.g.setAttribute('transform',`translate(${l.x.toFixed(1)} ${l.base}) scale(${(1+(1-k)*.28).toFixed(4)} ${k.toFixed(4)})`)}}
+  for(const G of S.G){if(G.hv||G.hy<0){G.hv+=2600*dt;G.hy+=G.hv*dt;if(G.hy>=0){G.hy=0;G.hv=0}}}
+  S.step(calm.matches?0:dt)}
+ putBall(dt);requestAnimationFrame(tick)}
+WD.addEventListener('pointermove',e=>{for(const S of scenes){const r=S.svg.getBoundingClientRect(),y=(e.clientY-r.top)/K,x=(e.clientX-r.left)/K,inn=e.clientY>=S.s.getBoundingClientRect().top&&e.clientY<S.s.getBoundingClientRect().bottom;S.mx=inn?cl(x,0,1920):-1;S.my=inn?y:-1}});
+document.documentElement.addEventListener('pointerleave',()=>scenes.forEach(S=>{S.mx=S.my=-1}));
+WD.addEventListener('pointerdown',e=>{for(const S of scenes)if(S.mx>=0)for(const l of S.L)if(S.mx>=l.x&&S.mx<l.x+l.w&&S.my>l.base-l.h&&S.my<l.base+l.size*.05){l.v+=l.size*2.2;setTimeout(()=>{for(const G of S.G){const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(G.g.innerHTML);if(m&&+m[1]>l.x-20&&+m[1]<l.x+l.w+20&&Math.abs(+m[2]-(l.base-l.h))<l.size*.2)poke(G)}},90)}});
+function mode(){const w=wide();if(w!==wOn){wOn=W_ON=w;document.documentElement.classList.toggle('worldly',w);const f=$('lista');w?$('wForm').append(f):$('made').after(f);if(w){fit();wl=performance.now();requestAnimationFrame(tick)}else{frameUp();aim()}}else if(w)fit()}
+addEventListener('resize',mode);mode();
+if(location.hash==='#lista')setTimeout(()=>$('lista').scrollIntoView(),60);
+})();
 
 </script></body></html>
