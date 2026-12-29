@@ -69,7 +69,6 @@ header{padding:16px 40px}
 <section class="w" id="w2"><div class="fit"><div class="t" id="c2"><h2><span lang="en">It adapts to the knee you woke up with.</span><span lang="es">Se adapta a la rodilla con la que amaneciste.</span></h2></div></div></section>
 <section class="w"><div class="fit"><div class="t" id="c3"><h2><span lang="en">Missing the jump is fine.</span><span lang="es">Fallar el salto está bien.</span></h2></div></div></section>
 <section class="w"><div class="fit"><div class="t" id="c4"><h2><span lang="en">The prize is going out.</span><span lang="es">El premio es salir.</span></h2></div></div></section>
-<section class="w"><div class="fit"><div class="t" id="c5"><h2><button type="button" id="wPop"><span lang="en">One day, the circle goes away.</span><span lang="es">Un día, el círculo se va.</span></button></h2></div></div></section>
 <section class="w"><div class="fit"><div class="join" id="lista"><h2><span lang="en">Want it for your knee?</span><span lang="es">¿La quieres para tu rodilla?</span></h2><div id="jbox"><p><span lang="en">It isn’t open yet. We’ll email you when it is.</span><span lang="es">Todavía no abre. Te escribimos cuando abra.</span></p><form id="jf" novalidate><label for="je"><span lang="en">Email</span><span lang="es">Correo</span></label>
 <div class="row"><input id="je" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-describedby="jm" required><button class="btn" id="jb"><span lang="en">Tell me when it opens</span><span lang="es">Avísame cuando abra</span></button></div>
 <div class="hp" aria-hidden="true"><label for="js">Sitio web</label><input id="js" name="sitio" tabindex="-1" autocomplete="off"></div>
@@ -477,16 +476,9 @@ scenes=[...WD.querySelectorAll('.w')].map(s=>{s.querySelector('.fit>svg')?.remov
  const G=guy(S,{s:1.75,x:V?300:1500,sp0:330,red:1});G.add=()=>{const[h,k]=G.P.hr,w=t=>Math.sin(S.t*3+t)*3;return `<path d="M${h-11} ${k-22}h23l-3 26h-17z" class="p" style="stroke:${INK};stroke-width:4;fill:#fff6d6"/><path d="M${h-4} ${k-28}q${w(0)-3} -7 0 -13M${h+5} ${k-28}q${w(1)+3} -7 0 -13" class="p" style="stroke:${INK};stroke-width:3"/>`};
  S.step=dt=>{follow(G,S,-40,VW+40,dt,V?540+380*Math.sin(S.t*.4):960+620*Math.sin(S.t*.32));const P=G.P;P.hr=[P.n[0]+34,P.n[1]+30];paint(G,G.x,B5+36)}}
 
-{// 6 — one day
- const S=scenes[4],F=V?500:470,B6=V?1270:640,W6=word(S,V?'one':'one day',V?48:70,V?870:640,F),E6=V?word(S,'day',48,B6,F):W6;BALL[4]=[E6.end+.141*F,B6-.125*F,.125*F];
- const R=el('path',{class:'p',stroke:RED,'stroke-width':20,style:'cursor:pointer;pointer-events:all'},S.svg),G=guy(S,{s:1.7,red:1});let off=-99;const pop=()=>{if(S.t-off>5.5){off=S.t;G.hv=-600}};R.addEventListener('pointerdown',pop);$('wPop').onclick=pop;
- S.step=dt=>{const u=S.t-off,p=topOf(W6[2],.5),free=u<5?ss(c01(u*2.2)):1-ss(c01((u-5)*1.6));G.heal=free;G.P=mixP(walkP(0,0,0,S.t),PZ.offer,free);if(free>.9)G.P.hl[1]+=Math.sin(S.t*4)*3;
-  G.add=()=>u>.3&&u<1.1?`<path d="${[-155,-132,-109,-90,-71,-48,-25].map(a=>{const w=(u-.3)/.8,x=Math.cos(rad(a)),y=Math.sin(rad(a)),q=lerp(70,96,w),e=lerp(74,122,EZ.out(w));return`M${x*q} ${y*q-168}L${x*e} ${y*e-168}`}).join('')}" class="p" style="stroke:${BLUE};stroke-width:5"/>`:'';
-  const g=u<.6?1+u*3:u<5?0:ss(c01((u-5)*1.2)),c=[p[0],p[1]-150];R.setAttribute('opacity',u<.6?1-u/.6:u<5?0:1);R.setAttribute('d',g?ring('big',c,(212+8*Math.sin(S.t*2.4))*g,S.t*.25,1.6):'M0 0');paint(G,...p)}}
-
 {// 7 — soon
- const S=scenes[5],F=V?405:430,B7=V?620:452,W7=word(S,'soon',V?48:84,B7,F);BALL[5]=[W7.end+.141*F,B7-.125*F,.125*F];const G=guy(S,{s:.98,red:1}),H=guy(S,{s:1.1});
- S.step=dt=>{G.P=mixP(PZ.offer,PZ.offer,1);G.P.hl[1]+=Math.sin(S.t*2)*4;G.P.hip[0]+=Math.sin(S.t*3)*1.5;paint(G,...topOf(W7[1]));H.P=sitP(S.t,.8);paint(H,BALL[5][0]-6,B7-2*BALL[5][2]+6)}}
+ const S=scenes[4],F=V?405:430,B7=V?620:452,W7=word(S,'soon',V?48:84,B7,F);BALL[4]=[W7.end+.141*F,B7-.125*F,.125*F];const G=guy(S,{s:.98,red:1}),H=guy(S,{s:1.1});
+ S.step=dt=>{G.P=mixP(PZ.offer,PZ.offer,1);G.P.hl[1]+=Math.sin(S.t*2)*4;G.P.hip[0]+=Math.sin(S.t*3)*1.5;paint(G,...topOf(W7[1]));H.P=sitP(S.t,.8);paint(H,BALL[4][0]-6,B7-2*BALL[4][2]+6)}}
 }
 
 // ---------- the machine
