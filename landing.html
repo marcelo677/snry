@@ -477,8 +477,8 @@ scenes=[...WD.querySelectorAll('.w')].map(s=>{s.querySelector('.fit>svg')?.remov
  S.step=dt=>{follow(G,S,-40,VW+40,dt,V?540+380*Math.sin(S.t*.4):960+620*Math.sin(S.t*.32));const P=G.P;P.hr=[P.n[0]+34,P.n[1]+30];paint(G,G.x,B5+36)}}
 
 {// 7 — soon
- const S=scenes[4],F=V?405:430,B7=V?620:452,W7=word(S,'soon',V?48:84,B7,F);BALL[4]=[W7.end+.141*F,B7-.125*F,.125*F];const G=guy(S,{s:.98,red:1}),H=guy(S,{s:1.1});
- S.step=dt=>{G.P=mixP(PZ.offer,PZ.offer,1);G.P.hl[1]+=Math.sin(S.t*2)*4;G.P.hip[0]+=Math.sin(S.t*3)*1.5;paint(G,...topOf(W7[1]));H.P=sitP(S.t,.8);paint(H,BALL[4][0]-6,B7-2*BALL[4][2]+6)}}
+ const S=scenes[4],F=V?298:410,B7=V?610:436,W7=word(S,'pronto',V?48:84,B7,F);BALL[4]=[W7.end+.141*F,B7-.125*F,.125*F];const G=guy(S,{s:.98,red:1}),H=guy(S,{s:1.1});
+ S.step=dt=>{G.P=mixP(PZ.offer,PZ.offer,1);G.P.hl[1]+=Math.sin(S.t*2)*4;G.P.hip[0]+=Math.sin(S.t*3)*1.5;paint(G,...topOf(W7[2]));H.P=sitP(S.t,.8);paint(H,BALL[4][0]-6,B7-2*BALL[4][2]+6)}}
 }
 
 // ---------- the machine
